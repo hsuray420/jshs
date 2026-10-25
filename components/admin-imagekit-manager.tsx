@@ -77,8 +77,8 @@ export function AdminImageKitManager({
     fetch("/api/admin/school-media", {
       headers: { accept: "application/json" },
     })
-      .then((res) => (res.ok ? res.json() : null))
-      .then((data: { ok?: boolean; items?: SchoolMediaMetadata[]; error?: string } | null) => {
+      .then(async (res) => (res.ok ? ((await res.json()) as { ok?: boolean; items?: SchoolMediaMetadata[]; error?: string }) : null))
+      .then((data) => {
         if (cancelled) return;
         if (data?.ok && Array.isArray(data.items)) {
           setMediaList(data.items);
