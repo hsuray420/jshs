@@ -38,7 +38,7 @@ function respond(request: Request, statusKey: string, payload?: Record<string, u
   return redirect(`/admin?tab=schools&media=${encodeURIComponent(statusKey)}`);
 }
 
-export async function GET(request: Request) {
+export async function GET(_request: Request) {
   try {
     await requireAdminRole("editor");
   } catch {

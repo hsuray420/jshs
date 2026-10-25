@@ -48,7 +48,7 @@ export function AdminImageKitManager({
   const [isDeleting, setIsDeleting] = useState<string | null>(null);
 
   // Fetch active school media on mount
-  const fetchMediaList = async () => {
+  const refreshMediaList = async () => {
     setIsLoadingList(true);
     setListError(null);
     try {
@@ -73,7 +73,26 @@ export function AdminImageKitManager({
   };
 
   useEffect(() => {
-    fetchMediaList();
+    let cancelled = false;
+    fetch("/api/admin/school-media", {
+      headers: { accept: "application/json" },
+    })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data: { ok?: boolean; items?: SchoolMediaMetadata[]; error?: string } | null) => {
+        if (cancelled) return;
+        if (data?.ok && Array.isArray(data.items)) {
+          setMediaList(data.items);
+        } else if (data?.error) {
+          setListError(data.error);
+        }
+      })
+      .catch((err) => {
+        if (!cancelled) setListError(err instanceof Error ? err.message : "網路連線異常");
+      });
+
+    return () => {
+      cancelled = true;
+    };
   }, []);
 
   // Handle Smoke Test
@@ -174,7 +193,7 @@ export function AdminImageKitManager({
         setSelectedFile(null);
         if (previewUrl) URL.revokeObjectURL(previewUrl);
         setPreviewUrl(null);
-        fetchMediaList();
+        refreshMediaList();
       } else {
         setUploadToast({
           type: "error",
@@ -506,7 +525,7 @@ export function AdminImageKitManager({
             </span>
             <button
               type="button"
-              onClick={fetchMediaList}
+              onClick={refreshMediaList}
               disabled={isLoadingList}
               className="text-xs text-slate-500 hover:text-slate-800 px-2 py-1 rounded border border-slate-200 cursor-pointer"
               title="重新整理清單"
