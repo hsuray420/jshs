@@ -1,8 +1,11 @@
 import type { Metadata } from "next";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
-import { getRegionById } from "@/lib/region-registry";
+import { getDynamicRegionById } from "@/lib/region-registry";
+import { getEffectiveRegionStatuses } from "@/db/admin-store";
 import districtMetadata from "../../public/it_hs/district-metadata.json";
+
+export const dynamic = "force-dynamic";
 
 const title = "選擇就學區｜15 區學校資料與升學工具";
 const description = "選擇適用就學區後，回到找學校、成績分析或我的志願使用對應資料。";
@@ -31,12 +34,13 @@ function normalizeTarget(value?: string): FunctionalTarget | undefined {
     : undefined;
 }
 
-function getRegionStatus(code: string) {
-  return getRegionById(code);
-}
-
-function resolveDistrictTarget(target: FunctionalTarget | undefined, code: string, district: District): FunctionalTarget {
-  const region = getRegionStatus(code);
+function resolveDistrictTarget(
+  target: FunctionalTarget | undefined,
+  code: string,
+  district: District,
+  overrides?: Record<string, "available" | "verifying">
+): FunctionalTarget {
+  const region = getDynamicRegionById(code, overrides);
   if (target === "schools" && region?.schoolDataStatus !== "available") return "overview";
   if (target === "calculator" && region?.calculatorStatus !== "available") return "overview";
   if (target === "analysis" && (region?.calculatorStatus !== "available" || !district.analysis)) return "overview";
@@ -69,7 +73,10 @@ export default async function DistrictsPage({
 }: {
   searchParams: Promise<{ target?: string }>;
 }) {
-  const params = await searchParams;
+  const [params, overrides] = await Promise.all([
+    searchParams,
+    getEffectiveRegionStatuses(),
+  ]);
   const target = normalizeTarget(params.target);
   const activeHref = target === "schools" ? "/schools" : target === "calculator" ? "/scores" : target === "analysis" ? "/planner" : "/districts";
   const requestedLabel = target ? targetLabels[target] : "就學區功能";
@@ -89,10 +96,10 @@ export default async function DistrictsPage({
         <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end"><div><p className="jshs-eyebrow">全國入口</p><h2 id="district-list" className="mt-3 text-4xl font-black tracking-[-.05em]">選擇你的就學區</h2></div><p className="max-w-md leading-7 jshs-muted-copy">不確定適用哪一區時，先詢問就讀國中的升學承辦人，再查閱當年度官方簡章。</p></div>
         <div className="mt-9 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {districts.map(([code, district]) => {
-            const region = getRegionStatus(code);
+            const region = getDynamicRegionById(code, overrides);
             const schoolDataAvailable = region?.schoolDataStatus === "available";
             const calculatorAvailable = region?.calculatorStatus === "available";
-            const resolvedTarget = resolveDistrictTarget(target, code, district);
+            const resolvedTarget = resolveDistrictTarget(target, code, district, overrides);
             const destinationLabel = targetLabels[resolvedTarget];
             const fellBackToSchools = Boolean(target && resolvedTarget !== target);
             return (

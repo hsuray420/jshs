@@ -1,4 +1,4 @@
-import { listSiteSettings } from "@/db/admin-store";
+import { getEffectiveRegionStatuses } from "@/db/admin-store";
 import registry from "@/content/schools/region-registry.json";
 
 export const dynamic = "force-dynamic";
@@ -14,23 +14,15 @@ export async function GET() {
       }
     }
 
-    // 2. Dynamic overrides from D1 site_settings
-    try {
-      const settings = await listSiteSettings();
-      for (const s of settings) {
-        if (s.key.startsWith("region_status_")) {
-          const id = s.key.replace("region_status_", "");
-          if (s.value === "available" || s.value === "verifying") {
-            statuses[id] = s.value;
-          }
-        }
-      }
-    } catch {
-      // If D1 query is unavailable (e.g. static build or isolated test), use defaults
+    // 2. Authoritative live records from Cloudflare D1 site_settings
+    const d1Overrides = await getEffectiveRegionStatuses();
+    for (const [id, status] of Object.entries(d1Overrides)) {
+      statuses[id] = status;
     }
 
     return Response.json({
       ok: true,
+      source: "cloudflare_d1",
       statuses,
       updatedAt: new Date().toISOString(),
     });

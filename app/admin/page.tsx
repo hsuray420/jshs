@@ -5,7 +5,7 @@ import { countPendingDataReports } from "../../db/data-report-store";
 import { AdminSegmentedConsole, type AdminSlotTab } from "../../components/admin-segmented-console";
 import { getSchoolSearchIndex } from "../../lib/school-search-index";
 import adminSchoolsData from "../../content/schools/generated/admin-schools.json";
-import { listSiteSettings } from "../../db/admin-store";
+import { getEffectiveRegionStatuses } from "../../db/admin-store";
 
 export const dynamic = "force-dynamic";
 
@@ -15,26 +15,16 @@ export default async function AdminDashboard({
   searchParams?: Promise<{ tab?: string }>;
 }) {
   await requireAdmin();
-  const [reviews, dataReportsCount, resolvedParams, settings] = await Promise.all([
+  const [reviews, dataReportsCount, resolvedParams, initialRegionStatuses] = await Promise.all([
     listPendingSchoolReviews(),
     countPendingDataReports(),
     searchParams ? searchParams : Promise.resolve({} as { tab?: string }),
-    listSiteSettings().catch(() => []),
+    getEffectiveRegionStatuses(),
   ]);
 
   const defaultTab = (resolvedParams?.tab && ["schools", "photos", "map", "scores", "shares"].includes(resolvedParams.tab))
     ? (resolvedParams.tab as AdminSlotTab)
     : "schools";
-
-  const initialRegionStatuses: Record<string, "available" | "verifying"> = {};
-  for (const s of settings) {
-    if (s.key.startsWith("region_status_")) {
-      const id = s.key.replace("region_status_", "");
-      if (s.value === "available" || s.value === "verifying") {
-        initialRegionStatuses[id] = s.value;
-      }
-    }
-  }
 
   const schools = (adminSchoolsData && adminSchoolsData.length > 0)
     ? adminSchoolsData

@@ -42,6 +42,14 @@ export function getRegionById(id: string): RegionRegistryEntry | undefined {
   return regionRegistry.find((region) => region.id === id);
 }
 
+export function getDynamicRegionById(
+  id: string,
+  overrides?: Record<string, "available" | "verifying">
+): RegionRegistryEntry | undefined {
+  const regions = getDynamicRegionRegistry(overrides);
+  return regions.find((region) => region.id === id);
+}
+
 export function getSchoolDataStatus(id: string): RegionStatus {
   return getRegionById(id)?.schoolDataStatus ?? "unavailable";
 }

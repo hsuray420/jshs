@@ -110,12 +110,34 @@ export function getCoreD1() {
 }
 
 export async function ensureSiteSettingsSchema() {
-  await getCoreD1().prepare(`CREATE TABLE IF NOT EXISTS site_settings (
+  const db = getCoreD1();
+  await db.prepare(`CREATE TABLE IF NOT EXISTS site_settings (
     key TEXT PRIMARY KEY,
     value TEXT NOT NULL DEFAULT '',
     updated_by TEXT NOT NULL,
     updated_at TEXT NOT NULL
   )`).run();
+
+  // Ensure all 15 regional slot statuses are explicitly initialized in Cloudflare D1
+  await db.prepare(`
+    INSERT INTO site_settings (key, value, updated_by, updated_at) VALUES
+    ('region_status_tp', 'available', 'system', datetime('now')),
+    ('region_status_taoyuan-lienchiang', 'available', 'system', datetime('now')),
+    ('region_status_hsinchu-miaoli', 'available', 'system', datetime('now')),
+    ('region_status_ct', 'available', 'system', datetime('now')),
+    ('region_status_kaohsiung', 'available', 'system', datetime('now')),
+    ('region_status_changhua', 'available', 'system', datetime('now')),
+    ('region_status_tainan', 'available', 'system', datetime('now')),
+    ('region_status_yunlin', 'verifying', 'system', datetime('now')),
+    ('region_status_chiayi', 'verifying', 'system', datetime('now')),
+    ('region_status_pingtung', 'verifying', 'system', datetime('now')),
+    ('region_status_ilan', 'verifying', 'system', datetime('now')),
+    ('region_status_hualien', 'verifying', 'system', datetime('now')),
+    ('region_status_taitung', 'verifying', 'system', datetime('now')),
+    ('region_status_penghu', 'verifying', 'system', datetime('now')),
+    ('region_status_kinmen', 'verifying', 'system', datetime('now'))
+    ON CONFLICT(key) DO NOTHING
+  `).run().catch(() => {});
 }
 
 export async function ensureAdminSchema() {
@@ -481,6 +503,24 @@ export async function listExternalMediaCleanup(limit = 20) {
 export async function resolveExternalMediaCleanup(id: string) {
   await ensureAdminSchema();
   await getCommunityD1().prepare("DELETE FROM external_media_cleanup WHERE id = ?").bind(id).run();
+}
+
+export async function getEffectiveRegionStatuses(): Promise<Record<string, "available" | "verifying">> {
+  try {
+    const settings = await listSiteSettings();
+    const statuses: Record<string, "available" | "verifying"> = {};
+    for (const s of settings) {
+      if (s.key.startsWith("region_status_")) {
+        const id = s.key.replace("region_status_", "");
+        if (s.value === "available" || s.value === "verifying") {
+          statuses[id] = s.value;
+        }
+      }
+    }
+    return statuses;
+  } catch {
+    return {};
+  }
 }
 
 export async function listSiteSettings() {

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { SchoolExplorer } from "@/components/school-explorer";
 import { SiteHeader } from "@/components/site-header";
 import { getAllSchoolsSearchIndex } from "@/lib/school-search-index";
-import { listSiteSettings } from "@/db/admin-store";
+import { getEffectiveRegionStatuses } from "@/db/admin-store";
 import registry from "@/content/schools/region-registry.json";
 
 export const dynamic = "force-dynamic";
@@ -18,9 +18,9 @@ export default async function SchoolsPage({
 }: {
   searchParams: Promise<{ q?: string; district?: string }>;
 }) {
-  const [params, siteSettings] = await Promise.all([
+  const [params, d1Overrides] = await Promise.all([
     searchParams,
-    listSiteSettings().catch(() => []),
+    getEffectiveRegionStatuses(),
   ]);
 
   const initialRegionStatuses: Record<string, "available" | "verifying"> = {};
@@ -29,13 +29,8 @@ export default async function SchoolsPage({
       initialRegionStatuses[r.id] = r.schoolDataStatus as "available" | "verifying";
     }
   }
-  for (const s of siteSettings) {
-    if (s.key.startsWith("region_status_")) {
-      const id = s.key.replace("region_status_", "");
-      if (s.value === "available" || s.value === "verifying") {
-        initialRegionStatuses[id] = s.value;
-      }
-    }
+  for (const [id, status] of Object.entries(d1Overrides)) {
+    initialRegionStatuses[id] = status;
   }
 
   const schools = getAllSchoolsSearchIndex();
