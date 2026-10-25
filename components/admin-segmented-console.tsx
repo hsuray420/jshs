@@ -13,7 +13,7 @@ import {
 import { AdminModerationQueue } from "./admin-moderation-queue";
 import { AdminImageKitManager, type SchoolOption } from "./admin-imagekit-manager";
 
-export type AdminSlotTab = "schools" | "map" | "scores" | "shares";
+export type AdminSlotTab = "schools" | "photos" | "map" | "scores" | "shares";
 
 export function AdminSegmentedConsole({
   reviews,
@@ -31,7 +31,7 @@ export function AdminSegmentedConsole({
   const [userTab, setUserTab] = useState<AdminSlotTab | null>(null);
 
   const activeTab: AdminSlotTab = userTab ?? (
-    (urlTab && ["schools", "map", "scores", "shares"].includes(urlTab))
+    (urlTab && ["schools", "photos", "map", "scores", "shares"].includes(urlTab))
       ? (urlTab as AdminSlotTab)
       : defaultTab
   );
@@ -78,10 +78,10 @@ export function AdminSegmentedConsole({
         </div>
       </div>
 
-      {/* 2. Apple Segmented Control (四選一分頁膠囊切換) */}
+      {/* 2. Apple Segmented Control (分頁膠囊切換) */}
       <div className="flex justify-center">
         <nav
-          aria-label="4 大功能分割槽切換"
+          aria-label="5 大功能分割槽切換"
           className="inline-flex p-1.5 rounded-2xl bg-slate-200/80 border border-slate-300/70 shadow-inner gap-1 max-w-full overflow-x-auto"
         >
           <button
@@ -103,6 +103,28 @@ export function AdminSegmentedConsole({
               }`}
             >
               15 區 · {totalRegionalSchools} 校
+            </span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => handleTabChange("photos")}
+            className={`px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all duration-200 whitespace-nowrap flex items-center gap-1.5 ${
+              activeTab === "photos"
+                ? "bg-white text-slate-900 shadow-sm"
+                : "text-slate-600 hover:text-slate-900"
+            }`}
+          >
+            <span>🖼️</span>
+            <span>【校園相片】ImageKit 圖庫</span>
+            <span
+              className={`text-[10px] px-2 py-0.5 rounded-full font-bold ${
+                activeTab === "photos"
+                  ? "bg-sky-50 text-sky-700"
+                  : "bg-slate-300/60 text-slate-600"
+              }`}
+            >
+              CDN 直連
             </span>
           </button>
 
@@ -258,8 +280,14 @@ export function AdminSegmentedConsole({
               );
             })}
           </div>
+        </section>
+      )}
 
-          {/* 1B. ImageKit 雲端校園相片庫與 CDN 狀態管理 */}
+      {/* =========================================================================
+          分割槽：【校園相片】ImageKit 雲端圖庫專屬工作台 (Photos Slot)
+      ========================================================================= */}
+      {activeTab === "photos" && (
+        <section aria-label="校園相片 ImageKit 雲端圖庫專屬工作台" className="space-y-6 animate-fadeIn">
           <AdminImageKitManager schools={schools} />
         </section>
       )}

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, useTransition } from "react";
+import { useEffect, useState, useTransition, useMemo } from "react";
 import Link from "next/link";
 import type { SchoolMediaMetadata } from "@/db/school-media-store";
 
@@ -8,6 +8,9 @@ export type SchoolOption = {
   code: string;
   name: string;
   city?: string;
+  area?: string;
+  district?: string;
+  searchText?: string;
 };
 
 type SmokeTestResult = {
@@ -16,6 +19,9 @@ type SmokeTestResult = {
   urlVerified: boolean;
   deleteVerified: boolean;
   bytesWrittenToD1: boolean;
+  testFileId?: string;
+  testUrl?: string;
+  endpoint?: string;
 };
 
 export function AdminImageKitManager({
@@ -34,15 +40,11 @@ export function AdminImageKitManager({
   const [isLoadingList, setIsLoadingList] = useState(false);
   const [listError, setListError] = useState<string | null>(null);
 
-  // --- Upload Form State ---
+  // --- Ultra-Minimal Upload Form State ---
   const [selectedSchoolCode, setSelectedSchoolCode] = useState("");
   const [searchFilter, setSearchFilter] = useState("");
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
-  const [source, setSource] = useState<string>("jshs-owned");
-  const [license, setLicense] = useState("學校官方公開／JSHS 授權");
-  const [altText, setAltText] = useState("");
-  const [directPublish, setDirectPublish] = useState(true);
   const [isUploading, setIsUploading] = useState(false);
   const [uploadToast, setUploadToast] = useState<{ type: "success" | "error"; message: string } | null>(null);
   const [isDeleting, setIsDeleting] = useState<string | null>(null);
@@ -56,7 +58,7 @@ export function AdminImageKitManager({
         headers: { accept: "application/json" },
       });
       if (res.ok) {
-        const data = await res.json() as { ok: boolean; items?: SchoolMediaMetadata[]; error?: string };
+        const data = (await res.json()) as { ok: boolean; items?: SchoolMediaMetadata[]; error?: string };
         if (data.ok && Array.isArray(data.items)) {
           setMediaList(data.items);
         } else {
@@ -77,7 +79,9 @@ export function AdminImageKitManager({
     fetch("/api/admin/school-media", {
       headers: { accept: "application/json" },
     })
-      .then(async (res) => (res.ok ? ((await res.json()) as { ok?: boolean; items?: SchoolMediaMetadata[]; error?: string }) : null))
+      .then(async (res) =>
+        res.ok ? ((await res.json()) as { ok?: boolean; items?: SchoolMediaMetadata[]; error?: string }) : null
+      )
       .then((data) => {
         if (cancelled) return;
         if (data?.ok && Array.isArray(data.items)) {
@@ -105,7 +109,7 @@ export function AdminImageKitManager({
           method: "POST",
           headers: { accept: "application/json" },
         });
-        const data = await res.json() as {
+        const data = (await res.json()) as {
           ok: boolean;
           result?: SmokeTestResult;
           error?: string;
@@ -124,14 +128,27 @@ export function AdminImageKitManager({
     });
   };
 
-  // Filter school options
-  const filteredSchools = schools.filter((s) => {
-    if (!searchFilter.trim()) return true;
+  // Filter school options with instant fuzzy search
+  const filteredSchools = useMemo(() => {
+    if (!searchFilter.trim()) return schools.slice(0, 40);
     const term = searchFilter.toLowerCase().trim();
-    return s.name.toLowerCase().includes(term) || s.code.includes(term) || (s.city && s.city.includes(term));
-  }).slice(0, 50);
+    return schools
+      .filter((s) => {
+        if (s.name.toLowerCase().includes(term)) return true;
+        if (s.code.includes(term)) return true;
+        if (s.city && s.city.toLowerCase().includes(term)) return true;
+        if (s.area && s.area.toLowerCase().includes(term)) return true;
+        if (s.district && s.district.toLowerCase().includes(term)) return true;
+        if (s.searchText && s.searchText.toLowerCase().includes(term)) return true;
+        return false;
+      })
+      .slice(0, 40);
+  }, [schools, searchFilter]);
 
-  const selectedSchool = schools.find((s) => s.code === selectedSchoolCode);
+  const selectedSchool = useMemo(
+    () => schools.find((s) => s.code === selectedSchoolCode),
+    [schools, selectedSchoolCode]
+  );
 
   // Handle File Change
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -144,21 +161,18 @@ export function AdminImageKitManager({
       setSelectedFile(file);
       const objUrl = URL.createObjectURL(file);
       setPreviewUrl(objUrl);
-      if (selectedSchool && !altText) {
-        setAltText(`${selectedSchool.name}校園外觀與建築`);
-      }
     }
   };
 
-  // Handle Upload
+  // Handle Ultra-Minimal Upload
   const handleUpload = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!selectedSchoolCode) {
-      alert("請先選擇要綁定的學校");
+      alert("請先選擇要綁定的目標學校");
       return;
     }
     if (!selectedFile) {
-      alert("請選擇要上傳的照片檔案");
+      alert("請選擇要上傳的照片圖檔");
       return;
     }
 
@@ -169,13 +183,12 @@ export function AdminImageKitManager({
       const form = new FormData();
       form.set("school_code", selectedSchoolCode);
       form.set("image", selectedFile);
-      form.set("source", source);
-      form.set("license", license);
-      form.set("alt", altText || `${selectedSchool?.name || selectedSchoolCode}校園圖片`);
-      if (directPublish) {
-        form.set("action", "upload-direct");
-        form.set("direct_publish", "true");
-      }
+      // Auto-filled minimal defaults in background
+      form.set("source", "jshs-owned");
+      form.set("license", "JSHS");
+      form.set("alt", `${selectedSchool?.name || selectedSchoolCode}校園照片`);
+      form.set("action", "upload-direct");
+      form.set("direct_publish", "true");
 
       const res = await fetch("/api/admin/school-media", {
         method: "POST",
@@ -183,7 +196,7 @@ export function AdminImageKitManager({
         body: form,
       });
 
-      const data = await res.json() as { ok: boolean; status?: string; url?: string; error?: string };
+      const data = (await res.json()) as { ok: boolean; status?: string; url?: string; error?: string };
 
       if (res.ok && data.ok) {
         setUploadToast({
@@ -228,7 +241,7 @@ export function AdminImageKitManager({
         body: form,
       });
 
-      const data = await res.json() as { ok: boolean; error?: string };
+      const data = (await res.json()) as { ok: boolean; error?: string };
       if (res.ok && data.ok) {
         setMediaList((prev) => prev.filter((m) => m.school_code !== schoolCode));
       } else {
@@ -242,21 +255,21 @@ export function AdminImageKitManager({
   };
 
   return (
-    <div className="space-y-6 pt-4 border-t border-slate-200/80">
-      {/* 標題與架構說明 */}
+    <div className="space-y-6">
+      {/* 頂部標題與連線狀態工作台 */}
       <div className="rounded-2xl bg-white border border-slate-200/90 p-6 shadow-2xs">
         <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4 pb-4 border-b border-slate-100">
           <div>
             <div className="inline-flex items-center gap-1.5 text-xs font-bold text-sky-600 tracking-wide uppercase mb-1">
-              <span>媒體架構</span>
+              <span>專屬分割槽</span>
               <span>·</span>
-              <span>100% ImageKit 雲端託管 · 零二進位進 D1</span>
+              <span>100% ImageKit 雲端託管 · 全球 CDN 邊緣加速</span>
             </div>
-            <h3 className="text-xl font-bold text-slate-900 m-0">
-              ImageKit 雲端校園相片庫與 CDN 狀態
-            </h3>
+            <h2 className="text-2xl font-bold text-slate-900 m-0">
+              🖼️ 【校園相片】ImageKit 雲端圖庫工作台
+            </h2>
             <p className="text-slate-500 text-xs mt-1 mb-0 max-w-2xl leading-relaxed">
-              全站校園照片唯一存放在 ImageKit 雲端路徑（<code className="text-slate-700 bg-slate-100 px-1 py-0.5 rounded">/jshs/schools/&#123;學校代碼&#125;</code>），Cloudflare D1 僅留存 CDN 網址與 <code className="text-slate-700 bg-slate-100 px-1 py-0.5 rounded">file_id</code>，零照片佔用資料庫與 GitHub。前台「找學校」卡片偵測到照片時，將自動由預設向量海報無縫切換為高畫質實景封面。
+              全站校園照片唯一存放在 ImageKit（<code className="text-slate-700 bg-slate-100 px-1 py-0.5 rounded">/jshs/schools/&#123;學校代碼&#125;</code>），Cloudflare D1 僅記錄 CDN 網址與 <code className="text-slate-700 bg-slate-100 px-1 py-0.5 rounded">file_id</code>，零照片佔用資料庫。
             </p>
           </div>
 
@@ -265,12 +278,12 @@ export function AdminImageKitManager({
               type="button"
               onClick={handleRunSmokeTest}
               disabled={isSmokeTesting}
-              className="px-4 py-2 rounded-full text-xs font-bold text-white bg-[#0071e3] hover:bg-[#0077ed] disabled:opacity-50 transition shadow-2xs flex items-center gap-1.5 cursor-pointer"
+              className="px-4 py-2.5 rounded-full text-xs font-bold text-white bg-[#0071e3] hover:bg-[#0077ed] disabled:opacity-50 transition shadow-2xs flex items-center gap-1.5 cursor-pointer"
             >
               {isSmokeTesting ? (
                 <>
                   <span className="inline-block w-3.5 h-3.5 border-2 border-white/40 border-t-white rounded-full animate-spin" />
-                  <span>實彈測試中...</span>
+                  <span>實彈連線測試中...</span>
                 </>
               ) : (
                 <>
@@ -292,15 +305,15 @@ export function AdminImageKitManager({
           </div>
 
           <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-100 text-xs">
-            <div className="text-slate-400 font-medium mb-1">憑證與安全層級</div>
+            <div className="text-slate-400 font-medium mb-1">憑證安全機制</div>
             <div className="text-slate-800 font-medium flex items-center gap-1.5">
               <span className="w-2 h-2 rounded-full bg-emerald-500 inline-block" />
-              <span>Worker 代理簽署 · 私鑰隱藏防洩</span>
+              <span>Worker 代理私鑰簽署 · 憑證不外流</span>
             </div>
           </div>
 
           <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-100 text-xs">
-            <div className="text-slate-400 font-medium mb-1">最新連線測試狀態</div>
+            <div className="text-slate-400 font-medium mb-1">最新實彈測試結果</div>
             {smokeResult ? (
               <div className="text-emerald-700 font-semibold flex items-center gap-1.5">
                 <span>✓ 測試通過 ({smokeTime})</span>
@@ -319,43 +332,56 @@ export function AdminImageKitManager({
         </div>
 
         {smokeResult && (
-          <div className="mt-3 p-3 rounded-xl bg-emerald-50/60 border border-emerald-200/60 text-xs text-emerald-900 grid grid-cols-2 sm:grid-cols-4 gap-2">
-            <div>
-              <span className="text-emerald-600 block text-[10px] uppercase font-bold">上傳通道</span>
-              <span className="font-semibold">✓ ImageKit 寫入正常</span>
+          <div className="mt-3 p-3.5 rounded-xl bg-emerald-50/70 border border-emerald-200/80 text-xs text-emerald-900 space-y-2">
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+              <div>
+                <span className="text-emerald-600 block text-[10px] uppercase font-bold">1. 上傳通道</span>
+                <span className="font-semibold">✓ ImageKit 寫入正常</span>
+              </div>
+              <div>
+                <span className="text-emerald-600 block text-[10px] uppercase font-bold">2. API 比對 (/details)</span>
+                <span className="font-semibold">✓ {smokeResult.fileIdVerified ? "檔案規格核對成功" : "待確認"}</span>
+              </div>
+              <div>
+                <span className="text-emerald-600 block text-[10px] uppercase font-bold">3. CDN 讀取 (200 OK)</span>
+                <span className="font-semibold">✓ {smokeResult.urlVerified ? "邊緣快取存取成功" : "待確認"}</span>
+              </div>
+              <div>
+                <span className="text-emerald-600 block text-[10px] uppercase font-bold">4. 抹除確認 (404)</span>
+                <span className="font-semibold">✓ {smokeResult.deleteVerified ? "測試檔已清空抹除" : "待確認"}</span>
+              </div>
             </div>
-            <div>
-              <span className="text-emerald-600 block text-[10px] uppercase font-bold">API 讀回驗證</span>
-              <span className="font-semibold">✓ {smokeResult.fileIdVerified ? "檔案規格比對正確" : "待確認"}</span>
-            </div>
-            <div>
-              <span className="text-emerald-600 block text-[10px] uppercase font-bold">全域 CDN 存取</span>
-              <span className="font-semibold">✓ {smokeResult.urlVerified ? "公開快取讀取成功" : "待確認"}</span>
-            </div>
-            <div>
-              <span className="text-emerald-600 block text-[10px] uppercase font-bold">自動抹除與清理</span>
-              <span className="font-semibold">✓ {smokeResult.deleteVerified ? "測試檔已清空 404" : "待確認"}</span>
-            </div>
+            {smokeResult.testUrl && (
+              <div className="pt-2 border-t border-emerald-200/60 flex items-center gap-2 text-[11px] text-emerald-800">
+                <span className="font-semibold">測試 CDN 網址:</span>
+                <a
+                  href={smokeResult.testUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="font-mono underline text-emerald-900 hover:text-blue-700 truncate max-w-lg"
+                >
+                  {smokeResult.testUrl}
+                </a>
+              </div>
+            )}
           </div>
         )}
       </div>
 
-      {/* 2. 上傳與發布表單 */}
-      <div className="rounded-2xl bg-white border border-slate-200/90 p-6 shadow-2xs space-y-4">
-        <div className="flex items-center justify-between pb-3 border-b border-slate-100">
-          <div>
-            <h4 className="text-base font-bold text-slate-900 m-0">
-              上傳並綁定學校封面照片
-            </h4>
-            <p className="text-slate-500 text-xs mt-0.5 mb-0">
-              選擇學校、上傳圖檔，系統將自動代理串接 ImageKit 並寫入 D1 網址，前台學校卡片即刻生效。
-            </p>
-          </div>
+      {/* 2. 極簡兩步上傳表單（Apple 極簡風格） */}
+      <div className="rounded-2xl bg-white border border-slate-200/90 p-6 shadow-2xs space-y-5">
+        <div className="pb-3 border-b border-slate-100">
+          <h3 className="text-lg font-bold text-slate-900 m-0">
+            上傳並綁定學校封面照片
+          </h3>
+          <p className="text-slate-500 text-xs mt-1 mb-0">
+            極簡兩步驟：選擇目標學校、選取相片圖檔，按一下立即自動發布至 ImageKit CDN 與前台卡片！
+          </p>
         </div>
 
         {uploadToast && (
           <div
-            className={`p-3 rounded-xl text-xs font-semibold ${
+            className={`p-3.5 rounded-xl text-xs font-semibold ${
               uploadToast.type === "success"
                 ? "bg-emerald-50 text-emerald-800 border border-emerald-200/60"
                 : "bg-rose-50 text-rose-800 border border-rose-200/60"
@@ -365,155 +391,161 @@ export function AdminImageKitManager({
           </div>
         )}
 
-        <form onSubmit={handleUpload} className="space-y-4">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            {/* 學校選擇 */}
-            <div className="space-y-1.5">
-              <label htmlFor="school-search-filter" className="text-xs font-bold text-slate-700 block">
-                1. 選擇目標學校（搜尋名稱或代碼）
-              </label>
-              <div className="space-y-1.5">
-                <input
-                  id="school-search-filter"
-                  type="text"
-                  placeholder="輸入校名或代碼（例如：建國、010301）"
-                  value={searchFilter}
-                  onChange={(e) => setSearchFilter(e.target.value)}
-                  className="w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500"
-                />
-                <select
-                  aria-label="選擇目標學校"
-                  value={selectedSchoolCode}
-                  onChange={(e) => {
-                    setSelectedSchoolCode(e.target.value);
-                    const s = schools.find((sc) => sc.code === e.target.value);
-                    if (s) setAltText(`${s.name}校園外觀與建築`);
-                  }}
-                  className="w-full px-3 py-2 text-xs rounded-xl border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500"
-                  required
-                >
-                  <option value="">-- 請選擇學校 ({filteredSchools.length} 所符合) --</option>
-                  {filteredSchools.map((s) => (
-                    <option key={s.code} value={s.code}>
-                      {s.name} ({s.code}) {s.city ? `· ${s.city}` : ""}
-                    </option>
-                  ))}
-                </select>
+        <form onSubmit={handleUpload} className="space-y-5">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+            {/* 第一步：選擇學校（單一智慧搜尋下拉框） */}
+            <div className="space-y-2">
+              <div className="flex items-center justify-between">
+                <label htmlFor="school-search-input" className="text-xs font-bold text-slate-800">
+                  第一步：選擇目標學校
+                </label>
+                {selectedSchool && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setSelectedSchoolCode("");
+                      setSearchFilter("");
+                    }}
+                    className="text-[11px] text-slate-400 hover:text-slate-700 cursor-pointer"
+                  >
+                    ✕ 重新選擇
+                  </button>
+                )}
               </div>
-              {selectedSchool && (
-                <div className="text-[11px] text-blue-600 font-semibold bg-blue-50/60 px-2.5 py-1 rounded-lg border border-blue-100 inline-block">
-                  已選中: {selectedSchool.name}（代碼 #{selectedSchool.code}）
-                </div>
-              )}
-            </div>
 
-            {/* 檔案選擇與預覽 */}
-            <div className="space-y-1.5">
-              <label htmlFor="school-photo-file-input" className="text-xs font-bold text-slate-700 block">
-                2. 選擇相片檔案（JPG / PNG / WEBP / AVIF，最大 5MB）
-              </label>
-              <input
-                id="school-photo-file-input"
-                type="file"
-                accept="image/jpeg,image/png,image/webp,image/avif"
-                onChange={handleFileChange}
-                className="w-full text-xs text-slate-500 file:mr-3 file:py-2 file:px-3.5 file:rounded-full file:border-0 file:text-xs file:font-semibold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100 cursor-pointer"
-                required
-              />
-
-              {previewUrl && (
-                <div className="mt-2 flex items-center gap-3 p-2 bg-slate-50 rounded-xl border border-slate-100">
-                  <img
-                    src={previewUrl}
-                    alt="預覽"
-                    className="w-20 h-14 object-cover rounded-lg border border-slate-200"
-                  />
-                  <div className="text-[11px] text-slate-500">
-                    <span className="font-semibold text-slate-700 block">{selectedFile?.name}</span>
-                    <span>{((selectedFile?.size || 0) / 1024).toFixed(1)} KB · 準備串接 ImageKit</span>
+              {selectedSchool ? (
+                <div className="p-3.5 rounded-xl bg-blue-50/70 border border-blue-200/70 flex items-center justify-between gap-3">
+                  <div className="min-w-0">
+                    <div className="flex items-center gap-2">
+                      <span className="text-base">🏫</span>
+                      <span className="text-sm font-bold text-slate-900 truncate">
+                        {selectedSchool.name}
+                      </span>
+                      <span className="text-xs font-mono font-semibold text-blue-700 bg-white px-2 py-0.5 rounded-full border border-blue-200">
+                        #{selectedSchool.code}
+                      </span>
+                    </div>
+                    <div className="text-xs text-slate-500 mt-1 pl-6">
+                      {selectedSchool.district ? `${selectedSchool.district} · ` : ""}
+                      {selectedSchool.city || ""} {selectedSchool.area || ""}
+                    </div>
                   </div>
+                  <span className="text-xs text-blue-600 font-semibold shrink-0">✓ 已選定</span>
+                </div>
+              ) : (
+                <div className="space-y-2">
+                  <div className="relative">
+                    <input
+                      id="school-search-input"
+                      type="text"
+                      placeholder="輸入校名、代碼或就學區（例如：建國、二中、中投、基隆商工）..."
+                      value={searchFilter}
+                      onChange={(e) => setSearchFilter(e.target.value)}
+                      className="w-full pl-3 pr-8 py-2.5 text-xs rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition"
+                    />
+                    {searchFilter && (
+                      <button
+                        type="button"
+                        onClick={() => setSearchFilter("")}
+                        className="absolute right-2.5 top-2.5 text-slate-400 hover:text-slate-600 text-xs"
+                      >
+                        ✕
+                      </button>
+                    )}
+                  </div>
+
+                  <select
+                    aria-label="選擇目標學校"
+                    value={selectedSchoolCode}
+                    onChange={(e) => {
+                      setSelectedSchoolCode(e.target.value);
+                      setSearchFilter("");
+                    }}
+                    className="w-full px-3 py-2 text-xs rounded-xl border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 cursor-pointer"
+                    required
+                  >
+                    <option value="">-- 請選擇學校 ({filteredSchools.length} 所符合條件) --</option>
+                    {filteredSchools.map((s) => (
+                      <option key={s.code} value={s.code}>
+                        {s.name} ({s.code}) {s.district ? `· ${s.district}` : ""} {s.city ? `· ${s.city}` : ""}
+                      </option>
+                    ))}
+                  </select>
                 </div>
               )}
             </div>
+
+            {/* 第二步：選擇照片檔案 */}
+            <div className="space-y-2">
+              <label htmlFor="school-photo-upload" className="text-xs font-bold text-slate-800 block">
+                第二步：選擇/拖曳相片檔案（JPG / PNG / WEBP / AVIF，最大 5MB）
+              </label>
+
+              <div className="p-3.5 rounded-xl border border-dashed border-slate-300 bg-slate-50/50 hover:bg-slate-50 transition flex flex-col justify-center">
+                <input
+                  id="school-photo-upload"
+                  type="file"
+                  accept="image/jpeg,image/png,image/webp,image/avif"
+                  onChange={handleFileChange}
+                  className="w-full text-xs text-slate-600 file:mr-3 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-xs file:font-bold file:bg-[#0071e3] file:text-white hover:file:bg-[#0077ed] cursor-pointer"
+                  required
+                />
+
+                {previewUrl && (
+                  <div className="mt-3 flex items-center justify-between p-2.5 bg-white rounded-xl border border-slate-200">
+                    <div className="flex items-center gap-3">
+                      <img
+                        src={previewUrl}
+                        alt="預覽"
+                        className="w-16 h-12 object-cover rounded-lg border border-slate-200"
+                      />
+                      <div className="text-[11px] text-slate-600">
+                        <span className="font-bold text-slate-800 block truncate max-w-xs">{selectedFile?.name}</span>
+                        <span>{((selectedFile?.size || 0) / 1024).toFixed(1)} KB · 準備串接 ImageKit</span>
+                      </div>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setSelectedFile(null);
+                        if (previewUrl) URL.revokeObjectURL(previewUrl);
+                        setPreviewUrl(null);
+                      }}
+                      className="text-xs text-slate-400 hover:text-rose-600 px-2 py-1"
+                    >
+                      移除
+                    </button>
+                  </div>
+                )}
+              </div>
+            </div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-3 pt-2 border-t border-slate-100">
-            <div>
-              <label htmlFor="photo-source-select" className="text-xs font-semibold text-slate-600 block mb-1">
-                來源分類
-              </label>
-              <select
-                id="photo-source-select"
-                value={source}
-                onChange={(e) => setSource(e.target.value)}
-                className="w-full px-3 py-1.5 text-xs rounded-xl border border-slate-200 bg-white"
-              >
-                <option value="jshs-owned">本站版權所有 (jshs-owned)</option>
-                <option value="official-school-site">學校官方網站公開 (official-school-site)</option>
-                <option value="licensed-public">授權公眾開放資源 (licensed-public)</option>
-                <option value="admin-provided">管理員現場拍攝提供 (admin-provided)</option>
-              </select>
+          {/* 提交按鈕區 */}
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-3 border-t border-slate-100">
+            <div className="text-xs text-slate-400">
+              💡 點擊上傳後將直接存入 ImageKit CDN，並自動寫入 D1 覆蓋前台預設向量海報。
             </div>
-
-            <div>
-              <label htmlFor="photo-license-input" className="text-xs font-semibold text-slate-600 block mb-1">
-                授權聲明
-              </label>
-              <input
-                id="photo-license-input"
-                type="text"
-                value={license}
-                onChange={(e) => setLicense(e.target.value)}
-                className="w-full px-3 py-1.5 text-xs rounded-xl border border-slate-200"
-              />
-            </div>
-
-            <div>
-              <label htmlFor="photo-alt-input" className="text-xs font-semibold text-slate-600 block mb-1">
-                無障礙替代文字 (Alt)
-              </label>
-              <input
-                id="photo-alt-input"
-                type="text"
-                value={altText}
-                onChange={(e) => setAltText(e.target.value)}
-                placeholder="校園外觀與建築"
-                className="w-full px-3 py-1.5 text-xs rounded-xl border border-slate-200"
-              />
-            </div>
-          </div>
-
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-2">
-            <label className="flex items-center gap-2 cursor-pointer">
-              <input
-                type="checkbox"
-                checked={directPublish}
-                onChange={(e) => setDirectPublish(e.target.checked)}
-                className="rounded border-slate-300 text-blue-600 focus:ring-blue-500"
-              />
-              <span className="text-xs font-medium text-slate-700">
-                直接發布生效至前台（寫入 D1 並取代前台預設向量海報）
-              </span>
-            </label>
 
             <button
               type="submit"
               disabled={isUploading || !selectedSchoolCode || !selectedFile}
-              className="px-6 py-2 rounded-full text-xs font-bold text-white bg-[#0071e3] hover:bg-[#0077ed] disabled:opacity-40 transition shadow-2xs cursor-pointer"
+              className="px-8 py-2.5 rounded-full text-xs sm:text-sm font-bold text-white bg-[#0071e3] hover:bg-[#0077ed] disabled:opacity-40 transition shadow-xs cursor-pointer shrink-0"
+              style={{ backgroundColor: "#0071e3", color: "#ffffff" }}
             >
-              {isUploading ? "上傳傳輸中..." : "上傳並發布至 ImageKit ↗"}
+              {isUploading ? "上傳至 ImageKit 中..." : "上傳至 ImageKit ↗"}
             </button>
           </div>
         </form>
       </div>
 
-      {/* 3. 已生效的 ImageKit 校園照片清單 */}
+      {/* 3. 已生效的 ImageKit 校園照片清單 (Live Gallery) */}
       <div className="rounded-2xl bg-white border border-slate-200/90 p-6 shadow-2xs space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-100">
           <div>
-            <h4 className="text-base font-bold text-slate-900 m-0">
+            <h3 className="text-lg font-bold text-slate-900 m-0">
               已在 ImageKit CDN 生效的學校相片清單
-            </h4>
+            </h3>
             <p className="text-slate-500 text-xs mt-0.5 mb-0">
               前台「找學校」卡片將即時顯示此清單中的實景封面照片。
             </p>
@@ -521,13 +553,13 @@ export function AdminImageKitManager({
 
           <div className="flex items-center gap-2">
             <span className="text-xs font-bold text-sky-700 bg-sky-50 px-3 py-1 rounded-full border border-sky-200/60">
-              共 {mediaList.length} 所學校已設定照片
+              共 {mediaList.length} 所學校已發布照片
             </span>
             <button
               type="button"
               onClick={refreshMediaList}
               disabled={isLoadingList}
-              className="text-xs text-slate-500 hover:text-slate-800 px-2 py-1 rounded border border-slate-200 cursor-pointer"
+              className="text-xs text-slate-500 hover:text-slate-800 px-2.5 py-1 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer"
               title="重新整理清單"
             >
               {isLoadingList ? "載入中..." : "↻ 重新整理"}
@@ -542,10 +574,10 @@ export function AdminImageKitManager({
         )}
 
         {mediaList.length === 0 && !isLoadingList ? (
-          <div className="py-8 text-center text-slate-400 text-xs bg-slate-50 rounded-xl border border-dashed border-slate-200">
+          <div className="py-12 text-center text-slate-400 text-xs bg-slate-50 rounded-xl border border-dashed border-slate-200">
             目前尚無手動上傳的 ImageKit 封面相片。前台學校皆預設以 Apple HIG 向量海報呈現。
             <br />
-            使用上方表單上傳後，將直接在此列出並即時於前台顯示！
+            使用上方極簡兩步驟上傳後，將直接在此列出並即時於前台顯示！
           </div>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">

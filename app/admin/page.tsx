@@ -19,14 +19,17 @@ export default async function AdminDashboard({
     searchParams ? searchParams : Promise.resolve({} as { tab?: string }),
   ]);
 
-  const defaultTab = (resolvedParams?.tab && ["schools", "map", "scores", "shares"].includes(resolvedParams.tab))
+  const defaultTab = (resolvedParams?.tab && ["schools", "photos", "map", "scores", "shares"].includes(resolvedParams.tab))
     ? (resolvedParams.tab as AdminSlotTab)
     : "schools";
 
   const schools = getSchoolSearchIndex().map((s) => ({
     code: s.code,
     name: s.name,
-    city: s.city,
+    city: s.city || "",
+    area: s.area || "",
+    district: s.admissionDistricts?.[0] || "",
+    searchText: `${s.name} ${s.code} ${s.city || ""} ${s.area || ""} ${s.admissionDistricts?.join(" ") || ""} ${s.normalizedSearchText || ""}`,
   }));
 
   return (

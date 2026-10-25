@@ -84,7 +84,7 @@ export async function runImageKitStorageSmokeTest() {
   let urlVerified = false;
   let deleteVerified = false;
   try {
-    const lookup = await fetch(`https://api.imagekit.io/v1/files/${encodeURIComponent(uploaded.fileId)}`, {
+    const lookup = await fetch(`https://api.imagekit.io/v1/files/${encodeURIComponent(uploaded.fileId)}/details`, {
       headers: { authorization: `Basic ${btoa(`${config.privateKey}:`)}` },
     });
     if (!lookup.ok) throw new Error("imagekit_file_readback_failed");
@@ -99,14 +99,23 @@ export async function runImageKitStorageSmokeTest() {
     urlVerified = true;
   } finally {
     await deleteImageKitFile(uploaded.fileId);
-    const lookupAfterDelete = await fetch(`https://api.imagekit.io/v1/files/${encodeURIComponent(uploaded.fileId)}`, {
+    const lookupAfterDelete = await fetch(`https://api.imagekit.io/v1/files/${encodeURIComponent(uploaded.fileId)}/details`, {
       headers: { authorization: `Basic ${btoa(`${config.privateKey}:`)}` },
     });
     deleteVerified = lookupAfterDelete.status === 404;
     if (!deleteVerified) throw new Error("imagekit_delete_readback_failed");
   }
   if (!lookupVerified || !urlVerified || !deleteVerified) throw new Error("imagekit_smoke_test_failed");
-  return { passed: true, fileIdVerified: lookupVerified, urlVerified, deleteVerified, bytesWrittenToD1: false };
+  return {
+    passed: true,
+    fileIdVerified: lookupVerified,
+    urlVerified,
+    deleteVerified,
+    bytesWrittenToD1: false,
+    testFileId: uploaded.fileId,
+    testUrl: uploaded.url,
+    endpoint: config.urlEndpoint,
+  };
 }
 
 function safeFileName(value: string) { return value.replace(/[^\w.\-\u4e00-\u9fff]/g, "_").slice(-120) || "school-image"; }
