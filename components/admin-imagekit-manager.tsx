@@ -10,8 +10,28 @@ export type SchoolOption = {
   city?: string;
   area?: string;
   district?: string;
+  districtId?: string;
   searchText?: string;
 };
+
+export const DISTRICT_TABS = [
+  { id: "all", label: "全部" },
+  { id: "tp", label: "基北區" },
+  { id: "taoyuan-lienchiang", label: "桃連區" },
+  { id: "hsinchu-miaoli", label: "竹苗區" },
+  { id: "ct", label: "中投區" },
+  { id: "changhua", label: "彰化區" },
+  { id: "yunlin", label: "雲林區" },
+  { id: "chiayi", label: "嘉義區" },
+  { id: "tainan", label: "臺南區" },
+  { id: "kaohsiung", label: "高雄區" },
+  { id: "pingtung", label: "屏東區" },
+  { id: "ilan", label: "宜蘭區" },
+  { id: "hualien", label: "花蓮區" },
+  { id: "taitung", label: "臺東區" },
+  { id: "penghu", label: "澎湖區" },
+  { id: "kinmen", label: "金門區" },
+] as const;
 
 type SmokeTestResult = {
   passed: boolean;
@@ -42,6 +62,7 @@ export function AdminImageKitManager({
 
   // --- Ultra-Minimal Upload Form State ---
   const [selectedSchoolCode, setSelectedSchoolCode] = useState("");
+  const [selectedDistrict, setSelectedDistrict] = useState<string>("all");
   const [searchFilter, setSearchFilter] = useState("");
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
@@ -128,12 +149,34 @@ export function AdminImageKitManager({
     });
   };
 
-  // Filter school options with instant fuzzy search
+  // District counts for quick filter pill badges
+  const districtCounts = useMemo(() => {
+    const counts: Record<string, number> = { all: schools.length };
+    for (const d of DISTRICT_TABS) {
+      if (d.id === "all") continue;
+      const targetLabel = d.label.replace("區", "");
+      counts[d.id] = schools.filter(
+        (s) => s.districtId === d.id || (s.district && s.district.includes(targetLabel))
+      ).length;
+    }
+    return counts;
+  }, [schools]);
+
+  // Filter school options with district selector + instant fuzzy search (NO slice truncation)
   const filteredSchools = useMemo(() => {
-    if (!searchFilter.trim()) return schools.slice(0, 40);
-    const term = searchFilter.toLowerCase().trim();
-    return schools
-      .filter((s) => {
+    let result = schools as readonly SchoolOption[];
+    if (selectedDistrict !== "all") {
+      const target = DISTRICT_TABS.find((d) => d.id === selectedDistrict);
+      if (target) {
+        const targetLabel = target.label.replace("區", "");
+        result = result.filter(
+          (s) => s.districtId === target.id || (s.district && s.district.includes(targetLabel))
+        );
+      }
+    }
+    if (searchFilter.trim()) {
+      const term = searchFilter.toLowerCase().trim();
+      result = result.filter((s) => {
         if (s.name.toLowerCase().includes(term)) return true;
         if (s.code.includes(term)) return true;
         if (s.city && s.city.toLowerCase().includes(term)) return true;
@@ -141,9 +184,10 @@ export function AdminImageKitManager({
         if (s.district && s.district.toLowerCase().includes(term)) return true;
         if (s.searchText && s.searchText.toLowerCase().includes(term)) return true;
         return false;
-      })
-      .slice(0, 40);
-  }, [schools, searchFilter]);
+      });
+    }
+    return result;
+  }, [schools, selectedDistrict, searchFilter]);
 
   const selectedSchool = useMemo(
     () => schools.find((s) => s.code === selectedSchoolCode),
@@ -433,12 +477,50 @@ export function AdminImageKitManager({
                   <span className="text-xs text-blue-600 font-semibold shrink-0">✓ 已選定</span>
                 </div>
               ) : (
-                <div className="space-y-2">
+                <div className="space-y-3">
+                  {/* 就學區快篩膠囊列 */}
+                  <div>
+                    <div className="text-[11px] font-semibold text-slate-500 mb-1.5 flex items-center justify-between">
+                      <span>就學區快篩</span>
+                      <span className="text-slate-400 font-normal">
+                        共 {schools.length} 所學校
+                      </span>
+                    </div>
+                    <div className="flex items-center gap-1.5 overflow-x-auto pb-1.5 scrollbar-none">
+                      {DISTRICT_TABS.map((tab) => {
+                        const isSelected = selectedDistrict === tab.id;
+                        const count = districtCounts[tab.id] ?? 0;
+                        return (
+                          <button
+                            key={tab.id}
+                            type="button"
+                            onClick={() => setSelectedDistrict(tab.id)}
+                            className={`shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold transition-all duration-150 cursor-pointer flex items-center gap-1.5 ${
+                              isSelected
+                                ? "bg-[#0071e3] text-white shadow-xs"
+                                : "bg-slate-100 text-slate-600 hover:bg-slate-200 hover:text-slate-900"
+                            }`}
+                          >
+                            <span>{tab.label}</span>
+                            <span
+                              className={`text-[10px] px-1.5 py-0.2 rounded-full font-bold ${
+                                isSelected ? "bg-white/20 text-white" : "bg-slate-200 text-slate-600"
+                              }`}
+                            >
+                              {count}
+                            </span>
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+
+                  {/* 關鍵字搜尋輸入框 */}
                   <div className="relative">
                     <input
                       id="school-search-input"
                       type="text"
-                      placeholder="輸入校名、代碼或就學區（例如：建國、二中、中投、基隆商工）..."
+                      placeholder="輸入校名、代碼或城市（例如：建中、二中、中投、基隆商工）..."
                       value={searchFilter}
                       onChange={(e) => setSearchFilter(e.target.value)}
                       className="w-full pl-3 pr-8 py-2.5 text-xs rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition"
@@ -447,13 +529,14 @@ export function AdminImageKitManager({
                       <button
                         type="button"
                         onClick={() => setSearchFilter("")}
-                        className="absolute right-2.5 top-2.5 text-slate-400 hover:text-slate-600 text-xs"
+                        className="absolute right-2.5 top-2.5 text-slate-400 hover:text-slate-600 text-xs cursor-pointer"
                       >
                         ✕
                       </button>
                     )}
                   </div>
 
+                  {/* 學校清單下拉選單 */}
                   <select
                     aria-label="選擇目標學校"
                     value={selectedSchoolCode}
@@ -461,7 +544,7 @@ export function AdminImageKitManager({
                       setSelectedSchoolCode(e.target.value);
                       setSearchFilter("");
                     }}
-                    className="w-full px-3 py-2 text-xs rounded-xl border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 cursor-pointer"
+                    className="w-full px-3 py-2.5 text-xs rounded-xl border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 cursor-pointer"
                     required
                   >
                     <option value="">-- 請選擇學校 ({filteredSchools.length} 所符合條件) --</option>

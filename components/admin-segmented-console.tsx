@@ -20,15 +20,28 @@ export function AdminSegmentedConsole({
   dataReportsCount,
   defaultTab = "schools",
   schools = [],
+  initialRegionStatuses = {},
 }: {
   reviews: readonly SchoolReview[];
   dataReportsCount: number;
   defaultTab?: AdminSlotTab;
   schools?: readonly SchoolOption[];
+  initialRegionStatuses?: Record<string, "available" | "verifying">;
 }) {
   const searchParams = useSearchParams();
   const urlTab = searchParams?.get("tab") as AdminSlotTab | null;
   const [userTab, setUserTab] = useState<AdminSlotTab | null>(null);
+
+  // 15 District Status Toggle & Toast State
+  const [regionStatuses, setRegionStatuses] = useState<Record<string, "available" | "verifying">>(() => {
+    const map: Record<string, "available" | "verifying"> = {};
+    for (const slot of REGIONAL_SCHOOL_SLOTS) {
+      map[slot.id] = (initialRegionStatuses && initialRegionStatuses[slot.id]) || slot.status;
+    }
+    return map;
+  });
+  const [togglingRegionId, setTogglingRegionId] = useState<string | null>(null);
+  const [regionToast, setRegionToast] = useState<{ message: string; type: "success" | "error" } | null>(null);
 
   const activeTab: AdminSlotTab = userTab ?? (
     (urlTab && ["schools", "photos", "map", "scores", "shares"].includes(urlTab))
@@ -45,21 +58,61 @@ export function AdminSegmentedConsole({
     }
   };
 
+  const handleToggleRegionStatus = async (regionId: string, currentStatus: "available" | "verifying") => {
+    const nextStatus = currentStatus === "available" ? "verifying" : "available";
+    // Optimistic UI update
+    setRegionStatuses((prev) => ({ ...prev, [regionId]: nextStatus }));
+    setTogglingRegionId(regionId);
+    setRegionToast(null);
+
+    try {
+      const res = await fetch("/api/admin/regions", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ regionId, status: nextStatus }),
+      });
+      const data = (await res.json()) as { ok?: boolean; error?: string };
+      if (res.ok && data.ok) {
+        const slotName = REGIONAL_SCHOOL_SLOTS.find((s) => s.id === regionId)?.name || regionId;
+        setRegionToast({
+          type: "success",
+          message: `✓ 已將「${slotName}」狀態更新為：${nextStatus === "available" ? "已啟用" : "資料驗證中"}`,
+        });
+        setTimeout(() => setRegionToast(null), 4000);
+      } else {
+        // Revert on error
+        setRegionStatuses((prev) => ({ ...prev, [regionId]: currentStatus }));
+        setRegionToast({
+          type: "error",
+          message: `更新失敗：${data.error || "伺服器無回應"}`,
+        });
+      }
+    } catch (err) {
+      setRegionStatuses((prev) => ({ ...prev, [regionId]: currentStatus }));
+      setRegionToast({
+        type: "error",
+        message: `更新失敗：${err instanceof Error ? err.message : "連線逾時"}`,
+      });
+    } finally {
+      setTogglingRegionId(null);
+    }
+  };
+
   const totalRegionalSchools = REGIONAL_SCHOOL_SLOTS.reduce(
     (sum, slot) => sum + slot.rowCount,
     0
   );
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-6">
       {/* 1. Apple Minimalist Overview Bar */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-2 border-b border-slate-200/80">
         <div>
           <h1 className="text-2xl font-bold tracking-tight text-slate-900 m-0">
-            四大核心功能資料中控台
+            高中職就學指南 · 資料中控台
           </h1>
           <p className="text-slate-500 text-xs sm:text-sm mt-1 mb-0">
-            全站嚴格依功能切分為 4 個獨立分割槽。點擊「前往 GitHub 編輯 ↗」可直接修改對應 CSV，Commit 後自動觸發建置釋出。
+            全站獨立分割槽維護，資料 100% 來自對應 CSV。點擊「前往 GitHub 編輯 ↗」可直接線上 Commit 釋出。
           </p>
         </div>
 
@@ -78,7 +131,27 @@ export function AdminSegmentedConsole({
         </div>
       </div>
 
-      {/* 2. Apple Segmented Control (分頁膠囊切換) */}
+      {/* Region Status Notification Toast */}
+      {regionToast && (
+        <div
+          className={`p-3 rounded-xl text-xs font-semibold flex items-center justify-between transition-all ${
+            regionToast.type === "success"
+              ? "bg-emerald-50 text-emerald-900 border border-emerald-200"
+              : "bg-rose-50 text-rose-900 border border-rose-200"
+          }`}
+        >
+          <span>{regionToast.message}</span>
+          <button
+            type="button"
+            onClick={() => setRegionToast(null)}
+            className="text-slate-400 hover:text-slate-700 ml-2"
+          >
+            ✕
+          </button>
+        </div>
+      )}
+
+      {/* 2. Apple Segmented Control (精簡標籤，無右側裁切) */}
       <div className="flex justify-center">
         <nav
           aria-label="5 大功能分割槽切換"
@@ -87,14 +160,14 @@ export function AdminSegmentedConsole({
           <button
             type="button"
             onClick={() => handleTabChange("schools")}
-            className={`px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all duration-200 whitespace-nowrap flex items-center gap-1.5 ${
+            className={`px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all duration-200 whitespace-nowrap flex items-center gap-1.5 ${
               activeTab === "schools"
                 ? "bg-white text-slate-900 shadow-sm"
                 : "text-slate-600 hover:text-slate-900"
             }`}
           >
             <span>🏫</span>
-            <span>【找學校】15 區 CSV 插槽</span>
+            <span>找學校 (15區)</span>
             <span
               className={`text-[10px] px-2 py-0.5 rounded-full font-bold ${
                 activeTab === "schools"
@@ -109,14 +182,14 @@ export function AdminSegmentedConsole({
           <button
             type="button"
             onClick={() => handleTabChange("photos")}
-            className={`px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all duration-200 whitespace-nowrap flex items-center gap-1.5 ${
+            className={`px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all duration-200 whitespace-nowrap flex items-center gap-1.5 ${
               activeTab === "photos"
                 ? "bg-white text-slate-900 shadow-sm"
                 : "text-slate-600 hover:text-slate-900"
             }`}
           >
             <span>🖼️</span>
-            <span>【校園相片】ImageKit 圖庫</span>
+            <span>校園相片 (ImageKit)</span>
             <span
               className={`text-[10px] px-2 py-0.5 rounded-full font-bold ${
                 activeTab === "photos"
@@ -124,21 +197,21 @@ export function AdminSegmentedConsole({
                   : "bg-slate-300/60 text-slate-600"
               }`}
             >
-              CDN 直連
+              CDN
             </span>
           </button>
 
           <button
             type="button"
             onClick={() => handleTabChange("map")}
-            className={`px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all duration-200 whitespace-nowrap flex items-center gap-1.5 ${
+            className={`px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all duration-200 whitespace-nowrap flex items-center gap-1.5 ${
               activeTab === "map"
                 ? "bg-white text-slate-900 shadow-sm"
                 : "text-slate-600 hover:text-slate-900"
             }`}
           >
             <span>🗺️</span>
-            <span>【學校地圖】座標主檔</span>
+            <span>學校地圖 (座標)</span>
             <span
               className={`text-[10px] px-2 py-0.5 rounded-full font-bold ${
                 activeTab === "map"
@@ -153,14 +226,14 @@ export function AdminSegmentedConsole({
           <button
             type="button"
             onClick={() => handleTabChange("scores")}
-            className={`px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all duration-200 whitespace-nowrap flex items-center gap-1.5 ${
+            className={`px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all duration-200 whitespace-nowrap flex items-center gap-1.5 ${
               activeTab === "scores"
                 ? "bg-white text-slate-900 shadow-sm"
                 : "text-slate-600 hover:text-slate-900"
             }`}
           >
             <span>📊</span>
-            <span>【歷年錄取成績】落點庫</span>
+            <span>歷年錄取成績</span>
             <span
               className={`text-[10px] px-2 py-0.5 rounded-full font-bold ${
                 activeTab === "scores"
@@ -175,14 +248,14 @@ export function AdminSegmentedConsole({
           <button
             type="button"
             onClick={() => handleTabChange("shares")}
-            className={`px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all duration-200 whitespace-nowrap flex items-center gap-1.5 ${
+            className={`px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all duration-200 whitespace-nowrap flex items-center gap-1.5 ${
               activeTab === "shares"
                 ? "bg-white text-slate-900 shadow-sm"
                 : "text-slate-600 hover:text-slate-900"
             }`}
           >
             <span>💬</span>
-            <span>【學長姐分享】審核與分享庫</span>
+            <span>學長姐分享</span>
             {reviews.length > 0 && (
               <span className="px-1.5 py-0.2 rounded-full bg-amber-500 text-white text-[10px] font-bold">
                 {reviews.length} 待審
@@ -205,10 +278,10 @@ export function AdminSegmentedConsole({
                 <span>15 就學區獨立維護 (Single Source of Truth)</span>
               </div>
               <h2 className="text-xl font-bold text-slate-900 m-0">
-                【找學校】15 就學區學校詳細資料 CSV
+                15 就學區學校詳細資料 CSV
               </h2>
               <p className="text-slate-500 text-xs mt-1 mb-0">
-                每一就學區為一獨立 CSV 檔案，改哪一區就只動該區；嚴禁雜揉合併成大總表。點擊「前往 GitHub 編輯」可直接線上編輯 Commit。
+                每一就學區為一獨立 CSV 檔案，改哪一區就只動該區。點擊卡片右上開關可即時切換「已啟用 ⇄ 資料驗證中」。
               </p>
             </div>
             <div className="shrink-0">
@@ -220,39 +293,73 @@ export function AdminSegmentedConsole({
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
             {REGIONAL_SCHOOL_SLOTS.map((slot) => {
-              const isAvailable = slot.status === "available";
+              const currentStatus = regionStatuses[slot.id] ?? slot.status;
+              const isAvailable = currentStatus === "available";
+              const isToggling = togglingRegionId === slot.id;
+
               return (
                 <article
                   key={slot.id}
                   className="rounded-2xl bg-white border border-slate-200/90 p-5 shadow-2xs flex flex-col justify-between transition hover:shadow-md hover:border-slate-300"
                 >
                   <div>
-                    <div className="flex items-center justify-between gap-2 mb-2">
-                      <span className="text-base font-bold text-slate-900">
-                        {slot.name}
-                      </span>
-                      <span
-                        className={`text-[11px] font-semibold px-2 py-0.5 rounded-full ${
+                    {/* 卡片標題與 Apple 風格狀態開關 */}
+                    <div className="flex items-center justify-between gap-2 mb-1.5">
+                      <div className="flex items-baseline gap-2">
+                        <span className="text-lg font-bold text-slate-900">
+                          {slot.name}
+                        </span>
+                        <span className="text-xs font-medium text-slate-500">
+                          {slot.rowCount} 所學校
+                        </span>
+                      </div>
+
+                      {/* Apple HIG 膠囊切換開關 (Interactive Toggle Switch) */}
+                      <button
+                        type="button"
+                        role="switch"
+                        aria-checked={isAvailable}
+                        disabled={isToggling}
+                        onClick={() => handleToggleRegionStatus(slot.id, currentStatus)}
+                        className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold transition-all duration-200 cursor-pointer ${
                           isAvailable
-                            ? "bg-emerald-50 text-emerald-700 border border-emerald-200/50"
-                            : "bg-amber-50 text-amber-700 border border-amber-200/50"
+                            ? "bg-emerald-50 text-emerald-700 border border-emerald-300 hover:bg-emerald-100 shadow-2xs"
+                            : "bg-amber-50 text-amber-700 border border-amber-300 hover:bg-amber-100 shadow-2xs"
                         }`}
+                        title={`點擊切換為「${isAvailable ? "資料驗證中" : "已啟用"}」`}
                       >
-                        {isAvailable ? `已啟用 · ${slot.rowCount} 校` : `資料驗證中 · ${slot.rowCount} 校`}
-                      </span>
+                        {isToggling ? (
+                          <span className="w-2 h-2 rounded-full border border-current border-t-transparent animate-spin inline-block" />
+                        ) : (
+                          <span
+                            className={`w-2 h-2 rounded-full ${
+                              isAvailable ? "bg-emerald-500 shadow-xs" : "bg-amber-500"
+                            }`}
+                          />
+                        )}
+                        <span>{isAvailable ? "已啟用" : "資料驗證中"}</span>
+                        <span className="text-[10px] opacity-60 font-normal">⇄</span>
+                      </button>
                     </div>
 
-                    <div className="text-[11px] text-slate-400 font-mono mb-2.5">
+                    <div className="text-[11px] text-slate-400 font-mono mb-3">
                       {slot.schoolYear} 學年度 · 代碼 #{slot.id}
                     </div>
 
-                    <div className="bg-slate-50 rounded-xl p-3 mb-4 border border-slate-100">
-                      <div className="text-[10px] font-semibold text-slate-400 uppercase tracking-wider mb-1">
-                        獨立 CSV 檔案路徑
+                    {/* 單行精簡 CSV 檔案標籤 (Hover 提示完整路徑) */}
+                    <div
+                      className="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-slate-50 border border-slate-100 mb-4 hover:border-slate-200 transition cursor-default"
+                      title={`獨立 CSV 檔案路徑：${slot.csvPath}`}
+                    >
+                      <div className="flex items-center gap-2 min-w-0">
+                        <span className="text-slate-400 text-xs">📄</span>
+                        <span className="text-xs font-mono text-slate-700 truncate font-medium">
+                          {slot.fileName}
+                        </span>
                       </div>
-                      <code className="text-[11px] font-mono text-slate-700 break-all leading-snug block">
-                        {slot.csvPath}
-                      </code>
+                      <span className="text-[10px] font-bold tracking-wider text-slate-500 bg-slate-200/80 px-1.5 py-0.5 rounded uppercase shrink-0">
+                        CSV
+                      </span>
                     </div>
                   </div>
 
@@ -261,7 +368,7 @@ export function AdminSegmentedConsole({
                       href={slot.githubEditUrl}
                       target="_blank"
                       rel="noreferrer"
-                      className="admin-btn-primary flex-1 text-center px-4 py-2.5 rounded-full text-xs font-bold !text-white bg-[#0071e3] hover:bg-[#0077ed] transition shadow-xs"
+                      className="admin-btn-primary flex-1 text-center px-4 py-2.5 rounded-full text-xs font-bold !text-white bg-[#0071e3] hover:bg-[#0077ed] transition shadow-xs flex items-center justify-center gap-1.5"
                       style={{ color: "#ffffff", backgroundColor: "#0071e3" }}
                     >
                       <span className="!text-white text-white font-bold" style={{ color: "#ffffff" }}>
@@ -270,7 +377,7 @@ export function AdminSegmentedConsole({
                     </a>
                     <Link
                       href={`/schools?district=${slot.id}`}
-                      className="px-3 py-2 rounded-full text-xs font-semibold text-slate-600 bg-slate-100 hover:bg-slate-200 transition"
+                      className="px-3.5 py-2.5 rounded-full text-xs font-semibold text-slate-600 bg-slate-100 hover:bg-slate-200 transition"
                       title="在前台檢視此區"
                     >
                       前台

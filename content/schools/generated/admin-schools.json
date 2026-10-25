@@ -1,0 +1,4907 @@
+[
+  {
+    "code": "170404",
+    "name": "國立基隆商工",
+    "districtId": "tp",
+    "district": "基北區",
+    "city": "基隆市",
+    "area": "七堵區",
+    "searchText": "170404 國立基隆商工 基北區 基北區 基隆市 七堵區"
+  },
+  {
+    "code": "170301",
+    "name": "國立基隆女中",
+    "districtId": "tp",
+    "district": "基北區",
+    "city": "基隆市",
+    "area": "信義區",
+    "searchText": "170301 國立基隆女中 基北區 基北區 基隆市 信義區"
+  },
+  {
+    "code": "170302",
+    "name": "國立基隆高中",
+    "districtId": "tp",
+    "district": "基北區",
+    "city": "基隆市",
+    "area": "暖暖區",
+    "searchText": "170302 國立基隆高中 基北區 基北區 基隆市 暖暖區"
+  },
+  {
+    "code": "170403",
+    "name": "國立海洋大學附屬基隆海事",
+    "districtId": "tp",
+    "district": "基北區",
+    "city": "基隆市",
+    "area": "中正區",
+    "searchText": "170403 國立海洋大學附屬基隆海事 基北區 基北區 基隆市 中正區"
+  },
+  {
+    "code": "173304",
+    "name": "市立中山高中",
+    "districtId": "tp",
+    "district": "基北區",
+    "city": "基隆市",
+    "area": "中山區",
+    "searchText": "173304 市立中山高中 基北區 基北區 基隆市 中山區"
+  },
+  {
+    "code": "173314",
+    "name": "市立八斗高中",
+    "districtId": "tp",
+    "district": "基北區",
+    "city": "基隆市",
+    "area": "中正區",
+    "searchText": "173314 市立八斗高中 基北區 基北區 基隆市 中正區"
+  },
+  {
+    "code": "173306",
+    "name": "市立安樂高中",
+    "districtId": "tp",
+    "district": "基北區",
+    "city": "基隆市",
+    "area": "安樂區",
+    "searchText": "173306 市立安樂高中 基北區 基北區 基隆市 安樂區"
+  },
+  {
+    "code": "173307",
+    "name": "市立暖暖高中",
+    "districtId": "tp",
+    "district": "基北區",
+    "city": "基隆市",
+    "area": "暖暖區",
+    "searchText": "173307 市立暖暖高中 基北區 基北區 基隆市 暖暖區"
+  },
+  {
+    "code": "171306",
+    "name": "私立二信高中",
+    "districtId": "tp",
+    "district": "基北區",
+    "city": "基隆市",
+    "area": "中正區",
+    "searchText": "171306 私立二信高中 基北區 基北區 基隆市 中正區"
+  },
+  {
+    "code": "171407",
+    "name": "私立培德工家",
+    "districtId": "tp",
+    "district": "基北區",
+    "city": "基隆市",
+    "area": "信義區",
+    "searchText": "171407 私立培德工家 基北區 基北區 基隆市 信義區"
+  },
+  {
+    "code": "171308",
+    "name": "輔大聖心高中",
+    "districtId": "tp",
+    "district": "基北區",
+    "city": "基隆市",
+    "area": "中山區",
+    "searchText": "171308 輔大聖心高中 基北區 基北區 基隆市 中山區"
+  },
+  {
+    "code": "020409",
+    "name": "國立頭城家商",
+    "districtId": "tp",
+    "district": "基北區",
+    "city": "宜蘭縣",
+    "area": "頭城鎮",
+    "searchText": "020409 國立頭城家商 基北區 基北區共同就學區 宜蘭縣 頭城鎮"
+  },
+  {
+    "code": "010301",
+    "name": "國立華僑高級中等學校",
+    "districtId": "tp",
+    "district": "基北區",
+    "city": "新北市",
+    "area": "板橋區",
+    "searchText": "010301 國立華僑高級中等學校 基北區 基北區 新北市 板橋區"
+  },
+  {
+    "code": "014357",
+    "name": "市立三民高中",
+    "districtId": "tp",
+    "district": "基北區",
+    "city": "新北市",
+    "area": "蘆洲區",
+    "searchText": "014357 市立三民高中 基北區 基北區 新北市 蘆洲區"
+  },
+  {
+    "code": "013430",
+    "name": "市立三重商工",
+    "districtId": "tp",
+    "district": "基北區",
+    "city": "新北市",
+    "area": "三重區",
+    "searchText": "013430 市立三重商工 基北區 基北區 新北市 三重區"
+  },
+  {
+    "code": "014311",
+    "name": "市立三重高中",
+    "districtId": "tp",
+    "district": "基北區",
+    "city": "新北市",
+    "area": "三重區",
+    "searchText": "014311 市立三重高中 基北區 基北區 新北市 三重區"
+  },
+  {
+    "code": "013336",
+    "name": "市立中和高中",
+    "districtId": "tp",
+    "district": "基北區",
+    "city": "新北市",
+    "area": "中和區",
+    "searchText": "013336 市立中和高中 基北區 基北區 新北市 中和區"
+  },
+  {
+    "code": "014353",
+    "name": "市立丹鳳高中",
+    "districtId": "tp",
+    "district": "基北區",
+    "city": "新北市",
+    "area": "新莊區",
+    "searchText": "014353 市立丹鳳高中 基北區 基北區 新北市 新莊區"
+  },
+  {
+    "code": "014363",
+    "name": "市立光復高中",
+    "districtId": "tp",
+    "district": "基北區",
+    "city": "新北市",
+    "area": "板橋區",
+    "searchText": "014363 市立光復高中 基北區 基北區 新北市 板橋區"
+  },
+  {
+    "code": "014381",
+    "name": "市立北大高級中學",
+    "districtId": "tp",
+    "district": "基北區",
+    "city": "新北市",
+    "area": "三峽區",
+    "searchText": "014381 市立北大高級中學 基北區 基北區 新北市 三峽區"
+  },
+  {
+    "code": "014343",
+    "name": "市立安康高中",
+    "districtId": "tp",
+    "district": "基北區",
+    "city": "新北市",
+    "area": "新店區",
+    "searchText": "014343 市立安康高中 基北區 基北區 新北市 新店區"
+  },
+  {
+    "code": "013338",
+    "name": "市立新北高中",
+    "districtId": "tp",
+    "district": "基北區",
+    "city": "新北市",
+    "area": "三重區",
+    "searchText": "013338 市立新北高中 基北區 基北區 新北市 三重區"
+  },
+  {
+    "code": "013433",
+    "name": "市立新北高工",
+    "districtId": "tp",
+    "district": "基北區",
+    "city": "新北市",
+    "area": "土城區",
+    "searchText": "013433 市立新北高工 基北區 基北區 新北市 土城區"
+  },
+  {
+    "code": "013335",
+    "name": "市立新店高中",
+    "districtId": "tp",
+    "district": "基北區",
+    "city": "新北市",
+    "area": "新店區",
+    "searchText": "013335 市立新店高中 基北區 基北區 新北市 新店區"
+  },
+  {
+    "code": "013337",
+    "name": "市立新莊高中",
+    "districtId": "tp",
+    "district": "基北區",
+    "city": "新北市",
+    "area": "新莊區",
+    "searchText": "013337 市立新莊高中 基北區 基北區 新北市 新莊區"
+  },
+  {
+    "code": "014326",
+    "name": "市立明德高中",
+    "districtId": "tp",
+    "district": "基北區",
+    "city": "新北市",
+    "area": "三峽區",
+    "searchText": "014326 市立明德高中 基北區 基北區 新北市 三峽區"
+  },
+  {
+    "code": "013304",
+    "name": "市立板橋高中",
+    "districtId": "tp",
+    "district": "基北區",
+    "city": "新北市",
+    "area": "板橋區",
+    "searchText": "013304 市立板橋高中 基北區 基北區 新北市 板橋區"
+  },
+  {
+    "code": "013339",
+    "name": "市立林口高中",
+    "districtId": "tp",
+    "district": "基北區",
+    "city": "新北市",
+    "area": "林口區",
+    "searchText": "013339 市立林口高中 基北區 基北區 新北市 林口區"
+  },
+  {
+    "code": "014468",
+    "name": "市立樟樹國際實中",
+    "districtId": "tp",
+    "district": "基北區",
+    "city": "新北市",
+    "area": "汐止區",
+    "searchText": "014468 市立樟樹國際實中 基北區 基北區 新北市 汐止區"
+  },
+  {
+    "code": "014322",
+    "name": "市立樹林高中",
+    "districtId": "tp",
+    "district": "基北區",
+    "city": "新北市",
+    "area": "樹林區",
+    "searchText": "014322 市立樹林高中 基北區 基北區 新北市 樹林區"
+  },
+  {
+    "code": "014315",
+    "name": "市立永平高中",
+    "districtId": "tp",
+    "district": "基北區",
+    "city": "新北市",
+    "area": "永和區",
+    "searchText": "014315 市立永平高中 基北區 基北區 新北市 永和區"
+  },
+  {
+    "code": "013303",
+    "name": "市立泰山高中",
+    "districtId": "tp",
+    "district": "基北區",
+    "city": "新北市",
+    "area": "泰山區",
+    "searchText": "013303 市立泰山高中 基北區 基北區 新北市 泰山區"
+  },
+  {
+    "code": "014302",
+    "name": "市立海山高中",
+    "districtId": "tp",
+    "district": "基北區",
+    "city": "新北市",
+    "area": "板橋區",
+    "searchText": "014302 市立海山高中 基北區 基北區 新北市 板橋區"
+  },
+  {
+    "code": "013434",
+    "name": "市立淡水商工",
+    "districtId": "tp",
+    "district": "基北區",
+    "city": "新北市",
+    "area": "淡水區",
+    "searchText": "013434 市立淡水商工 基北區 基北區 新北市 淡水區"
+  },
+  {
+    "code": "014356",
+    "name": "市立清水高中",
+    "districtId": "tp",
+    "district": "基北區",
+    "city": "新北市",
+    "area": "土城區",
+    "searchText": "014356 市立清水高中 基北區 基北區 新北市 土城區"
+  },
+  {
+    "code": "013402",
+    "name": "市立瑞芳高工",
+    "districtId": "tp",
+    "district": "基北區",
+    "city": "新北市",
+    "area": "瑞芳區",
+    "searchText": "013402 市立瑞芳高工 基北區 基北區 新北市 瑞芳區"
+  },
+  {
+    "code": "014348",
+    "name": "市立石碇高中",
+    "districtId": "tp",
+    "district": "基北區",
+    "city": "新北市",
+    "area": "石碇區",
+    "searchText": "014348 市立石碇高中 基北區 基北區 新北市 石碇區"
+  },
+  {
+    "code": "014332",
+    "name": "市立秀峰高中",
+    "districtId": "tp",
+    "district": "基北區",
+    "city": "新北市",
+    "area": "汐止區",
+    "searchText": "014332 市立秀峰高中 基北區 基北區 新北市 汐止區"
+  },
+  {
+    "code": "014364",
+    "name": "市立竹圍高中",
+    "districtId": "tp",
+    "district": "基北區",
+    "city": "新北市",
+    "area": "淡水區",
+    "searchText": "014364 市立竹圍高中 基北區 基北區 新北市 淡水區"
+  },
+  {
+    "code": "014338",
+    "name": "市立金山高中",
+    "districtId": "tp",
+    "district": "基北區",
+    "city": "新北市",
+    "area": "金山區",
+    "searchText": "014338 市立金山高中 基北區 基北區 新北市 金山區"
+  },
+  {
+    "code": "014362",
+    "name": "市立錦和高中",
+    "districtId": "tp",
+    "district": "基北區",
+    "city": "新北市",
+    "area": "中和區",
+    "searchText": "014362 市立錦和高中 基北區 基北區 新北市 中和區"
+  },
+  {
+    "code": "014347",
+    "name": "市立雙溪高中",
+    "districtId": "tp",
+    "district": "基北區",
+    "city": "新北市",
+    "area": "雙溪區",
+    "searchText": "014347 市立雙溪高中 基北區 基北區 新北市 雙溪區"
+  },
+  {
+    "code": "014439",
+    "name": "市立鶯歌工商",
+    "districtId": "tp",
+    "district": "基北區",
+    "city": "新北市",
+    "area": "鶯歌區",
+    "searchText": "014439 市立鶯歌工商 基北區 基北區 新北市 鶯歌區"
+  },
+  {
+    "code": "011309",
+    "name": "新北市南山中學",
+    "districtId": "tp",
+    "district": "基北區",
+    "city": "新北市",
+    "area": "中和區",
+    "searchText": "011309 新北市南山中學 基北區 基北區 新北市 中和區"
+  },
+  {
+    "code": "011322",
+    "name": "新北市崇光高中",
+    "districtId": "tp",
+    "district": "基北區",
+    "city": "新北市",
+    "area": "新店區",
+    "searchText": "011322 新北市崇光高中 基北區 基北區 新北市 新店區"
+  },
+  {
+    "code": "011330",
+    "name": "新北市林口康橋國際高中",
+    "districtId": "tp",
+    "district": "基北區",
+    "city": "新北市",
+    "area": "林口區",
+    "searchText": "011330 新北市林口康橋國際高中 基北區 基北區 新北市 林口區"
+  },
+  {
+    "code": "011307",
+    "name": "新北市裕德高級中等學校",
+    "districtId": "tp",
+    "district": "基北區",
+    "city": "新北市",
+    "area": "土城區",
+    "searchText": "011307 新北市裕德高級中等學校 基北區 基北區 新北市 土城區"
+  },
+  {
+    "code": "011432",
+    "name": "私立中華商海",
+    "districtId": "tp",
+    "district": "基北區",
+    "city": "新北市",
+    "area": "萬里區",
+    "searchText": "011432 私立中華商海 基北區 基北區 新北市 萬里區"
+  },
+  {
+    "code": "011323",
+    "name": "私立光仁高中",
+    "districtId": "tp",
+    "district": "基北區",
+    "city": "新北市",
+    "area": "板橋區",
+    "searchText": "011323 私立光仁高中 基北區 基北區 新北市 板橋區"
+  },
+  {
+    "code": "011C71",
+    "name": "私立光華高商進修學校",
+    "districtId": "tp",
+    "district": "基北區",
+    "city": "新北市",
+    "area": "板橋區",
+    "searchText": "011c71 私立光華高商進修學校 基北區 基北區 新北市 板橋區"
+  },
+  {
+    "code": "011312",
+    "name": "私立崇義高中",
+    "districtId": "tp",
+    "district": "基北區",
+    "city": "新北市",
+    "area": "汐止區",
+    "searchText": "011312 私立崇義高中 基北區 基北區 新北市 汐止區"
+  },
+  {
+    "code": "011302",
+    "name": "私立康橋高中",
+    "districtId": "tp",
+    "district": "基北區",
+    "city": "新北市",
+    "area": "新店區",
+    "searchText": "011302 私立康橋高中 基北區 基北區 新北市 新店區"
+  },
+  {
+    "code": "011318",
+    "name": "私立徐匯高中",
+    "districtId": "tp",
+    "district": "基北區",
+    "city": "新北市",
+    "area": "蘆洲區",
+    "searchText": "011318 私立徐匯高中 基北區 基北區 新北市 蘆洲區"
+  },
+  {
+    "code": "011407",
+    "name": "私立復興商工",
+    "districtId": "tp",
+    "district": "基北區",
+    "city": "新北市",
+    "area": "永和區",
+    "searchText": "011407 私立復興商工 基北區 基北區 新北市 永和區"
+  },
+  {
+    "code": "011399",
+    "name": "私立時雨高中",
+    "districtId": "tp",
+    "district": "基北區",
+    "city": "新北市",
+    "area": "瑞芳區",
+    "searchText": "011399 私立時雨高中 基北區 基北區 新北市 瑞芳區"
+  },
+  {
+    "code": "011420",
+    "name": "私立智光商工",
+    "districtId": "tp",
+    "district": "基北區",
+    "city": "新北市",
+    "area": "永和區",
+    "searchText": "011420 私立智光商工 基北區 基北區 新北市 永和區"
+  },
+  {
+    "code": "011315",
+    "name": "私立東海高中",
+    "districtId": "tp",
+    "district": "基北區",
+    "city": "新北市",
+    "area": "三重區",
+    "searchText": "011315 私立東海高中 基北區 基北區 新北市 三重區"
+  },
+  {
+    "code": "011316",
+    "name": "私立格致高中",
+    "districtId": "tp",
+    "district": "基北區",
+    "city": "新北市",
+    "area": "三重區",
+    "searchText": "011316 私立格致高中 基北區 基北區 新北市 三重區"
+  },
+  {
+    "code": "011405",
+    "name": "私立樹人家商",
+    "districtId": "tp",
+    "district": "基北區",
+    "city": "新北市",
+    "area": "樹林區",
+    "searchText": "011405 私立樹人家商 基北區 基北區 新北市 樹林區"
+  },
+  {
+    "code": "011301",
+    "name": "私立淡江高中",
+    "districtId": "tp",
+    "district": "基北區",
+    "city": "新北市",
+    "area": "淡水區",
+    "searchText": "011301 私立淡江高中 基北區 基北區 新北市 淡水區"
+  },
+  {
+    "code": "011413",
+    "name": "私立穀保家商",
+    "districtId": "tp",
+    "district": "基北區",
+    "city": "新北市",
+    "area": "三重區",
+    "searchText": "011413 私立穀保家商 基北區 基北區 新北市 三重區"
+  },
+  {
+    "code": "011324",
+    "name": "私立竹林高中",
+    "districtId": "tp",
+    "district": "基北區",
+    "city": "新北市",
+    "area": "中和區",
+    "searchText": "011324 私立竹林高中 基北區 基北區 新北市 中和區"
+  },
+  {
+    "code": "011311",
+    "name": "私立聖心女中",
+    "districtId": "tp",
+    "district": "基北區",
+    "city": "新北市",
+    "area": "八里區",
+    "searchText": "011311 私立聖心女中 基北區 基北區 新北市 八里區"
+  },
+  {
+    "code": "011426",
+    "name": "私立能仁家商",
+    "districtId": "tp",
+    "district": "基北區",
+    "city": "新北市",
+    "area": "新店區",
+    "searchText": "011426 私立能仁家商 基北區 基北區 新北市 新店區"
+  },
+  {
+    "code": "011431",
+    "name": "私立莊敬工家",
+    "districtId": "tp",
+    "district": "基北區",
+    "city": "新北市",
+    "area": "新店區",
+    "searchText": "011431 私立莊敬工家 基北區 基北區 新北市 新店區"
+  },
+  {
+    "code": "011427",
+    "name": "私立豫章工商",
+    "districtId": "tp",
+    "district": "基北區",
+    "city": "新北市",
+    "area": "板橋區",
+    "searchText": "011427 私立豫章工商 基北區 基北區 新北市 板橋區"
+  },
+  {
+    "code": "011317",
+    "name": "私立醒吾高中",
+    "districtId": "tp",
+    "district": "基北區",
+    "city": "新北市",
+    "area": "林口區",
+    "searchText": "011317 私立醒吾高中 基北區 基北區 新北市 林口區"
+  },
+  {
+    "code": "011306",
+    "name": "私立金陵女中",
+    "districtId": "tp",
+    "district": "基北區",
+    "city": "新北市",
+    "area": "三重區",
+    "searchText": "011306 私立金陵女中 基北區 基北區 新北市 三重區"
+  },
+  {
+    "code": "011310",
+    "name": "財團法人恆毅高中",
+    "districtId": "tp",
+    "district": "基北區",
+    "city": "新北市",
+    "area": "新莊區",
+    "searchText": "011310 財團法人恆毅高中 基北區 基北區 新北市 新莊區"
+  },
+  {
+    "code": "011329",
+    "name": "財團法人辭修高中",
+    "districtId": "tp",
+    "district": "基北區",
+    "city": "新北市",
+    "area": "三峽區",
+    "searchText": "011329 財團法人辭修高中 基北區 基北區 新北市 三峽區"
+  },
+  {
+    "code": "034306",
+    "name": "市立南崁高中",
+    "districtId": "tp",
+    "district": "基北區",
+    "city": "桃園市",
+    "area": "蘆竹區",
+    "searchText": "034306 市立南崁高中 基北區 基北區共同就學區 桃園市 蘆竹區"
+  },
+  {
+    "code": "034314",
+    "name": "市立壽山高中",
+    "districtId": "tp",
+    "district": "基北區",
+    "city": "桃園市",
+    "area": "龜山區",
+    "searchText": "034314 市立壽山高中 基北區 基北區共同就學區 桃園市 龜山區"
+  },
+  {
+    "code": "034347",
+    "name": "市立永豐高中",
+    "districtId": "tp",
+    "district": "基北區",
+    "city": "桃園市",
+    "area": "八德區",
+    "searchText": "034347 市立永豐高中 基北區 基北區共同就學區 桃園市 八德區"
+  },
+  {
+    "code": "031414",
+    "name": "桃園市世紀綠能工商",
+    "districtId": "tp",
+    "district": "基北區",
+    "city": "桃園市",
+    "area": "龜山區",
+    "searchText": "031414 桃園市世紀綠能工商 基北區 基北區共同就學區 桃園市 龜山區"
+  },
+  {
+    "code": "031317",
+    "name": "私立光啟高中",
+    "districtId": "tp",
+    "district": "基北區",
+    "city": "桃園市",
+    "area": "龜山區",
+    "searchText": "031317 私立光啟高中 基北區 基北區共同就學區 桃園市 龜山區"
+  },
+  {
+    "code": "330301",
+    "name": "國立師大附中",
+    "districtId": "tp",
+    "district": "基北區",
+    "city": "臺北市",
+    "area": "大安區",
+    "searchText": "330301 國立師大附中 基北區 基北區 臺北市 大安區"
+  },
+  {
+    "code": "380301",
+    "name": "國立政大附中",
+    "districtId": "tp",
+    "district": "基北區",
+    "city": "臺北市",
+    "area": "文山區",
+    "searchText": "380301 國立政大附中 基北區 基北區 臺北市 文山區"
+  },
+  {
+    "code": "343301",
+    "name": "市立中山女中",
+    "districtId": "tp",
+    "district": "基北區",
+    "city": "臺北市",
+    "area": "中山區",
+    "searchText": "343301 市立中山女中 基北區 基北區 臺北市 中山區"
+  },
+  {
+    "code": "313302",
+    "name": "市立中崙高中",
+    "districtId": "tp",
+    "district": "基北區",
+    "city": "臺北市",
+    "area": "松山區",
+    "searchText": "313302 市立中崙高中 基北區 基北區 臺北市 松山區"
+  },
+  {
+    "code": "423302",
+    "name": "市立中正高中",
+    "districtId": "tp",
+    "district": "基北區",
+    "city": "臺北市",
+    "area": "北投區",
+    "searchText": "423302 市立中正高中 基北區 基北區 臺北市 北投區"
+  },
+  {
+    "code": "403301",
+    "name": "市立內湖高中",
+    "districtId": "tp",
+    "district": "基北區",
+    "city": "臺北市",
+    "area": "內湖區",
+    "searchText": "403301 市立內湖高中 基北區 基北區 臺北市 內湖區"
+  },
+  {
+    "code": "403401",
+    "name": "市立內湖高工",
+    "districtId": "tp",
+    "district": "基北區",
+    "city": "臺北市",
+    "area": "內湖區",
+    "searchText": "403401 市立內湖高工 基北區 基北區 臺北市 內湖區"
+  },
+  {
+    "code": "353303",
+    "name": "市立北一女中",
+    "districtId": "tp",
+    "district": "基北區",
+    "city": "臺北市",
+    "area": "中正區",
+    "searchText": "353303 市立北一女中 基北區 基北區 臺北市 中正區"
+  },
+  {
+    "code": "373302",
+    "name": "市立北市大附中",
+    "districtId": "tp",
+    "district": "基北區",
+    "city": "臺北市",
+    "area": "萬華區",
+    "searchText": "373302 市立北市大附中 基北區 基北區 臺北市 萬華區"
+  },
+  {
+    "code": "393301",
+    "name": "市立南港高中",
+    "districtId": "tp",
+    "district": "基北區",
+    "city": "臺北市",
+    "area": "南港區",
+    "searchText": "393301 市立南港高中 基北區 基北區 臺北市 南港區"
+  },
+  {
+    "code": "393401",
+    "name": "市立南港高工",
+    "districtId": "tp",
+    "district": "基北區",
+    "city": "臺北市",
+    "area": "南港區",
+    "searchText": "393401 市立南港高工 基北區 基北區 臺北市 南港區"
+  },
+  {
+    "code": "403303",
+    "name": "市立南湖高中",
+    "districtId": "tp",
+    "district": "基北區",
+    "city": "臺北市",
+    "area": "內湖區",
+    "searchText": "403303 市立南湖高中 基北區 基北區 臺北市 內湖區"
+  },
+  {
+    "code": "333301",
+    "name": "市立和平高中",
+    "districtId": "tp",
+    "district": "基北區",
+    "city": "臺北市",
+    "area": "大安區",
+    "searchText": "333301 市立和平高中 基北區 基北區 臺北市 大安區"
+  },
+  {
+    "code": "413401",
+    "name": "市立士林高商",
+    "districtId": "tp",
+    "district": "基北區",
+    "city": "臺北市",
+    "area": "士林區",
+    "searchText": "413401 市立士林高商 基北區 基北區 臺北市 士林區"
+  },
+  {
+    "code": "343302",
+    "name": "市立大同高中",
+    "districtId": "tp",
+    "district": "基北區",
+    "city": "臺北市",
+    "area": "中山區",
+    "searchText": "343302 市立大同高中 基北區 基北區 臺北市 中山區"
+  },
+  {
+    "code": "333401",
+    "name": "市立大安高工",
+    "districtId": "tp",
+    "district": "基北區",
+    "city": "臺北市",
+    "area": "大安區",
+    "searchText": "333401 市立大安高工 基北區 基北區 臺北市 大安區"
+  },
+  {
+    "code": "343303",
+    "name": "市立大直高中",
+    "districtId": "tp",
+    "district": "基北區",
+    "city": "臺北市",
+    "area": "中山區",
+    "searchText": "343303 市立大直高中 基北區 基北區 臺北市 中山區"
+  },
+  {
+    "code": "353301",
+    "name": "市立建國中學",
+    "districtId": "tp",
+    "district": "基北區",
+    "city": "臺北市",
+    "area": "中正區",
+    "searchText": "353301 市立建國中學 基北區 基北區 臺北市 中正區"
+  },
+  {
+    "code": "423301",
+    "name": "市立復興高中",
+    "districtId": "tp",
+    "district": "基北區",
+    "city": "臺北市",
+    "area": "北投區",
+    "searchText": "423301 市立復興高中 基北區 基北區 臺北市 北投區"
+  },
+  {
+    "code": "353302",
+    "name": "市立成功中學",
+    "districtId": "tp",
+    "district": "基北區",
+    "city": "臺北市",
+    "area": "中正區",
+    "searchText": "353302 市立成功中學 基北區 基北區 臺北市 中正區"
+  },
+  {
+    "code": "363302",
+    "name": "市立成淵高中",
+    "districtId": "tp",
+    "district": "基北區",
+    "city": "臺北市",
+    "area": "大同區",
+    "searchText": "363302 市立成淵高中 基北區 基北區 臺北市 大同區"
+  },
+  {
+    "code": "363301",
+    "name": "市立明倫高中",
+    "districtId": "tp",
+    "district": "基北區",
+    "city": "臺北市",
+    "area": "大同區",
+    "searchText": "363301 市立明倫高中 基北區 基北區 臺北市 大同區"
+  },
+  {
+    "code": "383301",
+    "name": "市立景美女中",
+    "districtId": "tp",
+    "district": "基北區",
+    "city": "臺北市",
+    "area": "文山區",
+    "searchText": "383301 市立景美女中 基北區 基北區 臺北市 文山區"
+  },
+  {
+    "code": "383401",
+    "name": "市立木柵高工",
+    "districtId": "tp",
+    "district": "基北區",
+    "city": "臺北市",
+    "area": "文山區",
+    "searchText": "383401 市立木柵高工 基北區 基北區 臺北市 文山區"
+  },
+  {
+    "code": "323401",
+    "name": "市立松山家商",
+    "districtId": "tp",
+    "district": "基北區",
+    "city": "臺北市",
+    "area": "信義區",
+    "searchText": "323401 市立松山家商 基北區 基北區 臺北市 信義區"
+  },
+  {
+    "code": "323402",
+    "name": "市立松山工農",
+    "districtId": "tp",
+    "district": "基北區",
+    "city": "臺北市",
+    "area": "信義區",
+    "searchText": "323402 市立松山工農 基北區 基北區 臺北市 信義區"
+  },
+  {
+    "code": "323301",
+    "name": "市立松山高中",
+    "districtId": "tp",
+    "district": "基北區",
+    "city": "臺北市",
+    "area": "信義區",
+    "searchText": "323301 市立松山高中 基北區 基北區 臺北市 信義區"
+  },
+  {
+    "code": "323302",
+    "name": "市立永春高中",
+    "districtId": "tp",
+    "district": "基北區",
+    "city": "臺北市",
+    "area": "信義區",
+    "searchText": "323302 市立永春高中 基北區 基北區 臺北市 信義區"
+  },
+  {
+    "code": "413302",
+    "name": "市立百齡高中",
+    "districtId": "tp",
+    "district": "基北區",
+    "city": "臺北市",
+    "area": "士林區",
+    "searchText": "413302 市立百齡高中 基北區 基北區 臺北市 士林區"
+  },
+  {
+    "code": "393302",
+    "name": "市立育成高中",
+    "districtId": "tp",
+    "district": "基北區",
+    "city": "臺北市",
+    "area": "南港區",
+    "searchText": "393302 市立育成高中 基北區 基北區 臺北市 南港區"
+  },
+  {
+    "code": "373301",
+    "name": "市立華江高中",
+    "districtId": "tp",
+    "district": "基北區",
+    "city": "臺北市",
+    "area": "萬華區",
+    "searchText": "373301 市立華江高中 基北區 基北區 臺北市 萬華區"
+  },
+  {
+    "code": "383302",
+    "name": "市立萬芳高中",
+    "districtId": "tp",
+    "district": "基北區",
+    "city": "臺北市",
+    "area": "文山區",
+    "searchText": "383302 市立萬芳高中 基北區 基北區 臺北市 文山區"
+  },
+  {
+    "code": "313301",
+    "name": "市立西松高中",
+    "districtId": "tp",
+    "district": "基北區",
+    "city": "臺北市",
+    "area": "松山區",
+    "searchText": "313301 市立西松高中 基北區 基北區 臺北市 松山區"
+  },
+  {
+    "code": "413301",
+    "name": "市立陽明高中",
+    "districtId": "tp",
+    "district": "基北區",
+    "city": "臺北市",
+    "area": "士林區",
+    "searchText": "413301 市立陽明高中 基北區 基北區 臺北市 士林區"
+  },
+  {
+    "code": "403302",
+    "name": "市立麗山高中",
+    "districtId": "tp",
+    "district": "基北區",
+    "city": "臺北市",
+    "area": "內湖區",
+    "searchText": "403302 市立麗山高中 基北區 基北區 臺北市 內湖區"
+  },
+  {
+    "code": "381304",
+    "name": "私立再興中學",
+    "districtId": "tp",
+    "district": "基北區",
+    "city": "臺北市",
+    "area": "文山區",
+    "searchText": "381304 私立再興中學 基北區 基北區 臺北市 文山區"
+  },
+  {
+    "code": "321399",
+    "name": "私立協和祐德高中",
+    "districtId": "tp",
+    "district": "基北區",
+    "city": "臺北市",
+    "area": "信義區",
+    "searchText": "321399 私立協和祐德高中 基北區 基北區 臺北市 信義區"
+  },
+  {
+    "code": "351B09",
+    "name": "私立南華高中進修學校",
+    "districtId": "tp",
+    "district": "基北區",
+    "city": "臺北市",
+    "area": "中正區",
+    "searchText": "351b09 私立南華高中進修學校 基北區 基北區 臺北市 中正區"
+  },
+  {
+    "code": "331403",
+    "name": "私立喬治工商",
+    "districtId": "tp",
+    "district": "基北區",
+    "city": "臺北市",
+    "area": "信義區",
+    "searchText": "331403 私立喬治工商 基北區 基北區 臺北市 信義區"
+  },
+  {
+    "code": "381303",
+    "name": "私立大誠高中",
+    "districtId": "tp",
+    "district": "基北區",
+    "city": "臺北市",
+    "area": "文山區",
+    "searchText": "381303 私立大誠高中 基北區 基北區 臺北市 文山區"
+  },
+  {
+    "code": "421303",
+    "name": "私立奎山實驗高級中學",
+    "districtId": "tp",
+    "district": "基北區",
+    "city": "臺北市",
+    "area": "北投區",
+    "searchText": "421303 私立奎山實驗高級中學 基北區 基北區 臺北市 北投區"
+  },
+  {
+    "code": "331301",
+    "name": "私立延平中學",
+    "districtId": "tp",
+    "district": "基北區",
+    "city": "臺北市",
+    "area": "大安區",
+    "searchText": "331301 私立延平中學 基北區 基北區 臺北市 大安區"
+  },
+  {
+    "code": "331304",
+    "name": "私立復興實驗高中",
+    "districtId": "tp",
+    "district": "基北區",
+    "city": "臺北市",
+    "area": "大安區",
+    "searchText": "331304 私立復興實驗高中 基北區 基北區 臺北市 大安區"
+  },
+  {
+    "code": "361B09",
+    "name": "私立志仁中學進修學校",
+    "districtId": "tp",
+    "district": "基北區",
+    "city": "臺北市",
+    "area": "大同區",
+    "searchText": "361b09 私立志仁中學進修學校 基北區 基北區 臺北市 大同區"
+  },
+  {
+    "code": "381305",
+    "name": "私立景文高中",
+    "districtId": "tp",
+    "district": "基北區",
+    "city": "臺北市",
+    "area": "文山區",
+    "searchText": "381305 私立景文高中 基北區 基北區 臺北市 文山區"
+  },
+  {
+    "code": "381301",
+    "name": "私立東山高中",
+    "districtId": "tp",
+    "district": "基北區",
+    "city": "臺北市",
+    "area": "文山區",
+    "searchText": "381301 私立東山高中 基北區 基北區 臺北市 文山區"
+  },
+  {
+    "code": "411301",
+    "name": "私立泰北高中",
+    "districtId": "tp",
+    "district": "基北區",
+    "city": "臺北市",
+    "area": "士林區",
+    "searchText": "411301 私立泰北高中 基北區 基北區 臺北市 士林區"
+  },
+  {
+    "code": "381302",
+    "name": "私立滬江高中",
+    "districtId": "tp",
+    "district": "基北區",
+    "city": "臺北市",
+    "area": "文山區",
+    "searchText": "381302 私立滬江高中 基北區 基北區 臺北市 文山區"
+  },
+  {
+    "code": "341402",
+    "name": "私立稻江護家",
+    "districtId": "tp",
+    "district": "基北區",
+    "city": "臺北市",
+    "area": "中山區",
+    "searchText": "341402 私立稻江護家 基北區 基北區 臺北市 中山區"
+  },
+  {
+    "code": "361401",
+    "name": "私立稻江高商",
+    "districtId": "tp",
+    "district": "基北區",
+    "city": "臺北市",
+    "area": "大同區",
+    "searchText": "361401 私立稻江高商 基北區 基北區 臺北市 大同區"
+  },
+  {
+    "code": "311401",
+    "name": "私立育達高中",
+    "districtId": "tp",
+    "district": "基北區",
+    "city": "臺北市",
+    "area": "松山區",
+    "searchText": "311401 私立育達高中 基北區 基北區 臺北市 松山區"
+  },
+  {
+    "code": "411303",
+    "name": "私立華興中學",
+    "districtId": "tp",
+    "district": "基北區",
+    "city": "臺北市",
+    "area": "士林區",
+    "searchText": "411303 私立華興中學 基北區 基北區 臺北市 士林區"
+  },
+  {
+    "code": "421301",
+    "name": "私立薇閣高中",
+    "districtId": "tp",
+    "district": "基北區",
+    "city": "臺北市",
+    "area": "北投區",
+    "searchText": "421301 私立薇閣高中 基北區 基北區 臺北市 北投區"
+  },
+  {
+    "code": "411302",
+    "name": "私立衛理女中",
+    "districtId": "tp",
+    "district": "基北區",
+    "city": "臺北市",
+    "area": "士林區",
+    "searchText": "411302 私立衛理女中 基北區 基北區 臺北市 士林區"
+  },
+  {
+    "code": "401303",
+    "name": "私立達人高中",
+    "districtId": "tp",
+    "district": "基北區",
+    "city": "臺北市",
+    "area": "內湖區",
+    "searchText": "401303 私立達人高中 基北區 基北區 臺北市 內湖區"
+  },
+  {
+    "code": "331302",
+    "name": "私立金甌女中",
+    "districtId": "tp",
+    "district": "基北區",
+    "city": "臺北市",
+    "area": "大安區",
+    "searchText": "331302 私立金甌女中 基北區 基北區 臺北市 大安區"
+  },
+  {
+    "code": "331404",
+    "name": "私立開平餐飲",
+    "districtId": "tp",
+    "district": "基北區",
+    "city": "臺北市",
+    "area": "大安區",
+    "searchText": "331404 私立開平餐飲 基北區 基北區 臺北市 大安區"
+  },
+  {
+    "code": "361301",
+    "name": "私立靜修高中",
+    "districtId": "tp",
+    "district": "基北區",
+    "city": "臺北市",
+    "area": "大同區",
+    "searchText": "361301 私立靜修高中 基北區 基北區 臺北市 大同區"
+  },
+  {
+    "code": "381306",
+    "name": "私立靜心高中",
+    "districtId": "tp",
+    "district": "基北區",
+    "city": "臺北市",
+    "area": "文山區",
+    "searchText": "381306 私立靜心高中 基北區 基北區 臺北市 文山區"
+  },
+  {
+    "code": "351402",
+    "name": "臺北市開南高中",
+    "districtId": "tp",
+    "district": "基北區",
+    "city": "臺北市",
+    "area": "中正區",
+    "searchText": "351402 臺北市開南高中 基北區 基北區 臺北市 中正區"
+  },
+  {
+    "code": "030305",
+    "name": "國立中央大學附屬中壢高中",
+    "districtId": "taoyuan-lienchiang",
+    "district": "桃連區",
+    "city": "桃園市",
+    "area": "中壢區",
+    "searchText": "030305 國立中央大學附屬中壢高中 桃連區 桃連區日間部 桃園市 中壢區"
+  },
+  {
+    "code": "030403",
+    "name": "國立北科大附屬桃園農工",
+    "districtId": "taoyuan-lienchiang",
+    "district": "桃連區",
+    "city": "桃園市",
+    "area": "桃園區",
+    "searchText": "030403 國立北科大附屬桃園農工 桃連區 桃連區日間部 桃園市 桃園區"
+  },
+  {
+    "code": "720301",
+    "name": "國立馬祖高中",
+    "districtId": "taoyuan-lienchiang",
+    "district": "桃連區",
+    "city": "連江縣",
+    "area": "南竿鄉",
+    "searchText": "720301 國立馬祖高中 桃連區 桃連區日間部 連江縣 南竿鄉"
+  },
+  {
+    "code": "033302",
+    "name": "市立龍潭高中",
+    "districtId": "taoyuan-lienchiang",
+    "district": "桃連區",
+    "city": "桃園市",
+    "area": "龍潭區",
+    "searchText": "033302 市立龍潭高中 桃連區 桃連區日間部 桃園市 龍潭區"
+  },
+  {
+    "code": "033304",
+    "name": "市立桃園高中",
+    "districtId": "taoyuan-lienchiang",
+    "district": "桃連區",
+    "city": "桃園市",
+    "area": "桃園區",
+    "searchText": "033304 市立桃園高中 桃連區 桃連區日間部 桃園市 桃園區"
+  },
+  {
+    "code": "033306",
+    "name": "市立武陵高中",
+    "districtId": "taoyuan-lienchiang",
+    "district": "桃連區",
+    "city": "桃園市",
+    "area": "桃園區",
+    "searchText": "033306 市立武陵高中 桃連區 桃連區日間部 桃園市 桃園區"
+  },
+  {
+    "code": "033316",
+    "name": "市立楊梅高中",
+    "districtId": "taoyuan-lienchiang",
+    "district": "桃連區",
+    "city": "桃園市",
+    "area": "楊梅區",
+    "searchText": "033316 市立楊梅高中 桃連區 桃連區日間部 桃園市 楊梅區"
+  },
+  {
+    "code": "033325",
+    "name": "市立陽明高中",
+    "districtId": "taoyuan-lienchiang",
+    "district": "桃連區",
+    "city": "桃園市",
+    "area": "桃園區",
+    "searchText": "033325 市立陽明高中 桃連區 桃連區日間部 桃園市 桃園區"
+  },
+  {
+    "code": "033327",
+    "name": "市立內壢高中",
+    "districtId": "taoyuan-lienchiang",
+    "district": "桃連區",
+    "city": "桃園市",
+    "area": "中壢區",
+    "searchText": "033327 市立內壢高中 桃連區 桃連區日間部 桃園市 中壢區"
+  },
+  {
+    "code": "033407",
+    "name": "市立中壢高商",
+    "districtId": "taoyuan-lienchiang",
+    "district": "桃連區",
+    "city": "桃園市",
+    "area": "中壢區",
+    "searchText": "033407 市立中壢高商 桃連區 桃連區日間部 桃園市 中壢區"
+  },
+  {
+    "code": "033408",
+    "name": "市立中壢家商",
+    "districtId": "taoyuan-lienchiang",
+    "district": "桃連區",
+    "city": "桃園市",
+    "area": "中壢區",
+    "searchText": "033408 市立中壢家商 桃連區 桃連區日間部 桃園市 中壢區"
+  },
+  {
+    "code": "034312",
+    "name": "市立大溪高中",
+    "districtId": "taoyuan-lienchiang",
+    "district": "桃連區",
+    "city": "桃園市",
+    "area": "大溪區",
+    "searchText": "034312 市立大溪高中 桃連區 桃連區日間部 桃園市 大溪區"
+  },
+  {
+    "code": "034319",
+    "name": "市立平鎮高中",
+    "districtId": "taoyuan-lienchiang",
+    "district": "桃連區",
+    "city": "桃園市",
+    "area": "平鎮區",
+    "searchText": "034319 市立平鎮高中 桃連區 桃連區日間部 桃園市 平鎮區"
+  },
+  {
+    "code": "034332",
+    "name": "市立觀音高中",
+    "districtId": "taoyuan-lienchiang",
+    "district": "桃連區",
+    "city": "桃園市",
+    "area": "觀音區",
+    "searchText": "034332 市立觀音高中 桃連區 桃連區日間部 桃園市 觀音區"
+  },
+  {
+    "code": "034335",
+    "name": "市立新屋高中",
+    "districtId": "taoyuan-lienchiang",
+    "district": "桃連區",
+    "city": "桃園市",
+    "area": "新屋區",
+    "searchText": "034335 市立新屋高中 桃連區 桃連區日間部 桃園市 新屋區"
+  },
+  {
+    "code": "034348",
+    "name": "市立羅浮高中",
+    "districtId": "taoyuan-lienchiang",
+    "district": "桃連區",
+    "city": "桃園市",
+    "area": "復興區",
+    "searchText": "034348 市立羅浮高中 桃連區 桃連區日間部 桃園市 復興區"
+  },
+  {
+    "code": "034399",
+    "name": "市立大園國際高中",
+    "districtId": "taoyuan-lienchiang",
+    "district": "桃連區",
+    "city": "桃園市",
+    "area": "大園區",
+    "searchText": "034399 市立大園國際高中 桃連區 桃連區日間部 桃園市 大園區"
+  },
+  {
+    "code": "031301",
+    "name": "桃園市路亞國際高中",
+    "districtId": "taoyuan-lienchiang",
+    "district": "桃連區",
+    "city": "桃園市",
+    "area": "龍潭區",
+    "searchText": "031301 桃園市路亞國際高中 桃連區 桃連區日間部 桃園市 龍潭區"
+  },
+  {
+    "code": "031309",
+    "name": "桃園市育達高中",
+    "districtId": "taoyuan-lienchiang",
+    "district": "桃連區",
+    "city": "桃園市",
+    "area": "平鎮區",
+    "searchText": "031309 桃園市育達高中 桃連區 桃連區日間部 桃園市 平鎮區"
+  },
+  {
+    "code": "031310",
+    "name": "私立六和高中",
+    "districtId": "taoyuan-lienchiang",
+    "district": "桃連區",
+    "city": "桃園市",
+    "area": "平鎮區",
+    "searchText": "031310 私立六和高中 桃連區 桃連區日間部 桃園市 平鎮區"
+  },
+  {
+    "code": "031311",
+    "name": "桃園市復旦高中",
+    "districtId": "taoyuan-lienchiang",
+    "district": "桃連區",
+    "city": "桃園市",
+    "area": "平鎮區",
+    "searchText": "031311 桃園市復旦高中 桃連區 桃連區日間部 桃園市 平鎮區"
+  },
+  {
+    "code": "031312",
+    "name": "桃園市治平高中",
+    "districtId": "taoyuan-lienchiang",
+    "district": "桃連區",
+    "city": "桃園市",
+    "area": "楊梅區",
+    "searchText": "031312 桃園市治平高中 桃連區 桃連區日間部 桃園市 楊梅區"
+  },
+  {
+    "code": "031313",
+    "name": "桃園市振聲高中",
+    "districtId": "taoyuan-lienchiang",
+    "district": "桃連區",
+    "city": "桃園市",
+    "area": "桃園區",
+    "searchText": "031313 桃園市振聲高中 桃連區 桃連區日間部 桃園市 桃園區"
+  },
+  {
+    "code": "031318",
+    "name": "桃園市啟英高中",
+    "districtId": "taoyuan-lienchiang",
+    "district": "桃連區",
+    "city": "桃園市",
+    "area": "中壢區",
+    "searchText": "031318 桃園市啟英高中 桃連區 桃連區日間部 桃園市 中壢區"
+  },
+  {
+    "code": "031319",
+    "name": "桃園市清華高中",
+    "districtId": "taoyuan-lienchiang",
+    "district": "桃連區",
+    "city": "桃園市",
+    "area": "新屋區",
+    "searchText": "031319 桃園市清華高中 桃連區 桃連區日間部 桃園市 新屋區"
+  },
+  {
+    "code": "031320",
+    "name": "桃園市新興高中",
+    "districtId": "taoyuan-lienchiang",
+    "district": "桃連區",
+    "city": "桃園市",
+    "area": "八德區",
+    "searchText": "031320 桃園市新興高中 桃連區 桃連區日間部 桃園市 八德區"
+  },
+  {
+    "code": "031323",
+    "name": "私立至善高中",
+    "districtId": "taoyuan-lienchiang",
+    "district": "桃連區",
+    "city": "桃園市",
+    "area": "大溪區",
+    "searchText": "031323 私立至善高中 桃連區 桃連區日間部 桃園市 大溪區"
+  },
+  {
+    "code": "031324",
+    "name": "桃園市大興高中",
+    "districtId": "taoyuan-lienchiang",
+    "district": "桃連區",
+    "city": "桃園市",
+    "area": "大園區",
+    "searchText": "031324 桃園市大興高中 桃連區 桃連區日間部 桃園市 大園區"
+  },
+  {
+    "code": "031326",
+    "name": "私立大華高中",
+    "districtId": "taoyuan-lienchiang",
+    "district": "桃連區",
+    "city": "桃園市",
+    "area": "楊梅區",
+    "searchText": "031326 私立大華高中 桃連區 桃連區日間部 桃園市 楊梅區"
+  },
+  {
+    "code": "031415",
+    "name": "私立方曙商工",
+    "districtId": "taoyuan-lienchiang",
+    "district": "桃連區",
+    "city": "桃園市",
+    "area": "龍潭區",
+    "searchText": "031415 私立方曙商工 桃連區 桃連區日間部 桃園市 龍潭區"
+  },
+  {
+    "code": "031421",
+    "name": "私立永平工商",
+    "districtId": "taoyuan-lienchiang",
+    "district": "桃連區",
+    "city": "桃園市",
+    "area": "楊梅區",
+    "searchText": "031421 私立永平工商 桃連區 桃連區日間部 桃園市 楊梅區"
+  },
+  {
+    "code": "040304",
+    "name": "國立關西高中",
+    "districtId": "taoyuan-lienchiang",
+    "district": "桃連區",
+    "city": "新竹縣",
+    "area": "關西鎮",
+    "searchText": "040304 國立關西高中 桃連區 桃連區共同就學區（竹苗區） 新竹縣 關西鎮"
+  },
+  {
+    "code": "044320",
+    "name": "縣立湖口高中",
+    "districtId": "taoyuan-lienchiang",
+    "district": "桃連區",
+    "city": "新竹縣",
+    "area": "湖口鄉",
+    "searchText": "044320 縣立湖口高中 桃連區 桃連區共同就學區（竹苗區） 新竹縣 湖口鄉"
+  },
+  {
+    "code": "041307",
+    "name": "私立仰德高中",
+    "districtId": "taoyuan-lienchiang",
+    "district": "桃連區",
+    "city": "新竹縣",
+    "area": "新豐鄉",
+    "searchText": "041307 私立仰德高中 桃連區 桃連區共同就學區（竹苗區） 新竹縣 新豐鄉"
+  },
+  {
+    "code": "041401",
+    "name": "私立內思高工",
+    "districtId": "taoyuan-lienchiang",
+    "district": "桃連區",
+    "city": "新竹縣",
+    "area": "新埔鎮",
+    "searchText": "041401 私立內思高工 桃連區 桃連區共同就學區（竹苗區） 新竹縣 新埔鎮"
+  },
+  {
+    "code": "040302",
+    "name": "國立竹東高中",
+    "districtId": "hsinchu-miaoli",
+    "district": "竹苗區",
+    "city": "新竹縣",
+    "area": "竹東鎮",
+    "searchText": "040302 國立竹東高中 竹苗區 竹苗區學校名錄 新竹縣 竹東鎮"
+  },
+  {
+    "code": "040308",
+    "name": "國立陽明交大附中",
+    "districtId": "hsinchu-miaoli",
+    "district": "竹苗區",
+    "city": "新竹縣",
+    "area": "竹北市",
+    "searchText": "040308 國立陽明交大附中 竹苗區 竹苗區學校名錄 新竹縣 竹北市"
+  },
+  {
+    "code": "041303",
+    "name": "私立義民高中",
+    "districtId": "hsinchu-miaoli",
+    "district": "竹苗區",
+    "city": "新竹縣",
+    "area": "竹北市",
+    "searchText": "041303 私立義民高中 竹苗區 竹苗區學校名錄 新竹縣 竹北市"
+  },
+  {
+    "code": "041305",
+    "name": "私立忠信高中",
+    "districtId": "hsinchu-miaoli",
+    "district": "竹苗區",
+    "city": "新竹縣",
+    "area": "新豐鄉",
+    "searchText": "041305 私立忠信高中 竹苗區 竹苗區學校名錄 新竹縣 新豐鄉"
+  },
+  {
+    "code": "041306",
+    "name": "私立東泰高中",
+    "districtId": "hsinchu-miaoli",
+    "district": "竹苗區",
+    "city": "新竹縣",
+    "area": "竹東鎮",
+    "searchText": "041306 私立東泰高中 竹苗區 竹苗區學校名錄 新竹縣 竹東鎮"
+  },
+  {
+    "code": "044311",
+    "name": "新竹縣立六家高級中學",
+    "districtId": "hsinchu-miaoli",
+    "district": "竹苗區",
+    "city": "新竹縣",
+    "area": "竹北市",
+    "searchText": "044311 新竹縣立六家高級中學 竹苗區 竹苗區學校名錄 新竹縣 竹北市"
+  },
+  {
+    "code": "050303",
+    "name": "國立苗栗高中",
+    "districtId": "hsinchu-miaoli",
+    "district": "竹苗區",
+    "city": "苗栗縣",
+    "area": "苗栗市",
+    "searchText": "050303 國立苗栗高中 竹苗區 竹苗區學校名錄 苗栗縣 苗栗市"
+  },
+  {
+    "code": "050310",
+    "name": "國立竹南高中",
+    "districtId": "hsinchu-miaoli",
+    "district": "竹苗區",
+    "city": "苗栗縣",
+    "area": "竹南鎮",
+    "searchText": "050310 國立竹南高中 竹苗區 竹苗區學校名錄 苗栗縣 竹南鎮"
+  },
+  {
+    "code": "050314",
+    "name": "國立卓蘭高中",
+    "districtId": "hsinchu-miaoli",
+    "district": "竹苗區",
+    "city": "苗栗縣",
+    "area": "卓蘭鎮",
+    "searchText": "050314 國立卓蘭高中 竹苗區 竹苗區學校名錄 苗栗縣 卓蘭鎮"
+  },
+  {
+    "code": "050315",
+    "name": "國立苑裡高中",
+    "districtId": "hsinchu-miaoli",
+    "district": "竹苗區",
+    "city": "苗栗縣",
+    "area": "苑裡鎮",
+    "searchText": "050315 國立苑裡高中 竹苗區 竹苗區學校名錄 苗栗縣 苑裡鎮"
+  },
+  {
+    "code": "050401",
+    "name": "國立大湖農工",
+    "districtId": "hsinchu-miaoli",
+    "district": "竹苗區",
+    "city": "苗栗縣",
+    "area": "大湖鄉",
+    "searchText": "050401 國立大湖農工 竹苗區 竹苗區學校名錄 苗栗縣 大湖鄉"
+  },
+  {
+    "code": "050404",
+    "name": "國立苗栗農工",
+    "districtId": "hsinchu-miaoli",
+    "district": "竹苗區",
+    "city": "苗栗縣",
+    "area": "苗栗市",
+    "searchText": "050404 國立苗栗農工 竹苗區 竹苗區學校名錄 苗栗縣 苗栗市"
+  },
+  {
+    "code": "050407",
+    "name": "國立苗栗高商",
+    "districtId": "hsinchu-miaoli",
+    "district": "竹苗區",
+    "city": "苗栗縣",
+    "area": "苗栗市",
+    "searchText": "050407 國立苗栗高商 竹苗區 竹苗區學校名錄 苗栗縣 苗栗市"
+  },
+  {
+    "code": "051302",
+    "name": "私立君毅高中",
+    "districtId": "hsinchu-miaoli",
+    "district": "竹苗區",
+    "city": "苗栗縣",
+    "area": "竹南鎮",
+    "searchText": "051302 私立君毅高中 竹苗區 竹苗區學校名錄 苗栗縣 竹南鎮"
+  },
+  {
+    "code": "051306",
+    "name": "私立建臺高中",
+    "districtId": "hsinchu-miaoli",
+    "district": "竹苗區",
+    "city": "苗栗縣",
+    "area": "苗栗市",
+    "searchText": "051306 私立建臺高中 竹苗區 竹苗區學校名錄 苗栗縣 苗栗市"
+  },
+  {
+    "code": "051307",
+    "name": "私立全人實驗高中",
+    "districtId": "hsinchu-miaoli",
+    "district": "竹苗區",
+    "city": "苗栗縣",
+    "area": "卓蘭鎮",
+    "searchText": "051307 私立全人實驗高中 竹苗區 竹苗區學校名錄 苗栗縣 卓蘭鎮"
+  },
+  {
+    "code": "051408",
+    "name": "私立中興商工",
+    "districtId": "hsinchu-miaoli",
+    "district": "竹苗區",
+    "city": "苗栗縣",
+    "area": "竹南鎮",
+    "searchText": "051408 私立中興商工 竹苗區 竹苗區學校名錄 苗栗縣 竹南鎮"
+  },
+  {
+    "code": "051413",
+    "name": "私立龍德家商",
+    "districtId": "hsinchu-miaoli",
+    "district": "竹苗區",
+    "city": "苗栗縣",
+    "area": "苑裡鎮",
+    "searchText": "051413 私立龍德家商 竹苗區 竹苗區學校名錄 苗栗縣 苑裡鎮"
+  },
+  {
+    "code": "054308",
+    "name": "苗栗縣立三義高中",
+    "districtId": "hsinchu-miaoli",
+    "district": "竹苗區",
+    "city": "苗栗縣",
+    "area": "三義鄉",
+    "searchText": "054308 苗栗縣立三義高中 竹苗區 竹苗區學校名錄 苗栗縣 三義鄉"
+  },
+  {
+    "code": "054309",
+    "name": "苗栗縣立苑裡高中",
+    "districtId": "hsinchu-miaoli",
+    "district": "竹苗區",
+    "city": "苗栗縣",
+    "area": "苑裡鎮",
+    "searchText": "054309 苗栗縣立苑裡高中 竹苗區 竹苗區學校名錄 苗栗縣 苑裡鎮"
+  },
+  {
+    "code": "054317",
+    "name": "苗栗縣立興華高中",
+    "districtId": "hsinchu-miaoli",
+    "district": "竹苗區",
+    "city": "苗栗縣",
+    "area": "頭份市",
+    "searchText": "054317 苗栗縣立興華高中 竹苗區 竹苗區學校名錄 苗栗縣 頭份市"
+  },
+  {
+    "code": "054333",
+    "name": "苗栗縣立大同高中",
+    "districtId": "hsinchu-miaoli",
+    "district": "竹苗區",
+    "city": "苗栗縣",
+    "area": "竹南鎮",
+    "searchText": "054333 苗栗縣立大同高中 竹苗區 竹苗區學校名錄 苗栗縣 竹南鎮"
+  },
+  {
+    "code": "180301",
+    "name": "國立竹科實驗高級中等學校",
+    "districtId": "hsinchu-miaoli",
+    "district": "竹苗區",
+    "city": "新竹市",
+    "area": "東區",
+    "searchText": "180301 國立竹科實驗高級中等學校 竹苗區 竹苗區學校名錄 新竹市 東區"
+  },
+  {
+    "code": "180302",
+    "name": "國立新竹女中",
+    "districtId": "hsinchu-miaoli",
+    "district": "竹苗區",
+    "city": "新竹市",
+    "area": "東區",
+    "searchText": "180302 國立新竹女中 竹苗區 竹苗區學校名錄 新竹市 東區"
+  },
+  {
+    "code": "180309",
+    "name": "國立新竹高中",
+    "districtId": "hsinchu-miaoli",
+    "district": "竹苗區",
+    "city": "新竹市",
+    "area": "東區",
+    "searchText": "180309 國立新竹高中 竹苗區 竹苗區學校名錄 新竹市 東區"
+  },
+  {
+    "code": "180403",
+    "name": "國立新竹高商",
+    "districtId": "hsinchu-miaoli",
+    "district": "竹苗區",
+    "city": "新竹市",
+    "area": "東區",
+    "searchText": "180403 國立新竹高商 竹苗區 竹苗區學校名錄 新竹市 東區"
+  },
+  {
+    "code": "180404",
+    "name": "國立新竹高工",
+    "districtId": "hsinchu-miaoli",
+    "district": "竹苗區",
+    "city": "新竹市",
+    "area": "東區",
+    "searchText": "180404 國立新竹高工 竹苗區 竹苗區學校名錄 新竹市 東區"
+  },
+  {
+    "code": "181305",
+    "name": "私立光復高中",
+    "districtId": "hsinchu-miaoli",
+    "district": "竹苗區",
+    "city": "新竹市",
+    "area": "東區",
+    "searchText": "181305 私立光復高中 竹苗區 竹苗區學校名錄 新竹市 東區"
+  },
+  {
+    "code": "181306",
+    "name": "私立曙光女中",
+    "districtId": "hsinchu-miaoli",
+    "district": "竹苗區",
+    "city": "新竹市",
+    "area": "東區",
+    "searchText": "181306 私立曙光女中 竹苗區 竹苗區學校名錄 新竹市 東區"
+  },
+  {
+    "code": "181307",
+    "name": "私立磐石高中",
+    "districtId": "hsinchu-miaoli",
+    "district": "竹苗區",
+    "city": "新竹市",
+    "area": "北區",
+    "searchText": "181307 私立磐石高中 竹苗區 竹苗區學校名錄 新竹市 北區"
+  },
+  {
+    "code": "181308",
+    "name": "私立世界高中",
+    "districtId": "hsinchu-miaoli",
+    "district": "竹苗區",
+    "city": "新竹市",
+    "area": "東區",
+    "searchText": "181308 私立世界高中 竹苗區 竹苗區學校名錄 新竹市 東區"
+  },
+  {
+    "code": "183306",
+    "name": "新竹市立成德高中",
+    "districtId": "hsinchu-miaoli",
+    "district": "竹苗區",
+    "city": "新竹市",
+    "area": "北區",
+    "searchText": "183306 新竹市立成德高中 竹苗區 竹苗區學校名錄 新竹市 北區"
+  },
+  {
+    "code": "183307",
+    "name": "新竹市立香山高中",
+    "districtId": "hsinchu-miaoli",
+    "district": "竹苗區",
+    "city": "新竹市",
+    "area": "香山區",
+    "searchText": "183307 新竹市立香山高中 竹苗區 竹苗區學校名錄 新竹市 香山區"
+  },
+  {
+    "code": "183313",
+    "name": "新竹市立建功高中",
+    "districtId": "hsinchu-miaoli",
+    "district": "竹苗區",
+    "city": "新竹市",
+    "area": "東區",
+    "searchText": "183313 新竹市立建功高中 竹苗區 竹苗區學校名錄 新竹市 東區"
+  },
+  {
+    "code": "183314",
+    "name": "新竹市數位實驗高中",
+    "districtId": "hsinchu-miaoli",
+    "district": "竹苗區",
+    "city": "新竹市",
+    "area": "香山區",
+    "searchText": "183314 新竹市數位實驗高中 竹苗區 竹苗區學校名錄 新竹市 香山區"
+  },
+  {
+    "code": "050B14",
+    "name": "國立卓蘭高級中等學校進修部",
+    "districtId": "ct",
+    "district": "中投區",
+    "city": "苗栗縣",
+    "area": "卓蘭鎮",
+    "searchText": "050b14 國立卓蘭高級中等學校進修部 中投區 中投區免試入學進修部 苗栗縣 卓蘭鎮"
+  },
+  {
+    "code": "060322",
+    "name": "國立中興大學附屬高級中學",
+    "districtId": "ct",
+    "district": "中投區",
+    "city": "臺中市",
+    "area": "大里區",
+    "searchText": "060322 國立中興大學附屬高級中學 中投區 中投區免試入學日間部 臺中市 大里區"
+  },
+  {
+    "code": "060323",
+    "name": "國立中科實驗高級中學",
+    "districtId": "ct",
+    "district": "中投區",
+    "city": "臺中市",
+    "area": "大雅區",
+    "searchText": "060323 國立中科實驗高級中學 中投區 中投區免試入學日間部 臺中市 大雅區"
+  },
+  {
+    "code": "061301",
+    "name": "常春藤學校財團法人臺中市常春藤高級中學",
+    "districtId": "ct",
+    "district": "中投區",
+    "city": "臺中市",
+    "area": "潭子區",
+    "searchText": "061301 常春藤學校財團法人臺中市常春藤高級中學 中投區 中投區免試入學日間部 臺中市 潭子區"
+  },
+  {
+    "code": "061306",
+    "name": "臺中市明台高級中學",
+    "districtId": "ct",
+    "district": "中投區",
+    "city": "臺中市",
+    "area": "霧峰區",
+    "searchText": "061306 臺中市明台高級中學 中投區 中投區免試入學日間部 臺中市 霧峰區"
+  },
+  {
+    "code": "061309",
+    "name": "臺中市私立致用高級中學",
+    "districtId": "ct",
+    "district": "中投區",
+    "city": "臺中市",
+    "area": "大甲區",
+    "searchText": "061309 臺中市私立致用高級中學 中投區 中投區免試入學日間部 臺中市 大甲區"
+  },
+  {
+    "code": "061310",
+    "name": "永誠學校財團法人臺中市大明高級中等學校",
+    "districtId": "ct",
+    "district": "中投區",
+    "city": "臺中市",
+    "area": "潭子區",
+    "searchText": "061310 永誠學校財團法人臺中市大明高級中等學校 中投區 中投區免試入學日間部 臺中市 潭子區"
+  },
+  {
+    "code": "061313",
+    "name": "臺中市私立明道高級中學",
+    "districtId": "ct",
+    "district": "中投區",
+    "city": "臺中市",
+    "area": "烏日區",
+    "searchText": "061313 臺中市私立明道高級中學 中投區 中投區免試入學日間部 臺中市 烏日區"
+  },
+  {
+    "code": "061314",
+    "name": "臺中市私立僑泰高級中學",
+    "districtId": "ct",
+    "district": "中投區",
+    "city": "臺中市",
+    "area": "大里區",
+    "searchText": "061314 臺中市私立僑泰高級中學 中投區 中投區免試入學日間部 臺中市 大里區"
+  },
+  {
+    "code": "061315",
+    "name": "臺中市華盛頓高級中學",
+    "districtId": "ct",
+    "district": "中投區",
+    "city": "臺中市",
+    "area": "太平區",
+    "searchText": "061315 臺中市華盛頓高級中學 中投區 中投區免試入學日間部 臺中市 太平區"
+  },
+  {
+    "code": "061316",
+    "name": "臺中市青年高級中學",
+    "districtId": "ct",
+    "district": "中投區",
+    "city": "臺中市",
+    "area": "大里區",
+    "searchText": "061316 臺中市青年高級中學 中投區 中投區免試入學日間部 臺中市 大里區"
+  },
+  {
+    "code": "061317",
+    "name": "臺中市私立弘文高級中學",
+    "districtId": "ct",
+    "district": "中投區",
+    "city": "臺中市",
+    "area": "潭子區",
+    "searchText": "061317 臺中市私立弘文高級中學 中投區 中投區免試入學日間部 臺中市 潭子區"
+  },
+  {
+    "code": "061318",
+    "name": "臺中市私立立人高級中學",
+    "districtId": "ct",
+    "district": "中投區",
+    "city": "臺中市",
+    "area": "大里區",
+    "searchText": "061318 臺中市私立立人高級中學 中投區 中投區免試入學日間部 臺中市 大里區"
+  },
+  {
+    "code": "061319",
+    "name": "臺中市私立玉山高級中學",
+    "districtId": "ct",
+    "district": "中投區",
+    "city": "臺中市",
+    "area": "東勢區",
+    "searchText": "061319 臺中市私立玉山高級中學 中投區 中投區免試入學日間部 臺中市 東勢區"
+  },
+  {
+    "code": "061321",
+    "name": "慈明學校財團法人臺中市慈明高級中等學校",
+    "districtId": "ct",
+    "district": "中投區",
+    "city": "臺中市",
+    "area": "太平區",
+    "searchText": "061321 慈明學校財團法人臺中市慈明高級中等學校 中投區 中投區免試入學日間部 臺中市 太平區"
+  },
+  {
+    "code": "061B11",
+    "name": "嘉陽學校財團法人臺中市嘉陽高級中學進修部",
+    "districtId": "ct",
+    "district": "中投區",
+    "city": "臺中市",
+    "area": "清水區",
+    "searchText": "061b11 嘉陽學校財團法人臺中市嘉陽高級中學進修部 中投區 中投區免試入學進修部 臺中市 清水區"
+  },
+  {
+    "code": "061B14",
+    "name": "臺中市私立僑泰高級中學進修部",
+    "districtId": "ct",
+    "district": "中投區",
+    "city": "臺中市",
+    "area": "大里區",
+    "searchText": "061b14 臺中市私立僑泰高級中學進修部 中投區 中投區免試入學進修部 臺中市 大里區"
+  },
+  {
+    "code": "061B16",
+    "name": "臺中市私立青年高級中學進修部",
+    "districtId": "ct",
+    "district": "中投區",
+    "city": "臺中市",
+    "area": "大里區",
+    "searchText": "061b16 臺中市私立青年高級中學進修部 中投區 中投區免試入學進修部 臺中市 大里區"
+  },
+  {
+    "code": "061B19",
+    "name": "臺中市私立玉山高級中學進修部",
+    "districtId": "ct",
+    "district": "中投區",
+    "city": "臺中市",
+    "area": "東勢區",
+    "searchText": "061b19 臺中市私立玉山高級中學進修部 中投區 中投區免試入學進修部 臺中市 東勢區"
+  },
+  {
+    "code": "061B21",
+    "name": "臺中市私立慈明高級中學進修部",
+    "districtId": "ct",
+    "district": "中投區",
+    "city": "臺中市",
+    "area": "太平區",
+    "searchText": "061b21 臺中市私立慈明高級中學進修部 中投區 中投區免試入學進修部 臺中市 太平區"
+  },
+  {
+    "code": "063303",
+    "name": "臺中市立大甲高級中等學校",
+    "districtId": "ct",
+    "district": "中投區",
+    "city": "臺中市",
+    "area": "大甲區",
+    "searchText": "063303 臺中市立大甲高級中等學校 中投區 中投區免試入學日間部 臺中市 大甲區"
+  },
+  {
+    "code": "063305",
+    "name": "臺中市立清水高級中等學校",
+    "districtId": "ct",
+    "district": "中投區",
+    "city": "臺中市",
+    "area": "清水區",
+    "searchText": "063305 臺中市立清水高級中等學校 中投區 中投區免試入學日間部 臺中市 清水區"
+  },
+  {
+    "code": "063312",
+    "name": "臺中市立豐原高級中等學校",
+    "districtId": "ct",
+    "district": "中投區",
+    "city": "臺中市",
+    "area": "豐原區",
+    "searchText": "063312 臺中市立豐原高級中等學校 中投區 中投區免試入學日間部 臺中市 豐原區"
+  },
+  {
+    "code": "063401",
+    "name": "臺中市立豐原商業高級中等學校",
+    "districtId": "ct",
+    "district": "中投區",
+    "city": "臺中市",
+    "area": "豐原區",
+    "searchText": "063401 臺中市立豐原商業高級中等學校 中投區 中投區免試入學日間部 臺中市 豐原區"
+  },
+  {
+    "code": "063402",
+    "name": "臺中市立大甲工業高級中等學校",
+    "districtId": "ct",
+    "district": "中投區",
+    "city": "臺中市",
+    "area": "大甲區",
+    "searchText": "063402 臺中市立大甲工業高級中等學校 中投區 中投區免試入學日間部 臺中市 大甲區"
+  },
+  {
+    "code": "063404",
+    "name": "臺中市立東勢工業高級中等學校",
+    "districtId": "ct",
+    "district": "中投區",
+    "city": "臺中市",
+    "area": "東勢區",
+    "searchText": "063404 臺中市立東勢工業高級中等學校 中投區 中投區免試入學日間部 臺中市 東勢區"
+  },
+  {
+    "code": "063407",
+    "name": "臺中市立沙鹿工業高級中等學校",
+    "districtId": "ct",
+    "district": "中投區",
+    "city": "臺中市",
+    "area": "沙鹿區",
+    "searchText": "063407 臺中市立沙鹿工業高級中等學校 中投區 中投區免試入學日間部 臺中市 沙鹿區"
+  },
+  {
+    "code": "063408",
+    "name": "臺中市立霧峰農業工業高級中等學校",
+    "districtId": "ct",
+    "district": "中投區",
+    "city": "臺中市",
+    "area": "霧峰區",
+    "searchText": "063408 臺中市立霧峰農業工業高級中等學校 中投區 中投區免試入學日間部 臺中市 霧峰區"
+  },
+  {
+    "code": "063C01",
+    "name": "臺中市立豐原商業高級中等學校進修部",
+    "districtId": "ct",
+    "district": "中投區",
+    "city": "臺中市",
+    "area": "豐原區",
+    "searchText": "063c01 臺中市立豐原商業高級中等學校進修部 中投區 中投區免試入學進修部 臺中市 豐原區"
+  },
+  {
+    "code": "063C02",
+    "name": "臺中市立大甲工業高級中等學校進修部",
+    "districtId": "ct",
+    "district": "中投區",
+    "city": "臺中市",
+    "area": "大甲區",
+    "searchText": "063c02 臺中市立大甲工業高級中等學校進修部 中投區 中投區免試入學進修部 臺中市 大甲區"
+  },
+  {
+    "code": "063C04",
+    "name": "臺中市立東勢工業高級中等學校進修部",
+    "districtId": "ct",
+    "district": "中投區",
+    "city": "臺中市",
+    "area": "東勢區",
+    "searchText": "063c04 臺中市立東勢工業高級中等學校進修部 中投區 中投區免試入學進修部 臺中市 東勢區"
+  },
+  {
+    "code": "063C07",
+    "name": "臺中市立沙鹿工業高級中等學校進修部",
+    "districtId": "ct",
+    "district": "中投區",
+    "city": "臺中市",
+    "area": "沙鹿區",
+    "searchText": "063c07 臺中市立沙鹿工業高級中等學校進修部 中投區 中投區免試入學進修部 臺中市 沙鹿區"
+  },
+  {
+    "code": "063C08",
+    "name": "臺中市立霧峰農業工業高級中等學校進修部",
+    "districtId": "ct",
+    "district": "中投區",
+    "city": "臺中市",
+    "area": "霧峰區",
+    "searchText": "063c08 臺中市立霧峰農業工業高級中等學校進修部 中投區 中投區免試入學進修部 臺中市 霧峰區"
+  },
+  {
+    "code": "064308",
+    "name": "臺中市立后綜高級中學",
+    "districtId": "ct",
+    "district": "中投區",
+    "city": "臺中市",
+    "area": "后里區",
+    "searchText": "064308 臺中市立后綜高級中學 中投區 中投區免試入學日間部 臺中市 后里區"
+  },
+  {
+    "code": "064324",
+    "name": "臺中市立大里高級中學",
+    "districtId": "ct",
+    "district": "中投區",
+    "city": "臺中市",
+    "area": "大里區",
+    "searchText": "064324 臺中市立大里高級中學 中投區 中投區免試入學日間部 臺中市 大里區"
+  },
+  {
+    "code": "064328",
+    "name": "臺中市立新社高級中學",
+    "districtId": "ct",
+    "district": "中投區",
+    "city": "臺中市",
+    "area": "新社區",
+    "searchText": "064328 臺中市立新社高級中學 中投區 中投區免試入學日間部 臺中市 新社區"
+  },
+  {
+    "code": "064336",
+    "name": "臺中市立長億高級中學",
+    "districtId": "ct",
+    "district": "中投區",
+    "city": "臺中市",
+    "area": "太平區",
+    "searchText": "064336 臺中市立長億高級中學 中投區 中投區免試入學日間部 臺中市 太平區"
+  },
+  {
+    "code": "064342",
+    "name": "臺中市立中港高級中學",
+    "districtId": "ct",
+    "district": "中投區",
+    "city": "臺中市",
+    "area": "梧棲區",
+    "searchText": "064342 臺中市立中港高級中學 中投區 中投區免試入學日間部 臺中市 梧棲區"
+  },
+  {
+    "code": "064350",
+    "name": "臺中市立龍津高級中等學校",
+    "districtId": "ct",
+    "district": "中投區",
+    "city": "臺中市",
+    "area": "龍井區",
+    "searchText": "064350 臺中市立龍津高級中等學校 中投區 中投區免試入學日間部 臺中市 龍井區"
+  },
+  {
+    "code": "064406",
+    "name": "臺中市立神岡工業高級中等學校",
+    "districtId": "ct",
+    "district": "中投區",
+    "city": "臺中市",
+    "area": "神岡區",
+    "searchText": "064406 臺中市立神岡工業高級中等學校 中投區 中投區免試入學日間部 臺中市 神岡區"
+  },
+  {
+    "code": "064B08",
+    "name": "臺中市立后綜高級中學進修部",
+    "districtId": "ct",
+    "district": "中投區",
+    "city": "臺中市",
+    "area": "后里區",
+    "searchText": "064b08 臺中市立后綜高級中學進修部 中投區 中投區免試入學進修部 臺中市 后里區"
+  },
+  {
+    "code": "071414",
+    "name": "彰化縣私立達德高級商工職業學校",
+    "districtId": "ct",
+    "district": "中投區",
+    "city": "彰化縣",
+    "area": "田中鎮",
+    "searchText": "071414 彰化縣私立達德高級商工職業學校 中投區 中投區免試入學日間部 彰化縣 田中鎮"
+  },
+  {
+    "code": "080302",
+    "name": "國立南投高級中學",
+    "districtId": "ct",
+    "district": "中投區",
+    "city": "南投縣",
+    "area": "南投市",
+    "searchText": "080302 國立南投高級中學 中投區 中投區免試入學日間部 南投縣 南投市"
+  },
+  {
+    "code": "080305",
+    "name": "國立中興高級中學",
+    "districtId": "ct",
+    "district": "中投區",
+    "city": "南投縣",
+    "area": "南投市",
+    "searchText": "080305 國立中興高級中學 中投區 中投區免試入學日間部 南投縣 南投市"
+  },
+  {
+    "code": "080307",
+    "name": "國立竹山高級中學",
+    "districtId": "ct",
+    "district": "中投區",
+    "city": "南投縣",
+    "area": "竹山鎮",
+    "searchText": "080307 國立竹山高級中學 中投區 中投區免試入學日間部 南投縣 竹山鎮"
+  },
+  {
+    "code": "080308",
+    "name": "國立暨南國際大學附屬高級中學",
+    "districtId": "ct",
+    "district": "中投區",
+    "city": "南投縣",
+    "area": "埔里鎮",
+    "searchText": "080308 國立暨南國際大學附屬高級中學 中投區 中投區免試入學日間部 南投縣 埔里鎮"
+  },
+  {
+    "code": "080401",
+    "name": "國立仁愛高級農業職業學校",
+    "districtId": "ct",
+    "district": "中投區",
+    "city": "南投縣",
+    "area": "仁愛鄉",
+    "searchText": "080401 國立仁愛高級農業職業學校 中投區 中投區免試入學日間部 南投縣 仁愛鄉"
+  },
+  {
+    "code": "080403",
+    "name": "國立埔里高級工業職業學校",
+    "districtId": "ct",
+    "district": "中投區",
+    "city": "南投縣",
+    "area": "埔里鎮",
+    "searchText": "080403 國立埔里高級工業職業學校 中投區 中投區免試入學日間部 南投縣 埔里鎮"
+  },
+  {
+    "code": "080404",
+    "name": "國立南投高級商業職業學校",
+    "districtId": "ct",
+    "district": "中投區",
+    "city": "南投縣",
+    "area": "南投市",
+    "searchText": "080404 國立南投高級商業職業學校 中投區 中投區免試入學日間部 南投縣 南投市"
+  },
+  {
+    "code": "080406",
+    "name": "國立草屯高級商工職業學校",
+    "districtId": "ct",
+    "district": "中投區",
+    "city": "南投縣",
+    "area": "草屯鎮",
+    "searchText": "080406 國立草屯高級商工職業學校 中投區 中投區免試入學日間部 南投縣 草屯鎮"
+  },
+  {
+    "code": "080410",
+    "name": "國立水里高級商工職業學校",
+    "districtId": "ct",
+    "district": "中投區",
+    "city": "南投縣",
+    "area": "水里鄉",
+    "searchText": "080410 國立水里高級商工職業學校 中投區 中投區免試入學日間部 南投縣 水里鄉"
+  },
+  {
+    "code": "080B05",
+    "name": "國立中興高級中學進修部",
+    "districtId": "ct",
+    "district": "中投區",
+    "city": "南投縣",
+    "area": "南投市",
+    "searchText": "080b05 國立中興高級中學進修部 中投區 中投區免試入學進修部 南投縣 南投市"
+  },
+  {
+    "code": "080B07",
+    "name": "國立竹山高級中學進修部",
+    "districtId": "ct",
+    "district": "中投區",
+    "city": "南投縣",
+    "area": "竹山鎮",
+    "searchText": "080b07 國立竹山高級中學進修部 中投區 中投區免試入學進修部 南投縣 竹山鎮"
+  },
+  {
+    "code": "080B08",
+    "name": "國立暨南國際大學附屬高級中學進修部",
+    "districtId": "ct",
+    "district": "中投區",
+    "city": "南投縣",
+    "area": "埔里鎮",
+    "searchText": "080b08 國立暨南國際大學附屬高級中學進修部 中投區 中投區免試入學進修部 南投縣 埔里鎮"
+  },
+  {
+    "code": "080C04",
+    "name": "國立南投高級商業職業學校進修部",
+    "districtId": "ct",
+    "district": "中投區",
+    "city": "南投縣",
+    "area": "南投市",
+    "searchText": "080c04 國立南投高級商業職業學校進修部 中投區 中投區免試入學進修部 南投縣 南投市"
+  },
+  {
+    "code": "080C06",
+    "name": "國立草屯高級商工職業學校進修部",
+    "districtId": "ct",
+    "district": "中投區",
+    "city": "南投縣",
+    "area": "草屯鎮",
+    "searchText": "080c06 國立草屯高級商工職業學校進修部 中投區 中投區免試入學進修部 南投縣 草屯鎮"
+  },
+  {
+    "code": "080C10",
+    "name": "國立水里高級商工職業學校進修部",
+    "districtId": "ct",
+    "district": "中投區",
+    "city": "南投縣",
+    "area": "水里鄉",
+    "searchText": "080c10 國立水里高級商工職業學校進修部 中投區 中投區免試入學進修部 南投縣 水里鄉"
+  },
+  {
+    "code": "081311",
+    "name": "南投縣私立五育高級中學",
+    "districtId": "ct",
+    "district": "中投區",
+    "city": "南投縣",
+    "area": "南投市",
+    "searchText": "081311 南投縣私立五育高級中學 中投區 中投區免試入學日間部 南投縣 南投市"
+  },
+  {
+    "code": "081312",
+    "name": "南投縣私立三育高級中學",
+    "districtId": "ct",
+    "district": "中投區",
+    "city": "南投縣",
+    "area": "魚池鄉",
+    "searchText": "081312 南投縣私立三育高級中學 中投區 中投區免試入學日間部 南投縣 魚池鄉"
+  },
+  {
+    "code": "081313",
+    "name": "南投縣私立弘明實驗高級中等學校",
+    "districtId": "ct",
+    "district": "中投區",
+    "city": "南投縣",
+    "area": "名間鄉",
+    "searchText": "081313 南投縣私立弘明實驗高級中等學校 中投區 中投區免試入學日間部 南投縣 名間鄉"
+  },
+  {
+    "code": "081314",
+    "name": "南投縣私立普台高級中學",
+    "districtId": "ct",
+    "district": "中投區",
+    "city": "南投縣",
+    "area": "埔里鎮",
+    "searchText": "081314 南投縣私立普台高級中學 中投區 中投區免試入學日間部 南投縣 埔里鎮"
+  },
+  {
+    "code": "081409",
+    "name": "同德學校財團法人南投縣同德高級中等學校",
+    "districtId": "ct",
+    "district": "中投區",
+    "city": "南投縣",
+    "area": "草屯鎮",
+    "searchText": "081409 同德學校財團法人南投縣同德高級中等學校 中投區 中投區免試入學日間部 南投縣 草屯鎮"
+  },
+  {
+    "code": "084309",
+    "name": "南投縣立旭光高級中學",
+    "districtId": "ct",
+    "district": "中投區",
+    "city": "南投縣",
+    "area": "草屯鎮",
+    "searchText": "084309 南投縣立旭光高級中學 中投區 中投區免試入學日間部 南投縣 草屯鎮"
+  },
+  {
+    "code": "091318",
+    "name": "義峰學校財團法人雲林縣義峰高級中學",
+    "districtId": "ct",
+    "district": "中投區",
+    "city": "雲林縣",
+    "area": "林內鄉",
+    "searchText": "091318 義峰學校財團法人雲林縣義峰高級中學 中投區 中投區免試入學日間部 雲林縣 林內鄉"
+  },
+  {
+    "code": "190406",
+    "name": "國立中興大學附屬臺中高級農業職業學校",
+    "districtId": "ct",
+    "district": "中投區",
+    "city": "臺中市",
+    "area": "東區",
+    "searchText": "190406 國立中興大學附屬臺中高級農業職業學校 中投區 中投區免試入學日間部 臺中市 東區"
+  },
+  {
+    "code": "190C06",
+    "name": "國立中興大學附屬臺中高級農業職業學校進修部",
+    "districtId": "ct",
+    "district": "中投區",
+    "city": "臺中市",
+    "area": "東區",
+    "searchText": "190c06 國立中興大學附屬臺中高級農業職業學校進修部 中投區 中投區免試入學進修部 臺中市 東區"
+  },
+  {
+    "code": "191301",
+    "name": "財團法人東海大學附屬高級中等學校",
+    "districtId": "ct",
+    "district": "中投區",
+    "city": "臺中市",
+    "area": "西屯區",
+    "searchText": "191301 財團法人東海大學附屬高級中等學校 中投區 中投區免試入學日間部 臺中市 西屯區"
+  },
+  {
+    "code": "191302",
+    "name": "葳格學校財團法人臺中市葳格高級中學",
+    "districtId": "ct",
+    "district": "中投區",
+    "city": "臺中市",
+    "area": "北屯區",
+    "searchText": "191302 葳格學校財團法人臺中市葳格高級中學 中投區 中投區免試入學日間部 臺中市 北屯區"
+  },
+  {
+    "code": "191305",
+    "name": "臺中市私立新民高級中學",
+    "districtId": "ct",
+    "district": "中投區",
+    "city": "臺中市",
+    "area": "北區",
+    "searchText": "191305 臺中市私立新民高級中學 中投區 中投區免試入學日間部 臺中市 北區"
+  },
+  {
+    "code": "191308",
+    "name": "宜寧學校財團法人臺中市宜寧高級中學",
+    "districtId": "ct",
+    "district": "中投區",
+    "city": "臺中市",
+    "area": "西屯區",
+    "searchText": "191308 宜寧學校財團法人臺中市宜寧高級中學 中投區 中投區免試入學日間部 臺中市 西屯區"
+  },
+  {
+    "code": "191309",
+    "name": "明德學校財團法人臺中市明德高級中學",
+    "districtId": "ct",
+    "district": "中投區",
+    "city": "臺中市",
+    "area": "南區",
+    "searchText": "191309 明德學校財團法人臺中市明德高級中學 中投區 中投區免試入學日間部 臺中市 南區"
+  },
+  {
+    "code": "191311",
+    "name": "臺中市私立衛道高級中學",
+    "districtId": "ct",
+    "district": "中投區",
+    "city": "臺中市",
+    "area": "北屯區",
+    "searchText": "191311 臺中市私立衛道高級中學 中投區 中投區免試入學日間部 臺中市 北屯區"
+  },
+  {
+    "code": "191313",
+    "name": "臺中市私立曉明女子高級中學",
+    "districtId": "ct",
+    "district": "中投區",
+    "city": "臺中市",
+    "area": "北區",
+    "searchText": "191313 臺中市私立曉明女子高級中學 中投區 中投區免試入學日間部 臺中市 北區"
+  },
+  {
+    "code": "191314",
+    "name": "臺中市私立嶺東高級中學",
+    "districtId": "ct",
+    "district": "中投區",
+    "city": "臺中市",
+    "area": "南屯區",
+    "searchText": "191314 臺中市私立嶺東高級中學 中投區 中投區免試入學日間部 臺中市 南屯區"
+  },
+  {
+    "code": "191412",
+    "name": "光華學校財團法人臺中市光華高級工業職業學校",
+    "districtId": "ct",
+    "district": "中投區",
+    "city": "臺中市",
+    "area": "太平區",
+    "searchText": "191412 光華學校財團法人臺中市光華高級工業職業學校 中投區 中投區免試入學日間部 臺中市 太平區"
+  },
+  {
+    "code": "191B05",
+    "name": "臺中市私立新民高級中學進修部",
+    "districtId": "ct",
+    "district": "中投區",
+    "city": "臺中市",
+    "area": "北區",
+    "searchText": "191b05 臺中市私立新民高級中學進修部 中投區 中投區免試入學進修部 臺中市 北區"
+  },
+  {
+    "code": "191B14",
+    "name": "臺中市私立嶺東高級中學進修部",
+    "districtId": "ct",
+    "district": "中投區",
+    "city": "臺中市",
+    "area": "南屯區",
+    "searchText": "191b14 臺中市私立嶺東高級中學進修部 中投區 中投區免試入學進修部 臺中市 南屯區"
+  },
+  {
+    "code": "193301",
+    "name": "臺中市立臺中女子高級中等學校",
+    "districtId": "ct",
+    "district": "中投區",
+    "city": "臺中市",
+    "area": "西區",
+    "searchText": "193301 臺中市立臺中女子高級中等學校 中投區 中投區免試入學日間部 臺中市 西區"
+  },
+  {
+    "code": "193302",
+    "name": "臺中市立臺中第一高級中等學校",
+    "districtId": "ct",
+    "district": "中投區",
+    "city": "臺中市",
+    "area": "北區",
+    "searchText": "193302 臺中市立臺中第一高級中等學校 中投區 中投區免試入學日間部 臺中市 北區"
+  },
+  {
+    "code": "193303",
+    "name": "臺中市立忠明高級中學",
+    "districtId": "ct",
+    "district": "中投區",
+    "city": "臺中市",
+    "area": "西區",
+    "searchText": "193303 臺中市立忠明高級中學 中投區 中投區免試入學日間部 臺中市 西區"
+  },
+  {
+    "code": "193313",
+    "name": "臺中市立西苑高級中學",
+    "districtId": "ct",
+    "district": "中投區",
+    "city": "臺中市",
+    "area": "西屯區",
+    "searchText": "193313 臺中市立西苑高級中學 中投區 中投區免試入學日間部 臺中市 西屯區"
+  },
+  {
+    "code": "193315",
+    "name": "臺中市立東山高級中學",
+    "districtId": "ct",
+    "district": "中投區",
+    "city": "臺中市",
+    "area": "北屯區",
+    "searchText": "193315 臺中市立東山高級中學 中投區 中投區免試入學日間部 臺中市 北屯區"
+  },
+  {
+    "code": "193316",
+    "name": "臺中市立惠文高級中學",
+    "districtId": "ct",
+    "district": "中投區",
+    "city": "臺中市",
+    "area": "南屯區",
+    "searchText": "193316 臺中市立惠文高級中學 中投區 中投區免試入學日間部 臺中市 南屯區"
+  },
+  {
+    "code": "193404",
+    "name": "臺中市立臺中家事商業高級中等學校",
+    "districtId": "ct",
+    "district": "中投區",
+    "city": "臺中市",
+    "area": "東區",
+    "searchText": "193404 臺中市立臺中家事商業高級中等學校 中投區 中投區免試入學日間部 臺中市 東區"
+  },
+  {
+    "code": "193407",
+    "name": "臺中市立臺中工業高級中等學校",
+    "districtId": "ct",
+    "district": "中投區",
+    "city": "臺中市",
+    "area": "南區",
+    "searchText": "193407 臺中市立臺中工業高級中等學校 中投區 中投區免試入學日間部 臺中市 南區"
+  },
+  {
+    "code": "193C04",
+    "name": "臺中市立臺中家事商業高級中等學校進修部",
+    "districtId": "ct",
+    "district": "中投區",
+    "city": "臺中市",
+    "area": "東區",
+    "searchText": "193c04 臺中市立臺中家事商業高級中等學校進修部 中投區 中投區免試入學進修部 臺中市 東區"
+  },
+  {
+    "code": "193C07",
+    "name": "臺中市立臺中工業高級中等學校進修部",
+    "districtId": "ct",
+    "district": "中投區",
+    "city": "臺中市",
+    "area": "南區",
+    "searchText": "193c07 臺中市立臺中工業高級中等學校進修部 中投區 中投區免試入學進修部 臺中市 南區"
+  },
+  {
+    "code": "194303",
+    "name": "臺中市立臺中第二高級中等學校",
+    "districtId": "ct",
+    "district": "中投區",
+    "city": "臺中市",
+    "area": "北區",
+    "searchText": "194303 臺中市立臺中第二高級中等學校 中投區 中投區免試入學日間部 臺中市 北區"
+  },
+  {
+    "code": "194315",
+    "name": "臺中市立文華高級中等學校",
+    "districtId": "ct",
+    "district": "中投區",
+    "city": "臺中市",
+    "area": "西屯區",
+    "searchText": "194315 臺中市立文華高級中等學校 中投區 中投區免試入學日間部 臺中市 西屯區"
+  },
+  {
+    "code": "120303",
+    "name": "國立鳳山高中",
+    "districtId": "kaohsiung",
+    "district": "高雄區",
+    "city": "高雄市",
+    "area": "鳳山區",
+    "searchText": "120303 國立鳳山高中 高雄區 高雄區學校名錄 高雄市 鳳山區"
+  },
+  {
+    "code": "120304",
+    "name": "國立岡山高中",
+    "districtId": "kaohsiung",
+    "district": "高雄區",
+    "city": "高雄市",
+    "area": "岡山區",
+    "searchText": "120304 國立岡山高中 高雄區 高雄區學校名錄 高雄市 岡山區"
+  },
+  {
+    "code": "120311",
+    "name": "國立旗美高中",
+    "districtId": "kaohsiung",
+    "district": "高雄區",
+    "city": "高雄市",
+    "area": "旗山區",
+    "searchText": "120311 國立旗美高中 高雄區 高雄區學校名錄 高雄市 旗山區"
+  },
+  {
+    "code": "120319",
+    "name": "國立鳳新高中",
+    "districtId": "kaohsiung",
+    "district": "高雄區",
+    "city": "高雄市",
+    "area": "鳳山區",
+    "searchText": "120319 國立鳳新高中 高雄區 高雄區學校名錄 高雄市 鳳山區"
+  },
+  {
+    "code": "120320",
+    "name": "國立高科實驗高中",
+    "districtId": "kaohsiung",
+    "district": "高雄區",
+    "city": "高雄市",
+    "area": "楠梓區",
+    "searchText": "120320 國立高科實驗高中 高雄區 高雄區學校名錄 高雄市 楠梓區"
+  },
+  {
+    "code": "120401",
+    "name": "國立旗山農工",
+    "districtId": "kaohsiung",
+    "district": "高雄區",
+    "city": "高雄市",
+    "area": "旗山區",
+    "searchText": "120401 國立旗山農工 高雄區 高雄區學校名錄 高雄市 旗山區"
+  },
+  {
+    "code": "120402",
+    "name": "國立岡山農工",
+    "districtId": "kaohsiung",
+    "district": "高雄區",
+    "city": "高雄市",
+    "area": "岡山區",
+    "searchText": "120402 國立岡山農工 高雄區 高雄區學校名錄 高雄市 岡山區"
+  },
+  {
+    "code": "120409",
+    "name": "國立鳳山商工",
+    "districtId": "kaohsiung",
+    "district": "高雄區",
+    "city": "高雄市",
+    "area": "鳳山區",
+    "searchText": "120409 國立鳳山商工 高雄區 高雄區學校名錄 高雄市 鳳山區"
+  },
+  {
+    "code": "121302",
+    "name": "光禾華德福實驗學校",
+    "districtId": "kaohsiung",
+    "district": "高雄區",
+    "city": "高雄市",
+    "area": "前鎮區",
+    "searchText": "121302 光禾華德福實驗學校 高雄區 高雄區學校名錄 高雄市 前鎮區"
+  },
+  {
+    "code": "121306",
+    "name": "財團法人新光高中",
+    "districtId": "kaohsiung",
+    "district": "高雄區",
+    "city": "高雄市",
+    "area": "大寮區",
+    "searchText": "121306 財團法人新光高中 高雄區 高雄區學校名錄 高雄市 大寮區"
+  },
+  {
+    "code": "121307",
+    "name": "財團法人普門中學",
+    "districtId": "kaohsiung",
+    "district": "高雄區",
+    "city": "高雄市",
+    "area": "大樹區",
+    "searchText": "121307 財團法人普門中學 高雄區 高雄區學校名錄 高雄市 大樹區"
+  },
+  {
+    "code": "121318",
+    "name": "私立正義高中",
+    "districtId": "kaohsiung",
+    "district": "高雄區",
+    "city": "高雄市",
+    "area": "鳳山區",
+    "searchText": "121318 私立正義高中 高雄區 高雄區學校名錄 高雄市 鳳山區"
+  },
+  {
+    "code": "121320",
+    "name": "私立義大國際高中",
+    "districtId": "kaohsiung",
+    "district": "高雄區",
+    "city": "高雄市",
+    "area": "大樹區",
+    "searchText": "121320 私立義大國際高中 高雄區 高雄區學校名錄 高雄市 大樹區"
+  },
+  {
+    "code": "121405",
+    "name": "私立中山工商",
+    "districtId": "kaohsiung",
+    "district": "高雄區",
+    "city": "高雄市",
+    "area": "大寮區",
+    "searchText": "121405 私立中山工商 高雄區 高雄區學校名錄 高雄市 大寮區"
+  },
+  {
+    "code": "121410",
+    "name": "私立旗美商工",
+    "districtId": "kaohsiung",
+    "district": "高雄區",
+    "city": "高雄市",
+    "area": "美濃區",
+    "searchText": "121410 私立旗美商工 高雄區 高雄區學校名錄 高雄市 美濃區"
+  },
+  {
+    "code": "121413",
+    "name": "私立高英工商",
+    "districtId": "kaohsiung",
+    "district": "高雄區",
+    "city": "高雄市",
+    "area": "大寮區",
+    "searchText": "121413 私立高英工商 高雄區 高雄區學校名錄 高雄市 大寮區"
+  },
+  {
+    "code": "121415",
+    "name": "私立華德工家",
+    "districtId": "kaohsiung",
+    "district": "高雄區",
+    "city": "高雄市",
+    "area": "茄萣區",
+    "searchText": "121415 私立華德工家 高雄區 高雄區學校名錄 高雄市 茄萣區"
+  },
+  {
+    "code": "121417",
+    "name": "私立高苑工商",
+    "districtId": "kaohsiung",
+    "district": "高雄區",
+    "city": "高雄市",
+    "area": "橋頭區",
+    "searchText": "121417 私立高苑工商 高雄區 高雄區學校名錄 高雄市 橋頭區"
+  },
+  {
+    "code": "124302",
+    "name": "高雄市立文山高中",
+    "districtId": "kaohsiung",
+    "district": "高雄區",
+    "city": "高雄市",
+    "area": "鳥松區",
+    "searchText": "124302 高雄市立文山高中 高雄區 高雄區學校名錄 高雄市 鳥松區"
+  },
+  {
+    "code": "124311",
+    "name": "高雄市立林園高中",
+    "districtId": "kaohsiung",
+    "district": "高雄區",
+    "city": "高雄市",
+    "area": "林園區",
+    "searchText": "124311 高雄市立林園高中 高雄區 高雄區學校名錄 高雄市 林園區"
+  },
+  {
+    "code": "124313",
+    "name": "高雄市立仁武高中",
+    "districtId": "kaohsiung",
+    "district": "高雄區",
+    "city": "高雄市",
+    "area": "仁武區",
+    "searchText": "124313 高雄市立仁武高中 高雄區 高雄區學校名錄 高雄市 仁武區"
+  },
+  {
+    "code": "124322",
+    "name": "高雄市立路竹高中",
+    "districtId": "kaohsiung",
+    "district": "高雄區",
+    "city": "高雄市",
+    "area": "路竹區",
+    "searchText": "124322 高雄市立路竹高中 高雄區 高雄區學校名錄 高雄市 路竹區"
+  },
+  {
+    "code": "124333",
+    "name": "高雄市立六龜高中",
+    "districtId": "kaohsiung",
+    "district": "高雄區",
+    "city": "高雄市",
+    "area": "六龜區",
+    "searchText": "124333 高雄市立六龜高中 高雄區 高雄區學校名錄 高雄市 六龜區"
+  },
+  {
+    "code": "124340",
+    "name": "高雄市立福誠高中",
+    "districtId": "kaohsiung",
+    "district": "高雄區",
+    "city": "高雄市",
+    "area": "鳳山區",
+    "searchText": "124340 高雄市立福誠高中 高雄區 高雄區學校名錄 高雄市 鳳山區"
+  },
+  {
+    "code": "521301",
+    "name": "天主教明誠高中",
+    "districtId": "kaohsiung",
+    "district": "高雄區",
+    "city": "高雄市",
+    "area": "鼓山區",
+    "searchText": "521301 天主教明誠高中 高雄區 高雄區學校名錄 高雄市 鼓山區"
+  },
+  {
+    "code": "521303",
+    "name": "私立大榮高中",
+    "districtId": "kaohsiung",
+    "district": "高雄區",
+    "city": "高雄市",
+    "area": "鼓山區",
+    "searchText": "521303 私立大榮高中 高雄區 高雄區學校名錄 高雄市 鼓山區"
+  },
+  {
+    "code": "521401",
+    "name": "私立中華藝校",
+    "districtId": "kaohsiung",
+    "district": "高雄區",
+    "city": "高雄市",
+    "area": "鼓山區",
+    "searchText": "521401 私立中華藝校 高雄區 高雄區學校名錄 高雄市 鼓山區"
+  },
+  {
+    "code": "523301",
+    "name": "高雄市立鼓山高中",
+    "districtId": "kaohsiung",
+    "district": "高雄區",
+    "city": "高雄市",
+    "area": "鼓山區",
+    "searchText": "523301 高雄市立鼓山高中 高雄區 高雄區學校名錄 高雄市 鼓山區"
+  },
+  {
+    "code": "533301",
+    "name": "高雄市立左營高中",
+    "districtId": "kaohsiung",
+    "district": "高雄區",
+    "city": "高雄市",
+    "area": "左營區",
+    "searchText": "533301 高雄市立左營高中 高雄區 高雄區學校名錄 高雄市 左營區"
+  },
+  {
+    "code": "533302",
+    "name": "高雄市立新莊高中",
+    "districtId": "kaohsiung",
+    "district": "高雄區",
+    "city": "高雄市",
+    "area": "左營區",
+    "searchText": "533302 高雄市立新莊高中 高雄區 高雄區學校名錄 高雄市 左營區"
+  },
+  {
+    "code": "533401",
+    "name": "高雄市立海青工商",
+    "districtId": "kaohsiung",
+    "district": "高雄區",
+    "city": "高雄市",
+    "area": "左營區",
+    "searchText": "533401 高雄市立海青工商 高雄區 高雄區學校名錄 高雄市 左營區"
+  },
+  {
+    "code": "533402",
+    "name": "高雄市立三民家商",
+    "districtId": "kaohsiung",
+    "district": "高雄區",
+    "city": "高雄市",
+    "area": "左營區",
+    "searchText": "533402 高雄市立三民家商 高雄區 高雄區學校名錄 高雄市 左營區"
+  },
+  {
+    "code": "540301",
+    "name": "國立中山大學附屬國光高中",
+    "districtId": "kaohsiung",
+    "district": "高雄區",
+    "city": "高雄市",
+    "area": "楠梓區",
+    "searchText": "540301 國立中山大學附屬國光高中 高雄區 高雄區學校名錄 高雄市 楠梓區"
+  },
+  {
+    "code": "543301",
+    "name": "高雄市立中山高中",
+    "districtId": "kaohsiung",
+    "district": "高雄區",
+    "city": "高雄市",
+    "area": "楠梓區",
+    "searchText": "543301 高雄市立中山高中 高雄區 高雄區學校名錄 高雄市 楠梓區"
+  },
+  {
+    "code": "543302",
+    "name": "高雄市立楠梓高中",
+    "districtId": "kaohsiung",
+    "district": "高雄區",
+    "city": "高雄市",
+    "area": "楠梓區",
+    "searchText": "543302 高雄市立楠梓高中 高雄區 高雄區學校名錄 高雄市 楠梓區"
+  },
+  {
+    "code": "551301",
+    "name": "私立立志高中",
+    "districtId": "kaohsiung",
+    "district": "高雄區",
+    "city": "高雄市",
+    "area": "三民區",
+    "searchText": "551301 私立立志高中 高雄區 高雄區學校名錄 高雄市 三民區"
+  },
+  {
+    "code": "551402",
+    "name": "私立樹德家商",
+    "districtId": "kaohsiung",
+    "district": "高雄區",
+    "city": "高雄市",
+    "area": "三民區",
+    "searchText": "551402 私立樹德家商 高雄區 高雄區學校名錄 高雄市 三民區"
+  },
+  {
+    "code": "553301",
+    "name": "高雄市立高雄中學",
+    "districtId": "kaohsiung",
+    "district": "高雄區",
+    "city": "高雄市",
+    "area": "三民區",
+    "searchText": "553301 高雄市立高雄中學 高雄區 高雄區學校名錄 高雄市 三民區"
+  },
+  {
+    "code": "553302",
+    "name": "高雄市立三民高中",
+    "districtId": "kaohsiung",
+    "district": "高雄區",
+    "city": "高雄市",
+    "area": "三民區",
+    "searchText": "553302 高雄市立三民高中 高雄區 高雄區學校名錄 高雄市 三民區"
+  },
+  {
+    "code": "553401",
+    "name": "高雄市立高雄高工",
+    "districtId": "kaohsiung",
+    "district": "高雄區",
+    "city": "高雄市",
+    "area": "三民區",
+    "searchText": "553401 高雄市立高雄高工 高雄區 高雄區學校名錄 高雄市 三民區"
+  },
+  {
+    "code": "563301",
+    "name": "高雄市立新興高中",
+    "districtId": "kaohsiung",
+    "district": "高雄區",
+    "city": "高雄市",
+    "area": "新興區",
+    "searchText": "563301 高雄市立新興高中 高雄區 高雄區學校名錄 高雄市 新興區"
+  },
+  {
+    "code": "563401",
+    "name": "高雄市立高雄高商",
+    "districtId": "kaohsiung",
+    "district": "高雄區",
+    "city": "高雄市",
+    "area": "新興區",
+    "searchText": "563401 高雄市立高雄高商 高雄區 高雄區學校名錄 高雄市 新興區"
+  },
+  {
+    "code": "573301",
+    "name": "高雄市立高雄女中",
+    "districtId": "kaohsiung",
+    "district": "高雄區",
+    "city": "高雄市",
+    "area": "前金區",
+    "searchText": "573301 高雄市立高雄女中 高雄區 高雄區學校名錄 高雄市 前金區"
+  },
+  {
+    "code": "580301",
+    "name": "國立高師大附中",
+    "districtId": "kaohsiung",
+    "district": "高雄區",
+    "city": "高雄市",
+    "area": "苓雅區",
+    "searchText": "580301 國立高師大附中 高雄區 高雄區學校名錄 高雄市 苓雅區"
+  },
+  {
+    "code": "581301",
+    "name": "私立復華高中",
+    "districtId": "kaohsiung",
+    "district": "高雄區",
+    "city": "高雄市",
+    "area": "苓雅區",
+    "searchText": "581301 私立復華高中 高雄區 高雄區學校名錄 高雄市 苓雅區"
+  },
+  {
+    "code": "581302",
+    "name": "天主教道明中學",
+    "districtId": "kaohsiung",
+    "district": "高雄區",
+    "city": "高雄市",
+    "area": "苓雅區",
+    "searchText": "581302 天主教道明中學 高雄區 高雄區學校名錄 高雄市 苓雅區"
+  },
+  {
+    "code": "581402",
+    "name": "私立三信家商",
+    "districtId": "kaohsiung",
+    "district": "高雄區",
+    "city": "高雄市",
+    "area": "苓雅區",
+    "searchText": "581402 私立三信家商 高雄區 高雄區學校名錄 高雄市 苓雅區"
+  },
+  {
+    "code": "583301",
+    "name": "高雄市立中正高中",
+    "districtId": "kaohsiung",
+    "district": "高雄區",
+    "city": "高雄市",
+    "area": "苓雅區",
+    "searchText": "583301 高雄市立中正高中 高雄區 高雄區學校名錄 高雄市 苓雅區"
+  },
+  {
+    "code": "593301",
+    "name": "高雄市立前鎮高中",
+    "districtId": "kaohsiung",
+    "district": "高雄區",
+    "city": "高雄市",
+    "area": "前鎮區",
+    "searchText": "593301 高雄市立前鎮高中 高雄區 高雄區學校名錄 高雄市 前鎮區"
+  },
+  {
+    "code": "593302",
+    "name": "高雄市立瑞祥高中",
+    "districtId": "kaohsiung",
+    "district": "高雄區",
+    "city": "高雄市",
+    "area": "前鎮區",
+    "searchText": "593302 高雄市立瑞祥高中 高雄區 高雄區學校名錄 高雄市 前鎮區"
+  },
+  {
+    "code": "593401",
+    "name": "高雄市立中正高工",
+    "districtId": "kaohsiung",
+    "district": "高雄區",
+    "city": "高雄市",
+    "area": "前鎮區",
+    "searchText": "593401 高雄市立中正高工 高雄區 高雄區學校名錄 高雄市 前鎮區"
+  },
+  {
+    "code": "610405",
+    "name": "國立高餐大附屬餐旅中學",
+    "districtId": "kaohsiung",
+    "district": "高雄區",
+    "city": "高雄市",
+    "area": "小港區",
+    "searchText": "610405 國立高餐大附屬餐旅中學 高雄區 高雄區學校名錄 高雄市 小港區"
+  },
+  {
+    "code": "613301",
+    "name": "高雄市立小港高中",
+    "districtId": "kaohsiung",
+    "district": "高雄區",
+    "city": "高雄市",
+    "area": "小港區",
+    "searchText": "613301 高雄市立小港高中 高雄區 高雄區學校名錄 高雄市 小港區"
+  },
+  {
+    "code": "070301",
+    "name": "國立彰化女子高級中學",
+    "districtId": "changhua",
+    "district": "彰化區",
+    "city": "彰化縣",
+    "area": "彰化市",
+    "searchText": "070301 國立彰化女子高級中學 彰化區 彰化區免試入學日間部 彰化縣 彰化市"
+  },
+  {
+    "code": "070304",
+    "name": "國立員林高級中學",
+    "districtId": "changhua",
+    "district": "彰化區",
+    "city": "彰化縣",
+    "area": "員林市",
+    "searchText": "070304 國立員林高級中學 彰化區 彰化區免試入學日間部 彰化縣 員林市"
+  },
+  {
+    "code": "070307",
+    "name": "國立彰化高級中學",
+    "districtId": "changhua",
+    "district": "彰化區",
+    "city": "彰化縣",
+    "area": "彰化市",
+    "searchText": "070307 國立彰化高級中學 彰化區 彰化區免試入學日間部 彰化縣 彰化市"
+  },
+  {
+    "code": "070316",
+    "name": "國立鹿港高級中學",
+    "districtId": "changhua",
+    "district": "彰化區",
+    "city": "彰化縣",
+    "area": "鹿港鎮",
+    "searchText": "070316 國立鹿港高級中學 彰化區 彰化區免試入學日間部 彰化縣 鹿港鎮"
+  },
+  {
+    "code": "070319",
+    "name": "國立溪湖高級中學",
+    "districtId": "changhua",
+    "district": "彰化區",
+    "city": "彰化縣",
+    "area": "溪湖鎮",
+    "searchText": "070319 國立溪湖高級中學 彰化區 彰化區免試入學日間部 彰化縣 溪湖鎮"
+  },
+  {
+    "code": "070401",
+    "name": "國立彰化師範大學附屬高級工業職業學校",
+    "districtId": "changhua",
+    "district": "彰化區",
+    "city": "彰化縣",
+    "area": "彰化市",
+    "searchText": "070401 國立彰化師範大學附屬高級工業職業學校 彰化區 彰化區免試入學日間部 彰化縣 彰化市"
+  },
+  {
+    "code": "070402",
+    "name": "國立永靖高級工業職業學校",
+    "districtId": "changhua",
+    "district": "彰化區",
+    "city": "彰化縣",
+    "area": "永靖鄉",
+    "searchText": "070402 國立永靖高級工業職業學校 彰化區 彰化區免試入學日間部 彰化縣 永靖鄉"
+  },
+  {
+    "code": "070403",
+    "name": "國立二林高級工商職業學校",
+    "districtId": "changhua",
+    "district": "彰化區",
+    "city": "彰化縣",
+    "area": "二林鎮",
+    "searchText": "070403 國立二林高級工商職業學校 彰化區 彰化區免試入學日間部 彰化縣 二林鎮"
+  },
+  {
+    "code": "070405",
+    "name": "國立秀水高級工業職業學校",
+    "districtId": "changhua",
+    "district": "彰化區",
+    "city": "彰化縣",
+    "area": "秀水鄉",
+    "searchText": "070405 國立秀水高級工業職業學校 彰化區 彰化區免試入學日間部 彰化縣 秀水鄉"
+  },
+  {
+    "code": "070406",
+    "name": "國立彰化高級商業職業學校",
+    "districtId": "changhua",
+    "district": "彰化區",
+    "city": "彰化縣",
+    "area": "彰化市",
+    "searchText": "070406 國立彰化高級商業職業學校 彰化區 彰化區免試入學日間部 彰化縣 彰化市"
+  },
+  {
+    "code": "070408",
+    "name": "國立員林高級農工職業學校",
+    "districtId": "changhua",
+    "district": "彰化區",
+    "city": "彰化縣",
+    "area": "員林市",
+    "searchText": "070408 國立員林高級農工職業學校 彰化區 彰化區免試入學日間部 彰化縣 員林市"
+  },
+  {
+    "code": "070409",
+    "name": "國立員林崇實高級工業職業學校",
+    "districtId": "changhua",
+    "district": "彰化區",
+    "city": "彰化縣",
+    "area": "員林市",
+    "searchText": "070409 國立員林崇實高級工業職業學校 彰化區 彰化區免試入學日間部 彰化縣 員林市"
+  },
+  {
+    "code": "070410",
+    "name": "國立員林高級家事商業職業學校",
+    "districtId": "changhua",
+    "district": "彰化區",
+    "city": "彰化縣",
+    "area": "員林市",
+    "searchText": "070410 國立員林高級家事商業職業學校 彰化區 彰化區免試入學日間部 彰化縣 員林市"
+  },
+  {
+    "code": "070415",
+    "name": "國立北斗高級家事商業職業學校",
+    "districtId": "changhua",
+    "district": "彰化區",
+    "city": "彰化縣",
+    "area": "北斗鎮",
+    "searchText": "070415 國立北斗高級家事商業職業學校 彰化區 彰化區免試入學日間部 彰化縣 北斗鎮"
+  },
+  {
+    "code": "070B16",
+    "name": "國立鹿港高級中學進修部",
+    "districtId": "changhua",
+    "district": "彰化區",
+    "city": "彰化縣",
+    "area": "鹿港鎮",
+    "searchText": "070b16 國立鹿港高級中學進修部 彰化區 彰化區免試入學進修部 彰化縣 鹿港鎮"
+  },
+  {
+    "code": "070C01",
+    "name": "國立彰化師範大學附屬高級工業職業學校進修部",
+    "districtId": "changhua",
+    "district": "彰化區",
+    "city": "彰化縣",
+    "area": "彰化市",
+    "searchText": "070c01 國立彰化師範大學附屬高級工業職業學校進修部 彰化區 彰化區免試入學進修部 彰化縣 彰化市"
+  },
+  {
+    "code": "070C02",
+    "name": "國立永靖高級工業職業學校進修部",
+    "districtId": "changhua",
+    "district": "彰化區",
+    "city": "彰化縣",
+    "area": "永靖鄉",
+    "searchText": "070c02 國立永靖高級工業職業學校進修部 彰化區 彰化區免試入學進修部 彰化縣 永靖鄉"
+  },
+  {
+    "code": "070C03",
+    "name": "國立二林高級工商職業學校進修部",
+    "districtId": "changhua",
+    "district": "彰化區",
+    "city": "彰化縣",
+    "area": "二林鎮",
+    "searchText": "070c03 國立二林高級工商職業學校進修部 彰化區 彰化區免試入學進修部 彰化縣 二林鎮"
+  },
+  {
+    "code": "070C05",
+    "name": "國立秀水高級工業職業學校進修部",
+    "districtId": "changhua",
+    "district": "彰化區",
+    "city": "彰化縣",
+    "area": "秀水鄉",
+    "searchText": "070c05 國立秀水高級工業職業學校進修部 彰化區 彰化區免試入學進修部 彰化縣 秀水鄉"
+  },
+  {
+    "code": "070C06",
+    "name": "國立彰化高級商業職業學校進修部",
+    "districtId": "changhua",
+    "district": "彰化區",
+    "city": "彰化縣",
+    "area": "彰化市",
+    "searchText": "070c06 國立彰化高級商業職業學校進修部 彰化區 彰化區免試入學進修部 彰化縣 彰化市"
+  },
+  {
+    "code": "070C08",
+    "name": "國立員林高級農工職業學校進修部",
+    "districtId": "changhua",
+    "district": "彰化區",
+    "city": "彰化縣",
+    "area": "員林市",
+    "searchText": "070c08 國立員林高級農工職業學校進修部 彰化區 彰化區免試入學進修部 彰化縣 員林市"
+  },
+  {
+    "code": "070C09",
+    "name": "國立員林崇實高級工業職業學校進修部",
+    "districtId": "changhua",
+    "district": "彰化區",
+    "city": "彰化縣",
+    "area": "員林市",
+    "searchText": "070c09 國立員林崇實高級工業職業學校進修部 彰化區 彰化區免試入學進修部 彰化縣 員林市"
+  },
+  {
+    "code": "070C15",
+    "name": "國立北斗高級家事商業職業學校進修部",
+    "districtId": "changhua",
+    "district": "彰化區",
+    "city": "彰化縣",
+    "area": "北斗鎮",
+    "searchText": "070c15 國立北斗高級家事商業職業學校進修部 彰化區 彰化區免試入學進修部 彰化縣 北斗鎮"
+  },
+  {
+    "code": "070F01",
+    "name": "國立和美實驗學校",
+    "districtId": "changhua",
+    "district": "彰化區",
+    "city": "彰化縣",
+    "area": "和美鎮",
+    "searchText": "070f01 國立和美實驗學校 彰化區 彰化區免試入學日間部 彰化縣 和美鎮"
+  },
+  {
+    "code": "071311",
+    "name": "彰化縣私立精誠高級中學",
+    "districtId": "changhua",
+    "district": "彰化區",
+    "city": "彰化縣",
+    "area": "彰化市",
+    "searchText": "071311 彰化縣私立精誠高級中學 彰化區 彰化區免試入學日間部 彰化縣 彰化市"
+  },
+  {
+    "code": "071317",
+    "name": "彰化縣私立文興高級中學",
+    "districtId": "changhua",
+    "district": "彰化區",
+    "city": "彰化縣",
+    "area": "田中鎮",
+    "searchText": "071317 彰化縣私立文興高級中學 彰化區 彰化區免試入學日間部 彰化縣 田中鎮"
+  },
+  {
+    "code": "071318",
+    "name": "彰化縣私立正德高級中學",
+    "districtId": "changhua",
+    "district": "彰化區",
+    "city": "彰化縣",
+    "area": "彰化市",
+    "searchText": "071318 彰化縣私立正德高級中學 彰化區 彰化區免試入學日間部 彰化縣 彰化市"
+  },
+  {
+    "code": "074308",
+    "name": "彰化縣立彰化藝術高級中學",
+    "districtId": "changhua",
+    "district": "彰化區",
+    "city": "彰化縣",
+    "area": "彰化市",
+    "searchText": "074308 彰化縣立彰化藝術高級中學 彰化區 彰化區免試入學日間部 彰化縣 彰化市"
+  },
+  {
+    "code": "074313",
+    "name": "彰化縣立二林高級中學",
+    "districtId": "changhua",
+    "district": "彰化區",
+    "city": "彰化縣",
+    "area": "二林鎮",
+    "searchText": "074313 彰化縣立二林高級中學 彰化區 彰化區免試入學日間部 彰化縣 二林鎮"
+  },
+  {
+    "code": "074323",
+    "name": "彰化縣立和美高級中學",
+    "districtId": "changhua",
+    "district": "彰化區",
+    "city": "彰化縣",
+    "area": "和美鎮",
+    "searchText": "074323 彰化縣立和美高級中學 彰化區 彰化區免試入學日間部 彰化縣 和美鎮"
+  },
+  {
+    "code": "074328",
+    "name": "彰化縣立田中高級中學",
+    "districtId": "changhua",
+    "district": "彰化區",
+    "city": "彰化縣",
+    "area": "田中鎮",
+    "searchText": "074328 彰化縣立田中高級中學 彰化區 彰化區免試入學日間部 彰化縣 田中鎮"
+  },
+  {
+    "code": "074339",
+    "name": "彰化縣立成功高級中學",
+    "districtId": "changhua",
+    "district": "彰化區",
+    "city": "彰化縣",
+    "area": "溪湖鎮",
+    "searchText": "074339 彰化縣立成功高級中學 彰化區 彰化區免試入學日間部 彰化縣 溪湖鎮"
+  },
+  {
+    "code": "090402",
+    "name": "國立西螺高級農工職業學校",
+    "districtId": "changhua",
+    "district": "彰化區",
+    "city": "雲林縣",
+    "area": "西螺鎮",
+    "searchText": "090402 國立西螺高級農工職業學校 彰化區 彰化區免試入學日間部 雲林縣 西螺鎮"
+  },
+  {
+    "code": "090C02",
+    "name": "國立西螺高級農工職業學校進修部",
+    "districtId": "changhua",
+    "district": "彰化區",
+    "city": "雲林縣",
+    "area": "西螺鎮",
+    "searchText": "090c02 國立西螺高級農工職業學校進修部 彰化區 彰化區免試入學進修部 雲林縣 西螺鎮"
+  },
+  {
+    "code": "090305",
+    "name": "國立斗六高中",
+    "districtId": "yunlin",
+    "district": "雲林區",
+    "city": "雲林縣",
+    "area": "斗六市",
+    "searchText": "090305 國立斗六高中 雲林區 雲林區學校名錄 雲林縣 斗六市"
+  },
+  {
+    "code": "090306",
+    "name": "國立北港高中",
+    "districtId": "yunlin",
+    "district": "雲林區",
+    "city": "雲林縣",
+    "area": "北港鎮",
+    "searchText": "090306 國立北港高中 雲林區 雲林區學校名錄 雲林縣 北港鎮"
+  },
+  {
+    "code": "090315",
+    "name": "國立虎尾高中",
+    "districtId": "yunlin",
+    "district": "雲林區",
+    "city": "雲林縣",
+    "area": "虎尾鎮",
+    "searchText": "090315 國立虎尾高中 雲林區 雲林區學校名錄 雲林縣 虎尾鎮"
+  },
+  {
+    "code": "090401",
+    "name": "國立虎尾農工",
+    "districtId": "yunlin",
+    "district": "雲林區",
+    "city": "雲林縣",
+    "area": "虎尾鎮",
+    "searchText": "090401 國立虎尾農工 雲林區 雲林區學校名錄 雲林縣 虎尾鎮"
+  },
+  {
+    "code": "090403",
+    "name": "國立斗六家商",
+    "districtId": "yunlin",
+    "district": "雲林區",
+    "city": "雲林縣",
+    "area": "斗六市",
+    "searchText": "090403 國立斗六家商 雲林區 雲林區學校名錄 雲林縣 斗六市"
+  },
+  {
+    "code": "090404",
+    "name": "國立北港農工",
+    "districtId": "yunlin",
+    "district": "雲林區",
+    "city": "雲林縣",
+    "area": "北港鎮",
+    "searchText": "090404 國立北港農工 雲林區 雲林區學校名錄 雲林縣 北港鎮"
+  },
+  {
+    "code": "090413",
+    "name": "國立土庫商工",
+    "districtId": "yunlin",
+    "district": "雲林區",
+    "city": "雲林縣",
+    "area": "土庫鎮",
+    "searchText": "090413 國立土庫商工 雲林區 雲林區學校名錄 雲林縣 土庫鎮"
+  },
+  {
+    "code": "091307",
+    "name": "私立永年高中",
+    "districtId": "yunlin",
+    "district": "雲林區",
+    "city": "雲林縣",
+    "area": "土庫鎮",
+    "searchText": "091307 私立永年高中 雲林區 雲林區學校名錄 雲林縣 土庫鎮"
+  },
+  {
+    "code": "091308",
+    "name": "私立正心高中",
+    "districtId": "yunlin",
+    "district": "雲林區",
+    "city": "雲林縣",
+    "area": "斗六市",
+    "searchText": "091308 私立正心高中 雲林區 雲林區學校名錄 雲林縣 斗六市"
+  },
+  {
+    "code": "091311",
+    "name": "私立文生高中",
+    "districtId": "yunlin",
+    "district": "雲林區",
+    "city": "雲林縣",
+    "area": "四湖鄉",
+    "searchText": "091311 私立文生高中 雲林區 雲林區學校名錄 雲林縣 四湖鄉"
+  },
+  {
+    "code": "091312",
+    "name": "私立巨人高中",
+    "districtId": "yunlin",
+    "district": "雲林區",
+    "city": "雲林縣",
+    "area": "北港鎮",
+    "searchText": "091312 私立巨人高中 雲林區 雲林區學校名錄 雲林縣 北港鎮"
+  },
+  {
+    "code": "091316",
+    "name": "私立揚子高中",
+    "districtId": "yunlin",
+    "district": "雲林區",
+    "city": "雲林縣",
+    "area": "虎尾鎮",
+    "searchText": "091316 私立揚子高中 雲林區 雲林區學校名錄 雲林縣 虎尾鎮"
+  },
+  {
+    "code": "091319",
+    "name": "福智高中",
+    "districtId": "yunlin",
+    "district": "雲林區",
+    "city": "雲林縣",
+    "area": "古坑鄉",
+    "searchText": "091319 福智高中 雲林區 雲林區學校名錄 雲林縣 古坑鄉"
+  },
+  {
+    "code": "091320",
+    "name": "雲林縣維多利亞實驗高中",
+    "districtId": "yunlin",
+    "district": "雲林區",
+    "city": "雲林縣",
+    "area": "斗六市",
+    "searchText": "091320 雲林縣維多利亞實驗高中 雲林區 雲林區學校名錄 雲林縣 斗六市"
+  },
+  {
+    "code": "091410",
+    "name": "私立大成商工",
+    "districtId": "yunlin",
+    "district": "雲林區",
+    "city": "雲林縣",
+    "area": "虎尾鎮",
+    "searchText": "091410 私立大成商工 雲林區 雲林區學校名錄 雲林縣 虎尾鎮"
+  },
+  {
+    "code": "091414",
+    "name": "私立大德工商",
+    "districtId": "yunlin",
+    "district": "雲林區",
+    "city": "雲林縣",
+    "area": "斗南鎮",
+    "searchText": "091414 私立大德工商 雲林區 雲林區學校名錄 雲林縣 斗南鎮"
+  },
+  {
+    "code": "094301",
+    "name": "雲林縣立斗南高中",
+    "districtId": "yunlin",
+    "district": "雲林區",
+    "city": "雲林縣",
+    "area": "斗南鎮",
+    "searchText": "094301 雲林縣立斗南高中 雲林區 雲林區學校名錄 雲林縣 斗南鎮"
+  },
+  {
+    "code": "094307",
+    "name": "雲林縣立麥寮高中",
+    "districtId": "yunlin",
+    "district": "雲林區",
+    "city": "雲林縣",
+    "area": "麥寮鄉",
+    "searchText": "094307 雲林縣立麥寮高中 雲林區 雲林區學校名錄 雲林縣 麥寮鄉"
+  },
+  {
+    "code": "094308",
+    "name": "雲林縣立古坑華德福實驗高級中學",
+    "districtId": "yunlin",
+    "district": "雲林區",
+    "city": "雲林縣",
+    "area": "古坑鄉",
+    "searchText": "094308 雲林縣立古坑華德福實驗高級中學 雲林區 雲林區學校名錄 雲林縣 古坑鄉"
+  },
+  {
+    "code": "094326",
+    "name": "雲林縣立蔦松藝術高中",
+    "districtId": "yunlin",
+    "district": "雲林區",
+    "city": "雲林縣",
+    "area": "水林鄉",
+    "searchText": "094326 雲林縣立蔦松藝術高中 雲林區 雲林區學校名錄 雲林縣 水林鄉"
+  },
+  {
+    "code": "100301",
+    "name": "國立東石高中",
+    "districtId": "chiayi",
+    "district": "嘉義區",
+    "city": "嘉義縣",
+    "area": "朴子市",
+    "searchText": "100301 國立東石高中 嘉義區 嘉義區學校名錄 嘉義縣 朴子市"
+  },
+  {
+    "code": "100302",
+    "name": "國立新港藝術高中",
+    "districtId": "chiayi",
+    "district": "嘉義區",
+    "city": "嘉義縣",
+    "area": "新港鄉",
+    "searchText": "100302 國立新港藝術高中 嘉義區 嘉義區學校名錄 嘉義縣 新港鄉"
+  },
+  {
+    "code": "100303",
+    "name": "國立嘉科實驗高中",
+    "districtId": "chiayi",
+    "district": "嘉義區",
+    "city": "嘉義市",
+    "area": "西區",
+    "searchText": "100303 國立嘉科實驗高中 嘉義區 嘉義區學校名錄 嘉義市 西區"
+  },
+  {
+    "code": "100402",
+    "name": "國立民雄農工",
+    "districtId": "chiayi",
+    "district": "嘉義區",
+    "city": "嘉義縣",
+    "area": "民雄鄉",
+    "searchText": "100402 國立民雄農工 嘉義區 嘉義區學校名錄 嘉義縣 民雄鄉"
+  },
+  {
+    "code": "101303",
+    "name": "私立同濟高中",
+    "districtId": "chiayi",
+    "district": "嘉義區",
+    "city": "嘉義縣",
+    "area": "大林鎮",
+    "searchText": "101303 私立同濟高中 嘉義區 嘉義區學校名錄 嘉義縣 大林鎮"
+  },
+  {
+    "code": "101304",
+    "name": "私立協同高中",
+    "districtId": "chiayi",
+    "district": "嘉義區",
+    "city": "嘉義縣",
+    "area": "民雄鄉",
+    "searchText": "101304 私立協同高中 嘉義區 嘉義區學校名錄 嘉義縣 民雄鄉"
+  },
+  {
+    "code": "101406",
+    "name": "私立萬能工商",
+    "districtId": "chiayi",
+    "district": "嘉義區",
+    "city": "嘉義縣",
+    "area": "水上鄉",
+    "searchText": "101406 私立萬能工商 嘉義區 嘉義區學校名錄 嘉義縣 水上鄉"
+  },
+  {
+    "code": "104319",
+    "name": "嘉義縣立竹崎高中",
+    "districtId": "chiayi",
+    "district": "嘉義區",
+    "city": "嘉義縣",
+    "area": "竹崎鄉",
+    "searchText": "104319 嘉義縣立竹崎高中 嘉義區 嘉義區學校名錄 嘉義縣 竹崎鄉"
+  },
+  {
+    "code": "104326",
+    "name": "嘉義縣立永慶高中",
+    "districtId": "chiayi",
+    "district": "嘉義區",
+    "city": "嘉義縣",
+    "area": "太保市",
+    "searchText": "104326 嘉義縣立永慶高中 嘉義區 嘉義區學校名錄 嘉義縣 太保市"
+  },
+  {
+    "code": "200302",
+    "name": "國立嘉義女中",
+    "districtId": "chiayi",
+    "district": "嘉義區",
+    "city": "嘉義市",
+    "area": "西區",
+    "searchText": "200302 國立嘉義女中 嘉義區 嘉義區學校名錄 嘉義市 西區"
+  },
+  {
+    "code": "200303",
+    "name": "國立嘉義高中",
+    "districtId": "chiayi",
+    "district": "嘉義區",
+    "city": "嘉義市",
+    "area": "東區",
+    "searchText": "200303 國立嘉義高中 嘉義區 嘉義區學校名錄 嘉義市 東區"
+  },
+  {
+    "code": "200401",
+    "name": "國立華南高商",
+    "districtId": "chiayi",
+    "district": "嘉義區",
+    "city": "嘉義市",
+    "area": "東區",
+    "searchText": "200401 國立華南高商 嘉義區 嘉義區學校名錄 嘉義市 東區"
+  },
+  {
+    "code": "200405",
+    "name": "國立嘉義高工",
+    "districtId": "chiayi",
+    "district": "嘉義區",
+    "city": "嘉義市",
+    "area": "東區",
+    "searchText": "200405 國立嘉義高工 嘉義區 嘉義區學校名錄 嘉義市 東區"
+  },
+  {
+    "code": "200406",
+    "name": "國立嘉義高商",
+    "districtId": "chiayi",
+    "district": "嘉義區",
+    "city": "嘉義市",
+    "area": "東區",
+    "searchText": "200406 國立嘉義高商 嘉義區 嘉義區學校名錄 嘉義市 東區"
+  },
+  {
+    "code": "200407",
+    "name": "國立嘉義家職",
+    "districtId": "chiayi",
+    "district": "嘉義區",
+    "city": "嘉義市",
+    "area": "東區",
+    "searchText": "200407 國立嘉義家職 嘉義區 嘉義區學校名錄 嘉義市 東區"
+  },
+  {
+    "code": "201304",
+    "name": "私立興華高中",
+    "districtId": "chiayi",
+    "district": "嘉義區",
+    "city": "嘉義市",
+    "area": "東區",
+    "searchText": "201304 私立興華高中 嘉義區 嘉義區學校名錄 嘉義市 東區"
+  },
+  {
+    "code": "201310",
+    "name": "私立嘉華高中",
+    "districtId": "chiayi",
+    "district": "嘉義區",
+    "city": "嘉義市",
+    "area": "東區",
+    "searchText": "201310 私立嘉華高中 嘉義區 嘉義區學校名錄 嘉義市 東區"
+  },
+  {
+    "code": "201312",
+    "name": "私立輔仁高中",
+    "districtId": "chiayi",
+    "district": "嘉義區",
+    "city": "嘉義市",
+    "area": "東區",
+    "searchText": "201312 私立輔仁高中 嘉義區 嘉義區學校名錄 嘉義市 東區"
+  },
+  {
+    "code": "201313",
+    "name": "私立宏仁高中",
+    "districtId": "chiayi",
+    "district": "嘉義區",
+    "city": "嘉義市",
+    "area": "東區",
+    "searchText": "201313 私立宏仁高中 嘉義區 嘉義區學校名錄 嘉義市 東區"
+  },
+  {
+    "code": "201314",
+    "name": "私立立仁高中",
+    "districtId": "chiayi",
+    "district": "嘉義區",
+    "city": "嘉義市",
+    "area": "東區",
+    "searchText": "201314 私立立仁高中 嘉義區 嘉義區學校名錄 嘉義市 東區"
+  },
+  {
+    "code": "201408",
+    "name": "私立東吳工家",
+    "districtId": "chiayi",
+    "district": "嘉義區",
+    "city": "嘉義市",
+    "area": "東區",
+    "searchText": "201408 私立東吳工家 嘉義區 嘉義區學校名錄 嘉義市 東區"
+  },
+  {
+    "code": "100B01",
+    "name": "國立東石高級中學進修部",
+    "districtId": "tainan",
+    "district": "臺南區",
+    "city": "嘉義縣",
+    "area": "朴子市",
+    "searchText": "100b01 國立東石高級中學進修部 臺南區 臺南區免試入學進修部 嘉義縣 朴子市"
+  },
+  {
+    "code": "110302",
+    "name": "國立新豐高級中學",
+    "districtId": "tainan",
+    "district": "臺南區",
+    "city": "臺南市",
+    "area": "歸仁區",
+    "searchText": "110302 國立新豐高級中學 臺南區 臺南區免試入學日間部 臺南市 歸仁區"
+  },
+  {
+    "code": "110308",
+    "name": "國立臺南大學附屬高級中學",
+    "districtId": "tainan",
+    "district": "臺南區",
+    "city": "臺南市",
+    "area": "永康區",
+    "searchText": "110308 國立臺南大學附屬高級中學 臺南區 臺南區免試入學日間部 臺南市 永康區"
+  },
+  {
+    "code": "110311",
+    "name": "國立北門高級中學",
+    "districtId": "tainan",
+    "district": "臺南區",
+    "city": "臺南市",
+    "area": "佳里區",
+    "searchText": "110311 國立北門高級中學 臺南區 臺南區免試入學日間部 臺南市 佳里區"
+  },
+  {
+    "code": "110312",
+    "name": "國立新營高級中學",
+    "districtId": "tainan",
+    "district": "臺南區",
+    "city": "臺南市",
+    "area": "新營區",
+    "searchText": "110312 國立新營高級中學 臺南區 臺南區免試入學日間部 臺南市 新營區"
+  },
+  {
+    "code": "110314",
+    "name": "國立後壁高級中學",
+    "districtId": "tainan",
+    "district": "臺南區",
+    "city": "臺南市",
+    "area": "後壁區",
+    "searchText": "110314 國立後壁高級中學 臺南區 臺南區免試入學日間部 臺南市 後壁區"
+  },
+  {
+    "code": "110315",
+    "name": "國立善化高級中學",
+    "districtId": "tainan",
+    "district": "臺南區",
+    "city": "臺南市",
+    "area": "善化區",
+    "searchText": "110315 國立善化高級中學 臺南區 臺南區免試入學日間部 臺南市 善化區"
+  },
+  {
+    "code": "110317",
+    "name": "國立新化高級中學",
+    "districtId": "tainan",
+    "district": "臺南區",
+    "city": "臺南市",
+    "area": "新化區",
+    "searchText": "110317 國立新化高級中學 臺南區 臺南區免試入學日間部 臺南市 新化區"
+  },
+  {
+    "code": "110328",
+    "name": "國立南科國際實驗高級中學",
+    "districtId": "tainan",
+    "district": "臺南區",
+    "city": "臺南市",
+    "area": "新市區",
+    "searchText": "110328 國立南科國際實驗高級中學 臺南區 臺南區免試入學日間部 臺南市 新市區"
+  },
+  {
+    "code": "110401",
+    "name": "國立新化高級工業職業學校",
+    "districtId": "tainan",
+    "district": "臺南區",
+    "city": "臺南市",
+    "area": "新化區",
+    "searchText": "110401 國立新化高級工業職業學校 臺南區 臺南區免試入學日間部 臺南市 新化區"
+  },
+  {
+    "code": "110403",
+    "name": "國立白河高級商工職業學校",
+    "districtId": "tainan",
+    "district": "臺南區",
+    "city": "臺南市",
+    "area": "白河區",
+    "searchText": "110403 國立白河高級商工職業學校 臺南區 臺南區免試入學日間部 臺南市 白河區"
+  },
+  {
+    "code": "110404",
+    "name": "國立北門高級農工職業學校",
+    "districtId": "tainan",
+    "district": "臺南區",
+    "city": "臺南市",
+    "area": "佳里區",
+    "searchText": "110404 國立北門高級農工職業學校 臺南區 臺南區免試入學日間部 臺南市 佳里區"
+  },
+  {
+    "code": "110405",
+    "name": "國立曾文高級家事商業職業學校",
+    "districtId": "tainan",
+    "district": "臺南區",
+    "city": "臺南市",
+    "area": "麻豆區",
+    "searchText": "110405 國立曾文高級家事商業職業學校 臺南區 臺南區免試入學日間部 臺南市 麻豆區"
+  },
+  {
+    "code": "110406",
+    "name": "國立新營高級工業職業學校",
+    "districtId": "tainan",
+    "district": "臺南區",
+    "city": "臺南市",
+    "area": "新營區",
+    "searchText": "110406 國立新營高級工業職業學校 臺南區 臺南區免試入學日間部 臺南市 新營區"
+  },
+  {
+    "code": "110407",
+    "name": "國立玉井高級工商職業學校",
+    "districtId": "tainan",
+    "district": "臺南區",
+    "city": "臺南市",
+    "area": "玉井區",
+    "searchText": "110407 國立玉井高級工商職業學校 臺南區 臺南區免試入學日間部 臺南市 玉井區"
+  },
+  {
+    "code": "110409",
+    "name": "國立成功大學附屬臺南工業高級中等學校",
+    "districtId": "tainan",
+    "district": "臺南區",
+    "city": "臺南市",
+    "area": "永康區",
+    "searchText": "110409 國立成功大學附屬臺南工業高級中等學校 臺南區 臺南區免試入學日間部 臺南市 永康區"
+  },
+  {
+    "code": "110410",
+    "name": "國立曾文高級農工職業學校",
+    "districtId": "tainan",
+    "district": "臺南區",
+    "city": "臺南市",
+    "area": "麻豆區",
+    "searchText": "110410 國立曾文高級農工職業學校 臺南區 臺南區免試入學日間部 臺南市 麻豆區"
+  },
+  {
+    "code": "110B02",
+    "name": "國立新豐高級中學進修部",
+    "districtId": "tainan",
+    "district": "臺南區",
+    "city": "臺南市",
+    "area": "歸仁區",
+    "searchText": "110b02 國立新豐高級中學進修部 臺南區 臺南區免試入學進修部 臺南市 歸仁區"
+  },
+  {
+    "code": "110C01",
+    "name": "國立新化高級工業職業學校進修部",
+    "districtId": "tainan",
+    "district": "臺南區",
+    "city": "臺南市",
+    "area": "新化區",
+    "searchText": "110c01 國立新化高級工業職業學校進修部 臺南區 臺南區免試入學進修部 臺南市 新化區"
+  },
+  {
+    "code": "110C04",
+    "name": "國立北門高級農工職業學校進修部",
+    "districtId": "tainan",
+    "district": "臺南區",
+    "city": "臺南市",
+    "area": "佳里區",
+    "searchText": "110c04 國立北門高級農工職業學校進修部 臺南區 臺南區免試入學進修部 臺南市 佳里區"
+  },
+  {
+    "code": "110C06",
+    "name": "國立新營高級工業職業學校進修部",
+    "districtId": "tainan",
+    "district": "臺南區",
+    "city": "臺南市",
+    "area": "新營區",
+    "searchText": "110c06 國立新營高級工業職業學校進修部 臺南區 臺南區免試入學進修部 臺南市 新營區"
+  },
+  {
+    "code": "110C09",
+    "name": "國立成功大學附屬臺南工業高級中等學校進修部",
+    "districtId": "tainan",
+    "district": "臺南區",
+    "city": "臺南市",
+    "area": "永康區",
+    "searchText": "110c09 國立成功大學附屬臺南工業高級中等學校進修部 臺南區 臺南區免試入學進修部 臺南市 永康區"
+  },
+  {
+    "code": "111313",
+    "name": "臺南市私立南光高級中學",
+    "districtId": "tainan",
+    "district": "臺南區",
+    "city": "臺南市",
+    "area": "新營區",
+    "searchText": "111313 臺南市私立南光高級中學 臺南區 臺南區免試入學日間部 臺南市 新營區"
+  },
+  {
+    "code": "111320",
+    "name": "臺南市私立港明高級中學",
+    "districtId": "tainan",
+    "district": "臺南區",
+    "city": "臺南市",
+    "area": "西港區",
+    "searchText": "111320 臺南市私立港明高級中學 臺南區 臺南區免試入學日間部 臺南市 西港區"
+  },
+  {
+    "code": "111321",
+    "name": "中信金國際學校財團法人臺南市私立中信國際高級中等學校",
+    "districtId": "tainan",
+    "district": "臺南區",
+    "city": "臺南市",
+    "area": "新營區",
+    "searchText": "111321 中信金國際學校財團法人臺南市私立中信國際高級中等學校 臺南區 臺南區免試入學日間部 臺南市 新營區"
+  },
+  {
+    "code": "111322",
+    "name": "臺南市私立明達高級中學",
+    "districtId": "tainan",
+    "district": "臺南區",
+    "city": "臺南市",
+    "area": "鹽水區",
+    "searchText": "111322 臺南市私立明達高級中學 臺南區 臺南區免試入學日間部 臺南市 鹽水區"
+  },
+  {
+    "code": "111323",
+    "name": "方濟會學校財團法人臺南市黎明高級中學",
+    "districtId": "tainan",
+    "district": "臺南區",
+    "city": "臺南市",
+    "area": "麻豆區",
+    "searchText": "111323 方濟會學校財團法人臺南市黎明高級中學 臺南區 臺南區免試入學日間部 臺南市 麻豆區"
+  },
+  {
+    "code": "111427",
+    "name": "臺南市私立育德工業家事職業學校",
+    "districtId": "tainan",
+    "district": "臺南區",
+    "city": "臺南市",
+    "area": "新營區",
+    "searchText": "111427 臺南市私立育德工業家事職業學校 臺南區 臺南區免試入學日間部 臺南市 新營區"
+  },
+  {
+    "code": "111C27",
+    "name": "臺南市私立育德工業家事職業學校進修部",
+    "districtId": "tainan",
+    "district": "臺南區",
+    "city": "臺南市",
+    "area": "新營區",
+    "searchText": "111c27 臺南市私立育德工業家事職業學校進修部 臺南區 臺南區免試入學進修部 臺南市 新營區"
+  },
+  {
+    "code": "114306",
+    "name": "臺南市立大灣高級中學",
+    "districtId": "tainan",
+    "district": "臺南區",
+    "city": "臺南市",
+    "area": "永康區",
+    "searchText": "114306 臺南市立大灣高級中學 臺南區 臺南區免試入學日間部 臺南市 永康區"
+  },
+  {
+    "code": "114307",
+    "name": "臺南市立永仁高級中學",
+    "districtId": "tainan",
+    "district": "臺南區",
+    "city": "臺南市",
+    "area": "永康區",
+    "searchText": "114307 臺南市立永仁高級中學 臺南區 臺南區免試入學日間部 臺南市 永康區"
+  },
+  {
+    "code": "114344",
+    "name": "臺南市立沙崙國際高級中等學校",
+    "districtId": "tainan",
+    "district": "臺南區",
+    "city": "臺南市",
+    "area": "歸仁區",
+    "searchText": "114344 臺南市立沙崙國際高級中等學校 臺南區 臺南區免試入學日間部 臺南市 歸仁區"
+  },
+  {
+    "code": "200C05",
+    "name": "國立嘉義高級工業職業學校進修部",
+    "districtId": "tainan",
+    "district": "臺南區",
+    "city": "嘉義市",
+    "area": "東區",
+    "searchText": "200c05 國立嘉義高級工業職業學校進修部 臺南區 臺南區免試入學進修部 嘉義市 東區"
+  },
+  {
+    "code": "201C08",
+    "name": "嘉義市私立東吳高級工業家事職業學校進修部",
+    "districtId": "tainan",
+    "district": "臺南區",
+    "city": "嘉義市",
+    "area": "東區",
+    "searchText": "201c08 嘉義市私立東吳高級工業家事職業學校進修部 臺南區 臺南區免試入學進修部 嘉義市 東區"
+  },
+  {
+    "code": "210303",
+    "name": "國立臺南第二高級中學",
+    "districtId": "tainan",
+    "district": "臺南區",
+    "city": "臺南市",
+    "area": "北區",
+    "searchText": "210303 國立臺南第二高級中學 臺南區 臺南區免試入學日間部 臺南市 北區"
+  },
+  {
+    "code": "210305",
+    "name": "國立臺南第一高級中學",
+    "districtId": "tainan",
+    "district": "臺南區",
+    "city": "臺南市",
+    "area": "東區",
+    "searchText": "210305 國立臺南第一高級中學 臺南區 臺南區免試入學日間部 臺南市 東區"
+  },
+  {
+    "code": "210306",
+    "name": "國立臺南女子高級中學",
+    "districtId": "tainan",
+    "district": "臺南區",
+    "city": "臺南市",
+    "area": "中西區",
+    "searchText": "210306 國立臺南女子高級中學 臺南區 臺南區免試入學日間部 臺南市 中西區"
+  },
+  {
+    "code": "210309",
+    "name": "國立臺南家齊高級中等學校",
+    "districtId": "tainan",
+    "district": "臺南區",
+    "city": "臺南市",
+    "area": "中西區",
+    "searchText": "210309 國立臺南家齊高級中等學校 臺南區 臺南區免試入學日間部 臺南市 中西區"
+  },
+  {
+    "code": "210408",
+    "name": "國立臺南高級商業職業學校",
+    "districtId": "tainan",
+    "district": "臺南區",
+    "city": "臺南市",
+    "area": "南區",
+    "searchText": "210408 國立臺南高級商業職業學校 臺南區 臺南區免試入學日間部 臺南市 南區"
+  },
+  {
+    "code": "210416",
+    "name": "國立臺南高級海事水產職業學校",
+    "districtId": "tainan",
+    "district": "臺南區",
+    "city": "臺南市",
+    "area": "安平區",
+    "searchText": "210416 國立臺南高級海事水產職業學校 臺南區 臺南區免試入學日間部 臺南市 安平區"
+  },
+  {
+    "code": "210B05",
+    "name": "國立臺南第一高級中學進修部",
+    "districtId": "tainan",
+    "district": "臺南區",
+    "city": "臺南市",
+    "area": "東區",
+    "searchText": "210b05 國立臺南第一高級中學進修部 臺南區 臺南區免試入學進修部 臺南市 東區"
+  },
+  {
+    "code": "210C08",
+    "name": "國立臺南高級商業職業學校進修部",
+    "districtId": "tainan",
+    "district": "臺南區",
+    "city": "臺南市",
+    "area": "南區",
+    "searchText": "210c08 國立臺南高級商業職業學校進修部 臺南區 臺南區免試入學進修部 臺南市 南區"
+  },
+  {
+    "code": "211301",
+    "name": "臺南市私立長榮高級中學",
+    "districtId": "tainan",
+    "district": "臺南區",
+    "city": "臺南市",
+    "area": "東區",
+    "searchText": "211301 臺南市私立長榮高級中學 臺南區 臺南區免試入學日間部 臺南市 東區"
+  },
+  {
+    "code": "211302",
+    "name": "臺南市私立長榮女子高級中學",
+    "districtId": "tainan",
+    "district": "臺南區",
+    "city": "臺南市",
+    "area": "東區",
+    "searchText": "211302 臺南市私立長榮女子高級中學 臺南區 臺南區免試入學日間部 臺南市 東區"
+  },
+  {
+    "code": "211304",
+    "name": "天主教聖功學校財團法人臺南市天主教聖功女子高級中學",
+    "districtId": "tainan",
+    "district": "臺南區",
+    "city": "臺南市",
+    "area": "北區",
+    "searchText": "211304 天主教聖功學校財團法人臺南市天主教聖功女子高級中學 臺南區 臺南區免試入學日間部 臺南市 北區"
+  },
+  {
+    "code": "211310",
+    "name": "臺南光華學校財團法人臺南市光華高級中學",
+    "districtId": "tainan",
+    "district": "臺南區",
+    "city": "臺南市",
+    "area": "東區",
+    "searchText": "211310 臺南光華學校財團法人臺南市光華高級中學 臺南區 臺南區免試入學日間部 臺南市 東區"
+  },
+  {
+    "code": "211315",
+    "name": "臺南市私立瀛海高級中學",
+    "districtId": "tainan",
+    "district": "臺南區",
+    "city": "臺南市",
+    "area": "安南區",
+    "searchText": "211315 臺南市私立瀛海高級中學 臺南區 臺南區免試入學日間部 臺南市 安南區"
+  },
+  {
+    "code": "211317",
+    "name": "崑山國際學校財團法人臺南市崑山高級中等學校",
+    "districtId": "tainan",
+    "district": "臺南區",
+    "city": "臺南市",
+    "area": "北區",
+    "searchText": "211317 崑山國際學校財團法人臺南市崑山高級中等學校 臺南區 臺南區免試入學日間部 臺南市 北區"
+  },
+  {
+    "code": "211318",
+    "name": "臺南市德光高級中學",
+    "districtId": "tainan",
+    "district": "臺南區",
+    "city": "臺南市",
+    "area": "東區",
+    "searchText": "211318 臺南市德光高級中學 臺南區 臺南區免試入學日間部 臺南市 東區"
+  },
+  {
+    "code": "211320",
+    "name": "慈濟學校財團法人臺南市私立慈濟高級中學",
+    "districtId": "tainan",
+    "district": "臺南區",
+    "city": "臺南市",
+    "area": "安平區",
+    "searchText": "211320 慈濟學校財團法人臺南市私立慈濟高級中學 臺南區 臺南區免試入學日間部 臺南市 安平區"
+  },
+  {
+    "code": "211407",
+    "name": "臺南市私立南英高級商工職業學校",
+    "districtId": "tainan",
+    "district": "臺南區",
+    "city": "臺南市",
+    "area": "中西區",
+    "searchText": "211407 臺南市私立南英高級商工職業學校 臺南區 臺南區免試入學日間部 臺南市 中西區"
+  },
+  {
+    "code": "211412",
+    "name": "臺南市亞洲高級餐旅職業學校",
+    "districtId": "tainan",
+    "district": "臺南區",
+    "city": "臺南市",
+    "area": "南區",
+    "searchText": "211412 臺南市亞洲高級餐旅職業學校 臺南區 臺南區免試入學日間部 臺南市 南區"
+  },
+  {
+    "code": "211419",
+    "name": "臺南市私立慈幼高級工商職業學校",
+    "districtId": "tainan",
+    "district": "臺南區",
+    "city": "臺南市",
+    "area": "東區",
+    "searchText": "211419 臺南市私立慈幼高級工商職業學校 臺南區 臺南區免試入學日間部 臺南市 東區"
+  },
+  {
+    "code": "211B14",
+    "name": "臺南市六信高級中學進修部",
+    "districtId": "tainan",
+    "district": "臺南區",
+    "city": "臺南市",
+    "area": "南區",
+    "searchText": "211b14 臺南市六信高級中學進修部 臺南區 臺南區免試入學進修部 臺南市 南區"
+  },
+  {
+    "code": "211C07",
+    "name": "臺南市私立南英高級商工職業學校進修部",
+    "districtId": "tainan",
+    "district": "臺南區",
+    "city": "臺南市",
+    "area": "中西區",
+    "searchText": "211c07 臺南市私立南英高級商工職業學校進修部 臺南區 臺南區免試入學進修部 臺南市 中西區"
+  },
+  {
+    "code": "211C12",
+    "name": "臺南市亞洲高級餐旅職業學校進修部",
+    "districtId": "tainan",
+    "district": "臺南區",
+    "city": "臺南市",
+    "area": "南區",
+    "searchText": "211c12 臺南市亞洲高級餐旅職業學校進修部 臺南區 臺南區免試入學進修部 臺南市 南區"
+  },
+  {
+    "code": "211C19",
+    "name": "臺南市私立慈幼高級工商職業學校進修部",
+    "districtId": "tainan",
+    "district": "臺南區",
+    "city": "臺南市",
+    "area": "東區",
+    "searchText": "211c19 臺南市私立慈幼高級工商職業學校進修部 臺南區 臺南區免試入學進修部 臺南市 東區"
+  },
+  {
+    "code": "213303",
+    "name": "臺南市立南寧高級中學",
+    "districtId": "tainan",
+    "district": "臺南區",
+    "city": "臺南市",
+    "area": "南區",
+    "searchText": "213303 臺南市立南寧高級中學 臺南區 臺南區免試入學日間部 臺南市 南區"
+  },
+  {
+    "code": "213316",
+    "name": "臺南市立土城高級中學",
+    "districtId": "tainan",
+    "district": "臺南區",
+    "city": "臺南市",
+    "area": "安南區",
+    "searchText": "213316 臺南市立土城高級中學 臺南區 臺南區免試入學日間部 臺南市 安南區"
+  },
+  {
+    "code": "130302",
+    "name": "國立屏東女子高級中學",
+    "districtId": "pingtung",
+    "district": "屏東區",
+    "city": "屏東縣",
+    "area": "屏東市",
+    "searchText": "130302 國立屏東女子高級中學 屏東區 屏東區免試入學日間部 屏東縣 屏東市"
+  },
+  {
+    "code": "130305",
+    "name": "國立屏東高級中學",
+    "districtId": "pingtung",
+    "district": "屏東區",
+    "city": "屏東縣",
+    "area": "屏東市",
+    "searchText": "130305 國立屏東高級中學 屏東區 屏東區免試入學日間部 屏東縣 屏東市"
+  },
+  {
+    "code": "130306",
+    "name": "國立潮州高級中學",
+    "districtId": "pingtung",
+    "district": "屏東區",
+    "city": "屏東縣",
+    "area": "潮州鎮",
+    "searchText": "130306 國立潮州高級中學 屏東區 屏東區免試入學日間部 屏東縣 潮州鎮"
+  },
+  {
+    "code": "130307",
+    "name": "國立屏科實驗高級中等學校",
+    "districtId": "pingtung",
+    "district": "屏東區",
+    "city": "屏東縣",
+    "area": "屏東市",
+    "searchText": "130307 國立屏科實驗高級中等學校 屏東區 屏東區免試入學日間部 屏東縣 屏東市"
+  },
+  {
+    "code": "130322",
+    "name": "國立屏北高級中學",
+    "districtId": "pingtung",
+    "district": "屏東區",
+    "city": "屏東縣",
+    "area": "鹽埔鄉",
+    "searchText": "130322 國立屏北高級中學 屏東區 屏東區免試入學日間部 屏東縣 鹽埔鄉"
+  },
+  {
+    "code": "130401",
+    "name": "國立內埔高級農工職業學校",
+    "districtId": "pingtung",
+    "district": "屏東區",
+    "city": "屏東縣",
+    "area": "內埔鄉",
+    "searchText": "130401 國立內埔高級農工職業學校 屏東區 屏東區免試入學日間部 屏東縣 內埔鄉"
+  },
+  {
+    "code": "130403",
+    "name": "國立屏東高級工業職業學校",
+    "districtId": "pingtung",
+    "district": "屏東區",
+    "city": "屏東縣",
+    "area": "屏東市",
+    "searchText": "130403 國立屏東高級工業職業學校 屏東區 屏東區免試入學日間部 屏東縣 屏東市"
+  },
+  {
+    "code": "130404",
+    "name": "國立佳冬高級農業職業學校",
+    "districtId": "pingtung",
+    "district": "屏東區",
+    "city": "屏東縣",
+    "area": "佳冬鄉",
+    "searchText": "130404 國立佳冬高級農業職業學校 屏東區 屏東區免試入學日間部 屏東縣 佳冬鄉"
+  },
+  {
+    "code": "130410",
+    "name": "國立東港高級海事水產職業學校",
+    "districtId": "pingtung",
+    "district": "屏東區",
+    "city": "屏東縣",
+    "area": "東港鎮",
+    "searchText": "130410 國立東港高級海事水產職業學校 屏東區 屏東區免試入學日間部 屏東縣 東港鎮"
+  },
+  {
+    "code": "130417",
+    "name": "國立恆春高級工商職業學校",
+    "districtId": "pingtung",
+    "district": "屏東區",
+    "city": "屏東縣",
+    "area": "恆春鎮",
+    "searchText": "130417 國立恆春高級工商職業學校 屏東區 屏東區免試入學日間部 屏東縣 恆春鎮"
+  },
+  {
+    "code": "130C03",
+    "name": "國立屏東高級工業職業學校進修部",
+    "districtId": "pingtung",
+    "district": "屏東區",
+    "city": "屏東縣",
+    "area": "屏東市",
+    "searchText": "130c03 國立屏東高級工業職業學校進修部 屏東區 屏東區免試入學進修部 屏東縣 屏東市"
+  },
+  {
+    "code": "130C04",
+    "name": "國立佳冬高級農業職業學校進修部",
+    "districtId": "pingtung",
+    "district": "屏東區",
+    "city": "屏東縣",
+    "area": "佳冬鄉",
+    "searchText": "130c04 國立佳冬高級農業職業學校進修部 屏東區 屏東區免試入學進修部 屏東縣 佳冬鄉"
+  },
+  {
+    "code": "130C17",
+    "name": "國立恆春高級工商職業學校進修部",
+    "districtId": "pingtung",
+    "district": "屏東區",
+    "city": "屏東縣",
+    "area": "恆春鎮",
+    "searchText": "130c17 國立恆春高級工商職業學校進修部 屏東區 屏東區免試入學進修部 屏東縣 恆春鎮"
+  },
+  {
+    "code": "131307",
+    "name": "屏榮學校財團法人屏東縣屏榮高級中學",
+    "districtId": "pingtung",
+    "district": "屏東區",
+    "city": "屏東縣",
+    "area": "屏東市",
+    "searchText": "131307 屏榮學校財團法人屏東縣屏榮高級中學 屏東區 屏東區免試入學日間部 屏東縣 屏東市"
+  },
+  {
+    "code": "131308",
+    "name": "陸興學校財團法人屏東縣陸興高級中學",
+    "districtId": "pingtung",
+    "district": "屏東區",
+    "city": "屏東縣",
+    "area": "屏東市",
+    "searchText": "131308 陸興學校財團法人屏東縣陸興高級中學 屏東區 屏東區免試入學日間部 屏東縣 屏東市"
+  },
+  {
+    "code": "131311",
+    "name": "屏東縣私立美和高級中學",
+    "districtId": "pingtung",
+    "district": "屏東區",
+    "city": "屏東縣",
+    "area": "內埔鄉",
+    "searchText": "131311 屏東縣私立美和高級中學 屏東區 屏東區免試入學日間部 屏東縣 內埔鄉"
+  },
+  {
+    "code": "131409",
+    "name": "屏東縣私立民生高級家事商業職業學校",
+    "districtId": "pingtung",
+    "district": "屏東區",
+    "city": "屏東縣",
+    "area": "屏東市",
+    "searchText": "131409 屏東縣私立民生高級家事商業職業學校 屏東區 屏東區免試入學日間部 屏東縣 屏東市"
+  },
+  {
+    "code": "131C09",
+    "name": "屏東縣私立民生高級家事商業職業學校進修部",
+    "districtId": "pingtung",
+    "district": "屏東區",
+    "city": "屏東縣",
+    "area": "屏東市",
+    "searchText": "131c09 屏東縣私立民生高級家事商業職業學校進修部 屏東區 屏東區免試入學進修部 屏東縣 屏東市"
+  },
+  {
+    "code": "134304",
+    "name": "屏東縣立大同高級中學",
+    "districtId": "pingtung",
+    "district": "屏東區",
+    "city": "屏東縣",
+    "area": "屏東市",
+    "searchText": "134304 屏東縣立大同高級中學 屏東區 屏東區免試入學日間部 屏東縣 屏東市"
+  },
+  {
+    "code": "134321",
+    "name": "屏東縣立枋寮高級中學",
+    "districtId": "pingtung",
+    "district": "屏東區",
+    "city": "屏東縣",
+    "area": "枋寮鄉",
+    "searchText": "134321 屏東縣立枋寮高級中學 屏東區 屏東區免試入學日間部 屏東縣 枋寮鄉"
+  },
+  {
+    "code": "134324",
+    "name": "屏東縣立東港高級中學",
+    "districtId": "pingtung",
+    "district": "屏東區",
+    "city": "屏東縣",
+    "area": "東港鎮",
+    "searchText": "134324 屏東縣立東港高級中學 屏東區 屏東區免試入學日間部 屏東縣 東港鎮"
+  },
+  {
+    "code": "134334",
+    "name": "屏東縣立來義高級中學",
+    "districtId": "pingtung",
+    "district": "屏東區",
+    "city": "屏東縣",
+    "area": "來義鄉",
+    "searchText": "134334 屏東縣立來義高級中學 屏東區 屏東區免試入學日間部 屏東縣 來義鄉"
+  },
+  {
+    "code": "020301",
+    "name": "國立蘭陽女中",
+    "districtId": "ilan",
+    "district": "宜蘭區",
+    "city": "宜蘭縣",
+    "area": "宜蘭市",
+    "searchText": "020301 國立蘭陽女中 宜蘭區 宜蘭區學校名錄 宜蘭縣 宜蘭市"
+  },
+  {
+    "code": "020302",
+    "name": "國立宜蘭高中",
+    "districtId": "ilan",
+    "district": "宜蘭區",
+    "city": "宜蘭縣",
+    "area": "宜蘭市",
+    "searchText": "020302 國立宜蘭高中 宜蘭區 宜蘭區學校名錄 宜蘭縣 宜蘭市"
+  },
+  {
+    "code": "020308",
+    "name": "國立羅東高中",
+    "districtId": "ilan",
+    "district": "宜蘭區",
+    "city": "宜蘭縣",
+    "area": "羅東鎮",
+    "searchText": "020308 國立羅東高中 宜蘭區 宜蘭區學校名錄 宜蘭縣 羅東鎮"
+  },
+  {
+    "code": "020403",
+    "name": "國立宜蘭高商",
+    "districtId": "ilan",
+    "district": "宜蘭區",
+    "city": "宜蘭縣",
+    "area": "宜蘭市",
+    "searchText": "020403 國立宜蘭高商 宜蘭區 宜蘭區學校名錄 宜蘭縣 宜蘭市"
+  },
+  {
+    "code": "020404",
+    "name": "國立羅東高商",
+    "districtId": "ilan",
+    "district": "宜蘭區",
+    "city": "宜蘭縣",
+    "area": "羅東鎮",
+    "searchText": "020404 國立羅東高商 宜蘭區 宜蘭區學校名錄 宜蘭縣 羅東鎮"
+  },
+  {
+    "code": "020405",
+    "name": "國立蘇澳海事",
+    "districtId": "ilan",
+    "district": "宜蘭區",
+    "city": "宜蘭縣",
+    "area": "蘇澳鎮",
+    "searchText": "020405 國立蘇澳海事 宜蘭區 宜蘭區學校名錄 宜蘭縣 蘇澳鎮"
+  },
+  {
+    "code": "020407",
+    "name": "國立羅東高工",
+    "districtId": "ilan",
+    "district": "宜蘭區",
+    "city": "宜蘭縣",
+    "area": "冬山鄉",
+    "searchText": "020407 國立羅東高工 宜蘭區 宜蘭區學校名錄 宜蘭縣 冬山鄉"
+  },
+  {
+    "code": "021301",
+    "name": "私立慧燈高中",
+    "districtId": "ilan",
+    "district": "宜蘭區",
+    "city": "宜蘭縣",
+    "area": "員山鄉",
+    "searchText": "021301 私立慧燈高中 宜蘭區 宜蘭區學校名錄 宜蘭縣 員山鄉"
+  },
+  {
+    "code": "021310",
+    "name": "私立中道高中",
+    "districtId": "ilan",
+    "district": "宜蘭區",
+    "city": "宜蘭縣",
+    "area": "壯圍鄉",
+    "searchText": "021310 私立中道高中 宜蘭區 宜蘭區學校名錄 宜蘭縣 壯圍鄉"
+  },
+  {
+    "code": "024322",
+    "name": "宜蘭縣立南澳高中",
+    "districtId": "ilan",
+    "district": "宜蘭區",
+    "city": "宜蘭縣",
+    "area": "南澳鄉",
+    "searchText": "024322 宜蘭縣立南澳高中 宜蘭區 宜蘭區學校名錄 宜蘭縣 南澳鄉"
+  },
+  {
+    "code": "024325",
+    "name": "宜蘭縣立慈心華德福實中",
+    "districtId": "ilan",
+    "district": "宜蘭區",
+    "city": "宜蘭縣",
+    "area": "冬山鄉",
+    "searchText": "024325 宜蘭縣立慈心華德福實中 宜蘭區 宜蘭區學校名錄 宜蘭縣 冬山鄉"
+  },
+  {
+    "code": "150302",
+    "name": "國立花蓮女子高級中學",
+    "districtId": "hualien",
+    "district": "花蓮區",
+    "city": "花蓮縣",
+    "area": "花蓮市",
+    "searchText": "150302 國立花蓮女子高級中學 花蓮區 花蓮區免試入學日間部 花蓮縣 花蓮市"
+  },
+  {
+    "code": "150303",
+    "name": "國立花蓮高級中學",
+    "districtId": "hualien",
+    "district": "花蓮區",
+    "city": "花蓮縣",
+    "area": "花蓮市",
+    "searchText": "150303 國立花蓮高級中學 花蓮區 花蓮區免試入學日間部 花蓮縣 花蓮市"
+  },
+  {
+    "code": "150309",
+    "name": "國立玉里高級中學",
+    "districtId": "hualien",
+    "district": "花蓮區",
+    "city": "花蓮縣",
+    "area": "玉里鎮",
+    "searchText": "150309 國立玉里高級中學 花蓮區 花蓮區免試入學日間部 花蓮縣 玉里鎮"
+  },
+  {
+    "code": "150401",
+    "name": "國立花蓮高級農業職業學校",
+    "districtId": "hualien",
+    "district": "花蓮區",
+    "city": "花蓮縣",
+    "area": "花蓮市",
+    "searchText": "150401 國立花蓮高級農業職業學校 花蓮區 花蓮區免試入學日間部 花蓮縣 花蓮市"
+  },
+  {
+    "code": "150404",
+    "name": "國立花蓮高級工業職業學校",
+    "districtId": "hualien",
+    "district": "花蓮區",
+    "city": "花蓮縣",
+    "area": "花蓮市",
+    "searchText": "150404 國立花蓮高級工業職業學校 花蓮區 花蓮區免試入學日間部 花蓮縣 花蓮市"
+  },
+  {
+    "code": "150405",
+    "name": "國立花蓮高級商業職業學校",
+    "districtId": "hualien",
+    "district": "花蓮區",
+    "city": "花蓮縣",
+    "area": "花蓮市",
+    "searchText": "150405 國立花蓮高級商業職業學校 花蓮區 花蓮區免試入學日間部 花蓮縣 花蓮市"
+  },
+  {
+    "code": "150411",
+    "name": "國立光復高級商工職業學校",
+    "districtId": "hualien",
+    "district": "花蓮區",
+    "city": "花蓮縣",
+    "area": "光復鄉",
+    "searchText": "150411 國立光復高級商工職業學校 花蓮區 花蓮區免試入學日間部 花蓮縣 光復鄉"
+  },
+  {
+    "code": "150B09",
+    "name": "國立玉里高級中學附設進修部",
+    "districtId": "hualien",
+    "district": "花蓮區",
+    "city": "花蓮縣",
+    "area": "玉里鎮",
+    "searchText": "150b09 國立玉里高級中學附設進修部 花蓮區 花蓮區免試入學進修部 花蓮縣 玉里鎮"
+  },
+  {
+    "code": "150C04",
+    "name": "國立花蓮高級工業職業學校附設進修部",
+    "districtId": "hualien",
+    "district": "花蓮區",
+    "city": "花蓮縣",
+    "area": "花蓮市",
+    "searchText": "150c04 國立花蓮高級工業職業學校附設進修部 花蓮區 花蓮區免試入學進修部 花蓮縣 花蓮市"
+  },
+  {
+    "code": "150C05",
+    "name": "國立花蓮高級商業職業學校附設進修部",
+    "districtId": "hualien",
+    "district": "花蓮區",
+    "city": "花蓮縣",
+    "area": "花蓮市",
+    "searchText": "150c05 國立花蓮高級商業職業學校附設進修部 花蓮區 花蓮區免試入學進修部 花蓮縣 花蓮市"
+  },
+  {
+    "code": "150C11",
+    "name": "國立光復高級商工職業學校附設進修部",
+    "districtId": "hualien",
+    "district": "花蓮區",
+    "city": "花蓮縣",
+    "area": "光復鄉",
+    "searchText": "150c11 國立光復高級商工職業學校附設進修部 花蓮區 花蓮區免試入學進修部 花蓮縣 光復鄉"
+  },
+  {
+    "code": "151306",
+    "name": "花蓮縣私立海星高級中學",
+    "districtId": "hualien",
+    "district": "花蓮區",
+    "city": "花蓮縣",
+    "area": "新城鄉",
+    "searchText": "151306 花蓮縣私立海星高級中學 花蓮區 花蓮區免試入學日間部 花蓮縣 新城鄉"
+  },
+  {
+    "code": "151307",
+    "name": "四維學校財團法人花蓮縣四維高級中學",
+    "districtId": "hualien",
+    "district": "花蓮區",
+    "city": "花蓮縣",
+    "area": "花蓮市",
+    "searchText": "151307 四維學校財團法人花蓮縣四維高級中學 花蓮區 花蓮區免試入學日間部 花蓮縣 花蓮市"
+  },
+  {
+    "code": "151312",
+    "name": "慈濟學校財團法人慈濟大學附屬高級中學",
+    "districtId": "hualien",
+    "district": "花蓮區",
+    "city": "花蓮縣",
+    "area": "花蓮市",
+    "searchText": "151312 慈濟學校財團法人慈濟大學附屬高級中學 花蓮區 花蓮區免試入學日間部 花蓮縣 花蓮市"
+  },
+  {
+    "code": "151410",
+    "name": "上騰學校財團法人花蓮縣上騰高級工商職業學校",
+    "districtId": "hualien",
+    "district": "花蓮區",
+    "city": "花蓮縣",
+    "area": "吉安鄉",
+    "searchText": "151410 上騰學校財團法人花蓮縣上騰高級工商職業學校 花蓮區 花蓮區免試入學日間部 花蓮縣 吉安鄉"
+  },
+  {
+    "code": "151C10",
+    "name": "上騰學校財團法人花蓮縣上騰高級工商職業學校附設進修部",
+    "districtId": "hualien",
+    "district": "花蓮區",
+    "city": "花蓮縣",
+    "area": "吉安鄉",
+    "searchText": "151c10 上騰學校財團法人花蓮縣上騰高級工商職業學校附設進修部 花蓮區 花蓮區免試入學進修部 花蓮縣 吉安鄉"
+  },
+  {
+    "code": "140302",
+    "name": "國立臺東女子高級中學",
+    "districtId": "taitung",
+    "district": "臺東區",
+    "city": "臺東縣",
+    "area": "臺東市",
+    "searchText": "140302 國立臺東女子高級中學 臺東區 臺東區免試入學日間部 臺東縣 臺東市"
+  },
+  {
+    "code": "140303",
+    "name": "國立臺東高級中學",
+    "districtId": "taitung",
+    "district": "臺東區",
+    "city": "臺東縣",
+    "area": "臺東市",
+    "searchText": "140303 國立臺東高級中學 臺東區 臺東區免試入學日間部 臺東縣 臺東市"
+  },
+  {
+    "code": "140401",
+    "name": "國立臺東專科學校附設高職部",
+    "districtId": "taitung",
+    "district": "臺東區",
+    "city": "臺東縣",
+    "area": "臺東市",
+    "searchText": "140401 國立臺東專科學校附設高職部 臺東區 臺東區免試入學日間部 臺東縣 臺東市"
+  },
+  {
+    "code": "140404",
+    "name": "國立關山高級工商職業學校",
+    "districtId": "taitung",
+    "district": "臺東區",
+    "city": "臺東縣",
+    "area": "關山鎮",
+    "searchText": "140404 國立關山高級工商職業學校 臺東區 臺東區免試入學日間部 臺東縣 關山鎮"
+  },
+  {
+    "code": "140405",
+    "name": "國立臺東高級商業職業學校",
+    "districtId": "taitung",
+    "district": "臺東區",
+    "city": "臺東縣",
+    "area": "臺東市",
+    "searchText": "140405 國立臺東高級商業職業學校 臺東區 臺東區免試入學日間部 臺東縣 臺東市"
+  },
+  {
+    "code": "140408",
+    "name": "國立成功商業水產職業學校",
+    "districtId": "taitung",
+    "district": "臺東區",
+    "city": "臺東縣",
+    "area": "成功鎮",
+    "searchText": "140408 國立成功商業水產職業學校 臺東區 臺東區免試入學日間部 臺東縣 成功鎮"
+  },
+  {
+    "code": "140C01",
+    "name": "國立臺東專科學校附設高級農工職業進修學校",
+    "districtId": "taitung",
+    "district": "臺東區",
+    "city": "臺東縣",
+    "area": "臺東市",
+    "searchText": "140c01 國立臺東專科學校附設高級農工職業進修學校 臺東區 臺東區免試入學日間部 臺東縣 臺東市"
+  },
+  {
+    "code": "140C05",
+    "name": "國立臺東高級商業職業學校進修部",
+    "districtId": "taitung",
+    "district": "臺東區",
+    "city": "臺東縣",
+    "area": "臺東市",
+    "searchText": "140c05 國立臺東高級商業職業學校進修部 臺東區 臺東區免試入學進修部 臺東縣 臺東市"
+  },
+  {
+    "code": "141301",
+    "name": "均一學校財團法人臺東縣均一國際教育實驗高級中等學校",
+    "districtId": "taitung",
+    "district": "臺東區",
+    "city": "臺東縣",
+    "area": "臺東市",
+    "searchText": "141301 均一學校財團法人臺東縣均一國際教育實驗高級中等學校 臺東區 臺東區免試入學日間部 臺東縣 臺東市"
+  },
+  {
+    "code": "141406",
+    "name": "臺東縣私立公東高級工業職業學校",
+    "districtId": "taitung",
+    "district": "臺東區",
+    "city": "臺東縣",
+    "area": "臺東市",
+    "searchText": "141406 臺東縣私立公東高級工業職業學校 臺東區 臺東區免試入學日間部 臺東縣 臺東市"
+  },
+  {
+    "code": "144322",
+    "name": "臺東縣立蘭嶼高級中學",
+    "districtId": "taitung",
+    "district": "臺東區",
+    "city": "臺東縣",
+    "area": "蘭嶼鄉",
+    "searchText": "144322 臺東縣立蘭嶼高級中學 臺東區 臺東區免試入學日間部 臺東縣 蘭嶼鄉"
+  },
+  {
+    "code": "160302",
+    "name": "國立馬公高中",
+    "districtId": "penghu",
+    "district": "澎湖區",
+    "city": "澎湖縣",
+    "area": "馬公市",
+    "searchText": "160302 國立馬公高中 澎湖區 澎湖區學校名錄 澎湖縣 馬公市"
+  },
+  {
+    "code": "160401",
+    "name": "國立澎湖海事水產",
+    "districtId": "penghu",
+    "district": "澎湖區",
+    "city": "澎湖縣",
+    "area": "馬公市",
+    "searchText": "160401 國立澎湖海事水產 澎湖區 澎湖區學校名錄 澎湖縣 馬公市"
+  },
+  {
+    "code": "710301",
+    "name": "國立金門高中",
+    "districtId": "kinmen",
+    "district": "金門區",
+    "city": "金門縣",
+    "area": "金城鎮",
+    "searchText": "710301 國立金門高中 金門區 金門區學校名錄 金門縣 金城鎮"
+  },
+  {
+    "code": "710401",
+    "name": "國立金門農工",
+    "districtId": "kinmen",
+    "district": "金門區",
+    "city": "金門縣",
+    "area": "金湖鎮",
+    "searchText": "710401 國立金門農工 金門區 金門區學校名錄 金門縣 金湖鎮"
+  }
+]

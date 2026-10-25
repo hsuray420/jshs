@@ -87,6 +87,42 @@ if(audit.errors.length){
   write('districts',districts);
   write('cities',cities);
   write('departments',[...new Set(schools.flatMap(s=>s.departments.map(d=>d.name)))].sort());
+
+  const registry = JSON.parse(fs.readFileSync(path.join(root, 'content/schools/region-registry.json'), 'utf8'));
+  const allAdminSchools = [];
+  const seenAdminCodes = new Set();
+  for (const r of registry.regions) {
+    if (!r.csvPath) continue;
+    const p = path.join(root, r.csvPath);
+    if (!fs.existsSync(p)) continue;
+    const lines = fs.readFileSync(p, 'utf8').split('\n').filter(l => l.trim());
+    if (lines.length <= 1) continue;
+    const headers = lines[0].replace(/^\uFEFF/, '').split(',').map(h => h.trim().replace(/^\"|\"$/g, ''));
+    const codeIdx = headers.indexOf('學校代碼');
+    const nameIdx = headers.indexOf('學校名稱');
+    const distIdx = headers.indexOf('招生區');
+    const cityIdx = headers.indexOf('縣市');
+    const areaIdx = headers.indexOf('區');
+    for (let i = 1; i < lines.length; i++) {
+      const row = lines[i].split(',').map(s => s.trim().replace(/^\"|\"$/g, ''));
+      const code = row[codeIdx];
+      const name = row[nameIdx];
+      if (!code || !name) continue;
+      if (!seenAdminCodes.has(code)) {
+        seenAdminCodes.add(code);
+        allAdminSchools.push({
+          code,
+          name,
+          districtId: r.id,
+          district: r.name,
+          city: row[cityIdx] || '',
+          area: row[areaIdx] || '',
+          searchText: `${code} ${name} ${r.name} ${row[distIdx] || ''} ${row[cityIdx] || ''} ${row[areaIdx] || ''}`.toLowerCase()
+        });
+      }
+    }
+  }
+  write('admin-schools', allAdminSchools);
 }
 console.log(JSON.stringify({
   generatedNotice,
