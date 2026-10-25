@@ -3,6 +3,7 @@
 import { useEffect, useState, useTransition, useMemo } from "react";
 import Link from "next/link";
 import type { SchoolMediaMetadata } from "@/db/school-media-store";
+import { POPULAR_SCHOOL_ALIASES, normalizeSchoolSearch } from "@/lib/school-search";
 
 export type SchoolOption = {
   code: string;
@@ -175,14 +176,32 @@ export function AdminImageKitManager({
       }
     }
     if (searchFilter.trim()) {
-      const term = searchFilter.toLowerCase().trim();
+      const term = normalizeSchoolSearch(searchFilter.trim());
       result = result.filter((s) => {
-        if (s.name.toLowerCase().includes(term)) return true;
+        const normName = normalizeSchoolSearch(s.name);
+        if (normName.includes(term)) return true;
         if (s.code.includes(term)) return true;
-        if (s.city && s.city.toLowerCase().includes(term)) return true;
-        if (s.area && s.area.toLowerCase().includes(term)) return true;
-        if (s.district && s.district.toLowerCase().includes(term)) return true;
-        if (s.searchText && s.searchText.toLowerCase().includes(term)) return true;
+        if (s.city && normalizeSchoolSearch(s.city).includes(term)) return true;
+        if (s.area && normalizeSchoolSearch(s.area).includes(term)) return true;
+        if (s.district && normalizeSchoolSearch(s.district).includes(term)) return true;
+        if (s.searchText && normalizeSchoolSearch(s.searchText).includes(term)) return true;
+
+        // Check dictionary aliases (e.g. 中一中, 雄中, 建中, 師大附中)
+        const aliases = POPULAR_SCHOOL_ALIASES[s.code] || [];
+        if (aliases.some((a) => normalizeSchoolSearch(a).includes(term))) return true;
+
+        // Intelligent pattern recognition: e.g. "一中", "二中" -> "第一...中", "第二...中"
+        const digitMatch = term.match(/^([一二三四五六七八九])中$/);
+        if (digitMatch && new RegExp(`第${digitMatch[1]}.*中`).test(normName)) {
+          return true;
+        }
+        if (term === "女中" && /女.*(中|高)/.test(normName)) return true;
+        if (term === "附中" && /附.*中/.test(normName)) return true;
+        if (term === "高工" && /工|技術/.test(normName)) return true;
+        if (term === "家商" && /家商|家事|商業/.test(normName)) return true;
+        if (term === "商工" && /商工|商業/.test(normName)) return true;
+        if (term === "農工" && /農/.test(normName)) return true;
+
         return false;
       });
     }
