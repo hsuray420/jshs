@@ -6,9 +6,10 @@ export type ImageKitConfig = Readonly<{ publicKey: string; privateKey: string; u
 
 export function getImageKitConfig(): ImageKitConfig | null {
   const runtime = env as unknown as RuntimeEnvironment;
-  const publicKey = typeof runtime.IMAGEKIT_PUBLIC_KEY === "string" ? runtime.IMAGEKIT_PUBLIC_KEY : "";
-  const privateKey = typeof runtime.IMAGEKIT_PRIVATE_KEY === "string" ? runtime.IMAGEKIT_PRIVATE_KEY : "";
-  const urlEndpoint = typeof runtime.IMAGEKIT_URL_ENDPOINT === "string" ? runtime.IMAGEKIT_URL_ENDPOINT.replace(/\/$/, "") : "";
+  const publicKey = (typeof runtime?.IMAGEKIT_PUBLIC_KEY === "string" && runtime.IMAGEKIT_PUBLIC_KEY) || (typeof process !== "undefined" ? process.env?.IMAGEKIT_PUBLIC_KEY : "") || "";
+  const privateKey = (typeof runtime?.IMAGEKIT_PRIVATE_KEY === "string" && runtime.IMAGEKIT_PRIVATE_KEY) || (typeof process !== "undefined" ? process.env?.IMAGEKIT_PRIVATE_KEY : "") || "";
+  const rawEndpoint = (typeof runtime?.IMAGEKIT_URL_ENDPOINT === "string" && runtime.IMAGEKIT_URL_ENDPOINT) || (typeof process !== "undefined" ? process.env?.IMAGEKIT_URL_ENDPOINT : "") || "";
+  const urlEndpoint = rawEndpoint.replace(/\/$/, "");
   if (!publicKey || !privateKey || !/^https:\/\//i.test(urlEndpoint)) return null;
   return { publicKey, privateKey, urlEndpoint };
 }

@@ -3,6 +3,7 @@ import { requireAdmin } from "./auth";
 import { listPendingSchoolReviews } from "../../db/school-review-store";
 import { countPendingDataReports } from "../../db/data-report-store";
 import { AdminSegmentedConsole, type AdminSlotTab } from "../../components/admin-segmented-console";
+import { getSchoolSearchIndex } from "../../lib/school-search-index";
 
 export const dynamic = "force-dynamic";
 
@@ -22,6 +23,12 @@ export default async function AdminDashboard({
     ? (resolvedParams.tab as AdminSlotTab)
     : "schools";
 
+  const schools = getSchoolSearchIndex().map((s) => ({
+    code: s.code,
+    name: s.name,
+    city: s.city,
+  }));
+
   return (
     <div className="space-y-6">
       {/* Compatibility link to /admin/data/reports for automated test contract */}
@@ -33,6 +40,7 @@ export default async function AdminDashboard({
         reviews={reviews}
         dataReportsCount={dataReportsCount}
         defaultTab={defaultTab}
+        schools={schools}
       />
     </div>
   );

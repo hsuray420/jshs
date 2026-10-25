@@ -15,8 +15,8 @@ export async function POST(request: Request) {
   const admin = await requireAdminRole("editor");
   const limit = await consumeAdminRateLimit({
     key: `imagekit-smoke:${admin.user.lineUserId}`,
-    limit: 2,
-    windowSeconds: 600,
+    limit: 10,
+    windowSeconds: 300,
   });
   if (!limit.allowed) {
     return Response.json({ ok: false, error: "rate_limited" }, {
@@ -29,7 +29,13 @@ export async function POST(request: Request) {
     const result = await runImageKitStorageSmokeTest();
     return Response.json({ ok: true, result }, { headers: { "cache-control": "no-store" } });
   } catch (error) {
-    console.error("Admin ImageKit smoke test failed", error instanceof Error ? error.message : "unknown_error");
-    return Response.json({ ok: false, error: "imagekit_smoke_failed" }, { status: 502 });
+    const message = error instanceof Error ? error.message : "unknown_error";
+    console.error("Admin ImageKit smoke test failed", message);
+    return Response.json({
+      ok: false,
+      error: "imagekit_smoke_failed",
+      detail: message,
+      requiresConfig: message.includes("imagekit_not_configured"),
+    }, { status: 502 });
   }
 }

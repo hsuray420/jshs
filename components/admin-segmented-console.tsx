@@ -11,6 +11,7 @@ import {
   SENIOR_SHARES_SLOT,
 } from "@/lib/csv-data-registry";
 import { AdminModerationQueue } from "./admin-moderation-queue";
+import { AdminImageKitManager, type SchoolOption } from "./admin-imagekit-manager";
 
 export type AdminSlotTab = "schools" | "map" | "scores" | "shares";
 
@@ -18,10 +19,12 @@ export function AdminSegmentedConsole({
   reviews,
   dataReportsCount,
   defaultTab = "schools",
+  schools = [],
 }: {
   reviews: readonly SchoolReview[];
   dataReportsCount: number;
   defaultTab?: AdminSlotTab;
+  schools?: readonly SchoolOption[];
 }) {
   const searchParams = useSearchParams();
   const urlTab = searchParams?.get("tab") as AdminSlotTab | null;
@@ -255,6 +258,9 @@ export function AdminSegmentedConsole({
               );
             })}
           </div>
+
+          {/* 1B. ImageKit 雲端校園相片庫與 CDN 狀態管理 */}
+          <AdminImageKitManager schools={schools} />
         </section>
       )}
 
