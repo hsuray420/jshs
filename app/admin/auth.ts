@@ -120,7 +120,11 @@ async function signSession(payload: string) {
 }
 
 function getSessionSecret() {
-  return process.env.ADMIN_SESSION_SECRET || process.env.LINE_LOGIN_CHANNEL_SECRET || "";
+  return (
+    process.env.ADMIN_SESSION_SECRET ||
+    process.env.LINE_LOGIN_CHANNEL_SECRET ||
+    (process.env.NODE_ENV !== "production" ? "jshs-dev-session-secret-key-32-chars-minimum!!" : "")
+  );
 }
 
 function constantTimeEqual(a: string, b: string) {

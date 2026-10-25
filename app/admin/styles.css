@@ -1517,3 +1517,42 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* ==========================================================================
+   Apple HIG 4-Slot Console Overrides (徹底拆除舊外殼與側邊欄)
+   ========================================================================== */
+.admin-sidebar.hidden {
+  display: none !important;
+}
+
+.admin-app-shell {
+  display: flex !important;
+  flex-direction: column !important;
+  background-color: #faf8fe !important;
+  width: 100% !important;
+  min-height: 100vh !important;
+}
+
+/* ==========================================================================
+   Apple Primary Button High-Contrast Color Enforcement (修復藍底藍字 Bug)
+   強制設定所有主按鈕 (!text-white, bg-[#0071e3]) 內部文字為純白，杜絕任何全域樣式覆蓋
+   ========================================================================== */
+.admin-btn-primary,
+a.admin-btn-primary,
+a.admin-btn-primary:link,
+a.admin-btn-primary:visited,
+a.admin-btn-primary:hover,
+a.admin-btn-primary:active,
+.admin-btn-primary span,
+.admin-btn-primary * {
+  color: #ffffff !important;
+  background-color: #0071e3 !important;
+  text-decoration: none !important;
+}
+
+.admin-btn-primary:hover,
+a.admin-btn-primary:hover {
+  background-color: #0077ed !important;
+  color: #ffffff !important;
+}
+

@@ -26,6 +26,9 @@
 # misc
 .DS_Store
 *.pem
+* [23].*
+* 2.json
+* 3.json
 
 # debug
 npm-debug.log*
