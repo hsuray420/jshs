@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import {fileURLToPath} from 'node:url';
-import {SOURCE_COLUMNS, SCHOOL_COLUMNS, getAllSchoolsCsv, normalizeSearch} from '../lib/school-data/pipeline.mjs';
+import {SOURCE_COLUMNS, SCHOOL_COLUMNS, getAllSchoolsCsv, normalizeSearch, parseCsv, normalizeSchool} from '../lib/school-data/pipeline.mjs';
 import {ENABLED_SCHOOL_REGIONS, UNAVAILABLE_SCHOOL_REGIONS, VERIFYING_SCHOOL_REGIONS, loadEnabledRegionalSchools} from '../lib/school-data/regional-loader.mjs';
 
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
@@ -123,6 +123,28 @@ if(audit.errors.length){
     }
   }
   write('admin-schools', allAdminSchools);
+
+  const allRows15 = [];
+  for (const r of registry.regions) {
+    if (!r.csvPath) continue;
+    const p = path.join(root, r.csvPath);
+    if (!fs.existsSync(p)) continue;
+    const text = fs.readFileSync(p, 'utf8');
+    const parsed = parseCsv(text);
+    for (const row of parsed.rows) {
+      allRows15.push({ ...row, 資料來源區: r.name, 資料來源區代碼: r.id, 資料來源CSV: path.basename(r.csvPath) });
+    }
+  }
+  const byCode15 = new Map();
+  for (const row of allRows15) {
+    const code = row['學校代碼'];
+    if (!code) continue;
+    byCode15.set(code, [...(byCode15.get(code) || []), row]);
+  }
+  const allNormalizedSchools = [...byCode15.values()].map(relations => normalizeSchool(relations[0], relations));
+  const allSearchIndex15 = allNormalizedSchools.map(toSearchIndex);
+  write('all-schools-search-index', allSearchIndex15);
+  fs.writeFileSync(path.join(root, 'public/data/all-schools-search-index.json'), JSON.stringify({ generatedNotice, schools: allSearchIndex15 }) + '\n');
 }
 console.log(JSON.stringify({
   generatedNotice,

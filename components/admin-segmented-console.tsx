@@ -15,6 +15,22 @@ import { AdminImageKitManager, type SchoolOption } from "./admin-imagekit-manage
 
 export type AdminSlotTab = "schools" | "photos" | "map" | "scores" | "shares";
 
+function broadcastRegionSync(regionId: string, status: string) {
+  if (typeof window === "undefined") return;
+  try {
+    const timestamp = Date.now();
+    if ("BroadcastChannel" in window) {
+      const channel = new BroadcastChannel("jshs_region_sync");
+      channel.postMessage({ regionId, status, timestamp });
+      channel.close();
+    }
+    window.localStorage.setItem(
+      "jshs_region_sync",
+      JSON.stringify({ regionId, status, timestamp })
+    );
+  } catch {}
+}
+
 export function AdminSegmentedConsole({
   reviews,
   dataReportsCount,
@@ -79,6 +95,9 @@ export function AdminSegmentedConsole({
           message: `✓ 已將「${slotName}」狀態更新為：${nextStatus === "available" ? "已啟用" : "資料驗證中"}`,
         });
         setTimeout(() => setRegionToast(null), 4000);
+
+        // Instant broadcast to front-end tabs (找學校 / 學校地圖)
+        broadcastRegionSync(regionId, nextStatus);
       } else {
         // Revert on error
         setRegionStatuses((prev) => ({ ...prev, [regionId]: currentStatus }));

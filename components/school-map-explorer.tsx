@@ -6,7 +6,7 @@ import type { Map as LeafletMap, LayerGroup } from "leaflet";
 import { useSchoolSearchIndex } from "@/components/school-static-data";
 import { getSchoolCoordinate } from "@/lib/school-geocode";
 import { normalizeDistrict, readStoredDistrict, writeStoredDistrict } from "@/lib/district-context";
-import { getAvailableSchoolDataRegions, getRegionById } from "@/lib/region-registry";
+import { getAvailableSchoolDataRegions, getRegionById, getRegionRegistry, type RegionStatus } from "@/lib/region-registry";
 import { SCHOOL_MAP_ATTRIBUTION, SCHOOL_MAP_DEFAULT_CENTER, SCHOOL_MAP_DEFAULT_ZOOM, SCHOOL_MAP_MAX_ZOOM, SCHOOL_MAP_TILE_URL } from "@/lib/school-map-config";
 import type { SchoolSearchIndexEntry } from "@/lib/school-search-index";
 import { getSchoolShortName, matchesSchoolFuzzy, normalizeSchoolSearch } from "@/lib/school-search";
@@ -32,8 +32,97 @@ const matchesSchool = (school: SchoolSearchIndexEntry, rawQuery: string) => {
   return matchesSchoolFuzzy(school, rawQuery);
 };
 
-export function SchoolMapExplorer({ initialDistrict }: { initialDistrict?: string }) {
-  const { schools, loading, error } = useSchoolSearchIndex();
+export function SchoolMapExplorer({
+  initialDistrict,
+  initialRegionStatuses,
+  schools: propSchools,
+}: {
+  initialDistrict?: string;
+  initialRegionStatuses?: Record<string, RegionStatus>;
+  schools?: readonly SchoolSearchIndexEntry[];
+}) {
+  const fallback = useSchoolSearchIndex();
+  const schools = propSchools && propSchools.length > 0 ? propSchools : fallback.schools;
+  const loading = propSchools && propSchools.length > 0 ? false : fallback.loading;
+  const error = propSchools && propSchools.length > 0 ? "" : fallback.error;
+
+  const [regionStatuses, setRegionStatuses] = useState<Record<string, RegionStatus>>(
+    () => initialRegionStatuses || {}
+  );
+
+  // Real-time synchronization of region availability across tabs & server revalidation
+  useEffect(() => {
+    let channel: BroadcastChannel | null = null;
+    if (typeof window !== "undefined" && "BroadcastChannel" in window) {
+      try {
+        channel = new BroadcastChannel("jshs_region_sync");
+        channel.onmessage = (event) => {
+          if (event.data?.regionId && event.data?.status) {
+            setRegionStatuses((prev) => ({
+              ...prev,
+              [event.data.regionId]: event.data.status,
+            }));
+          }
+        };
+      } catch {}
+    }
+
+    const handleStorage = (e: StorageEvent) => {
+      if (e.key === "jshs_region_sync" && e.newValue) {
+        try {
+          const data = JSON.parse(e.newValue);
+          if (data?.regionId && data?.status) {
+            setRegionStatuses((prev) => ({
+              ...prev,
+              [data.regionId]: data.status,
+            }));
+          }
+        } catch {}
+      }
+    };
+    window.addEventListener("storage", handleStorage);
+
+    const syncFromServer = () => {
+      fetch("/api/regions/status")
+        .then((res) => (res.ok ? (res.json() as Promise<{ statuses?: Record<string, RegionStatus> }>) : null))
+        .then((data) => {
+          if (data?.statuses) {
+            setRegionStatuses((prev) => ({
+              ...prev,
+              ...data.statuses,
+            }));
+          }
+        })
+        .catch(() => {});
+    };
+
+    syncFromServer();
+
+    const handleVisibilityChange = () => {
+      if (document.visibilityState === "visible") {
+        syncFromServer();
+      }
+    };
+    document.addEventListener("visibilitychange", handleVisibilityChange);
+
+    return () => {
+      channel?.close();
+      window.removeEventListener("storage", handleStorage);
+      document.removeEventListener("visibilitychange", handleVisibilityChange);
+    };
+  }, []);
+
+  const baseRegions = useMemo(() => getRegionRegistry(), []);
+  const regions = useMemo(() => {
+    return baseRegions.map((r) => {
+      const status = regionStatuses[r.id] ?? r.schoolDataStatus;
+      return {
+        ...r,
+        schoolDataStatus: status,
+        calculatorStatus: status,
+      };
+    });
+  }, [baseRegions, regionStatuses]);
   const [region, setRegion] = useState("ct");
   const [query, setQuery] = useState("");
   const [debouncedQuery, setDebouncedQuery] = useState("");
@@ -136,7 +225,7 @@ export function SchoolMapExplorer({ initialDistrict }: { initialDistrict?: strin
     window.history.replaceState(null, "", `${window.location.pathname}?${params.toString()}`);
   }, [region, query, city, ownership, schoolType, department, activeSchoolCode]);
 
-  const selectedRegion = getRegionById(region);
+  const selectedRegion = regions.find((r) => r.id === region) || getRegionById(region);
   const regionAvailable = selectedRegion?.schoolDataStatus === "available";
   const regionName = selectedRegion?.name || "中投區";
 

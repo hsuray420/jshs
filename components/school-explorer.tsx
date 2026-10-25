@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { getRegionRegistry } from "@/lib/region-registry";
+import { getRegionRegistry, type RegionStatus } from "@/lib/region-registry";
 import type { SchoolSearchIndexEntry } from "@/lib/school-search-index";
 import { SiteIcon, type SiteIconName } from "@/components/site-icons";
 
@@ -29,6 +29,7 @@ const matchesSchoolQuery = (school: SchoolSearchIndexEntry, query: string) => {
 };
 const unique = (values: string[]) => [...new Set(values.filter(Boolean))].sort((a, b) => a.localeCompare(b, "zh-Hant"));
 const regions = getRegionRegistry();
+const baseRegions = regions;
 const defaultDistrict = "tp";
 
 type ExplorerIconName = SiteIconName | "grid" | "list" | "pin" | "chevron-up";
@@ -235,21 +236,37 @@ function SchoolCard({
 export function SchoolExplorer({
   schools: initialSchools = [],
   initialFilters = {},
+  initialRegionStatuses = {},
 }: {
   schools?: readonly SchoolSearchIndexEntry[];
   initialFilters?: SchoolExplorerFilters;
+  initialRegionStatuses?: Record<string, RegionStatus>;
 }) {
   const [schools, setSchools] = useState<readonly SchoolSearchIndexEntry[]>(initialSchools);
+  const [regionStatuses, setRegionStatuses] = useState<Record<string, RegionStatus>>(
+    () => initialRegionStatuses || {}
+  );
   const [loading, setLoading] = useState(initialSchools.length === 0);
   const [loadError, setLoadError] = useState("");
   const [district, setDistrict] = useState(() => {
     if (initialFilters.district) return initialFilters.district;
     if (typeof window !== "undefined") {
       const saved = window.localStorage.getItem("jshs-school-district");
-      if (saved && regions.some((region) => region.id === saved)) return saved;
+      if (saved && baseRegions.some((region) => region.id === saved)) return saved;
     }
     return defaultDistrict;
   });
+
+  const regions = useMemo(() => {
+    return baseRegions.map((r) => {
+      const status = regionStatuses[r.id] ?? r.schoolDataStatus;
+      return {
+        ...r,
+        schoolDataStatus: status,
+        calculatorStatus: status,
+      };
+    });
+  }, [regionStatuses]);
   const [queryInput, setQueryInput] = useState(initialFilters.query || "");
   const [filters, setFilters] = useState<SchoolExplorerFilters>({
     ...initialFilters,
@@ -326,6 +343,68 @@ export function SchoolExplorer({
     }
   }, [initialSchools]);
 
+  // Real-time synchronization of region availability across tabs & server revalidation
+  useEffect(() => {
+    let channel: BroadcastChannel | null = null;
+    if (typeof window !== "undefined" && "BroadcastChannel" in window) {
+      try {
+        channel = new BroadcastChannel("jshs_region_sync");
+        channel.onmessage = (event) => {
+          if (event.data?.regionId && event.data?.status) {
+            setRegionStatuses((prev) => ({
+              ...prev,
+              [event.data.regionId]: event.data.status,
+            }));
+          }
+        };
+      } catch {}
+    }
+
+    const handleStorage = (e: StorageEvent) => {
+      if (e.key === "jshs_region_sync" && e.newValue) {
+        try {
+          const data = JSON.parse(e.newValue);
+          if (data?.regionId && data?.status) {
+            setRegionStatuses((prev) => ({
+              ...prev,
+              [data.regionId]: data.status,
+            }));
+          }
+        } catch {}
+      }
+    };
+    window.addEventListener("storage", handleStorage);
+
+    const syncFromServer = () => {
+      fetch("/api/regions/status")
+        .then((res) => (res.ok ? (res.json() as Promise<{ statuses?: Record<string, RegionStatus> }>) : null))
+        .then((data) => {
+          if (data?.statuses) {
+            setRegionStatuses((prev) => ({
+              ...prev,
+              ...data.statuses,
+            }));
+          }
+        })
+        .catch(() => {});
+    };
+
+    syncFromServer();
+
+    const handleVisibilityChange = () => {
+      if (document.visibilityState === "visible") {
+        syncFromServer();
+      }
+    };
+    document.addEventListener("visibilitychange", handleVisibilityChange);
+
+    return () => {
+      channel?.close();
+      window.removeEventListener("storage", handleStorage);
+      document.removeEventListener("visibilitychange", handleVisibilityChange);
+    };
+  }, []);
+
   // Save district preference
   useEffect(() => {
     window.localStorage.setItem("jshs-school-district", district);
@@ -344,17 +423,31 @@ export function SchoolExplorer({
   const regionName = region?.name || (district === "all" ? "全臺" : "目前就學區");
 
   const scopedSchools = useMemo(() => {
-    if (district !== "all" && regions.find((region) => region.id === district)?.schoolDataStatus !== "available") return [];
-    const scopeName = regions.find((region) => region.id === district)?.name || district;
-    if (district === "all") return schools;
-    return schools.filter((school) =>
-      school.admissionDistricts.some(
-        (admissionDistrict) =>
-          admissionDistrict === scopeName ||
-          (scopeName !== "基北區" && admissionDistrict.includes(scopeName)),
-      ),
+    if (district !== "all") {
+      const currentRegion = regions.find((r) => r.id === district);
+      if (currentRegion?.schoolDataStatus !== "available") return [];
+      const scopeName = currentRegion?.name || district;
+      return schools.filter((school) =>
+        school.admissionDistricts.some(
+          (admissionDistrict) =>
+            admissionDistrict === scopeName ||
+            (scopeName !== "基北區" && admissionDistrict.includes(scopeName)),
+        ),
+      );
+    }
+    // When district === "all", include only schools from districts whose current status is "available"
+    const availableDistrictNames = new Set(
+      regions.filter((r) => r.schoolDataStatus === "available").map((r) => r.name)
     );
-  }, [schools, district]);
+    return schools.filter((school) =>
+      school.admissionDistricts.some((d) => {
+        for (const name of availableDistrictNames) {
+          if (d === name || (name !== "基北區" && d.includes(name))) return true;
+        }
+        return false;
+      })
+    );
+  }, [schools, district, regions]);
 
   // Dynamic Metrics for the selected school district
   // Filtered and Sorted schools

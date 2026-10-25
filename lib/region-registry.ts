@@ -19,6 +19,25 @@ export function getRegionRegistry(): readonly RegionRegistryEntry[] {
   return regionRegistry;
 }
 
+export function getDynamicRegionRegistry(
+  overrides?: Record<string, "available" | "verifying">
+): readonly RegionRegistryEntry[] {
+  if (!overrides || Object.keys(overrides).length === 0) {
+    return regionRegistry;
+  }
+  return regionRegistry.map((region) => {
+    const override = overrides[region.id];
+    if (override && override !== region.schoolDataStatus) {
+      return {
+        ...region,
+        schoolDataStatus: override,
+        calculatorStatus: override,
+      };
+    }
+    return region;
+  });
+}
+
 export function getRegionById(id: string): RegionRegistryEntry | undefined {
   return regionRegistry.find((region) => region.id === id);
 }
