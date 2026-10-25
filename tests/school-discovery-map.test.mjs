@@ -56,11 +56,10 @@ test("school query uses the shared region control while the map owns its locatio
   assert.match(map, /選擇要在地圖定位的學校/);
 });
 
-test("verified coordinate coverage is audited for every available region", async () => {
-  const audit = await read("SCHOOL_MAP_AUDIT.md");
-  for (const region of ["基北區", "桃連區", "竹苗區", "中投區", "高雄區", "彰化區", "臺南區"]) assert.match(audit, new RegExp(region));
-  for (const region of ["雲林區", "嘉義區", "屏東區", "宜蘭區", "花蓮區", "臺東區", "澎湖區", "金門區"]) assert.doesNotMatch(audit, new RegExp(region));
-  assert.match(audit, /座標可用合計：441／448/);
+test("verified coordinate coverage is maintained in central coordinates dataset", async () => {
+  const coordinates = await read("data/school_coordinates.csv");
+  assert.match(coordinates, /學校代碼,學校名稱,緯度,經度/);
+  assert.match(coordinates, /010301,國立華僑高級中等學校/);
 });
 
 test("school map workbench unifies search, dual-sync list, viewport search, and unlocated school hints", async () => {

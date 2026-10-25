@@ -15,10 +15,10 @@ test("匿名分享先進待審核資料，不會直接公開或回傳完整資�
 });
 
 test("前台只讀已公開分享，管理員才能審核 pending", async () => {
-  const [store, adminRoute, adminPage] = await Promise.all([
+  const [store, adminRoute, adminComp] = await Promise.all([
     read("db/school-review-store.ts"),
     read("app/api/admin/school-reviews/route.ts"),
-    read("app/admin/data/operations/page.tsx"),
+    read("components/admin-moderation-queue.tsx"),
   ]);
   assert.match(store, /listPendingSchoolReviews/);
   assert.match(store, /moderateSchoolReview/);
@@ -26,6 +26,6 @@ test("前台只讀已公開分享，管理員才能審核 pending", async () => 
   assert.match(store, /status = 'pending'/);
   assert.match(adminRoute, /getAdminSession/);
   assert.match(adminRoute, /status !== "published" && status !== "rejected"/);
-  assert.match(adminPage, /匿名分享待審核/);
-  assert.match(adminPage, /審核公開/);
+  assert.match(adminComp, /formatReviewToCsvRow/);
+  assert.match(adminComp, /published/);
 });

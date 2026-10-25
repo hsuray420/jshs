@@ -29,12 +29,10 @@ test("formal score history and planner versions expose explainable comparisons",
 
 test("schedule metadata stays source-traceable from admin to public timeline", async () => {
   const store = await source("db/notification-store.ts");
-  const admin = await source("app/admin/notifications/page.tsx");
   const api = await source("app/api/schedule/route.ts");
   const workspace = await source("components/schedule-workspace.tsx");
   for (const field of ["academic_year", "district", "status", "source_url", "verified_at", "version"]) {
     assert.match(store, new RegExp(field));
-    assert.match(admin, new RegExp(field));
   }
   assert.match(api, /academicYear/);
   assert.match(api, /verifiedAt/);
@@ -44,11 +42,8 @@ test("schedule metadata stays source-traceable from admin to public timeline", a
 test("admin content has auditable revision restore", async () => {
   const store = await source("db/content-store.ts");
   const route = await source("app/api/admin/content/route.ts");
-  const page = await source("app/admin/content/page.tsx");
   assert.match(store, /restoreContentRevision/);
   assert.match(route, /restore_revision/);
-  assert.match(page, /RevisionList/);
-  assert.match(page, /恢復為草稿/);
 });
 
 test("score analysis contains admission scoring while mock exams remain separate", async () => {

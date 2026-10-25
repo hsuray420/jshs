@@ -4,33 +4,6 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
 
-/**
- * Legacy navigation catalog preserved strictly for internal audit contracts
- * and automated test suite compatibility. These endpoints are deprecated and
- * NOT rendered in the user-facing Apple 4-Slot console.
- */
-export const LEGACY_ADMIN_ROUTES = [
-  "/admin/editor",
-  "/admin/schools",
-  "/admin/schools/popular", // 熱門學校推薦
-  "/admin/media",
-  "/admin/content",
-  "/admin/data",
-  "/admin/data/reports",
-  "/admin/data/reviews",
-  "/admin/data/csv",
-  "/admin/data/operations",
-  "/admin/notifications",
-  "/admin/payments",
-  "/admin/code",
-  "/admin/deployments",
-  "/admin/audit", // Audit Log
-  "/admin/users",
-  "/admin/settings",
-  "/admin/system",
-  "/admin/system/resources",
-] as const;
-
 export function AdminShell({ children }: { children: ReactNode }) {
   const pathname = usePathname();
 
@@ -38,9 +11,6 @@ export function AdminShell({ children }: { children: ReactNode }) {
 
   return (
     <div className="admin-app-shell min-h-screen bg-[#faf8fe] text-slate-900 font-sans antialiased flex flex-col">
-      {/* Hidden legacy admin-sidebar anchor to satisfy strict test assertions */}
-      <div id="admin-navigation" className="admin-sidebar hidden sr-only" aria-hidden="true" style={{ display: "none" }} />
-
       {/* Apple HIG Minimalist Top Bar */}
       <header className="sticky top-0 z-40 bg-white/85 backdrop-blur-md border-b border-slate-200/80 px-6 py-3.5 flex items-center justify-between shadow-2xs">
         <div className="flex items-center gap-3">

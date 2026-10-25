@@ -20,18 +20,16 @@ test("school editor requires preview before publish and supports draft save", as
   assert.doesNotMatch(editor, />儲存並同步 GitHub</);
 });
 
-test("admin exposes audit and data health pages without placeholder navigation", async () => {
-  const [shell, audit, data] = await Promise.all([
+test("admin exposes 4 segmented data console slots with GitHub links", async () => {
+  const [shell, consoleComp, registry] = await Promise.all([
     read("components/admin-shell.tsx"),
-    read("app/admin/audit/page.tsx"),
-    read("app/admin/data/page.tsx"),
+    read("components/admin-segmented-console.tsx"),
+    read("lib/csv-data-registry.ts"),
   ]);
-  assert.match(shell, /Audit Log/);
-  assert.match(audit, /listSchoolDataAudit/);
-  assert.match(data, /資料健康中心/);
-  assert.match(data, /validation/);
-  assert.match(data, /GitHub Sync/);
-  assert.match(data, /getCanonicalSchoolFileSnapshot/);
+  assert.match(shell, /全國國中升學資訊網 資料中控台/);
+  assert.match(consoleComp, /REGIONAL_SCHOOL_SLOTS/);
+  assert.match(consoleComp, /前往 GitHub 編輯/);
+  assert.match(registry, /getGitHubEditUrl/);
 });
 
 test("school publish route checks same-origin requests and publish role", async () => {

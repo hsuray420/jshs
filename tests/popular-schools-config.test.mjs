@@ -27,18 +27,13 @@ test("school explorer defaults to the complete district directory", async () => 
   assert.doesNotMatch(explorer, /\/api\/schools\/popular/);
 });
 
-test("admin backend provides popular schools editor and navigation entries", async () => {
-  const [shell, adminPage, editor, apiAdmin, apiPublic] = await Promise.all([
-    read("components/admin-shell.tsx"),
-    read("app/admin/schools/popular/page.tsx"),
+test("admin backend provides popular schools editor component and API", async () => {
+  const [editor, apiAdmin, apiPublic] = await Promise.all([
     read("components/admin-popular-schools-editor.tsx"),
     read("app/api/admin/popular-schools/route.ts"),
     read("app/api/schools/popular/route.ts"),
   ]);
 
-  assert.match(shell, /\/admin\/schools\/popular/);
-  assert.match(shell, /熱門學校推薦/);
-  assert.match(adminPage, /AdminPopularSchoolsEditor/);
   assert.match(editor, /熱門學校清單/);
   assert.match(editor, /儲存/);
   assert.match(apiAdmin, /requireAdmin/);

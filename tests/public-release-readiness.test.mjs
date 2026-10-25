@@ -28,11 +28,11 @@ test("public trust surfaces explain the JSHS promise and editorial independence"
 });
 
 test("data reporting is a first-party moderated flow", async () => {
-  const [route, store, form, adminPage, dashboard] = await Promise.all([
+  const [route, store, form, consoleComp, dashboard] = await Promise.all([
     read("app/api/data-reports/route.ts"),
     read("db/data-report-store.ts"),
     read("components/data-report-form.tsx"),
-    read("app/admin/data/reports/page.tsx"),
+    read("components/admin-segmented-console.tsx"),
     read("app/admin/page.tsx"),
   ]);
 
@@ -42,8 +42,8 @@ test("data reporting is a first-party moderated flow", async () => {
   for (const status of ["pending", "accepted", "fixed", "rejected"]) assert.match(store, new RegExp(status));
   assert.match(form, /目前內容/);
   assert.match(form, /官方來源/);
-  assert.match(adminPage, /資料回報/);
-  assert.match(dashboard, /data\/reports/);
+  assert.match(consoleComp, /dataReportsCount/);
+  assert.match(dashboard, /dataReportsCount/);
 });
 
 test("release gate and discovery metadata are wired into the project", async () => {

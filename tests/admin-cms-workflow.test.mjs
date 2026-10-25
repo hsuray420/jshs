@@ -4,14 +4,11 @@ import { readFile } from "node:fs/promises";
 
 const source = (path) => readFile(new URL(`../${path}`, import.meta.url), "utf8");
 
-test("Admin navigation keeps existing operational destinations and adds the frontend editor", async () => {
+test("Admin console layout provides shared shell and link to public site", async () => {
   const shell = await source("components/admin-shell.tsx");
-  for (const route of [
-    "/admin/editor", "/admin/schools", "/admin/media", "/admin/content", "/admin/data",
-    "/admin/data/reports", "/admin/data/reviews", "/admin/data/csv", "/admin/data/operations",
-    "/admin/notifications", "/admin/payments", "/admin/code", "/admin/deployments",
-    "/admin/audit", "/admin/users", "/admin/settings", "/admin/system", "/admin/system/resources",
-  ]) assert.ok(shell.includes(route), `Admin navigation should keep ${route}`);
+  assert.match(shell, /全國國中升學資訊網 資料中控台/);
+  assert.match(shell, /查看前台 ↗/);
+  assert.match(shell, /登出/);
 });
 
 test("school CMS mirror composes the real frontend and exposes a keyboard-dismissible editor dialog", async () => {

@@ -55,10 +55,9 @@ test("the公益維護 welcome card links to the donation page", async () => {
 });
 
 test("donation button sends a validated amount to the server-side ECPay checkout", async () => {
-  const [form, header, admin, settings] = await Promise.all([
+  const [form, header, settings] = await Promise.all([
     source("components/support-donation-form.tsx"),
     source("components/site-header.tsx"),
-    source("app/admin/payments/page.tsx"),
     source("app/api/admin/settings/route.ts"),
   ]);
   assert.match(form, /api\/donation\/checkout\?amount=/);
@@ -66,8 +65,6 @@ test("donation button sends a validated amount to the server-side ECPay checkout
   assert.doesNotMatch(form, /fetch\("\/api\/donations"/);
   assert.doesNotMatch(header, /DonationLink/);
   assert.match(header, /href="\/search"/);
-  assert.match(admin, /綠界公開設定/);
-  assert.match(admin, /name="donation_url"/);
   assert.match(settings, /donation_url/);
   assert.match(settings, /isValidEcpayUrl/);
 });

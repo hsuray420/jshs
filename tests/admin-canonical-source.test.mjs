@@ -5,14 +5,13 @@ import test from "node:test";
 const read = (path) => readFile(new URL(`../${path}`, import.meta.url), "utf8");
 
 test("後台資料入口只列出通過驗證的 canonical CSV", async () => {
-  const [page, registry] = await Promise.all([
-    read("app/admin/data/csv/page.tsx"),
+  const [consoleComp, registry] = await Promise.all([
+    read("components/admin-segmented-console.tsx"),
     read("content/schools/region-registry.json"),
   ]);
 
-  assert.match(page, /getAvailableSchoolDataRegions/);
-  assert.match(page, /GitHub 原始檔/);
-  assert.match(page, /csvPath/);
+  assert.match(consoleComp, /REGIONAL_SCHOOL_SLOTS/);
+  assert.match(consoleComp, /前往 GitHub 編輯/);
   assert.equal((registry.match(/"schoolDataStatus": "available"/g) || []).length, 7);
   assert.equal((registry.match(/"schoolDataStatus": "verifying"/g) || []).length, 8);
 });

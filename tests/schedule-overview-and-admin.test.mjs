@@ -15,15 +15,13 @@ test("schedule overview exposes a responsive timeline and reminder actions", asy
 });
 
 test("admin can create, update, disable and delete managed schedule dates", async () => {
-  const page = await source("app/admin/notifications/page.tsx");
-  const route = await source("app/api/admin/notifications/route.ts");
-  assert.match(page, /listImportantDates\(true\)/);
-  assert.match(page, /create_date/);
-  assert.match(page, /update_date/);
-  assert.match(page, /delete_date/);
-  assert.match(page, /event_date/);
-  assert.match(page, /datetime-local/);
+  const [route, store] = await Promise.all([
+    source("app/api/admin/notifications/route.ts"),
+    source("db/notification-store.ts"),
+  ]);
   assert.match(route, /createImportantDate/);
   assert.match(route, /updateImportantDate/);
   assert.match(route, /deleteImportantDate/);
+  assert.match(store, /listImportantDates/);
+  assert.match(store, /event_date/);
 });

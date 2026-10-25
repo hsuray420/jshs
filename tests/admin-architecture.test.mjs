@@ -4,24 +4,17 @@ import { readFile } from "node:fs/promises";
 
 const read = (path) => readFile(path, "utf8");
 
-test("admin IA exposes independent module routes and a shared shell", async () => {
-  const routes = ["page", "data/page", "data/csv/page", "data/reviews/page", "content/page", "notifications/page", "media/page", "payments/page", "deployments/page", "system/page", "settings/page"];
-  for (const route of routes) assert.match(await read(`app/admin/${route}.tsx`), /requireAdmin/);
+test("admin console exposes 4 core segmented slots and a shared shell", async () => {
+  assert.match(await read("app/admin/page.tsx"), /requireAdmin/);
   assert.match(await read("app/admin/layout.tsx"), /AdminShell/);
-  assert.match(await read("components/admin-shell.tsx"), /admin-sidebar/);
-  assert.doesNotMatch(await read("app/admin/page.tsx"), /<form|listImportantDates|listLineUsers/);
+  const consoleComp = await read("components/admin-segmented-console.tsx");
+  assert.match(consoleComp, /REGIONAL_SCHOOL_SLOTS/);
+  assert.match(consoleComp, /MAP_COORDINATES_SLOT/);
+  assert.match(consoleComp, /ADMISSION_SCORES_SLOT/);
+  assert.match(consoleComp, /SENIOR_SHARES_SLOT/);
 });
 
-test("payment UI never renders payment secrets to the client", async () => {
-  const page = await read("app/admin/payments/page.tsx");
-  assert.match(page, /HashKey/);
-  assert.match(page, /僅由 GitHub Secret 管理/);
-  assert.doesNotMatch(page, /settings\.get\("(?:hashkey|hashiv|ecpay_hash|ecpay_iv)"\)/i);
-});
-
-test("notification developer metadata is behind an advanced disclosure", async () => {
-  const page = await read("app/admin/notifications/page.tsx");
-  assert.match(page, /志願完成通知/);
-  assert.match(page, /進階設定/);
-  assert.match(page, /<details/);
+test("admin payment security never exposes payment secrets to client bundles", async () => {
+  const settingsApi = await read("app/api/admin/settings/route.ts");
+  assert.doesNotMatch(settingsApi, /settings\.get\("(?:hashkey|hashiv|ecpay_hash|ecpay_iv)"\)/i);
 });

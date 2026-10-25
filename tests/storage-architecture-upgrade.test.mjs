@@ -90,13 +90,12 @@ test("routes all new images to ImageKit and removes D1 image BLOB fallback", asy
 });
 
 test("keeps guest usage out of D1 and removes webhook-created LINE identities", async () => {
-  const [quota, assistant, webhook, login, migrationDocs, resources] = await Promise.all([
+  const [quota, assistant, webhook, login, migrationDocs] = await Promise.all([
     read("lib/assistant-quota.ts"),
     read("app/api/assistant/route.ts"),
     read("app/api/line/webhook/route.ts"),
     read("app/api/line/login/callback/route.ts"),
     read("scripts/storage-migration/README.md"),
-    read("app/admin/system/resources/page.tsx"),
   ]);
   assert.doesNotMatch(quota, /getD1|prepare\(|CREATE TABLE|assistant_guest_usage/);
   assert.match(quota, /crypto\.subtle\.verify/);
@@ -104,21 +103,17 @@ test("keeps guest usage out of D1 and removes webhook-created LINE identities", 
   assert.doesNotMatch(webhook, /upsertLineUser|ensureJshsMemberForLine/);
   assert.match(login, /ensureJshsMemberForLine/);
   assert.match(migrationDocs, /Do not run `bash scripts\/storage-migration\/run\.sh`/);
-  assert.match(resources, /SELECT 1/);
 });
 
 test("removes Supabase as a runtime service and avoids fabricated resource health", async () => {
-  const [resourceLib, page, schemaFiles, linkList] = await Promise.all([
+  const [resourceLib, schemaFiles] = await Promise.all([
     read("lib/system-resources.ts"),
-    read("app/admin/system/resources/page.tsx"),
     read("db/migrations/core/0001_core.sql"),
-    read("lib/system-resources.ts"),
   ]);
-  assert.doesNotMatch(resourceLib + page + linkList, /SUPABASE|Supabase/);
+  assert.doesNotMatch(resourceLib, /SUPABASE|Supabase/);
   assert.match(resourceLib, /PRAGMA page_count/);
   assert.match(resourceLib, /SELECT 1 AS connected/);
-  assert.match(page, /Files API 實際探測/);
-  assert.match(page, /最近一次好友驗證記錄/);
+  assert.match(resourceLib, /checkD1Binding/);
   assert.match(schemaFiles, /CREATE TABLE IF NOT EXISTS users/);
   await assert.rejects(read("lib/supabase-server.ts"));
   await assert.rejects(read("docs/supabase-schema.sql"));
