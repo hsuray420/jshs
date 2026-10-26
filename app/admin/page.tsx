@@ -3,7 +3,7 @@ import { requireAdmin } from "./auth";
 import { listPendingSchoolReviews } from "../../db/school-review-store";
 import { countPendingDataReports, listPendingDataReports } from "../../db/data-report-store";
 import { AdminSegmentedConsole, type AdminCategoryTab } from "../../components/admin-segmented-console";
-import { getSchoolSearchIndex } from "../../lib/school-search-index";
+import { getAllSchoolsSearchIndex } from "../../lib/school-search-index";
 import adminSchoolsData from "../../content/schools/generated/admin-schools.json";
 import { getEffectiveRegionStatuses, getSiteSetting } from "../../db/admin-store";
 
@@ -39,7 +39,7 @@ export default async function AdminDashboard({
 
   const schools = (adminSchoolsData && adminSchoolsData.length > 0)
     ? adminSchoolsData
-    : getSchoolSearchIndex().map((s) => ({
+    : getAllSchoolsSearchIndex().map((s) => ({
         code: s.code,
         name: s.name,
         city: s.city || "",

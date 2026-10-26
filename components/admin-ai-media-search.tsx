@@ -1,7 +1,7 @@
 "use client";
 
-import { useState } from "react";
-import type { SchoolOption } from "./admin-imagekit-manager";
+import { useState, useMemo } from "react";
+import { DISTRICT_TABS, type SchoolOption } from "./admin-imagekit-manager";
 import type { WikipediaCandidateImage, WikipediaSearchResult } from "@/lib/wikipedia-media";
 
 export function AdminAiMediaSearch({
@@ -22,20 +22,49 @@ export function AdminAiMediaSearch({
   const [importingKey, setImportingKey] = useState<string | null>(null);
   const [actionMessage, setActionMessage] = useState<{ type: "success" | "error"; text: string } | null>(null);
 
-  // Filter schools for search selection
-  const selectableSchools = schools.filter((s) => {
-    if (filterMissingOnly && schoolsWithImages.has(s.code)) return false;
-    if (districtFilter !== "all" && s.districtId !== districtFilter && !s.district?.includes(districtFilter)) {
-      return false;
+  // District counts for quick filter pill badges
+  const districtCounts = useMemo(() => {
+    const counts: Record<string, number> = {};
+    const baseList = filterMissingOnly ? schools.filter((s) => !schoolsWithImages.has(s.code)) : schools;
+    counts.all = baseList.length;
+    for (const d of DISTRICT_TABS) {
+      if (d.id === "all") continue;
+      const targetLabel = d.label.replace("區", "");
+      counts[d.id] = baseList.filter(
+        (s) => s.districtId === d.id || (s.district && s.district.includes(targetLabel))
+      ).length;
+    }
+    return counts;
+  }, [schools, filterMissingOnly, schoolsWithImages]);
+
+  // Filter schools for search selection (covers all 15 districts, NO slice truncation)
+  const selectableSchools = useMemo(() => {
+    let list = schools as readonly SchoolOption[];
+    if (filterMissingOnly) {
+      list = list.filter((s) => !schoolsWithImages.has(s.code));
+    }
+    if (districtFilter !== "all") {
+      const tab = DISTRICT_TABS.find((d) => d.id === districtFilter);
+      const targetLabel = tab ? tab.label.replace("區", "") : districtFilter;
+      list = list.filter(
+        (s) => s.districtId === districtFilter || (s.district && s.district.includes(targetLabel))
+      );
     }
     if (keyword.trim()) {
       const term = keyword.trim().toLowerCase();
-      if (!s.name.toLowerCase().includes(term) && !s.code.includes(term) && !s.city?.includes(term)) {
-        return false;
-      }
+      list = list.filter((s) => {
+        return (
+          s.name.toLowerCase().includes(term) ||
+          s.code.includes(term) ||
+          (s.city && s.city.toLowerCase().includes(term)) ||
+          (s.area && s.area.toLowerCase().includes(term)) ||
+          (s.district && s.district.toLowerCase().includes(term)) ||
+          (s.searchText && s.searchText.toLowerCase().includes(term))
+        );
+      });
     }
-    return true;
-  });
+    return list;
+  }, [schools, filterMissingOnly, districtFilter, keyword, schoolsWithImages]);
 
   // Toggle selection
   const handleToggleCode = (code: string) => {
@@ -46,7 +75,7 @@ export function AdminAiMediaSearch({
 
   const handleSelectAllVisible = () => {
     const visibleCodes = selectableSchools.slice(0, 15).map((s) => s.code);
-    setSelectedCodes(visibleCodes);
+    setSelectedCodes((prev) => Array.from(new Set([...prev, ...visibleCodes])).slice(0, 20));
   };
 
   const handleClearSelection = () => {
@@ -202,110 +231,122 @@ export function AdminAiMediaSearch({
         )}
 
         {/* 學校篩選控制列 */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-          <div>
-            <label className="text-[11px] font-bold text-slate-700 block mb-1">
-              快速快篩模式
-            </label>
-            <div className="flex items-center gap-2">
+        <div className="space-y-3">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+            <div>
+              <label className="text-[11px] font-bold text-slate-700 block mb-1">
+                快篩模式
+              </label>
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => setFilterMissingOnly(true)}
+                  className={`flex-1 py-1.5 px-3 rounded-xl text-xs font-semibold border cursor-pointer transition ${
+                    filterMissingOnly
+                      ? "bg-amber-50 text-amber-900 border-amber-300 font-bold"
+                      : "bg-white text-slate-600 border-slate-200 hover:bg-slate-50"
+                  }`}
+                >
+                  🟠 僅看尚無照片學校
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setFilterMissingOnly(false)}
+                  className={`flex-1 py-1.5 px-3 rounded-xl text-xs font-semibold border cursor-pointer transition ${
+                    !filterMissingOnly
+                      ? "bg-blue-50 text-blue-900 border-blue-300 font-bold"
+                      : "bg-white text-slate-600 border-slate-200 hover:bg-slate-50"
+                  }`}
+                >
+                  全部學校
+                </button>
+              </div>
+            </div>
+
+            <div>
+              <label className="text-[11px] font-bold text-slate-700 block mb-1">
+                關鍵字快速搜尋
+              </label>
+              <input
+                type="text"
+                placeholder="輸入校名、代碼、縣市或地區..."
+                value={keyword}
+                onChange={(e) => setKeyword(e.target.value)}
+                className="w-full px-3 py-1.5 text-xs rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:outline-none focus:ring-1 focus:ring-blue-500"
+              />
+            </div>
+
+            <div className="flex items-end gap-2">
               <button
                 type="button"
-                onClick={() => setFilterMissingOnly(true)}
-                className={`flex-1 py-1.5 px-3 rounded-xl text-xs font-semibold border cursor-pointer transition ${
-                  filterMissingOnly
-                    ? "bg-amber-50 text-amber-900 border-amber-300 font-bold"
-                    : "bg-white text-slate-600 border-slate-200 hover:bg-slate-50"
-                }`}
+                onClick={handleSelectAllVisible}
+                disabled={selectableSchools.length === 0}
+                className="flex-1 py-1.5 px-3 rounded-xl text-xs font-bold text-slate-700 bg-slate-100 hover:bg-slate-200 border border-slate-200 disabled:opacity-40 cursor-pointer h-[34px]"
               >
-                🟠 僅無照片
+                勾選當前前 15 所
               </button>
-              <button
-                type="button"
-                onClick={() => setFilterMissingOnly(false)}
-                className={`flex-1 py-1.5 px-3 rounded-xl text-xs font-semibold border cursor-pointer transition ${
-                  !filterMissingOnly
-                    ? "bg-blue-50 text-blue-900 border-blue-300 font-bold"
-                    : "bg-white text-slate-600 border-slate-200 hover:bg-slate-50"
-                }`}
-              >
-                全部
-              </button>
+              {selectedCodes.length > 0 && (
+                <button
+                  type="button"
+                  onClick={handleClearSelection}
+                  className="py-1.5 px-3 rounded-xl text-xs font-semibold text-slate-500 hover:text-slate-800 cursor-pointer h-[34px]"
+                >
+                  清除 ({selectedCodes.length})
+                </button>
+              )}
             </div>
           </div>
 
-          <div>
-            <label className="text-[11px] font-bold text-slate-700 block mb-1">
-              就學區篩選
-            </label>
-            <select
-              value={districtFilter}
-              onChange={(e) => setDistrictFilter(e.target.value)}
-              className="w-full px-3 py-1.5 text-xs rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:outline-none focus:ring-1 focus:ring-blue-500 font-medium"
-            >
-              <option value="all">全臺 15 就學區</option>
-              <option value="keelung">基隆區</option>
-              <option value="tp-nb">基北區</option>
-              <option value="taoyuan-lienchiang">桃連區</option>
-              <option value="hsinchu-miaoli">竹苗區</option>
-              <option value="taichung">中投區</option>
-              <option value="changhua">彰化區</option>
-              <option value="yunlin">雲林區</option>
-              <option value="chiayi">嘉義區</option>
-              <option value="tainan">臺南區</option>
-              <option value="kaohsiung">高雄區</option>
-              <option value="pingtung">屏東區</option>
-              <option value="yilan">宜蘭區</option>
-              <option value="hualien">花蓮區</option>
-              <option value="taitung">臺東區</option>
-              <option value="penghu">澎湖區</option>
-              <option value="kinmen">金門區</option>
-            </select>
-          </div>
-
-          <div>
-            <label className="text-[11px] font-bold text-slate-700 block mb-1">
-              搜尋關鍵字
-            </label>
-            <input
-              type="text"
-              placeholder="校名、代碼或縣市..."
-              value={keyword}
-              onChange={(e) => setKeyword(e.target.value)}
-              className="w-full px-3 py-1.5 text-xs rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:outline-none focus:ring-1 focus:ring-blue-500"
-            />
-          </div>
-
-          <div className="flex items-end gap-2">
-            <button
-              type="button"
-              onClick={handleSelectAllVisible}
-              className="flex-1 py-1.5 px-3 rounded-xl text-xs font-bold text-slate-700 bg-slate-100 hover:bg-slate-200 border border-slate-200 cursor-pointer h-[34px]"
-            >
-              勾選前 15 所
-            </button>
-            {selectedCodes.length > 0 && (
-              <button
-                type="button"
-                onClick={handleClearSelection}
-                className="py-1.5 px-3 rounded-xl text-xs font-semibold text-slate-500 hover:text-slate-800 cursor-pointer h-[34px]"
-              >
-                清除勾選
-              </button>
-            )}
+          {/* 15 就學區快篩膠囊列 (全臺 15 就學區均有專屬膠囊與數量) */}
+          <div className="pt-1 border-t border-slate-100">
+            <div className="text-[11px] font-semibold text-slate-500 mb-1.5 flex items-center justify-between">
+              <span>就學區篩選 (點擊切換全臺 15 就學區)</span>
+              <span className="text-slate-400 font-normal">
+                {districtFilter === "all" ? "全臺所有就學區" : DISTRICT_TABS.find((t) => t.id === districtFilter)?.label} · 符合 {selectableSchools.length} 所
+              </span>
+            </div>
+            <div className="flex items-center gap-1.5 overflow-x-auto pb-1.5 scrollbar-none">
+              {DISTRICT_TABS.map((tab) => {
+                const isSelected = districtFilter === tab.id;
+                const count = districtCounts[tab.id] ?? 0;
+                return (
+                  <button
+                    key={tab.id}
+                    type="button"
+                    onClick={() => setDistrictFilter(tab.id)}
+                    className={`shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold transition-all duration-150 cursor-pointer flex items-center gap-1.5 ${
+                      isSelected
+                        ? "bg-[#0071e3] text-white shadow-xs font-bold"
+                        : "bg-slate-100 text-slate-600 hover:bg-slate-200 hover:text-slate-900"
+                    }`}
+                    style={isSelected ? { backgroundColor: "#0071e3", color: "#ffffff" } : undefined}
+                  >
+                    <span>{tab.label}</span>
+                    <span
+                      className={`text-[10px] px-1.5 py-0.2 rounded-full font-bold ${
+                        isSelected ? "bg-white/20 text-white" : "bg-slate-200 text-slate-600"
+                      }`}
+                    >
+                      {count}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
           </div>
         </div>
 
-        {/* 學校清單可勾選網格 */}
+        {/* 學校清單可勾選網格 (完整顯示，無強制截斷) */}
         <div className="space-y-1 pt-2">
           <div className="text-[11px] text-slate-500 font-medium flex items-center justify-between">
             <span>
               符合條件學校 ({selectableSchools.length} 所) · 已選定 {selectedCodes.length} 所
             </span>
-            <span className="text-slate-400">點擊卡片即可快速勾選或取消</span>
+            <span className="text-slate-400">點擊學校卡片即可選取，完成後點擊右上「開始搜尋」</span>
           </div>
 
-          <div className="max-h-48 overflow-y-auto rounded-xl border border-slate-200 p-2 bg-slate-50/50 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-1.5">
-            {selectableSchools.slice(0, 90).map((s) => {
+          <div className="max-h-60 overflow-y-auto rounded-xl border border-slate-200 p-2 bg-slate-50/50 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-1.5">
+            {selectableSchools.map((s) => {
               const isChecked = selectedCodes.includes(s.code);
               const hasImg = schoolsWithImages.has(s.code);
 
@@ -316,26 +357,38 @@ export function AdminAiMediaSearch({
                   onClick={() => handleToggleCode(s.code)}
                   className={`text-left p-2 rounded-lg text-xs transition flex items-center justify-between gap-1.5 cursor-pointer border ${
                     isChecked
-                      ? "bg-blue-50 border-blue-400 text-blue-950 font-bold"
+                      ? "bg-blue-50 border-blue-400 text-blue-950 font-bold shadow-2xs"
                       : "bg-white hover:bg-slate-100/80 border-slate-200 text-slate-700"
                   }`}
                 >
                   <div className="min-w-0 flex items-center gap-1.5">
-                    <span className="text-[11px]">{isChecked ? "☑" : "☐"}</span>
+                    <span className="text-[11px] font-bold text-blue-600">{isChecked ? "☑" : "☐"}</span>
                     <span className="truncate">{s.name}</span>
                   </div>
-                  <span
-                    className={`text-[9px] px-1.5 py-0.2 rounded font-bold shrink-0 ${
-                      hasImg
-                        ? "bg-emerald-100 text-emerald-800"
-                        : "bg-amber-100 text-amber-800"
-                    }`}
-                  >
-                    {hasImg ? "已有" : "無圖"}
-                  </span>
+                  <div className="flex items-center gap-1 shrink-0">
+                    {s.district && (
+                      <span className="text-[9px] px-1 py-0.2 rounded bg-slate-100 text-slate-500 font-normal">
+                        {s.district.replace("區", "")}
+                      </span>
+                    )}
+                    <span
+                      className={`text-[9px] px-1.5 py-0.2 rounded font-bold ${
+                        hasImg
+                          ? "bg-emerald-100 text-emerald-800"
+                          : "bg-amber-100 text-amber-800"
+                      }`}
+                    >
+                      {hasImg ? "已有" : "無圖"}
+                    </span>
+                  </div>
                 </button>
               );
             })}
+            {selectableSchools.length === 0 && (
+              <div className="col-span-full py-8 text-center text-xs text-slate-400">
+                此篩選條件下無符合學校
+              </div>
+            )}
           </div>
         </div>
       </div>

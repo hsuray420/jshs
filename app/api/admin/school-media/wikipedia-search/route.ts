@@ -1,6 +1,7 @@
 import { requireAdminRole } from "@/app/admin/auth";
-import { getSchoolSearchIndex, type SchoolSearchIndexEntry } from "@/lib/school-search-index";
+import { getSchoolSearchEntryByCode, getAllSchoolsSearchIndex } from "@/lib/school-search-index";
 import { searchWikipediaSchoolPhotos, type WikipediaSearchResult } from "@/lib/wikipedia-media";
+import adminSchoolsData from "@/content/schools/generated/admin-schools.json";
 
 export const dynamic = "force-dynamic";
 
@@ -30,12 +31,13 @@ export async function POST(request: Request) {
 
   // Cap batch query at 20 schools to prevent timeouts
   const cappedCodes = codesToSearch.slice(0, 20);
-  const searchIndex = getSchoolSearchIndex();
 
   const results: WikipediaSearchResult[] = [];
 
   for (const code of cappedCodes) {
-    const school = searchIndex.find((s: SchoolSearchIndexEntry) => s.code === code);
+    const adminSchool = (adminSchoolsData as Array<{ code: string; name: string; city?: string; area?: string }>).find((s) => s.code === code);
+    const searchSchool = getSchoolSearchEntryByCode(code) || getAllSchoolsSearchIndex().find((s) => s.code === code);
+    const school = adminSchool || searchSchool;
     if (!school) {
       results.push({
         schoolCode: code,

@@ -190,3 +190,42 @@ test("發布與 CC 授權資料具備專屬 GitHub CSV（data/school_photos.csv�
   // 6. 後台介面具備前往 GitHub 編輯 CC 授權 CSV 按鈕
   assert.ok(managerComponent.includes("前往 GitHub 編輯 CC 授權 CSV ↗"), "管理介面必須包含前往 GitHub 編輯按鈕");
 });
+
+test("AI 搜尋與後台管理支援全臺 15 就學區（修正僅能改基北區之限制）", async () => {
+  const { getAllSchoolsSearchIndex, getRawAllSchoolsSearchIndex, getSchoolSearchEntryByCode } = await import("../lib/school-search-index.ts");
+  const adminSchools = JSON.parse(await readFile(resolve(root, "content/schools/generated/admin-schools.json"), "utf8"));
+  const aiSearchComponent = await readFile(resolve(root, "components/admin-ai-media-search.tsx"), "utf8");
+  const searchApi = await readFile(resolve(root, "app/api/admin/school-media/wikipedia-search/route.ts"), "utf8");
+  const mediaApi = await readFile(resolve(root, "app/api/admin/school-media/route.ts"), "utf8");
+
+  // 1. 全臺 15 區 545 所學校均在搜尋索引與 admin-schools 中
+  assert.equal(adminSchools.length, 545, "admin-schools 必須完整收錄全臺 15 區共 545 所學校");
+  assert.equal(getRawAllSchoolsSearchIndex().length, 545, "getRawAllSchoolsSearchIndex 必須包含 545 所學校");
+  assert.equal(getAllSchoolsSearchIndex().length, 488, "getAllSchoolsSearchIndex 統整進修部後為 488 所學校");
+
+  // 2. 驗證非基北區之代表性學校均能正確被解析（跨中投、彰化、雲林、臺南、宜蘭等）
+  const testSampleCodes = [
+    { code: "193302", district: "ct", name: "臺中一中" },
+    { code: "070307", district: "changhua", name: "彰化高中" },
+    { code: "090305", district: "yunlin", name: "斗六高中" },
+    { code: "210305", district: "tainan", name: "臺南一中" },
+    { code: "020301", district: "ilan", name: "宜蘭高中" },
+  ];
+
+  for (const sample of testSampleCodes) {
+    const entry = getSchoolSearchEntryByCode(sample.code);
+    assert.ok(entry, `學校 ${sample.name} (${sample.code}) 必須能被 getSchoolSearchEntryByCode 解析`);
+    const inAdmin = adminSchools.find((s) => s.code === sample.code);
+    assert.ok(inAdmin, `學校 ${sample.name} (${sample.code}) 必須存在於 admin-schools.json`);
+  }
+
+  // 3. 檢查後台 AI 搜尋介面已移除截斷，並使用全臺 15 區標籤 DISTRICT_TABS
+  assert.ok(aiSearchComponent.includes("DISTRICT_TABS"), "AI 搜尋介面必須採用 15 區 DISTRICT_TABS");
+  assert.ok(!aiSearchComponent.includes("selectableSchools.slice(0, 90)"), "AI 搜尋介面不得強制截斷在 90 所（避免全被基北區占滿）");
+  assert.ok(aiSearchComponent.includes("setDistrictFilter"), "必須支援就學區切換篩選");
+
+  // 4. 後端搜尋與發布 API 必須支援全臺 15 區之學校代碼（不限於基北區或已啟用區）
+  assert.ok(searchApi.includes("adminSchoolsData") || searchApi.includes("getAllSchoolsSearchIndex"), "維基搜尋 API 必須涵蓋全臺 15 區所有學校");
+  assert.ok(mediaApi.includes("adminSchoolsData") || mediaApi.includes("getAllSchoolsSearchIndex"), "媒體發布 API 必須涵蓋全臺 15 區所有學校");
+});
+

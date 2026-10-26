@@ -20,7 +20,8 @@ import {
   type SchoolMediaDraft,
 } from "../../../../db/school-media-store";
 import { AdminAuthorizationError, requireAdminRole } from "../../../admin/auth";
-import { getSchoolSearchIndex } from "../../../../lib/school-search-index";
+import { getSchoolSearchIndex, getSchoolSearchEntryByCode, getAllSchoolsSearchIndex } from "../../../../lib/school-search-index";
+import adminSchoolsData from "../../../../content/schools/generated/admin-schools.json";
 import { deleteImageKitFile, getImageKitConfig, uploadSchoolImageToImageKit } from "../../../../lib/imagekit-server";
 import { assertSameOrigin } from "../../../../lib/admin-security";
 import { syncSchoolPhotoToCsv, removeSchoolPhotoFromCsv } from "../../../../lib/school-photo-sync";
@@ -81,7 +82,10 @@ export async function POST(request: Request) {
   if (action === "discard-draft") return discardDraft(request, form, admin.user.lineUserId, admin.user.displayName, admin.user.role);
 
   const schoolCode = clean(form.get("school_code"), 12);
-  const school = getSchoolSearchIndex().find((entry) => entry.code === schoolCode);
+  const school = (adminSchoolsData as Array<{ code: string; name: string }>).find((s) => s.code === schoolCode) ||
+    getSchoolSearchEntryByCode(schoolCode) ||
+    getAllSchoolsSearchIndex().find((entry) => entry.code === schoolCode) ||
+    getSchoolSearchIndex().find((entry) => entry.code === schoolCode);
   if (!school) return respond(request, "school_image_invalid_school");
 
   if (action === "remove") {
@@ -244,7 +248,10 @@ async function publishDraft(request: Request, form: FormData, adminId: string, a
   const draftId = clean(form.get("draft_id"), 80);
   const draft = await getSchoolMediaDraft(draftId);
   if (!draft || draft.status !== "draft") return respond(request, "school_image_draft_missing");
-  const school = getSchoolSearchIndex().find((entry) => entry.code === draft.school_code);
+  const school = (adminSchoolsData as Array<{ code: string; name: string }>).find((s) => s.code === draft.school_code) ||
+    getSchoolSearchEntryByCode(draft.school_code) ||
+    getAllSchoolsSearchIndex().find((entry) => entry.code === draft.school_code) ||
+    getSchoolSearchIndex().find((entry) => entry.code === draft.school_code);
   if (!school) return respond(request, "school_image_invalid_school");
   const current = await getSchoolMediaMetadata(draft.school_code);
   const publishedAt = new Date().toISOString();
@@ -295,7 +302,10 @@ async function discardDraft(request: Request, form: FormData, adminId: string, a
   }
   const deleted = await deleteSchoolMediaDraft(draftId, draft.created_by);
   if (!deleted) return respond(request, "school_image_draft_missing");
-  const schoolName = getSchoolSearchIndex().find((entry) => entry.code === draft.school_code)?.name || draft.school_code;
+  const schoolName = (adminSchoolsData as Array<{ code: string; name: string }>).find((s) => s.code === draft.school_code)?.name ||
+    getSchoolSearchEntryByCode(draft.school_code)?.name ||
+    getSchoolSearchIndex().find((entry) => entry.code === draft.school_code)?.name ||
+    draft.school_code;
   await writeMediaAudit(adminId, adminName, "draft", draft.school_code, schoolName, draft.file_id, "", "draft_discarded");
   await cleanUpUnpersistedImage(draft.file_id, "discarded_image_draft");
   return respond(request, "school_image_draft_discarded", { draftId });

@@ -1,12 +1,16 @@
 import cache from "@/content/schools/generated/school-image-cache.json";
 import schoolPhotosData from "@/content/schools/generated/school-photos.json" with { type: "json" };
 import { getSchoolMediaMetadata } from "@/db/school-media-store";
-import { getSchoolSearchIndex } from "@/lib/school-search-index";
+import { getSchoolSearchIndex, getSchoolSearchEntryByCode, getAllSchoolsSearchIndex } from "@/lib/school-search-index";
+import adminSchoolsData from "@/content/schools/generated/admin-schools.json";
 
 export async function GET(request: Request) {
   const code = new URL(request.url).searchParams.get("code")?.trim() || "";
   if (!/^[A-Za-z0-9]{4,12}$/.test(code)) return Response.json({ ok: false, error: "invalid_school_code" }, { status: 400 });
-  const school = getSchoolSearchIndex().find((entry) => entry.code === code);
+  const school = (adminSchoolsData as Array<{ code: string; name: string }>).find((s) => s.code === code) ||
+    getSchoolSearchEntryByCode(code) ||
+    getAllSchoolsSearchIndex().find((entry) => entry.code === code) ||
+    getSchoolSearchIndex().find((entry) => entry.code === code);
   if (!school) return Response.json({ ok: false, error: "school_not_found" }, { status: 404 });
   const record = (cache as Record<string, unknown>)[code] || null;
   let override = null;
