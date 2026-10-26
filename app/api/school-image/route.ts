@@ -24,6 +24,18 @@ export async function GET(request: Request) {
       sourceUrl: override.source_url,
       alt: override.alt,
       updatedAt: override.updated_at,
+      sourceType: override.source_type || override.source || "official-school-site",
+      sourceArticleUrl: override.source_article_url || "",
+      sourceFilePageUrl: override.source_file_page_url || "",
+      sourceImageUrl: override.source_image_url || override.image_url,
+      authorName: override.author_name || override.credit || "",
+      licenseName: override.license_name || override.license || "",
+      licenseUrl: override.license_url || "",
+      attributionText: override.attribution_text || "",
+      modificationNotes: override.modification_notes || "",
+      verificationStatus: override.verification_status || "verified",
+      publicationStatus: override.publication_status || "published",
+      verifiedAt: override.verified_at || "",
     } : null,
   }, { headers: { "cache-control": "public, max-age=60, s-maxage=300, stale-while-revalidate=3600" } });
 }

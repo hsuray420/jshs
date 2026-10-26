@@ -28,7 +28,14 @@ export const dynamic = "force-dynamic";
 
 const MAX_IMAGE_BYTES = 5 * 1024 * 1024;
 const ALLOWED_TYPES = new Set(["image/jpeg", "image/png", "image/webp", "image/avif"]);
-const SOURCES = new Set(["jshs-owned", "official-school-site", "licensed-public", "admin-provided"]);
+const SOURCES = new Set([
+  "jshs-owned",
+  "official-school-site",
+  "licensed-public",
+  "admin-provided",
+  "wikimedia-commons",
+  "wikipedia",
+]);
 
 function respond(request: Request, statusKey: string, payload?: Record<string, unknown>) {
   if (request.headers.get("accept")?.includes("application/json")) {
@@ -88,12 +95,25 @@ export async function POST(request: Request) {
     return respond(request, "school_image_removed");
   }
 
+  if (action === "import-wikipedia-photo") {
+    return importWikipediaPhoto(request, form, school, admin.user.lineUserId, admin.user.displayName);
+  }
+
   const upload = form.get("image");
   const source = clean(form.get("source"), 40) || "jshs-owned";
   const sourceUrl = clean(form.get("source_url"), 500);
   const license = clean(form.get("license"), 160) || "學校官方公開／JSHS 授權";
   const credit = clean(form.get("credit"), 160);
   const alt = clean(form.get("alt"), 160) || `${school.name}校園圖片`;
+  const authorName = clean(form.get("author_name"), 160) || credit || "學校官方";
+  const licenseName = clean(form.get("license_name"), 160) || license;
+  const licenseUrl = clean(form.get("license_url"), 500);
+  const sourceType = clean(form.get("source_type"), 40) || source;
+  const sourceArticleUrl = clean(form.get("source_article_url"), 500);
+  const sourceFilePageUrl = clean(form.get("source_file_page_url"), 500) || sourceUrl;
+  const modificationNotes = clean(form.get("modification_notes"), 300) || "照片依介面卡片規格調適呈現";
+  const verificationStatus = (clean(form.get("verification_status"), 30) || "verified") as "verified" | "pending" | "manual_check";
+
   if (!(upload instanceof File) || !upload.size || upload.size > MAX_IMAGE_BYTES || !ALLOWED_TYPES.has(upload.type)) {
     return respond(request, "school_image_invalid_file");
   }
@@ -122,13 +142,25 @@ export async function POST(request: Request) {
       storage_provider: "imagekit",
       image_url: image.url,
       thumbnail_url: image.thumbnailUrl,
-      source: source as "jshs-owned" | "official-school-site" | "licensed-public" | "admin-provided",
+      source: source as "jshs-owned" | "official-school-site" | "licensed-public" | "admin-provided" | "wikimedia-commons",
       source_url: sourceUrl,
-      license,
-      credit,
+      license: licenseName,
+      credit: authorName,
       alt,
       sort_order: 0,
       is_cover: true,
+      source_type: sourceType,
+      source_article_url: sourceArticleUrl,
+      source_file_page_url: sourceFilePageUrl,
+      source_image_url: image.url,
+      author_name: authorName,
+      license_name: licenseName,
+      license_url: licenseUrl,
+      attribution_text: `${authorName} · ${licenseName}`,
+      modification_notes: modificationNotes,
+      verification_status: verificationStatus,
+      publication_status: "draft",
+      verified_at: createdAt,
       updated_by: admin.user.displayName,
       updated_at: createdAt,
       created_by: admin.user.lineUserId,
@@ -160,6 +192,18 @@ export async function POST(request: Request) {
         alt: draft.alt,
         sort_order: 0,
         is_cover: true,
+        source_type: draft.source_type,
+        source_article_url: draft.source_article_url,
+        source_file_page_url: draft.source_file_page_url,
+        source_image_url: draft.source_image_url,
+        author_name: draft.author_name,
+        license_name: draft.license_name,
+        license_url: draft.license_url,
+        attribution_text: draft.attribution_text,
+        modification_notes: draft.modification_notes,
+        verification_status: draft.verification_status,
+        publication_status: "published",
+        verified_at: createdAt,
         updated_by: admin.user.displayName,
         updated_at: createdAt,
       });
@@ -221,6 +265,103 @@ async function discardDraft(request: Request, form: FormData, adminId: string, a
   await writeMediaAudit(adminId, adminName, "draft", draft.school_code, schoolName, draft.file_id, "", "draft_discarded");
   await cleanUpUnpersistedImage(draft.file_id, "discarded_image_draft");
   return respond(request, "school_image_draft_discarded", { draftId });
+}
+
+async function importWikipediaPhoto(
+  request: Request,
+  form: FormData,
+  school: { code: string; name: string },
+  adminId: string,
+  adminName: string
+) {
+  const sourceImageUrl = clean(form.get("source_image_url"), 600);
+  const sourceFilePageUrl = clean(form.get("source_file_page_url"), 600);
+  const sourceArticleUrl = clean(form.get("source_article_url"), 600);
+  const authorName = clean(form.get("author_name"), 160) || "維基共享資源貢獻者";
+  const licenseName = clean(form.get("license_name"), 160) || "CC BY-SA 4.0";
+  const licenseUrl = clean(form.get("license_url"), 600);
+  const description = clean(form.get("description"), 300) || `${school.name}校園實景照片`;
+  const directPublish = form.get("direct_publish") === "true";
+
+  if (!isHttpsUrl(sourceImageUrl)) {
+    return respond(request, "school_image_invalid_file");
+  }
+
+  const previousDraft = await getSchoolMediaDraftForUser(school.code, adminId);
+  const current = await getSchoolMediaMetadata(school.code);
+  const createdAt = new Date().toISOString();
+
+  let fileId = `${school.code}-wiki-${Date.now()}`;
+  let imageUrl = sourceImageUrl;
+  let thumbnailUrl = sourceImageUrl;
+  let storageProvider: "imagekit" | "wikimedia" = "wikimedia";
+
+  // If ImageKit is configured, proxy upload to ImageKit
+  if (getImageKitConfig()) {
+    try {
+      const imgRes = await fetch(sourceImageUrl, {
+        headers: { "User-Agent": "JSHS-SchoolMediaBot/1.0" },
+        signal: AbortSignal.timeout(10000),
+      });
+      if (imgRes.ok) {
+        const blob = await imgRes.blob();
+        const file = new File([blob], `${school.code}-wikipedia.jpg`, { type: blob.type || "image/jpeg" });
+        const uploaded = await uploadSchoolImageToImageKit({ file, schoolCode: school.code });
+        fileId = uploaded.fileId;
+        imageUrl = uploaded.url;
+        thumbnailUrl = uploaded.thumbnailUrl;
+        storageProvider = "imagekit";
+      }
+    } catch (err) {
+      console.warn("ImageKit proxy upload failed, using direct verified Wikimedia URL:", err);
+    }
+  }
+
+  const metadataPayload = {
+    school_code: school.code,
+    file_id: fileId,
+    storage_provider: storageProvider,
+    image_url: imageUrl,
+    thumbnail_url: thumbnailUrl,
+    source: "wikimedia-commons" as const,
+    source_url: sourceFilePageUrl,
+    license: licenseName,
+    credit: authorName,
+    alt: description,
+    sort_order: 0,
+    is_cover: true,
+    source_type: "wikimedia_commons",
+    source_article_url: sourceArticleUrl,
+    source_file_page_url: sourceFilePageUrl,
+    source_image_url: sourceImageUrl,
+    author_name: authorName,
+    license_name: licenseName,
+    license_url: licenseUrl,
+    attribution_text: `${authorName} · ${licenseName} · 維基共享資源`,
+    modification_notes: "照片尺寸依介面卡片規格調適呈現，未進行實質改作",
+    verification_status: "verified" as const,
+    publication_status: directPublish ? ("published" as const) : ("draft" as const),
+    verified_at: createdAt,
+    updated_by: adminName,
+    updated_at: createdAt,
+  };
+
+  const draft = await saveSchoolMediaDraft({
+    ...metadataPayload,
+    created_by: adminId,
+  });
+
+  if (!draft) return respond(request, "school_image_draft_failed");
+
+  if (directPublish) {
+    await saveSchoolMediaMetadata(metadataPayload);
+    await markSchoolMediaDraftPublished(draft.id, adminId);
+    await writeMediaAudit(adminId, adminName, "publish", school.code, school.name, current?.file_id || "", fileId);
+    return respond(request, "school_image_published", { fileId, url: imageUrl, schoolCode: school.code });
+  }
+
+  await writeMediaAudit(adminId, adminName, "draft", school.code, school.name, previousDraft?.file_id || "", fileId);
+  return respond(request, "school_image_draft_saved", { fileId, url: imageUrl, schoolCode: school.code });
 }
 
 async function writeMediaAudit(adminId: string, adminName: string, action: "draft" | "publish", schoolCode: string, schoolName: string, oldFileId: string, newFileId: string, errorMessage = "") {

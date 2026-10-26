@@ -4,6 +4,7 @@ import { useEffect, useState, useTransition, useMemo } from "react";
 import Link from "next/link";
 import type { SchoolMediaMetadata } from "@/db/school-media-store";
 import { POPULAR_SCHOOL_ALIASES, normalizeSchoolSearch } from "@/lib/school-search";
+import { AdminAiMediaSearch } from "./admin-ai-media-search";
 
 export type SchoolOption = {
   code: string;
@@ -61,12 +62,22 @@ export function AdminImageKitManager({
   const [isLoadingList, setIsLoadingList] = useState(false);
   const [listError, setListError] = useState<string | null>(null);
 
-  // --- Ultra-Minimal Upload Form State ---
+  // --- Active Tab State ---
+  const [activeTab, setActiveTab] = useState<"ai-search" | "manual-upload" | "gallery">("ai-search");
+
+  // --- Upload Form State with Full Attribution ---
   const [selectedSchoolCode, setSelectedSchoolCode] = useState("");
   const [selectedDistrict, setSelectedDistrict] = useState<string>("all");
   const [searchFilter, setSearchFilter] = useState("");
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
+  const [authorName, setAuthorName] = useState("");
+  const [licenseName, setLicenseName] = useState("學校官方公開／JSHS 授權");
+  const [licenseUrl, setLicenseUrl] = useState("");
+  const [sourceType, setSourceType] = useState("official-school-site");
+  const [sourceUrl, setSourceUrl] = useState("");
+  const [modificationNotes, setModificationNotes] = useState("照片尺寸依介面卡片規格調適呈現，未進行實質改作");
+  const [directPublish, setDirectPublish] = useState(true);
   const [isUploading, setIsUploading] = useState(false);
   const [uploadToast, setUploadToast] = useState<{ type: "success" | "error"; message: string } | null>(null);
   const [isDeleting, setIsDeleting] = useState<string | null>(null);
@@ -255,12 +266,18 @@ export function AdminImageKitManager({
       const form = new FormData();
       form.set("school_code", selectedSchoolCode);
       form.set("image", selectedFile);
-      // Auto-filled minimal defaults in background
-      form.set("source", "jshs-owned");
-      form.set("license", "JSHS");
-      form.set("alt", `${selectedSchool?.name || selectedSchoolCode}校園照片`);
-      form.set("action", "upload-direct");
-      form.set("direct_publish", "true");
+      form.set("source", sourceType);
+      form.set("source_type", sourceType);
+      form.set("source_url", sourceUrl);
+      form.set("author_name", authorName.trim() || "學校官方");
+      form.set("credit", authorName.trim() || "學校官方");
+      form.set("license", licenseName.trim());
+      form.set("license_name", licenseName.trim());
+      form.set("license_url", licenseUrl.trim());
+      form.set("alt", `${selectedSchool?.name || selectedSchoolCode}校園實景照片`);
+      form.set("modification_notes", modificationNotes.trim());
+      form.set("action", directPublish ? "upload-direct" : "upload-draft");
+      form.set("direct_publish", directPublish ? "true" : "false");
 
       const res = await fetch("/api/admin/school-media", {
         method: "POST",
@@ -273,11 +290,16 @@ export function AdminImageKitManager({
       if (res.ok && data.ok) {
         setUploadToast({
           type: "success",
-          message: `已成功上傳至 ImageKit 並發布！前台「${selectedSchool?.name || selectedSchoolCode}」卡片已切換為真實照片。`,
+          message: directPublish
+            ? `已成功上傳至 ImageKit 並發布！前台「${selectedSchool?.name || selectedSchoolCode}」已切換為真實封面。`
+            : `已成功儲存「${selectedSchool?.name || selectedSchoolCode}」待審核草稿！`,
         });
         setSelectedFile(null);
         if (previewUrl) URL.revokeObjectURL(previewUrl);
         setPreviewUrl(null);
+        setAuthorName("");
+        setSourceUrl("");
+        setLicenseUrl("");
         refreshMediaList();
       } else {
         setUploadToast({
@@ -440,401 +462,574 @@ export function AdminImageKitManager({
         )}
       </div>
 
-      {/* 2. 極簡兩步上傳表單（Apple 極簡風格） */}
-      <div className="rounded-2xl bg-white border border-slate-200/90 p-6 shadow-2xs space-y-5">
-        <div className="pb-3 border-b border-slate-100">
-          <h3 className="text-lg font-bold text-slate-900 m-0">
-            上傳並綁定學校封面照片
-          </h3>
-          <p className="text-slate-500 text-xs mt-1 mb-0">
-            極簡兩步驟：選擇目標學校、選取相片圖檔，按一下立即自動發布至 ImageKit CDN 與前台卡片！
-          </p>
-        </div>
+      {/* 2. 操作模式導覽切換列 (Apple 經典分段控制器) */}
+      <div className="flex flex-wrap items-center gap-2 p-1.5 rounded-2xl bg-slate-100/90 border border-slate-200/80 w-fit">
+        <button
+          type="button"
+          onClick={() => setActiveTab("ai-search")}
+          className={`px-4 py-2 rounded-xl text-xs font-bold transition flex items-center gap-2 cursor-pointer ${
+            activeTab === "ai-search"
+              ? "bg-[#0071e3] text-white shadow-xs"
+              : "bg-transparent text-slate-600 hover:text-slate-900"
+          }`}
+          style={activeTab === "ai-search" ? { backgroundColor: "#0071e3", color: "#ffffff" } : undefined}
+        >
+          <span>🤖</span>
+          <span>AI 搜尋維基百科照片（主要補圖）</span>
+        </button>
 
-        {uploadToast && (
-          <div
-            className={`p-3.5 rounded-xl text-xs font-semibold ${
-              uploadToast.type === "success"
-                ? "bg-emerald-50 text-emerald-800 border border-emerald-200/60"
-                : "bg-rose-50 text-rose-800 border border-rose-200/60"
-            }`}
-          >
-            {uploadToast.message}
-          </div>
-        )}
+        <button
+          type="button"
+          onClick={() => setActiveTab("manual-upload")}
+          className={`px-4 py-2 rounded-xl text-xs font-bold transition flex items-center gap-2 cursor-pointer ${
+            activeTab === "manual-upload"
+              ? "bg-[#0071e3] text-white shadow-xs"
+              : "bg-transparent text-slate-600 hover:text-slate-900"
+          }`}
+          style={activeTab === "manual-upload" ? { backgroundColor: "#0071e3", color: "#ffffff" } : undefined}
+        >
+          <span>📤</span>
+          <span>人工上傳與授權登記（備用方式）</span>
+        </button>
 
-        <form onSubmit={handleUpload} className="space-y-5">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-            {/* 第一步：選擇學校（單一智慧搜尋下拉框） */}
-            <div className="space-y-2">
-              <div className="flex items-center justify-between">
-                <label htmlFor="school-search-input" className="text-xs font-bold text-slate-800">
-                  第一步：選擇目標學校
-                </label>
-                {selectedSchool && (
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setSelectedSchoolCode("");
-                      setSearchFilter("");
-                    }}
-                    className="text-[11px] text-slate-400 hover:text-slate-700 cursor-pointer"
-                  >
-                    ✕ 重新選擇
-                  </button>
-                )}
-              </div>
-
-              {selectedSchool ? (
-                <div className="p-3.5 rounded-xl bg-blue-50/70 border border-blue-200/70 flex items-center justify-between gap-3">
-                  <div className="min-w-0">
-                    <div className="flex items-center gap-2">
-                      <span className="text-base">🏫</span>
-                      <span className="text-sm font-bold text-slate-900 truncate">
-                        {selectedSchool.name}
-                      </span>
-                      <span className="text-xs font-mono font-semibold text-blue-700 bg-white px-2 py-0.5 rounded-full border border-blue-200">
-                        #{selectedSchool.code}
-                      </span>
-                    </div>
-                    <div className="text-xs text-slate-500 mt-1 pl-6">
-                      {selectedSchool.district ? `${selectedSchool.district} · ` : ""}
-                      {selectedSchool.city || ""} {selectedSchool.area || ""}
-                    </div>
-                  </div>
-                  <span className="text-xs text-blue-600 font-semibold shrink-0">✓ 已選定</span>
-                </div>
-              ) : (
-                <div className="space-y-3">
-                  {/* 就學區快篩膠囊列 */}
-                  <div>
-                    <div className="text-[11px] font-semibold text-slate-500 mb-1.5 flex items-center justify-between">
-                      <span>就學區快篩</span>
-                      <span className="text-slate-400 font-normal">
-                        共 {schools.length} 所學校
-                      </span>
-                    </div>
-                    <div className="flex items-center gap-1.5 overflow-x-auto pb-1.5 scrollbar-none">
-                      {DISTRICT_TABS.map((tab) => {
-                        const isSelected = selectedDistrict === tab.id;
-                        const count = districtCounts[tab.id] ?? 0;
-                        return (
-                          <button
-                            key={tab.id}
-                            type="button"
-                            onClick={() => setSelectedDistrict(tab.id)}
-                            className={`shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold transition-all duration-150 cursor-pointer flex items-center gap-1.5 ${
-                              isSelected
-                                ? "bg-[#0071e3] text-white shadow-xs"
-                                : "bg-slate-100 text-slate-600 hover:bg-slate-200 hover:text-slate-900"
-                            }`}
-                          >
-                            <span>{tab.label}</span>
-                            <span
-                              className={`text-[10px] px-1.5 py-0.2 rounded-full font-bold ${
-                                isSelected ? "bg-white/20 text-white" : "bg-slate-200 text-slate-600"
-                              }`}
-                            >
-                              {count}
-                            </span>
-                          </button>
-                        );
-                      })}
-                    </div>
-                  </div>
-
-                  {/* 關鍵字搜尋輸入框 */}
-                  <div className="relative">
-                    <input
-                      id="school-search-input"
-                      type="text"
-                      placeholder="輸入校名、代碼或城市（例如：建中、二中、中投、基隆商工）..."
-                      value={searchFilter}
-                      onChange={(e) => setSearchFilter(e.target.value)}
-                      className="w-full pl-3 pr-8 py-2.5 text-xs rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition"
-                    />
-                    {searchFilter && (
-                      <button
-                        type="button"
-                        onClick={() => setSearchFilter("")}
-                        className="absolute right-2.5 top-2.5 text-slate-400 hover:text-slate-600 text-xs cursor-pointer"
-                      >
-                        ✕
-                      </button>
-                    )}
-                  </div>
-
-                  {/* 學校清單下拉選單 */}
-                  <select
-                    aria-label="選擇目標學校"
-                    value={selectedSchoolCode}
-                    onChange={(e) => {
-                      setSelectedSchoolCode(e.target.value);
-                    }}
-                    className="w-full px-3 py-2.5 text-xs rounded-xl border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 cursor-pointer font-medium"
-                    required
-                  >
-                    <option value="">-- 請選擇學校 ({filteredSchools.length} 所符合條件) --</option>
-                    {filteredSchools.map((s) => {
-                      const hasImg = schoolsWithImages.has(s.code);
-                      return (
-                        <option key={s.code} value={s.code}>
-                          {hasImg ? "🟢 [已有照片]" : "🟠 [尚無照片]"} {s.name} ({s.code}) {s.district ? `· ${s.district}` : ""} {s.city ? `· ${s.city}` : ""}
-                        </option>
-                      );
-                    })}
-                  </select>
-
-                  {/* 查詢清單與綠橘燈狀態速查面板 */}
-                  <div className="space-y-2 pt-2 border-t border-slate-100">
-                    <div className="flex flex-wrap items-center justify-between gap-2 text-xs px-1">
-                      <span className="font-bold text-slate-700">
-                        學校查詢清單 ({filteredSchools.length} 所符合)
-                      </span>
-                      <div className="flex items-center gap-2 text-[11px]">
-                        <span className="inline-flex items-center gap-1 font-bold text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200">
-                          🟢 已有照片: {filteredSchools.filter((s) => schoolsWithImages.has(s.code)).length}
-                        </span>
-                        <span className="inline-flex items-center gap-1 font-bold text-amber-800 bg-amber-50 px-2 py-0.5 rounded-full border border-amber-200">
-                          🟠 尚無照片: {filteredSchools.filter((s) => !schoolsWithImages.has(s.code)).length}
-                        </span>
-                      </div>
-                    </div>
-
-                    <div className="max-h-56 overflow-y-auto rounded-xl border border-slate-200 bg-slate-50/50 p-1.5 space-y-1 divide-y divide-slate-100">
-                      {filteredSchools.slice(0, 60).map((s) => {
-                        const hasImg = schoolsWithImages.has(s.code);
-                        const isSelected = selectedSchoolCode === s.code;
-
-                        return (
-                          <button
-                            key={s.code}
-                            type="button"
-                            onClick={() => {
-                              setSelectedSchoolCode(s.code);
-                            }}
-                            className={`w-full text-left p-2 rounded-lg text-xs transition flex items-center justify-between gap-2 cursor-pointer ${
-                              isSelected
-                                ? "bg-blue-50 border border-blue-400 text-blue-950 font-bold"
-                                : "bg-white hover:bg-slate-100/80 text-slate-800 border border-transparent"
-                            }`}
-                          >
-                            <div className="min-w-0 flex items-center gap-2">
-                              <span
-                                className={`w-2.5 h-2.5 rounded-full shrink-0 ${
-                                  hasImg ? "bg-emerald-500 shadow-2xs" : "bg-amber-500"
-                                }`}
-                                title={hasImg ? "已有相片" : "尚無相片"}
-                              />
-                              <span className="font-bold truncate">{s.name}</span>
-                              <span className="text-[11px] font-mono text-slate-500 shrink-0">
-                                ({s.code})
-                              </span>
-                              {s.district && (
-                                <span className="text-[10px] text-slate-500 bg-slate-100 px-1.5 py-0.2 rounded shrink-0">
-                                  {s.district}
-                                </span>
-                              )}
-                            </div>
-
-                            <div className="shrink-0 flex items-center gap-1.5">
-                              <span
-                                className={`text-[10px] px-2 py-0.5 rounded-full font-bold ${
-                                  hasImg
-                                    ? "bg-emerald-100 text-emerald-900 border border-emerald-300"
-                                    : "bg-amber-100 text-amber-900 border border-amber-300"
-                                }`}
-                              >
-                                {hasImg ? "🟢 已有照片" : "🟠 尚無照片"}
-                              </span>
-                              {isSelected && (
-                                <span className="text-[11px] font-bold text-blue-600">
-                                  ✓ 已選取
-                                </span>
-                              )}
-                            </div>
-                          </button>
-                        );
-                      })}
-                      {filteredSchools.length > 60 && (
-                        <div className="text-center py-1.5 text-[11px] text-slate-500 font-medium">
-                          已顯示前 60 所符合學校，請輸入關鍵字精確篩選
-                        </div>
-                      )}
-                    </div>
-                  </div>
-                </div>
-              )}
-            </div>
-
-            {/* 第二步：選擇照片檔案 */}
-            <div className="space-y-2">
-              <label htmlFor="school-photo-upload" className="text-xs font-bold text-slate-800 block">
-                第二步：選擇/拖曳相片檔案（JPG / PNG / WEBP / AVIF，最大 5MB）
-              </label>
-
-              <div className="p-3.5 rounded-xl border border-dashed border-slate-300 bg-slate-50/50 hover:bg-slate-50 transition flex flex-col justify-center">
-                <input
-                  id="school-photo-upload"
-                  type="file"
-                  accept="image/jpeg,image/png,image/webp,image/avif"
-                  onChange={handleFileChange}
-                  className="w-full text-xs text-slate-600 file:mr-3 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-xs file:font-bold file:bg-[#0071e3] file:text-white hover:file:bg-[#0077ed] cursor-pointer"
-                  required
-                />
-
-                {previewUrl && (
-                  <div className="mt-3 flex items-center justify-between p-2.5 bg-white rounded-xl border border-slate-200">
-                    <div className="flex items-center gap-3">
-                      <img
-                        src={previewUrl}
-                        alt="預覽"
-                        className="w-16 h-12 object-cover rounded-lg border border-slate-200"
-                      />
-                      <div className="text-[11px] text-slate-600">
-                        <span className="font-bold text-slate-800 block truncate max-w-xs">{selectedFile?.name}</span>
-                        <span>{((selectedFile?.size || 0) / 1024).toFixed(1)} KB · 準備串接 ImageKit</span>
-                      </div>
-                    </div>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setSelectedFile(null);
-                        if (previewUrl) URL.revokeObjectURL(previewUrl);
-                        setPreviewUrl(null);
-                      }}
-                      className="text-xs text-slate-400 hover:text-rose-600 px-2 py-1"
-                    >
-                      移除
-                    </button>
-                  </div>
-                )}
-              </div>
-            </div>
-          </div>
-
-          {/* 提交按鈕區 */}
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-3 border-t border-slate-100">
-            <div className="text-xs text-slate-400">
-              💡 點擊上傳後將直接存入 ImageKit CDN，並自動寫入 D1 覆蓋前台預設向量海報。
-            </div>
-
-            <button
-              type="submit"
-              disabled={isUploading || !selectedSchoolCode || !selectedFile}
-              className="px-8 py-2.5 rounded-full text-xs sm:text-sm font-bold text-white bg-[#0071e3] hover:bg-[#0077ed] disabled:opacity-40 transition shadow-xs cursor-pointer shrink-0"
-              style={{ backgroundColor: "#0071e3", color: "#ffffff" }}
-            >
-              {isUploading ? "上傳至 ImageKit 中..." : "上傳至 ImageKit ↗"}
-            </button>
-          </div>
-        </form>
+        <button
+          type="button"
+          onClick={() => setActiveTab("gallery")}
+          className={`px-4 py-2 rounded-xl text-xs font-bold transition flex items-center gap-2 cursor-pointer ${
+            activeTab === "gallery"
+              ? "bg-[#0071e3] text-white shadow-xs"
+              : "bg-transparent text-slate-600 hover:text-slate-900"
+          }`}
+          style={activeTab === "gallery" ? { backgroundColor: "#0071e3", color: "#ffffff" } : undefined}
+        >
+          <span>🖼️</span>
+          <span>已生效照片清單 ({mediaList.length})</span>
+        </button>
       </div>
 
-      {/* 3. 已生效的 ImageKit 校園照片清單 (Live Gallery) */}
-      <div className="rounded-2xl bg-white border border-slate-200/90 p-6 shadow-2xs space-y-4">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-100">
-          <div>
+      {/* 3. Tab A: AI 維基百科搜尋 */}
+      {activeTab === "ai-search" && (
+        <AdminAiMediaSearch
+          schools={schools}
+          schoolsWithImages={schoolsWithImages}
+          onPhotoImported={refreshMediaList}
+        />
+      )}
+
+      {/* 4. Tab B: 人工上傳表單（完整著作權與授權登記） */}
+      {activeTab === "manual-upload" && (
+        <div className="rounded-2xl bg-white border border-slate-200/90 p-6 shadow-2xs space-y-5">
+          <div className="pb-3 border-b border-slate-100">
             <h3 className="text-lg font-bold text-slate-900 m-0">
-              已在 ImageKit CDN 生效的學校相片清單
+              人工上傳並登記校園封面照片
             </h3>
-            <p className="text-slate-500 text-xs mt-0.5 mb-0">
-              前台「找學校」卡片將即時顯示此清單中的實景封面照片。
+            <p className="text-slate-500 text-xs mt-1 mb-0">
+              支援學校官方提供、自行拍攝授權或開放圖庫照片。請務必完整填寫攝影作者與授權條款，保障著作權。
             </p>
           </div>
 
-          <div className="flex items-center gap-2">
-            <span className="text-xs font-bold text-sky-700 bg-sky-50 px-3 py-1 rounded-full border border-sky-200/60">
-              共 {mediaList.length} 所學校已發布照片
-            </span>
-            <button
-              type="button"
-              onClick={refreshMediaList}
-              disabled={isLoadingList}
-              className="text-xs text-slate-500 hover:text-slate-800 px-2.5 py-1 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer"
-              title="重新整理清單"
+          {uploadToast && (
+            <div
+              className={`p-3.5 rounded-xl text-xs font-semibold ${
+                uploadToast.type === "success"
+                  ? "bg-emerald-50 text-emerald-800 border border-emerald-200/60"
+                  : "bg-rose-50 text-rose-800 border border-rose-200/60"
+              }`}
             >
-              {isLoadingList ? "載入中..." : "↻ 重新整理"}
-            </button>
-          </div>
-        </div>
+              {uploadToast.message}
+            </div>
+          )}
 
-        {listError && (
-          <div className="p-3 rounded-xl bg-amber-50 text-amber-800 text-xs border border-amber-200">
-            無法取得雲端照片列表: {listError}
-          </div>
-        )}
+          <form onSubmit={handleUpload} className="space-y-5">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+              {/* 第一步：選擇學校 */}
+              <div className="space-y-2">
+                <div className="flex items-center justify-between">
+                  <label htmlFor="school-search-input" className="text-xs font-bold text-slate-800">
+                    第一步：選擇目標學校
+                  </label>
+                  {selectedSchool && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setSelectedSchoolCode("");
+                        setSearchFilter("");
+                      }}
+                      className="text-[11px] text-slate-400 hover:text-slate-700 cursor-pointer"
+                    >
+                      ✕ 重新選擇
+                    </button>
+                  )}
+                </div>
 
-        {mediaList.length === 0 && !isLoadingList ? (
-          <div className="py-12 text-center text-slate-400 text-xs bg-slate-50 rounded-xl border border-dashed border-slate-200">
-            目前尚無手動上傳的 ImageKit 封面相片。前台學校皆預設以 Apple HIG 向量海報呈現。
-            <br />
-            使用上方極簡兩步驟上傳後，將直接在此列出並即時於前台顯示！
-          </div>
-        ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
-            {mediaList.map((item) => {
-              const matchedSchool = schools.find((s) => s.code === item.school_code);
-              const schoolName = matchedSchool?.name || item.school_code;
-              return (
-                <div
-                  key={item.school_code}
-                  className="p-3 rounded-xl border border-slate-200 bg-white hover:border-slate-300 transition flex gap-3 items-start"
-                >
-                  <img
-                    src={item.thumbnail_url || item.image_url}
-                    alt={item.alt || schoolName}
-                    className="w-20 h-16 object-cover rounded-lg border border-slate-100 bg-slate-100 shrink-0"
-                    loading="lazy"
-                  />
-
-                  <div className="flex-1 min-w-0 flex flex-col justify-between h-full">
-                    <div>
-                      <div className="flex items-center justify-between gap-1">
-                        <span className="text-xs font-bold text-slate-900 truncate" title={schoolName}>
-                          {schoolName}
+                {selectedSchool ? (
+                  <div className="p-3.5 rounded-xl bg-blue-50/70 border border-blue-200/70 flex items-center justify-between gap-3">
+                    <div className="min-w-0">
+                      <div className="flex items-center gap-2">
+                        <span className="text-base">🏫</span>
+                        <span className="text-sm font-bold text-slate-900 truncate">
+                          {selectedSchool.name}
                         </span>
-                        <span className="text-[10px] font-mono text-slate-400 shrink-0">
-                          #{item.school_code}
+                        <span className="text-xs font-mono font-semibold text-blue-700 bg-white px-2 py-0.5 rounded-full border border-blue-200">
+                          #{selectedSchool.code}
                         </span>
                       </div>
-
-                      <a
-                        href={item.image_url}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="text-[10px] text-blue-600 hover:underline truncate block font-mono mt-0.5"
-                        title={item.image_url}
-                      >
-                        {item.image_url.replace("https://ik.imagekit.io/jshscc", "ik.imagekit.io")}
-                      </a>
+                      <div className="text-xs text-slate-500 mt-1 pl-6">
+                        {selectedSchool.district ? `${selectedSchool.district} · ` : ""}
+                        {selectedSchool.city || ""} {selectedSchool.area || ""}
+                      </div>
+                    </div>
+                    <span className="text-xs text-blue-600 font-semibold shrink-0">✓ 已選定</span>
+                  </div>
+                ) : (
+                  <div className="space-y-3">
+                    {/* 就學區快篩膠囊列 */}
+                    <div>
+                      <div className="text-[11px] font-semibold text-slate-500 mb-1.5 flex items-center justify-between">
+                        <span>就學區快篩</span>
+                        <span className="text-slate-400 font-normal">
+                          共 {schools.length} 所學校
+                        </span>
+                      </div>
+                      <div className="flex items-center gap-1.5 overflow-x-auto pb-1.5 scrollbar-none">
+                        {DISTRICT_TABS.map((tab) => {
+                          const isSelected = selectedDistrict === tab.id;
+                          const count = districtCounts[tab.id] ?? 0;
+                          return (
+                            <button
+                              key={tab.id}
+                              type="button"
+                              onClick={() => setSelectedDistrict(tab.id)}
+                              className={`shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold transition-all duration-150 cursor-pointer flex items-center gap-1.5 ${
+                                isSelected
+                                  ? "bg-[#0071e3] text-white shadow-xs"
+                                  : "bg-slate-100 text-slate-600 hover:bg-slate-200 hover:text-slate-900"
+                              }`}
+                            >
+                              <span>{tab.label}</span>
+                              <span
+                                className={`text-[10px] px-1.5 py-0.2 rounded-full font-bold ${
+                                  isSelected ? "bg-white/20 text-white" : "bg-slate-200 text-slate-600"
+                                }`}
+                              >
+                                {count}
+                              </span>
+                            </button>
+                          );
+                        })}
+                      </div>
                     </div>
 
-                    <div className="flex items-center justify-between gap-2 mt-2 pt-1 border-t border-slate-100 text-[10px]">
-                      <Link
-                        href={`/schools?search=${encodeURIComponent(item.school_code)}`}
-                        target="_blank"
-                        className="text-slate-600 hover:text-blue-600 font-semibold"
-                      >
-                        前台卡片 ↗
-                      </Link>
+                    {/* 關鍵字搜尋輸入框 */}
+                    <div className="relative">
+                      <input
+                        id="school-search-input"
+                        type="text"
+                        placeholder="輸入校名、代碼或城市（例如：建中、二中、中投、基隆商工）..."
+                        value={searchFilter}
+                        onChange={(e) => setSearchFilter(e.target.value)}
+                        className="w-full pl-3 pr-8 py-2.5 text-xs rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition"
+                      />
+                      {searchFilter && (
+                        <button
+                          type="button"
+                          onClick={() => setSearchFilter("")}
+                          className="absolute right-2.5 top-2.5 text-slate-400 hover:text-slate-600 text-xs cursor-pointer"
+                        >
+                          ✕
+                        </button>
+                      )}
+                    </div>
 
-                      <button
-                        type="button"
-                        onClick={() => handleRemovePhoto(item.school_code, schoolName)}
-                        disabled={isDeleting === item.school_code}
-                        className="text-rose-600 hover:text-rose-800 disabled:opacity-50 cursor-pointer font-medium"
-                      >
-                        {isDeleting === item.school_code ? "刪除中..." : "移除照片"}
-                      </button>
+                    {/* 學校清單下拉選單 */}
+                    <select
+                      aria-label="選擇目標學校"
+                      value={selectedSchoolCode}
+                      onChange={(e) => {
+                        setSelectedSchoolCode(e.target.value);
+                      }}
+                      className="w-full px-3 py-2.5 text-xs rounded-xl border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 cursor-pointer font-medium"
+                      required
+                    >
+                      <option value="">-- 請選擇學校 ({filteredSchools.length} 所符合條件) --</option>
+                      {filteredSchools.map((s) => {
+                        const hasImg = schoolsWithImages.has(s.code);
+                        return (
+                          <option key={s.code} value={s.code}>
+                            {hasImg ? "🟢 [已有照片]" : "🟠 [尚無照片]"} {s.name} ({s.code}) {s.district ? `· ${s.district}` : ""} {s.city ? `· ${s.city}` : ""}
+                          </option>
+                        );
+                      })}
+                    </select>
+
+                    {/* 查詢清單與綠橘燈狀態速查面板 */}
+                    <div className="space-y-2 pt-2 border-t border-slate-100">
+                      <div className="flex flex-wrap items-center justify-between gap-2 text-xs px-1">
+                        <span className="font-bold text-slate-700">
+                          學校查詢清單 ({filteredSchools.length} 所符合)
+                        </span>
+                        <div className="flex items-center gap-2 text-[11px]">
+                          <span className="inline-flex items-center gap-1 font-bold text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200">
+                            🟢 已有照片: {filteredSchools.filter((s) => schoolsWithImages.has(s.code)).length}
+                          </span>
+                          <span className="inline-flex items-center gap-1 font-bold text-amber-800 bg-amber-50 px-2 py-0.5 rounded-full border border-amber-200">
+                            🟠 尚無照片: {filteredSchools.filter((s) => !schoolsWithImages.has(s.code)).length}
+                          </span>
+                        </div>
+                      </div>
+
+                      <div className="max-h-56 overflow-y-auto rounded-xl border border-slate-200 bg-slate-50/50 p-1.5 space-y-1 divide-y divide-slate-100">
+                        {filteredSchools.slice(0, 60).map((s) => {
+                          const hasImg = schoolsWithImages.has(s.code);
+                          const isSelected = selectedSchoolCode === s.code;
+
+                          return (
+                            <button
+                              key={s.code}
+                              type="button"
+                              onClick={() => {
+                                setSelectedSchoolCode(s.code);
+                              }}
+                              className={`w-full text-left p-2 rounded-lg text-xs transition flex items-center justify-between gap-2 cursor-pointer ${
+                                isSelected
+                                  ? "bg-blue-50 border border-blue-400 text-blue-950 font-bold"
+                                  : "bg-white hover:bg-slate-100/80 text-slate-800 border border-transparent"
+                              }`}
+                            >
+                              <div className="min-w-0 flex items-center gap-2">
+                                <span
+                                  className={`w-2.5 h-2.5 rounded-full shrink-0 ${
+                                    hasImg ? "bg-emerald-500 shadow-2xs" : "bg-amber-500"
+                                  }`}
+                                  title={hasImg ? "已有相片" : "尚無相片"}
+                                />
+                                <span className="font-bold truncate">{s.name}</span>
+                                <span className="text-[11px] font-mono text-slate-500 shrink-0">
+                                  ({s.code})
+                                </span>
+                                {s.district && (
+                                  <span className="text-[10px] text-slate-500 bg-slate-100 px-1.5 py-0.2 rounded shrink-0">
+                                    {s.district}
+                                  </span>
+                                )}
+                              </div>
+
+                              <div className="shrink-0 flex items-center gap-1.5">
+                                <span
+                                  className={`text-[10px] px-2 py-0.5 rounded-full font-bold ${
+                                    hasImg
+                                      ? "bg-emerald-100 text-emerald-900 border border-emerald-300"
+                                      : "bg-amber-100 text-amber-900 border border-amber-300"
+                                  }`}
+                                >
+                                  {hasImg ? "🟢 已有照片" : "🟠 尚無照片"}
+                                </span>
+                                {isSelected && (
+                                  <span className="text-[11px] font-bold text-blue-600">
+                                    ✓ 已選取
+                                  </span>
+                                )}
+                              </div>
+                            </button>
+                          );
+                        })}
+                        {filteredSchools.length > 60 && (
+                          <div className="text-center py-1.5 text-[11px] text-slate-500 font-medium">
+                            已顯示前 60 所符合學校，請輸入關鍵字精確篩選
+                          </div>
+                        )}
+                      </div>
                     </div>
                   </div>
+                )}
+              </div>
+
+              {/* 第二步：選擇照片檔案 */}
+              <div className="space-y-4">
+                <div className="space-y-2">
+                  <label htmlFor="school-photo-upload" className="text-xs font-bold text-slate-800 block">
+                    第二步：選擇/拖曳相片檔案（JPG / PNG / WEBP / AVIF，最大 5MB）
+                  </label>
+
+                  <div className="p-3.5 rounded-xl border border-dashed border-slate-300 bg-slate-50/50 hover:bg-slate-50 transition flex flex-col justify-center">
+                    <input
+                      id="school-photo-upload"
+                      type="file"
+                      accept="image/jpeg,image/png,image/webp,image/avif"
+                      onChange={handleFileChange}
+                      className="w-full text-xs text-slate-600 file:mr-3 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-xs file:font-bold file:bg-[#0071e3] file:text-white hover:file:bg-[#0077ed] cursor-pointer"
+                      required
+                    />
+
+                    {previewUrl && (
+                      <div className="mt-3 flex items-center justify-between p-2.5 bg-white rounded-xl border border-slate-200">
+                        <div className="flex items-center gap-3">
+                          <img
+                            src={previewUrl}
+                            alt="預覽"
+                            className="w-16 h-12 object-cover rounded-lg border border-slate-200"
+                          />
+                          <div className="text-[11px] text-slate-600">
+                            <span className="font-bold text-slate-800 block truncate max-w-xs">{selectedFile?.name}</span>
+                            <span>{((selectedFile?.size || 0) / 1024).toFixed(1)} KB · 準備串接 ImageKit</span>
+                          </div>
+                        </div>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setSelectedFile(null);
+                            if (previewUrl) URL.revokeObjectURL(previewUrl);
+                            setPreviewUrl(null);
+                          }}
+                          className="text-xs text-slate-400 hover:text-rose-600 px-2 py-1"
+                        >
+                          移除
+                        </button>
+                      </div>
+                    )}
+                  </div>
                 </div>
-              );
-            })}
+
+                {/* 第三步：填寫來源與授權條款 */}
+                <div className="p-4 rounded-xl bg-slate-50 border border-slate-200/80 space-y-3">
+                  <div className="text-xs font-bold text-slate-900 border-b border-slate-200 pb-1.5 flex items-center gap-1.5">
+                    <span>📜</span>
+                    <span>第三步：照片作者與授權條款登記</span>
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                    <div>
+                      <label className="block text-[11px] font-bold text-slate-700 mb-1">
+                        攝影作者／提供者 *
+                      </label>
+                      <input
+                        type="text"
+                        placeholder="例：學校教務處、王小明、Yu tptw"
+                        value={authorName}
+                        onChange={(e) => setAuthorName(e.target.value)}
+                        className="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white"
+                        required
+                      />
+                    </div>
+
+                    <div>
+                      <label className="block text-[11px] font-bold text-slate-700 mb-1">
+                        來源類型
+                      </label>
+                      <select
+                        value={sourceType}
+                        onChange={(e) => setSourceType(e.target.value)}
+                        className="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white cursor-pointer"
+                      >
+                        <option value="official-school-site">學校官方網站提供</option>
+                        <option value="user-upload">自主拍攝／個人授權</option>
+                        <option value="school-provided">學校直接授權提供</option>
+                        <option value="licensed-public">公有領域 / 開放圖庫</option>
+                        <option value="jshs-owned">JSHS 平台自製實拍</option>
+                      </select>
+                    </div>
+
+                    <div>
+                      <label className="block text-[11px] font-bold text-slate-700 mb-1">
+                        授權條款名稱 *
+                      </label>
+                      <input
+                        type="text"
+                        placeholder="例：學校官方公開／JSHS 授權、CC BY-SA 4.0"
+                        value={licenseName}
+                        onChange={(e) => setLicenseName(e.target.value)}
+                        className="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white"
+                        required
+                      />
+                    </div>
+
+                    <div>
+                      <label className="block text-[11px] font-bold text-slate-700 mb-1">
+                        授權條款網址（選填）
+                      </label>
+                      <input
+                        type="url"
+                        placeholder="https://creativecommons.org/licenses/by-sa/4.0/"
+                        value={licenseUrl}
+                        onChange={(e) => setLicenseUrl(e.target.value)}
+                        className="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white"
+                      />
+                    </div>
+
+                    <div className="sm:col-span-2">
+                      <label className="block text-[11px] font-bold text-slate-700 mb-1">
+                        原始來源檔案頁網址（選填）
+                      </label>
+                      <input
+                        type="url"
+                        placeholder="https://school.edu.tw/campus-photo 或 Commons 連結"
+                        value={sourceUrl}
+                        onChange={(e) => setSourceUrl(e.target.value)}
+                        className="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white"
+                      />
+                    </div>
+
+                    <div className="sm:col-span-2">
+                      <label className="block text-[11px] font-bold text-slate-700 mb-1">
+                        修改說明
+                      </label>
+                      <input
+                        type="text"
+                        placeholder="例：依卡片比例裁切縮放，無其他變更"
+                        value={modificationNotes}
+                        onChange={(e) => setModificationNotes(e.target.value)}
+                        className="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white"
+                      />
+                    </div>
+                  </div>
+
+                  <div className="pt-2 flex items-center gap-3">
+                    <label className="inline-flex items-center gap-2 cursor-pointer text-xs font-semibold text-slate-800">
+                      <input
+                        type="checkbox"
+                        checked={directPublish}
+                        onChange={(e) => setDirectPublish(e.target.checked)}
+                        className="rounded text-blue-600 focus:ring-blue-500"
+                      />
+                      <span>上傳後直接發布為正式封面（未勾選則存入待審核草稿）</span>
+                    </label>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* 提交按鈕區 */}
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-3 border-t border-slate-100">
+              <div className="text-xs text-slate-400">
+                💡 點擊上傳後將直接存入 ImageKit CDN，並自動寫入 D1 覆蓋前台預設向量海報。
+              </div>
+
+              <button
+                type="submit"
+                disabled={isUploading || !selectedSchoolCode || !selectedFile}
+                className="px-8 py-2.5 rounded-full text-xs sm:text-sm font-bold text-white bg-[#0071e3] hover:bg-[#0077ed] disabled:opacity-40 transition shadow-xs cursor-pointer shrink-0"
+                style={{ backgroundColor: "#0071e3", color: "#ffffff" }}
+              >
+                {isUploading ? "上傳至 ImageKit 中..." : "上傳並登記照片 ↗"}
+              </button>
+            </div>
+          </form>
+        </div>
+      )}
+
+      {/* 5. Tab C: 已生效的 ImageKit 校園照片清單 (Live Gallery) */}
+      {(activeTab === "gallery" || activeTab === "manual-upload") && (
+        <div className="rounded-2xl bg-white border border-slate-200/90 p-6 shadow-2xs space-y-4">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-100">
+            <div>
+              <h3 className="text-lg font-bold text-slate-900 m-0">
+                已在 ImageKit CDN 生效的學校相片清單
+              </h3>
+              <p className="text-slate-500 text-xs mt-0.5 mb-0">
+                前台「找學校」卡片將即時顯示此清單中的實景封面照片。
+              </p>
+            </div>
+
+            <div className="flex items-center gap-2">
+              <span className="text-xs font-bold text-sky-700 bg-sky-50 px-3 py-1 rounded-full border border-sky-200/60">
+                共 {mediaList.length} 所學校已發布照片
+              </span>
+              <button
+                type="button"
+                onClick={refreshMediaList}
+                disabled={isLoadingList}
+                className="text-xs text-slate-500 hover:text-slate-800 px-2.5 py-1 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer"
+                title="重新整理清單"
+              >
+                {isLoadingList ? "載入中..." : "↻ 重新整理"}
+              </button>
+            </div>
           </div>
-        )}
-      </div>
+
+          {listError && (
+            <div className="p-3 rounded-xl bg-amber-50 text-amber-800 text-xs border border-amber-200">
+              無法取得雲端照片列表: {listError}
+            </div>
+          )}
+
+          {mediaList.length === 0 && !isLoadingList ? (
+            <div className="py-12 text-center text-slate-400 text-xs bg-slate-50 rounded-xl border border-dashed border-slate-200">
+              目前尚無手動上傳的 ImageKit 封面相片。前台學校皆預設以 Apple HIG 向量海報呈現。
+              <br />
+              使用上方 AI 維基百科搜尋或人工上傳後，將直接在此列出並即時於前台顯示！
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
+              {mediaList.map((item) => {
+                const matchedSchool = schools.find((s) => s.code === item.school_code);
+                const schoolName = matchedSchool?.name || item.school_code;
+                const author = item.author_name || item.credit || "學校官方";
+                const license = item.license_name || item.license || "官方公開";
+
+                return (
+                  <div
+                    key={item.school_code}
+                    className="p-3 rounded-xl border border-slate-200 bg-white hover:border-slate-300 transition flex gap-3 items-start"
+                  >
+                    <img
+                      src={item.thumbnail_url || item.image_url}
+                      alt={item.alt || schoolName}
+                      className="w-20 h-16 object-cover rounded-lg border border-slate-100 bg-slate-100 shrink-0"
+                      loading="lazy"
+                    />
+
+                    <div className="flex-1 min-w-0 flex flex-col justify-between h-full">
+                      <div>
+                        <div className="flex items-center justify-between gap-1">
+                          <span className="text-xs font-bold text-slate-900 truncate" title={schoolName}>
+                            {schoolName}
+                          </span>
+                          <span className="text-[10px] font-mono text-slate-400 shrink-0">
+                            #{item.school_code}
+                          </span>
+                        </div>
+
+                        <div className="text-[11px] text-slate-600 mt-1 space-y-0.5">
+                          <div className="truncate">
+                            <span className="text-slate-400">作者：</span>
+                            <span className="font-medium text-slate-800">{author}</span>
+                          </div>
+                          <div className="flex items-center gap-1.5">
+                            <span className="text-slate-400">授權：</span>
+                            <span className="font-semibold text-emerald-800 bg-emerald-50 px-1.5 py-0.2 rounded text-[10px] border border-emerald-200">
+                              {license}
+                            </span>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="flex items-center justify-between gap-2 mt-2 pt-1 border-t border-slate-100 text-[10px]">
+                        <Link
+                          href={`/schools/${item.school_code}`}
+                          target="_blank"
+                          className="text-[#0071e3] hover:underline font-semibold"
+                        >
+                          前台詳情 ↗
+                        </Link>
+
+                        <button
+                          type="button"
+                          onClick={() => handleRemovePhoto(item.school_code, schoolName)}
+                          disabled={isDeleting === item.school_code}
+                          className="text-rose-600 hover:text-rose-800 disabled:opacity-50 cursor-pointer font-medium"
+                        >
+                          {isDeleting === item.school_code ? "刪除中..." : "移除照片"}
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          )}
+        </div>
+      )}
     </div>
   );
 }
+
