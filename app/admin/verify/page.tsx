@@ -28,7 +28,7 @@ export default async function AdminVerifyPage({
   const maskedEmail = maskEmail(challenge.email);
   const otpUri = buildOtpauthUri({
     accountName: challenge.email,
-    issuer: "JSHS Admin",
+    issuer: "全國國中升學資訊網",
     secret: totpConfig.secret,
   });
 
@@ -38,7 +38,7 @@ export default async function AdminVerifyPage({
       <section className="jshs-hero-section">
         <div className="mx-auto grid w-[min(1160px,calc(100%-32px))] gap-8 py-12 md:grid-cols-[1.05fr_.95fr] md:items-center md:py-20">
           <div>
-            <p className="jshs-eyebrow">JSHS Admin · 安全多因子驗證</p>
+            <p className="jshs-eyebrow">全國國中升學資訊網 · 安全多因子驗證</p>
             <h1 className="mt-3 max-w-3xl">多層防護，確認管理者本人操作。</h1>
             <p className="mt-5 max-w-2xl text-base leading-8 jshs-muted-copy">
               為確保全國升學資料與全體推播訊息的最高安全性，後台登入需依序通過「Cloudflare 邊界防護」、「LINE 身分確認」、「管理員信箱一次性驗證碼」與「Google 驗證應用程式」。
@@ -100,7 +100,7 @@ export default async function AdminVerifyPage({
                   {totpConfig.secret}
                 </div>
                 <p className="mt-1 text-[11px] text-amber-700">
-                  帳戶名稱可填寫：JSHS Admin，金鑰類型選擇「基於時間」。首次通過後將自動綁定此密鑰。
+                  帳戶名稱可填寫：全國國中升學資訊網管理員，金鑰類型選擇「基於時間」。首次通過後將自動綁定此密鑰。
                 </p>
               </div>
             ) : null}

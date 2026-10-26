@@ -1,12 +1,17 @@
 /**
  * Admin Email OTP generation, hashing, and delivery service.
- * Delivers verification code to hsuray420@gmail.com from info@jshs.cc.
+ * Enforces strict destination isolation: admin OTPs can ONLY be delivered to hsuray420@gmail.com.
  */
 
+import { DEFAULT_SENDER_NAME, DEFAULT_SENDER_EMAIL, sendSystemEmail, type SendEmailResult } from "./email-service.ts";
+
 export const ADMIN_TARGET_EMAIL = "hsuray420@gmail.com";
-export const ADMIN_SENDER_EMAIL = "info@jshs.cc";
+export const ADMIN_SENDER_NAME = DEFAULT_SENDER_NAME; // "全國國中升學資訊網"
+export const ADMIN_SENDER_EMAIL = DEFAULT_SENDER_EMAIL; // "info@jshs.cc"
 export const OTP_VALIDITY_SECONDS = 300; // 5 minutes
 export const MAX_VERIFY_ATTEMPTS = 3;
+
+export { type SendEmailResult };
 
 /**
  * Generate a cryptographically secure 6-digit OTP code.
@@ -36,17 +41,12 @@ export async function hashOtpCode(code: string, secret: string, salt: string): P
     .join("");
 }
 
-export type SendEmailResult =
-  | { ok: true; id?: string; mode: "resend" | "dev_logged" }
-  | { ok: false; error: string };
-
 /**
- * Send the admin OTP email.
- * Uses Resend API when RESEND_API_KEY is configured.
- * Falls back to console logging in development or when testing.
+ * Send the admin OTP verification email.
+ * SECURITY ENFORCEMENT: The recipient is permanently locked to ADMIN_TARGET_EMAIL (hsuray420@gmail.com).
+ * Any external parameter attempting to override the recipient will be discarded.
  */
 export async function sendAdminOtpEmail({
-  to = ADMIN_TARGET_EMAIL,
   code,
   ipAddress,
 }: {
@@ -54,24 +54,10 @@ export async function sendAdminOtpEmail({
   code: string;
   ipAddress?: string;
 }): Promise<SendEmailResult> {
-  const apiKey = process.env.RESEND_API_KEY;
-  const isDev = process.env.NODE_ENV !== "production";
+  // Hardcoded recipient isolation: NEVER route admin OTPs to any address other than ADMIN_TARGET_EMAIL
+  const recipient = ADMIN_TARGET_EMAIL;
 
-  if (!apiKey) {
-    // If running in development or before API key is provided, log to console
-    console.warn(
-      `[ADMIN 2FA OTP] To: ${to} | Code: ${code} (RESEND_API_KEY not configured, fallback logged)`,
-    );
-    if (isDev) {
-      return { ok: true, mode: "dev_logged" };
-    }
-    return {
-      ok: false,
-      error: "resend_api_key_missing: 請先在環境變數或 Cloudflare 設定 RESEND_API_KEY 以便從 info@jshs.cc 寄信",
-    };
-  }
-
-  const subject = "【JSHS 全國國中升學資訊網】後台管理員登入驗證碼";
+  const subject = "【全國國中升學資訊網】後台管理員登入驗證碼";
   const htmlBody = `
     <div style="max-width: 560px; margin: 0 auto; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 32px; color: #1e293b;">
       <div style="border-bottom: 2px solid #f1f5f9; padding-bottom: 16px; margin-bottom: 24px;">
@@ -92,62 +78,19 @@ export async function sendAdminOtpEmail({
         • 寄送時間：${new Date().toLocaleString("zh-TW", { timeZone: "Asia/Taipei" })}
       </p>
       <div style="border-top: 1px solid #f1f5f9; margin-top: 24px; padding-top: 16px; font-size: 12px; color: #94a3b8; text-align: center;">
-        全國國中升學資訊網 (JSHS) 系統安全守護
+        全國國中升學資訊網 · 系統安全守護
       </div>
     </div>
   `;
 
   const textBody = `【全國國中升學資訊網】後台管理員登入驗證碼：${code}。\n此驗證碼在 5 分鐘內有效，切勿將驗證碼提供給他人。`;
 
-  try {
-    let response = await fetch("https://api.resend.com/emails", {
-      method: "POST",
-      headers: {
-        Authorization: `Bearer ${apiKey}`,
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        from: `全國國中升學資訊網 <${ADMIN_SENDER_EMAIL}>`,
-        to: [to],
-        subject,
-        html: htmlBody,
-        text: textBody,
-      }),
-    });
-
-    if (!response.ok && response.status === 403) {
-      const errText = await response.text();
-      if (errText.includes("not verified")) {
-        console.warn(
-          "[Resend Warning] jshs.cc is not yet verified on Resend. Falling back to onboarding@resend.dev so OTP can be delivered.",
-        );
-        response = await fetch("https://api.resend.com/emails", {
-          method: "POST",
-          headers: {
-            Authorization: `Bearer ${apiKey}`,
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify({
-            from: "JSHS Admin 安全中心 <onboarding@resend.dev>",
-            to: [to],
-            subject,
-            html: htmlBody,
-            text: textBody,
-          }),
-        });
-      }
-    }
-
-    if (!response.ok) {
-      const errText = await response.text();
-      console.error("Resend API failed:", response.status, errText);
-      return { ok: false, error: `resend_send_failed:${response.status}:${errText}` };
-    }
-
-    const data = (await response.json()) as { id: string };
-    return { ok: true, id: data.id, mode: "resend" };
-  } catch (error) {
-    console.error("Error sending admin OTP email:", error);
-    return { ok: false, error: error instanceof Error ? error.message : "unknown_email_error" };
-  }
+  return sendSystemEmail({
+    to: recipient,
+    subject,
+    html: htmlBody,
+    text: textBody,
+    fromName: ADMIN_SENDER_NAME,
+    fromEmail: ADMIN_SENDER_EMAIL,
+  });
 }

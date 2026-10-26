@@ -73,7 +73,7 @@ export async function verifyTotpToken(
  */
 export function buildOtpauthUri({
   accountName,
-  issuer = "JSHS Admin",
+  issuer = "全國國中升學資訊網",
   secret,
   period = DEFAULT_PERIOD,
   digits = DEFAULT_DIGITS,
