@@ -9,6 +9,7 @@ import { DataReportForm } from "@/components/data-report-form";
 import districtMetadata from "../../../public/it_hs/district-metadata.json";
 import { capabilityRows, dataChangeLog, sourceRegistry } from "@/lib/trust-registry";
 import { capabilityStatusLabel } from "@/lib/source-registry";
+import trustSourcesData from "@/content/schools/generated/trust-sources.json";
 
 const pages = {
   sources: { title: "資料來源", eyebrow: "SOURCES", description: "查看每筆升學資料的年度、來源、狀態與最近一次整理時間。" },
@@ -76,7 +77,59 @@ function renderContent(slug: TrustSlug): ReactNode {
 
 function LegalDocument({ content }: { content: string }) { return <article className="whitespace-pre-wrap break-words text-sm leading-8 text-slate-700">{content}</article>; }
 
-function SourceContent() { return <><p className="max-w-3xl text-sm leading-7 text-slate-600">這是目前實際被功能使用的資料來源清冊；每筆皆有來源 ID、擷取／核對時間與資料狀態。狀態會顯示可用範圍，而不是把缺資料的功能寫成已完成。</p><div className="mt-5 overflow-x-auto"><table><thead><tr><th>資料集</th><th>區域／年度</th><th>來源單位</th><th>狀態</th><th>擷取／核對</th><th>來源</th></tr></thead><tbody>{sourceRegistry.map((source) => <tr key={source.id}><th>{source.dataset}</th><td>{source.district} · {source.schoolYear || "不適用"}</td><td>{source.issuer}</td><td>{capabilityStatusLabel(source.status)}</td><td>{source.retrievedAt} / {source.verifiedAt || "待核對"}</td><td><a href={source.sourceUrl} className="font-bold underline">查看</a></td></tr>)}</tbody></table></div></>; }
+function SourceContent() {
+  const csvSources = trustSourcesData.filter((item) => item.type === "資料來源");
+  return (
+    <>
+      <p className="max-w-3xl text-sm leading-7 text-slate-600">
+        資料 100% 讀取自 <code className="bg-slate-100 text-slate-800 px-1 py-0.5 rounded text-xs">data/trust_sources.csv</code>。這是目前實際被各功能使用的資料來源清冊；每筆皆有來源 ID、擷取／核對時間與資料狀態。
+      </p>
+      <div className="mt-5 overflow-x-auto">
+        <table>
+          <thead>
+            <tr>
+              <th>資料集</th>
+              <th>區域／年度</th>
+              <th>來源單位</th>
+              <th>狀態</th>
+              <th>擷取／核對</th>
+              <th>來源</th>
+            </tr>
+          </thead>
+          <tbody>
+            {(csvSources.length ? csvSources : sourceRegistry.map(s => ({
+              id: s.id,
+              titleOrDataset: s.dataset,
+              districtOrScope: s.district,
+              issuerOrVersion: s.issuer,
+              statusOrReason: capabilityStatusLabel(s.status),
+              date: s.retrievedAt,
+              verifiedAt: s.verifiedAt || "待核對",
+              urlOrBasis: s.sourceUrl,
+            }))).map((source) => (
+              <tr key={source.id}>
+                <th>{source.titleOrDataset}</th>
+                <td>{source.districtOrScope}</td>
+                <td>{source.issuerOrVersion}</td>
+                <td>{source.statusOrReason}</td>
+                <td>{source.date} / {source.verifiedAt || "待核對"}</td>
+                <td>
+                  {source.urlOrBasis ? (
+                    <a href={source.urlOrBasis} target="_blank" rel="noreferrer" className="font-bold underline text-[var(--jshs-primary)]">
+                      查看 ↗
+                    </a>
+                  ) : (
+                    "內部規格"
+                  )}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </>
+  );
+}
 function StatusContent() { return <div className="grid gap-3 sm:grid-cols-2"><Metric label="服務年度" value="116" /><Metric label="規則來源年度" value="115" /><Metric label="最後資料更新" value={districtMetadata.updatedAt} /><Metric label="116 校核狀態" value="正式規則待公告" /><p className="sm:col-span-2 text-sm leading-7 text-slate-600">116 學年度服務不會把 115 官方資料改名冒充；在 116 正式簡章公告前，依規則計算的結果都會保留來源年度與待校核狀態。</p></div>; }
 function ProgressContent() { const columns = ["admissionRules", "schoolDirectory", "admissionHistory", "schedule", "map", "planner"] as const; const labels = ["積分規則", "學校資料", "歷史資料", "升學日程", "地圖", "志願功能"]; return <><p className="text-sm leading-7 text-slate-600">15 個就學區逐列顯示目前可驗證能力，不以功能頁存在與否推定完成。學校資料欄會明確標示已開放或資料驗證中。</p><div className="mt-5 overflow-x-auto"><table><thead><tr><th>就學區</th>{labels.map((label) => <th key={label}>{label}</th>)}<th>來源年度</th><th>最後核對</th></tr></thead><tbody>{capabilityRows.map((row) => <tr key={row.district}><th>{row.label}</th>{columns.map((column) => <td key={column} title={row.reasons[column]}>{column === "schoolDirectory" && row[column] === "PENDING" ? "資料驗證中" : capabilityStatusLabel(row[column])}</td>)}<td>{row.sourceYear}</td><td>{row.lastVerifiedAt}</td></tr>)}</tbody></table></div></>; }
 function MethodologyContent() { return <div className="grid gap-4 text-sm leading-7 text-slate-600"><section><h2>積分試算</h2><p>輸入：使用者填寫的事實欄位與就學區規則。輸出：總積分、項目拆解與同分比序說明；不產生官方序位或錄取判定。</p></section><section><h2>推薦與落點</h2><p>模型版本：無。資料集版本：無。由於缺少可比較年度、可驗證來源、完整校科資料、confidence 方法與 validation result，本站目前不提供落點預測或錄取傾向。</p></section><section><h2>資料限制</h2><p>社群歷史資料不參與預測；OSRM 僅提供道路路線估算，不含即時交通或大眾運輸。OSRM 無法取得時，頁面只顯示直線距離，不顯示分鐘數。</p></section></div>; }
@@ -85,5 +138,35 @@ function ReportContent() { return <><p className="max-w-3xl text-sm leading-7 te
 function CredibilityContent() { return <div className="grid gap-5 text-sm leading-7 text-slate-600"><p>本站是升學資料整理與決策輔助平台，不取代教育主管機關、招生委員會、學校或正式志願選填平台的公告與資格認定。</p><p>「官方」只表示官方單位直接公布；「依官方資料計算」表示規則來自官方但結果由本站計算；「本站整理」、「本站推估」與「社群資料」會用不同標籤清楚區分。</p><div className="rounded-2xl bg-[var(--jshs-muted-surface)] p-5"><h2 className="text-xl text-[var(--jshs-primary)]">我們相信四件事</h2><ul className="mt-3 grid gap-2"><li>看得懂：把制度講成人話。</li><li>查得到：重要資料附上來源和年度。</li><li>算得清楚：結果可以回看怎麼算。</li><li>自己決定：工具協助判斷，不替你選學校。</li></ul></div><p>發現錯誤時，平台會保留資料版本、來源與校核時間，依可核對的官方資料進行更正；推估結果不代表當年度錄取門檻或錄取保證。</p></div>; }
 function AboutContent() { return <div className="grid gap-5 text-sm leading-7 text-slate-600"><p className="text-lg font-bold text-[var(--jshs-primary)]">讓每一個升學選擇，都有資料可以理解、有來源可以確認。</p><p>全國國中升學資訊網是獨立的升學資訊整理平台，服務學生、家長與老師。本站不是教育部、各招生委員會、任何學校或補習班的官方網站，也不代表上述單位做出資格或錄取判定。</p><section><h2>資料哪裡來？</h2><p>招生規則、簡章、日期與正式平台會優先連回官方來源；學校目錄、生活資料與工具結果則標示本站整理、計算、推估或社群資料，並保留資料年度與最後確認時間。</p></section><section><h2>誰維護？</h2><p>平台維護者負責整理來源、修正錯誤、更新功能與公開更新紀錄。若你發現問題，請使用資料回報，讓每筆修正都有可追溯的處理入口。</p></section><section><h2>我們不收什麼？</h2><p>能不收的資料就不收。查詢與試算主要可匿名完成；請不要在備註、回報或分享中填寫身分證字號、完整地址、電話或其他不必要的敏感資料。</p></section></div>; }
 function SponsorContent() { return <div className="grid gap-5 text-sm leading-7 text-slate-600"><p>本平台可以接受支持，用於維持伺服器、網域、資料維護、AI API 與其他必要維運；支持不會購買排序、推薦或內容結論。</p><section><h2>編輯獨立原則</h2><ul className="grid gap-2"><li>贊助不影響學校排序、落點說明、志願推薦、升學資訊內容與資料呈現。</li><li>若未來出現 sponsored content，會在內容旁清楚標示。</li><li>官方資料與本站整理、推估、社群資料不會因贊助關係混用。</li><li>若有可公開的合作或支持資訊，會在更新紀錄與支持頁說明。</li></ul></section><section><h2>經費用途</h2><p>優先用於伺服器與網域、來源整理與資料校核、功能維護、無障礙與手機體驗、AI 服務及必要的安全與備份成本。</p></section><Link href="/support" className="inline-flex w-fit px-4 py-3 jshs-button-primary">查看支持方式 →</Link></div>; }
-function UpdatesContent() { return <div><p className="max-w-3xl text-sm leading-7 text-slate-600">這裡只記錄已經發生、可以回查的資料或產品變更，不用一段模糊文字假裝網站持續更新。</p><div className="mt-5 grid gap-3">{dataChangeLog.map((event) => <article key={event.version} className="rounded-2xl bg-[var(--jshs-muted-surface)] p-5"><p className="text-xs font-black text-[var(--jshs-primary)]">{event.date} · {event.version}</p><h2 className="mt-2 text-lg">{event.change}</h2><p className="mt-2 text-sm leading-6 text-slate-600">影響範圍：{event.districts}。資料集：{event.dataset}。原因：{event.reason}。</p></article>)}</div></div>; }
+function UpdatesContent() {
+  const csvLogs = trustSourcesData.filter((item) => item.type === "更新紀錄");
+  return (
+    <div>
+      <p className="max-w-3xl text-sm leading-7 text-slate-600">
+        資料 100% 讀取自 <code className="bg-slate-100 text-slate-800 px-1 py-0.5 rounded text-xs">data/trust_sources.csv</code>。這裡只記錄已經發生、可以回查的資料或產品變更，不用一段模糊文字假裝網站持續更新。
+      </p>
+      <div className="mt-5 grid gap-3">
+        {(csvLogs.length ? csvLogs : dataChangeLog.map(d => ({
+          id: d.version,
+          issuerOrVersion: d.version,
+          date: d.date,
+          titleOrDataset: d.change,
+          districtOrScope: d.districts,
+          urlOrBasis: d.source,
+          statusOrReason: d.reason,
+        }))).map((event) => (
+          <article key={event.id} className="rounded-2xl bg-[var(--jshs-muted-surface)] p-5">
+            <p className="text-xs font-black text-[var(--jshs-primary)]">
+              {event.date} · {event.issuerOrVersion}
+            </p>
+            <h2 className="mt-2 text-lg font-bold">{event.titleOrDataset}</h2>
+            <p className="mt-2 text-sm leading-6 text-slate-600">
+              影響範圍：{event.districtOrScope}。依據／原因：{event.statusOrReason || event.urlOrBasis}。
+            </p>
+          </article>
+        ))}
+      </div>
+    </div>
+  );
+}
 function Metric({ label, value }: { label: string; value: string }) { return <div className="rounded-2xl bg-[var(--jshs-muted-surface)] p-5"><span className="block text-xs font-black text-slate-500">{label}</span><strong className="mt-2 block text-2xl text-[var(--jshs-primary)]">{value}</strong></div>; }

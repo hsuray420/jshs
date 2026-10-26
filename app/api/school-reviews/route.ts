@@ -1,6 +1,7 @@
 import { getSchoolSearchEntryByCode } from "../../../lib/school-search-index";
 import { districtCode } from "../../../lib/school-districts";
 import { consumeSchoolReviewRateLimit, createSchoolReview, listRecentSchoolReviews, listSchoolReviews, type SchoolReview } from "../../../db/school-review-store";
+import seniorSharesData from "../../../content/schools/generated/senior-shares.json";
 
 export const dynamic = "force-dynamic";
 
@@ -8,10 +9,36 @@ export async function GET(request: Request) {
   const { district, schoolCode } = readTarget(request);
   if ((district && !schoolCode) || (!district && schoolCode)) return Response.json({ ok: false, error: "school_required" }, { status: 400 });
   try {
-    const reviews = district && schoolCode ? await listSchoolReviews(district, schoolCode) : await listRecentSchoolReviews();
-    return Response.json({ ok: true, reviews }, { headers: { "cache-control": "no-store" } });
+    const dbReviews = district && schoolCode ? await listSchoolReviews(district, schoolCode) : await listRecentSchoolReviews();
+    // Merge reviews from CSV (Single Source of Truth)
+    const csvReviews: SchoolReview[] = (seniorSharesData as unknown as SchoolReview[]).filter((r) => {
+      if (r.status && r.status !== "published") return false;
+      if (district && schoolCode) {
+        return (r.district === district || districtCode(r.district) === districtCode(district)) && r.school_code === schoolCode;
+      }
+      return true;
+    });
+
+    const seen = new Set<string>();
+    const merged: SchoolReview[] = [];
+    for (const item of [...csvReviews, ...dbReviews]) {
+      if (!seen.has(item.id)) {
+        seen.add(item.id);
+        merged.push(item);
+      }
+    }
+
+    return Response.json({ ok: true, reviews: merged }, { headers: { "cache-control": "no-store" } });
   } catch {
-    return Response.json({ ok: false, error: "review_service_unavailable" }, { status: 503 });
+    // If DB is unavailable, still serve approved shares from CSV
+    const csvReviews = (seniorSharesData as unknown as SchoolReview[]).filter((r) => {
+      if (r.status && r.status !== "published") return false;
+      if (district && schoolCode) {
+        return (r.district === district || districtCode(r.district) === districtCode(district)) && r.school_code === schoolCode;
+      }
+      return true;
+    });
+    return Response.json({ ok: true, reviews: csvReviews }, { headers: { "cache-control": "no-store" } });
   }
 }
 

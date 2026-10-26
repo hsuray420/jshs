@@ -139,8 +139,93 @@ function FloatingAssistantButton({ onOpen }: { onOpen: () => void }) {
   return <button type="button" className="ai-chat-floating-button" aria-label="開啟 AI 小助手" aria-expanded={false} style={{ transform: `translate3d(${offset.x}px, ${offset.y}px, 0)` }} onClick={handleClick} onPointerDown={handlePointerDown} onPointerMove={handlePointerMove} onPointerUp={handlePointerUp} onPointerCancel={handlePointerUp}><span className="ai-chat-bot" aria-hidden="true"><span className="ai-chat-bot-antenna" /><span className="ai-chat-bot-face"><i /><i /></span></span><span className="ai-chat-floating-label">AI 小助手</span><span className="ai-chat-floating-hint">問我</span></button>;
 }
 
-// 暫時關閉網站端懸浮按鈕（依需求開發期間隱藏，改為 true 即可恢復；LINE Bot 保持正常運行不受影響）
-const ENABLE_WEBSITE_AI_LAUNCHER = false;
+export function AiAssistant({ isMember, initialEnabled = true }: { isMember: boolean; initialEnabled?: boolean }) {
+  const pathname = usePathname();
+  const [enabled, setEnabled] = useState(initialEnabled);
+  const [open, setOpen] = useState(false);
+  const [contextQuestion, setContextQuestion] = useState("");
+  const openAssistant = (question = "") => {
+    document.dispatchEvent(new Event("jshs:ai-open"));
+    setContextQuestion(question);
+    setOpen(true);
+  };
 
-export function AiAssistant({ isMember }: { isMember: boolean }) { const pathname = usePathname(); const [open, setOpen] = useState(false); const [contextQuestion, setContextQuestion] = useState(""); const openAssistant = (question = "") => { document.dispatchEvent(new Event("jshs:ai-open")); setContextQuestion(question); setOpen(true); }; useEffect(() => { document.body.classList.toggle("jshs-ai-open", open); return () => document.body.classList.remove("jshs-ai-open"); }, [open]); useEffect(() => { if (!open) return; const closeOnEscape = (event: globalThis.KeyboardEvent) => { if (event.key === "Escape") setOpen(false); }; document.addEventListener("keydown", closeOnEscape); return () => document.removeEventListener("keydown", closeOnEscape); }, [open]); useEffect(() => { const closeForNavigation = () => setOpen(false); const openWithContext = (event: Event) => { const detail = (event as CustomEvent<{ question?: string }>).detail; openAssistant(detail?.question || ""); }; document.addEventListener("jshs:nav-open", closeForNavigation); document.addEventListener("jshs:ai-context", openWithContext); return () => { document.removeEventListener("jshs:nav-open", closeForNavigation); document.removeEventListener("jshs:ai-context", openWithContext); }; }, []); if (!ENABLE_WEBSITE_AI_LAUNCHER || pathname === "/" || pathname === "/ai" || pathname === "/admin" || pathname.startsWith("/admin/")) return null; return <div className="ai-chat-root">{open ? <ChatWorkspace mode="floating" initialQuestion={contextQuestion} onClose={() => setOpen(false)} isMember={isMember} /> : <FloatingAssistantButton onOpen={() => openAssistant()} />}</div>; }
+  useEffect(() => {
+    // Read authoritative live switch from D1 via /api/site-config
+    fetch("/api/site-config")
+      .then((res) => (res && res.ok ? (res.json() as Promise<{ ai_assistant_enabled?: string } | null>) : null))
+      .then((data) => {
+        if (data && typeof data.ai_assistant_enabled === "string") {
+          setEnabled(data.ai_assistant_enabled !== "0");
+        }
+      })
+      .catch(() => {});
+
+    const handleStorageSync = () => {
+      try {
+        const val = window.localStorage.getItem("jshs_ai_enabled");
+        if (val !== null) setEnabled(val !== "0");
+      } catch {}
+    };
+    window.addEventListener("storage", handleStorageSync);
+
+    let channel: BroadcastChannel | null = null;
+    if (typeof window !== "undefined" && "BroadcastChannel" in window) {
+      channel = new BroadcastChannel("jshs_ai_sync");
+      channel.onmessage = (event) => {
+        if (typeof event.data?.enabled === "boolean") {
+          setEnabled(event.data.enabled);
+        }
+      };
+    }
+    return () => {
+      window.removeEventListener("storage", handleStorageSync);
+      if (channel) channel.close();
+    };
+  }, []);
+
+  useEffect(() => {
+    document.body.classList.toggle("jshs-ai-open", open);
+    return () => document.body.classList.remove("jshs-ai-open");
+  }, [open]);
+
+  useEffect(() => {
+    if (!open) return;
+    const closeOnEscape = (event: globalThis.KeyboardEvent) => {
+      if (event.key === "Escape") setOpen(false);
+    };
+    document.addEventListener("keydown", closeOnEscape);
+    return () => document.removeEventListener("keydown", closeOnEscape);
+  }, [open]);
+
+  useEffect(() => {
+    const closeForNavigation = () => setOpen(false);
+    const openWithContext = (event: Event) => {
+      const detail = (event as CustomEvent<{ question?: string }>).detail;
+      openAssistant(detail?.question || "");
+    };
+    document.addEventListener("jshs:nav-open", closeForNavigation);
+    document.addEventListener("jshs:ai-context", openWithContext);
+    return () => {
+      document.removeEventListener("jshs:nav-open", closeForNavigation);
+      document.removeEventListener("jshs:ai-context", openWithContext);
+    };
+  }, []);
+
+  if (!enabled || pathname === "/" || pathname === "/ai" || pathname === "/admin" || pathname.startsWith("/admin/")) return null;
+  return (
+    <div className="ai-chat-root">
+      {open ? (
+        <ChatWorkspace
+          mode="floating"
+          initialQuestion={contextQuestion}
+          onClose={() => setOpen(false)}
+          isMember={isMember}
+        />
+      ) : (
+        <FloatingAssistantButton onOpen={() => openAssistant()} />
+      )}
+    </div>
+  );
+}
 export function AiChatPage({ initialConversationId = "", isMember }: { initialConversationId?: string; isMember: boolean }) { const router = useRouter(); return <main className="ai-chat-page"><ChatWorkspace mode="full" initialConversationId={initialConversationId} onClose={() => router.back()} isMember={isMember} /></main>; }

@@ -1,0 +1,62 @@
+[
+  {
+    "id": "share-tp-001",
+    "district": "tp",
+    "school_code": "330301",
+    "school_name": "臺北市立建國高級中學",
+    "nickname": "大安國中畢業生",
+    "graduation_year": "114",
+    "exam_score": "5A++ 作文6級分",
+    "admission_score": "34.8",
+    "admission_result": "錄取 一般生普通科",
+    "content": "建中校風非常自由，自主學習時間很多，高一就要習慣自己排進度。數理資優班與社團活動蓬勃，建議剛進來的學弟妹多參加有興趣的學術性或文藝社團，能認識很多志同道合的好朋友！",
+    "status": "approved",
+    "approved_at": "2026-08-15T10:00:00Z",
+    "created_at": "2026-08-15T10:00:00Z"
+  },
+  {
+    "id": "share-tp-002",
+    "district": "tp",
+    "school_code": "340301",
+    "school_name": "臺北市立第一女子高級中學",
+    "nickname": "中正國中學姐",
+    "graduation_year": "114",
+    "exam_score": "5A++ 作文5級分",
+    "admission_score": "33.8",
+    "admission_result": "錄取 一般生普通科",
+    "content": "北一女的同儕學習氣氛非常強，大家都很有自律性與行動力。高一選修課程豐富，老師講課注重觀念理解而非死記。建議學妹們國中會考後先好好放鬆，開學後跟著學校節奏走就不會太吃力。",
+    "status": "approved",
+    "approved_at": "2026-08-16T14:30:00Z",
+    "created_at": "2026-08-16T14:30:00Z"
+  },
+  {
+    "id": "share-ct-001",
+    "district": "ct",
+    "school_code": "193301",
+    "school_name": "臺中市立臺中第一高級中等學校",
+    "nickname": "居仁國中畢業生",
+    "graduation_year": "114",
+    "exam_score": "5A 6+",
+    "admission_score": "97點",
+    "admission_result": "錄取 普通科",
+    "content": "一中最大的特色就是尊重學生多元發展，校園風氣活潑多元。數理班、語資班都很強，一般班級讀書氛圍也很好。只要上課認真聽，按時複習，會考考進來後完全可以兼顧社團與課業！",
+    "status": "approved",
+    "approved_at": "2026-08-18T09:15:00Z",
+    "created_at": "2026-08-18T09:15:00Z"
+  },
+  {
+    "id": "share-kh-001",
+    "district": "kaohsiung",
+    "school_code": "523301",
+    "school_name": "高雄市立高雄高級中學",
+    "nickname": "五福國中學長",
+    "graduation_year": "114",
+    "exam_score": "5A 30分 31點",
+    "admission_score": "30分",
+    "admission_result": "錄取 普通科",
+    "content": "雄中活動多、學風自由。推薦參加模擬聯合國社與演辯社，視野會變很廣。學校老師非常樂意解答課業難題，圖書館資源也極為充沛。大家一起拚學測的感覺很棒！",
+    "status": "approved",
+    "approved_at": "2026-08-20T11:20:00Z",
+    "created_at": "2026-08-20T11:20:00Z"
+  }
+]

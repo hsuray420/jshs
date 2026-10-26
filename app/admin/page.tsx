@@ -1,11 +1,11 @@
 import Link from "next/link";
 import { requireAdmin } from "./auth";
 import { listPendingSchoolReviews } from "../../db/school-review-store";
-import { countPendingDataReports } from "../../db/data-report-store";
-import { AdminSegmentedConsole, type AdminSlotTab } from "../../components/admin-segmented-console";
+import { countPendingDataReports, listPendingDataReports } from "../../db/data-report-store";
+import { AdminSegmentedConsole, type AdminCategoryTab } from "../../components/admin-segmented-console";
 import { getSchoolSearchIndex } from "../../lib/school-search-index";
 import adminSchoolsData from "../../content/schools/generated/admin-schools.json";
-import { getEffectiveRegionStatuses } from "../../db/admin-store";
+import { getEffectiveRegionStatuses, getSiteSetting } from "../../db/admin-store";
 
 export const dynamic = "force-dynamic";
 
@@ -15,16 +15,27 @@ export default async function AdminDashboard({
   searchParams?: Promise<{ tab?: string }>;
 }) {
   await requireAdmin();
-  const [reviews, dataReportsCount, resolvedParams, initialRegionStatuses] = await Promise.all([
+  const [
+    reviews,
+    dataReportsCount,
+    pendingReports,
+    resolvedParams,
+    initialRegionStatuses,
+    aiSetting,
+  ] = await Promise.all([
     listPendingSchoolReviews(),
     countPendingDataReports(),
+    listPendingDataReports(50),
     searchParams ? searchParams : Promise.resolve({} as { tab?: string }),
     getEffectiveRegionStatuses(),
+    getSiteSetting("ai_assistant_enabled").catch(() => null),
   ]);
 
-  const defaultTab = (resolvedParams?.tab && ["schools", "photos", "map", "scores", "shares"].includes(resolvedParams.tab))
-    ? (resolvedParams.tab as AdminSlotTab)
+  const defaultTab = (resolvedParams?.tab && ["schools", "mock", "schedules", "guide", "official", "trust", "photos", "map", "scores", "shares"].includes(resolvedParams.tab))
+    ? (resolvedParams.tab as AdminCategoryTab)
     : "schools";
+
+  const initialAiEnabled = aiSetting?.value !== "0";
 
   const schools = (adminSchoolsData && adminSchoolsData.length > 0)
     ? adminSchoolsData
@@ -48,9 +59,11 @@ export default async function AdminDashboard({
       <AdminSegmentedConsole
         reviews={reviews}
         dataReportsCount={dataReportsCount}
+        pendingReports={pendingReports}
         defaultTab={defaultTab}
         schools={schools}
         initialRegionStatuses={initialRegionStatuses}
+        initialAiEnabled={initialAiEnabled}
       />
     </div>
   );

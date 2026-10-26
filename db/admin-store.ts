@@ -135,7 +135,8 @@ export async function ensureSiteSettingsSchema() {
     ('region_status_hualien', 'verifying', 'system', datetime('now')),
     ('region_status_taitung', 'verifying', 'system', datetime('now')),
     ('region_status_penghu', 'verifying', 'system', datetime('now')),
-    ('region_status_kinmen', 'verifying', 'system', datetime('now'))
+    ('region_status_kinmen', 'verifying', 'system', datetime('now')),
+    ('ai_assistant_enabled', '1', 'system', datetime('now'))
     ON CONFLICT(key) DO NOTHING
   `).run().catch(() => {});
 }
@@ -599,6 +600,7 @@ export async function removeExtraAdminLineUserId(lineUserId: string, updatedBy: 
 export const PUBLIC_SETTING_KEYS = new Set([
   "official_line_url",
   "donation_url",
+  "ai_assistant_enabled",
 ]);
 
 export async function listPublicSiteSettings() {

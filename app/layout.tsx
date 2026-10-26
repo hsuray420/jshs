@@ -4,6 +4,7 @@ import "./header-surface-transition.css";
 import { AiAssistant } from "@/components/ai-assistant";
 import { SiteIntroModal } from "@/components/site-intro-modal";
 import { getMemberSession } from "@/lib/member-auth";
+import { getSiteSetting } from "@/db/admin-store";
 import { PwaRegister } from "@/components/pwa-register";
 import { SITE_NAME } from "@/lib/brand";
 
@@ -27,7 +28,11 @@ export default async function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const member = await getMemberSession();
+  const [member, aiSetting] = await Promise.all([
+    getMemberSession(),
+    getSiteSetting("ai_assistant_enabled").catch(() => null),
+  ]);
+  const initialAiEnabled = aiSetting?.value !== "0";
   return (
     <html lang="zh-TW">
       <head>
@@ -47,7 +52,7 @@ export default async function RootLayout({
         <a className="jshs-skip-link" href="#main-content">跳到主要內容</a>
         <div id="main-content">{children}</div>
         <SiteIntroModal />
-        <AiAssistant isMember={Boolean(member)} />
+        <AiAssistant isMember={Boolean(member)} initialEnabled={initialAiEnabled} />
         <PwaRegister />
       </body>
     </html>

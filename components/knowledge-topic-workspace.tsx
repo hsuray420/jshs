@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { technicalGroupDirectory } from "@/lib/technical-group-directory";
-import faqContent from "@/content/faq/knowledge.json";
+import guideGlossaryData from "@/content/schools/generated/guide-glossary.json";
 import guideContent from "@/content/guide/workspaces.json";
 
 export type Topic = "admission-basics" | "rules" | "glossary" | "fit-quiz" | "groups";
@@ -11,8 +11,14 @@ export type Topic = "admission-basics" | "rules" | "glossary" | "fit-quiz" | "gr
 const pageCopy = guideContent.pageCopy as unknown as Record<Topic, readonly [string, string]>;
 // Detailed score rules continue to route through the canonical calculator: "/tools/rules".
 
-const terms = faqContent.terms.map(({ question, answer }) => [question, answer] as const);
-const misconceptions = faqContent.misconceptions.map(({ question, answer }) => [question, answer] as const);
+// Read terms & misconceptions 100% from CSV data/guide_glossary.csv
+const terms = guideGlossaryData
+  .filter((item) => item.category === "升學專有名詞")
+  .map(({ term, plainExplanation }) => [term, plainExplanation] as const);
+
+const misconceptions = guideGlossaryData
+  .filter((item) => item.category === "常見迷思破解")
+  .map(({ term, plainExplanation }) => [term, plainExplanation] as const);
 
 export function KnowledgeTopicWorkspace({ topic, isMember = false, interestQuiz }: { topic: Topic; isMember?: boolean; interestQuiz?: { questions: readonly [string, readonly [string, string][]][] } }) {
   const [title, description] = pageCopy[topic];

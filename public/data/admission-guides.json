@@ -1,0 +1,137 @@
+[
+  {
+    "districtId": "tp",
+    "districtName": "基北區",
+    "academicYear": "115",
+    "hostSchool": "基北區免試入學相關公告",
+    "officialWebsite": "https://ttk.entry.edu.tw/",
+    "brochurePdfUrl": "/admission-guides/115-tp.pdf",
+    "updateStatus": "資料驗證中"
+  },
+  {
+    "districtId": "ct",
+    "districtName": "中投區",
+    "academicYear": "115",
+    "hostSchool": "中投區免試入學委員會",
+    "officialWebsite": "https://ct.entry.edu.tw/",
+    "brochurePdfUrl": "/admission-guides/115-ct.pdf",
+    "updateStatus": "資料驗證中"
+  },
+  {
+    "districtId": "hsinchu-miaoli",
+    "districtName": "竹苗區",
+    "academicYear": "115",
+    "hostSchool": "教育部國中畢業生適性入學宣導網站",
+    "officialWebsite": "https://shs.k12ea.gov.tw/site/adapt-k12ea",
+    "brochurePdfUrl": "/admission-guides/115-hsinchu-miaoli.pdf",
+    "updateStatus": "資料驗證中"
+  },
+  {
+    "districtId": "taoyuan-lienchiang",
+    "districtName": "桃連區",
+    "academicYear": "115",
+    "hostSchool": "桃連區高級中等學校免試入學委員會",
+    "officialWebsite": "https://tyc.entry.edu.tw/noexamimitate_tl/noexamimitate/apps/page/public/News.aspx",
+    "brochurePdfUrl": "/admission-guides/115-taoyuan-lienchiang.pdf",
+    "updateStatus": "資料驗證中"
+  },
+  {
+    "districtId": "changhua",
+    "districtName": "彰化區",
+    "academicYear": "115",
+    "hostSchool": "彰化區高級中等學校免試入學委員會",
+    "officialWebsite": "https://chc.entry.edu.tw/",
+    "brochurePdfUrl": "/admission-guides/115-changhua.pdf",
+    "updateStatus": "資料驗證中"
+  },
+  {
+    "districtId": "yunlin",
+    "districtName": "雲林區",
+    "academicYear": "115",
+    "hostSchool": "教育部國中畢業生適性入學宣導網站",
+    "officialWebsite": "https://shs.k12ea.gov.tw/site/adapt-k12ea",
+    "brochurePdfUrl": "/admission-guides/115-yunlin.pdf",
+    "updateStatus": "資料驗證中"
+  },
+  {
+    "districtId": "chiayi",
+    "districtName": "嘉義區",
+    "academicYear": "115",
+    "hostSchool": "教育部國中畢業生適性入學宣導網站",
+    "officialWebsite": "https://shs.k12ea.gov.tw/site/adapt-k12ea",
+    "brochurePdfUrl": "/admission-guides/115-chiayi.pdf",
+    "updateStatus": "資料驗證中"
+  },
+  {
+    "districtId": "tainan",
+    "districtName": "臺南區",
+    "academicYear": "115",
+    "hostSchool": "臺南區高級中等學校免試入學委員會",
+    "officialWebsite": "https://tn.entry.edu.tw/NoExamImitate_TN/NoExamImitate/Apps/Page/Public/News.aspx",
+    "brochurePdfUrl": "/admission-guides/115-tainan.pdf",
+    "updateStatus": "資料驗證中"
+  },
+  {
+    "districtId": "kaohsiung",
+    "districtName": "高雄區",
+    "academicYear": "115",
+    "hostSchool": "高雄區高級中等學校免試入學委員會",
+    "officialWebsite": "https://kh.entry.edu.tw/news/news-show.php?id=200&page=1",
+    "brochurePdfUrl": "/admission-guides/115-kaohsiung.pdf",
+    "updateStatus": "資料驗證中"
+  },
+  {
+    "districtId": "pingtung",
+    "districtName": "屏東區",
+    "academicYear": "115",
+    "hostSchool": "教育部國中畢業生適性入學宣導網站",
+    "officialWebsite": "https://shs.k12ea.gov.tw/site/adapt-k12ea",
+    "brochurePdfUrl": "/admission-guides/115-pingtung.pdf",
+    "updateStatus": "資料驗證中"
+  },
+  {
+    "districtId": "ilan",
+    "districtName": "宜蘭區",
+    "academicYear": "115",
+    "hostSchool": "教育部國中畢業生適性入學宣導網站",
+    "officialWebsite": "https://shs.k12ea.gov.tw/site/adapt-k12ea",
+    "brochurePdfUrl": "/admission-guides/115-ilan.pdf",
+    "updateStatus": "資料驗證中"
+  },
+  {
+    "districtId": "hualien",
+    "districtName": "花蓮區",
+    "academicYear": "115",
+    "hostSchool": "教育部國中畢業生適性入學宣導網站",
+    "officialWebsite": "https://shs.k12ea.gov.tw/site/adapt-k12ea",
+    "brochurePdfUrl": "/admission-guides/115-hualien.pdf",
+    "updateStatus": "資料驗證中"
+  },
+  {
+    "districtId": "taitung",
+    "districtName": "臺東區",
+    "academicYear": "115",
+    "hostSchool": "教育部國中畢業生適性入學宣導網站",
+    "officialWebsite": "https://shs.k12ea.gov.tw/site/adapt-k12ea",
+    "brochurePdfUrl": "/admission-guides/115-taitung.pdf",
+    "updateStatus": "資料驗證中"
+  },
+  {
+    "districtId": "penghu",
+    "districtName": "澎湖區",
+    "academicYear": "115",
+    "hostSchool": "教育部國中畢業生適性入學宣導網站",
+    "officialWebsite": "https://shs.k12ea.gov.tw/site/adapt-k12ea",
+    "brochurePdfUrl": "/admission-guides/115-penghu.pdf",
+    "updateStatus": "資料驗證中"
+  },
+  {
+    "districtId": "kinmen",
+    "districtName": "金門區",
+    "academicYear": "115",
+    "hostSchool": "教育部國中畢業生適性入學宣導網站",
+    "officialWebsite": "https://shs.k12ea.gov.tw/site/adapt-k12ea",
+    "brochurePdfUrl": "/admission-guides/115-kinmen.pdf",
+    "updateStatus": "資料驗證中"
+  }
+]

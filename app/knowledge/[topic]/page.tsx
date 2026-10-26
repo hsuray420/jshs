@@ -5,7 +5,7 @@ import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { CompactFeatureHero } from "@/components/feature-hero";
 import { getGuideTopic, getGuideTopics } from "@/lib/content";
-import guideArticles from "@/content/guide/articles.json";
+import guideArticles from "@/content/schools/generated/guide-articles.json";
 import { GuideArticleDetail } from "@/components/guide-article-detail";
 import { getPublishedGuideArticles } from "@/lib/guide-center-server";
 import { getMemberSession } from "@/lib/member-auth";

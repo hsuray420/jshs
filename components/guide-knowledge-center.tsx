@@ -6,13 +6,13 @@ import articles from "@/content/guide/articles.json";
 
 type Article = (typeof articles)[number];
 
-export function GuideKnowledgeCenter({ backendArticles = [] }: { backendArticles?: readonly Article[] }) {
+export function GuideKnowledgeCenter({ backendArticles = [] }: { backendArticles?: readonly Article[] | readonly Record<string, unknown>[] }) {
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState("all");
   const [district, setDistrict] = useState("all");
   const [year, setYear] = useState("all");
   const catalog = useMemo(() => {
-    const merged = [...backendArticles, ...articles];
+    const merged = [...backendArticles, ...articles] as Article[];
     return Array.from(new Map(merged.map((article) => [article.slug, article])).values());
   }, [backendArticles]);
   const categories = Array.from(new Set(catalog.map((article) => article.category)));

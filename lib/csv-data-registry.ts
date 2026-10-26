@@ -236,16 +236,158 @@ export const SENIOR_SHARES_SLOT = {
   id: "senior_shares",
   name: "學長姐經驗分享正式資料庫",
   featureName: "學長姐經驗分享",
-  featureHref: "/schools",
+  featureHref: "/schools/alumni",
   fileName: "senior_shares.csv",
   filePath: "data/senior_shares.csv",
-  rowCount: 0,
+  rowCount: 4,
   columnsCount: 12,
-  lastUpdated: "2026-10-24",
+  lastUpdated: "2026-10-26",
   description: "經後台管理員審核通過之經驗分享，點擊核准後自動加入此檔並公開至前台。",
   githubEditUrl: getGitHubEditUrl("data/senior_shares.csv"),
   githubRawUrl: getGitHubRawUrl("data/senior_shares.csv"),
 } as const;
+
+export const MOCK_EXAM_ANSWERS_SLOT = {
+  id: "mock_answers",
+  name: "模擬考對答案題號與標準答案",
+  featureName: "模擬考對答案",
+  featureHref: "/scores/mock",
+  fileName: "mock_exam_answers.csv",
+  filePath: "data/mock_exam_answers.csv",
+  rowCount: 324,
+  columnsCount: 8,
+  lastUpdated: "2026-10-26",
+  description: "模擬考各梯次、科目、題號、標準答案與配分備註；修改後前台對答案即刻連動。",
+  githubEditUrl: getGitHubEditUrl("data/mock_exam_answers.csv"),
+  githubRawUrl: getGitHubRawUrl("data/mock_exam_answers.csv"),
+} as const;
+
+export const SCHEDULES_SLOT = {
+  id: "schedules",
+  name: "升學總覽與重要時程主檔",
+  featureName: "重要時程與倒數",
+  featureHref: "/schedule",
+  fileName: "schedules.csv",
+  filePath: "data/schedules.csv",
+  rowCount: 61,
+  columnsCount: 8,
+  lastUpdated: "2026-10-26",
+  description: "全國會考與 15 區重要時程；修改日期前台倒數天數與時程表立即同步更新。",
+  githubEditUrl: getGitHubEditUrl("data/schedules.csv"),
+  githubRawUrl: getGitHubRawUrl("data/schedules.csv"),
+} as const;
+
+export const SCHEDULE_TASKS_SLOT = {
+  id: "schedule_tasks",
+  name: "各階段待辦任務清單範本",
+  featureName: "我的待辦事項",
+  featureHref: "/schedule/tasks",
+  fileName: "schedule_tasks.csv",
+  filePath: "data/schedule_tasks.csv",
+  rowCount: 4,
+  columnsCount: 4,
+  lastUpdated: "2026-10-26",
+  description: "升學各階段系統預設待辦任務範本與完成指引。",
+  githubEditUrl: getGitHubEditUrl("data/schedule_tasks.csv"),
+  githubRawUrl: getGitHubRawUrl("data/schedule_tasks.csv"),
+} as const;
+
+export const GUIDE_ARTICLES_SLOT = {
+  id: "guide_articles",
+  name: "升學指南與長文專欄文章庫",
+  featureName: "升學指南",
+  featureHref: "/knowledge",
+  fileName: "guide_articles.csv",
+  filePath: "data/guide_articles.csv",
+  rowCount: 6,
+  columnsCount: 8,
+  lastUpdated: "2026-10-26",
+  description: "升學入門、志願與積分、升學動態長文段落；修改後指南全站內容連動更新。",
+  githubEditUrl: getGitHubEditUrl("data/guide_articles.csv"),
+  githubRawUrl: getGitHubRawUrl("data/guide_articles.csv"),
+} as const;
+
+export const GUIDE_GLOSSARY_SLOT = {
+  id: "guide_glossary",
+  name: "升學百科名詞與特殊入學資格",
+  featureName: "升學百科與迷思",
+  featureHref: "/knowledge/glossary",
+  fileName: "guide_glossary.csv",
+  filePath: "data/guide_glossary.csv",
+  rowCount: 16,
+  columnsCount: 6,
+  lastUpdated: "2026-10-26",
+  description: "升學專有名詞、常見迷思破解與特殊入學管道資格檢核說明。",
+  githubEditUrl: getGitHubEditUrl("data/guide_glossary.csv"),
+  githubRawUrl: getGitHubRawUrl("data/guide_glossary.csv"),
+} as const;
+
+export const OFFICIAL_NEWS_SLOT = {
+  id: "official_news",
+  name: "官方公告與招生通知清冊",
+  featureName: "官方公告",
+  featureHref: "/news",
+  fileName: "official_news.csv",
+  filePath: "data/official_news.csv",
+  rowCount: 6,
+  columnsCount: 7,
+  lastUpdated: "2026-10-26",
+  description: "教育部及各招生區之正式官方公告紀錄與原始連結。",
+  githubEditUrl: getGitHubEditUrl("data/official_news.csv"),
+  githubRawUrl: getGitHubRawUrl("data/official_news.csv"),
+} as const;
+
+export const ADMISSION_GUIDES_SLOT = {
+  id: "admission_guides",
+  name: "15 就學區官方簡章與時程主檔",
+  featureName: "官方簡章與規則",
+  featureHref: "/admission-guides",
+  fileName: "admission_guides.csv",
+  filePath: "data/admission_guides.csv",
+  rowCount: 15,
+  columnsCount: 7,
+  lastUpdated: "2026-10-26",
+  description: "全臺 15 就學區免試入學官方簡章原始 PDF 連結、主辦學校與網站。",
+  githubEditUrl: getGitHubEditUrl("data/admission_guides.csv"),
+  githubRawUrl: getGitHubRawUrl("data/admission_guides.csv"),
+} as const;
+
+export const TRUST_SOURCES_SLOT = {
+  id: "trust_sources",
+  name: "資料來源清冊與更新紀錄主檔",
+  featureName: "資料來源與校核",
+  featureHref: "/trust/sources",
+  fileName: "trust_sources.csv",
+  filePath: "data/trust_sources.csv",
+  rowCount: 39,
+  columnsCount: 10,
+  lastUpdated: "2026-10-26",
+  description: "全站所有資料集來源、校核紀錄與版本異動紀錄；修改後資料與信任頁連動更新。",
+  githubEditUrl: getGitHubEditUrl("data/trust_sources.csv"),
+  githubRawUrl: getGitHubRawUrl("data/trust_sources.csv"),
+} as const;
+
+export type AdminCategoryKey =
+  | "schools"
+  | "mock"
+  | "schedules"
+  | "guide"
+  | "official"
+  | "trust";
+
+export const ADMIN_CATEGORIES: readonly {
+  id: AdminCategoryKey;
+  label: string;
+  emoji: string;
+  badge: string;
+}[] = [
+  { id: "schools", label: "找學校", emoji: "🏫", badge: "15區·5槽" },
+  { id: "mock", label: "模擬考", emoji: "📝", badge: "對答案" },
+  { id: "schedules", label: "日程", emoji: "📅", badge: "時程·待辦" },
+  { id: "guide", label: "升學指南", emoji: "📖", badge: "文章·百科" },
+  { id: "official", label: "官方資訊", emoji: "🏛️", badge: "公告·簡章" },
+  { id: "trust", label: "資料與信任", emoji: "🛡️", badge: "來源·回報" },
+] as const;
 
 export function formatReviewToCsvRow(review: {
   id: string;

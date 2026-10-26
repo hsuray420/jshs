@@ -1,0 +1,62 @@
+id,階段,事件名稱,開始日期,結束日期,適用就學區,狀態,說明文字
+exam-116-day-1,正式會考,116 年國中教育會考（第一天）,2027-05-15,2027-05-15,all,confirmed,116 年國中教育會考已公布於 2027 年 5 月 15 日舉行；應試科目為社會、數學、國文、寫作測驗。
+exam-116-day-2,正式會考,116 年國中教育會考（第二天）,2027-05-16,2027-05-16,all,confirmed,116 年國中教育會考已公布於 2027 年 5 月 16 日舉行；應試科目為自然、英語（閱讀與聽力）。
+score-116-release,成績公告,會考成績公告與個人序位查詢預定,2027-06-04,2027-06-04,all,pending,預定 6 月初公布國中教育會考成績與各科答對題數對照表；精確時程以主辦單位正式公告為準。
+choice-116-national,志願選填,各就學區免試入學志願選填期,2027-06-17,2027-06-23,all,pending,會考後各區辦理志願選填與個別序位查詢；實際時程以各區免試入學簡章為準。
+admission-116-release,分發放榜,高級中等學校免試入學放榜,2027-07-06,2027-07-06,all,pending,全國各區同步公告免試入學分發結果，考生可於各招生學校或免試入學委員會網站查詢。
+report-116-deadline,學生報到,錄取學校新生報到,2027-07-08,2027-07-08,all,pending,錄取學生請持畢業證書與身分證明至各錄取高中職報到；逾期視同放棄錄取資格。
+ch-115-order-survey,簡章調查,簡章及報名表訂購調查（集體）,2025-12-22,2026-01-02,changhua,previous_year_reference,114 年 12 月 22 日至 115 年 1 月 2 日；由承辦學校國立秀水高級工業職業學校辦理。
+ch-115-individual-purchase,簡章購買,簡章及報名表購買（個別）,2026-03-25,2026-06-26,changhua,previous_year_reference,115 年 3 月 25 日至 115 年 6 月 26 日；可至承辦學校購買或由彰化區委員會網站下載。
+ch-115-change-district,就學區變更,變更就學區申請期限,2026-04-23,2026-04-30,changhua,previous_year_reference,115 年 4 月 23 日至 115 年 4 月 30 日；申請細節參閱簡章第 2 頁。
+ch-115-change-district-result,就學區變更,變更就學區申請結果通知,2026-05-15,2026-05-15,changhua,previous_year_reference,115 年 5 月 15 日；申請結果依簡章第 2 頁說明通知。
+ch-115-review-submission,積分審查,比序項目積分審查資料送件,2026-05-05,2026-05-06,changhua,previous_year_reference,115 年 5 月 5 日至 5 月 6 日，每日上午 8:30 至下午 4 時前；集體報名由各國中送達承辦學校，個別報名由學生送達承辦學校。
+ch-115-review-query,積分查詢,比序項目積分公告查詢,2026-05-25,2026-05-25,changhua,previous_year_reference,115 年 5 月 25 日下午 2 時後，於彰化區委員會網站查詢。
+ch-115-review-appeal,積分複查,比序項目積分複查,2026-05-25,2026-05-27,changhua,previous_year_reference,115 年 5 月 25 日下午 2 時後至 5 月 27 日下午 3 時前，親自向承辦學校申請。
+ch-115-review-result,積分結果,比序項目積分複查結果公告,2026-06-01,2026-06-01,changhua,previous_year_reference,115 年 6 月 1 日中午 12 時後，於彰化區委員會網站公告。
+ch-115-quota,名額公告,公告實際招生名額,2026-06-18,2026-06-18,changhua,previous_year_reference,115 年 6 月 18 日中午 12 時後，於彰化區委員會網站公告。
+ch-115-rank,序位查詢,公告個人序位查詢,2026-06-18,2026-06-24,changhua,previous_year_reference,115 年 6 月 18 日下午 1 時後至 6 月 24 日中午 12 時前，於彰化區委員會網站查詢。
+ch-115-preference,選填志願,網路選填志願,2026-06-18,2026-06-24,changhua,previous_year_reference,115 年 6 月 18 日下午 1 時後至 6 月 24 日中午 12 時前，於彰化區委員會網站辦理。
+ch-115-school-fee,報名繳費,國中生向就讀學校報名繳費,2026-06-18,2026-06-24,changhua,previous_year_reference,115 年 6 月 18 日至 6 月 24 日；校內辦理時間依就讀國中規定。
+ch-115-registration-group,報名送件,報名日期（集體報名）,2026-06-25,2026-06-26,changhua,previous_year_reference,115 年 6 月 25 日至 6 月 26 日，每日上午 8:30 至下午 4 時前；各國中向承辦學校報名。
+ch-115-registration-individual,報名送件,報名日期（個別報名）,2026-06-26,2026-06-26,changhua,previous_year_reference,115 年 6 月 26 日上午 8:30 至下午 4 時前；學生向承辦學校報名。
+ch-115-placement,分發結果,分發結果公告,2026-07-07,2026-07-07,changhua,previous_year_reference,115 年 7 月 7 日上午 11 時；各招生學校公告錄取名單，於彰化區委員會網站查詢。
+ch-115-placement-review,分發複查,分發結果複查,2026-07-08,2026-07-08,changhua,previous_year_reference,115 年 7 月 8 日下午 2 時前；向國立秀水高級工業職業學校免試入學委員會申請。
+ch-115-report,新生報到,報到日期,2026-07-09,2026-07-09,changhua,previous_year_reference,115 年 7 月 9 日上午 9 時至 11 時；於各錄取學校報到。
+ch-115-withdrawal,放棄錄取,已報到學生聲明放棄錄取資格,2026-07-13,2026-07-13,changhua,previous_year_reference,115 年 7 月 13 日下午 2 時前；向各錄取學校辦理。
+ch-115-complaint,申訴期限,申訴期限,2026-07-13,2026-07-13,changhua,previous_year_reference,115 年 7 月 13 日下午 4 時前；向國立秀水高級工業職業學校免試入學委員會提出。
+ct-115-order-survey,簡章調查,簡章訂購調查（集體）,2025-12-18,2025-12-29,ct,previous_year_reference,114 年 12 月 18 日至 114 年 12 月 29 日；由國立中興大學附屬臺中高級農業職業學校辦理。
+ct-115-individual-purchase,簡章購買,簡章購買（個別）,2026-03-27,2026-06-25,ct,previous_year_reference,115 年 3 月 27 日至 115 年 6 月 25 日；可於中投區委員會網站下載。
+ct-115-multi-performance,多元採計,多元學習表現積分採計截止日,2026-04-30,2026-04-30,ct,previous_year_reference,115 年 4 月 30 日截止採計多元表現項目。
+ct-115-change-district,就學區變更,變更就學區申請期限,2026-04-23,2026-04-30,ct,previous_year_reference,115 年 4 月 23 日至 115 年 4 月 30 日；參閱簡章附表一第 63 頁。
+ct-115-change-district-result,就學區變更,變更就學區申請結果通知,2026-05-18,2026-05-18,ct,previous_year_reference,115 年 5 月 18 日。
+ct-115-review-individual,積分審查,比序項目積分審查資料送件（個別報名）,2026-05-19,2026-05-21,ct,previous_year_reference,115 年 5 月 19 日至 5 月 21 日，每日上午 9 時至 12 時、下午 1 時至 4 時；學生填妥附表七並到承辦學校審查。
+ct-115-review-group,積分審查,比序項目積分審查資料送件（集體報名）,2026-05-22,2026-05-22,ct,previous_year_reference,各國中於 115 年 5 月 22 日下午 5 時前上傳；資料包含就近入學、扶助弱勢、多元學習表現三項。
+ct-115-quota,名額公告,公告實際招生名額,2026-06-18,2026-06-18,ct,previous_year_reference,115 年 6 月 18 日上午 8 時後，於中投區委員會網站公告。
+ct-115-rank,序位查詢,公告個人序位查詢,2026-06-18,2026-06-23,ct,previous_year_reference,115 年 6 月 18 日上午 8 時後至 6 月 23 日中午 12 時，於中投區委員會網站查詢。
+ct-115-preference,選填志願,網路選填志願,2026-06-18,2026-06-23,ct,previous_year_reference,115 年 6 月 18 日上午 8 時後至 6 月 23 日中午 12 時，於中投區委員會網站辦理。
+ct-115-registration-group,報名送件,集體報名日期,2026-06-24,2026-06-25,ct,previous_year_reference,115 年 6 月 24 日至 6 月 25 日，上午 9 時至 12 時、下午 1 時至 4 時；各國中向承辦學校報名。
+ct-115-registration-individual,報名送件,個別報名日期,2026-06-25,2026-06-25,ct,previous_year_reference,115 年 6 月 25 日上午 9 時至 12 時、下午 1 時至 4 時；學生向承辦學校報名。
+ct-115-placement,分發結果,分發結果公告,2026-07-07,2026-07-07,ct,previous_year_reference,115 年 7 月 7 日上午 11 時；各招生學校公告錄取名單，於中投區委員會網站查詢。
+ct-115-placement-review,分發複查,分發結果複查,2026-07-08,2026-07-08,ct,previous_year_reference,115 年 7 月 8 日下午 4 時前；向國立中興大學附屬臺中高級農業職業學校免試入學委員會申請。
+ct-115-report,新生報到,報到日期,2026-07-09,2026-07-09,ct,previous_year_reference,115 年 7 月 9 日上午 9 時至 11 時；於各錄取學校報到。
+ct-115-withdrawal,放棄錄取,已報到學生聲明放棄錄取資格,2026-07-13,2026-07-13,ct,previous_year_reference,115 年 7 月 13 日下午 2 時前；向各錄取學校辦理。
+ct-115-complaint,申訴期限,申訴期限,2026-07-13,2026-07-13,ct,previous_year_reference,115 年 7 月 13 日下午 4 時前；向國立中興大學附屬臺中高級農業職業學校免試入學委員會提出。
+tp-115-change,就學區變更,變更就學區申請,2026-04-23,2026-04-30,tp,previous_year_reference,115年4月23日9時至4月30日16時；來源簡章頁 i。
+tp-115-multi-review,積分複查,多元學習表現積分複查,2026-06-02,2026-06-02,tp,previous_year_reference,115年6月2日13時至16時；來源簡章頁 ii。
+tp-115-preference,模擬選填,模擬志願選填,2026-06-09,2026-06-16,tp,previous_year_reference,115年6月9日8時至6月16日12時；來源簡章頁 ii。
+tp-115-quota,名額公告,公告實際招生名額及個人序位,2026-06-18,2026-06-25,tp,previous_year_reference,115年6月18日12時後公告，個人序位查詢至6月25日12時；來源簡章頁 ii、iii。
+tp-115-registration,報名送件,個別報名,2026-06-27,2026-06-28,tp,previous_year_reference,115年6月27日9時至16時、6月28日9時至12時；集體報名為6月29日至30日；來源簡章頁 iii。
+tp-115-placement,分發結果,分發結果公告,2026-07-07,2026-07-07,tp,previous_year_reference,115年7月7日11時；來源簡章頁 iii。
+tp-115-report,新生報到,報到,2026-07-09,2026-07-09,tp,previous_year_reference,115年7月9日9時至11時；來源簡章頁 iii。
+tyc-115-change,就學區變更,變更就學區申請,2026-04-23,2026-04-30,taoyuan-lienchiang,previous_year_reference,115年4月23日至4月30日；來源簡章頁 I。
+tyc-115-score-upload,積分審查,國中端上傳多元學習表現積分,2026-05-25,2026-05-25,taoyuan-lienchiang,previous_year_reference,115年5月25日16時30分前；來源簡章頁 I。
+tyc-115-choice,選填志願,網路選填志願及個人序位查詢,2026-06-18,2026-06-25,taoyuan-lienchiang,previous_year_reference,115年6月18日12時後至6月25日12時；來源簡章頁 I。
+tyc-115-registration,報名送件,報名,2026-06-29,2026-06-30,taoyuan-lienchiang,previous_year_reference,115年6月29日至30日，8時30分至12時、13時30分至16時30分；來源簡章頁 II。
+tyc-115-placement,分發結果,分發結果公告,2026-07-07,2026-07-07,taoyuan-lienchiang,previous_year_reference,115年7月7日11時；來源簡章頁 II。
+tyc-115-report,新生報到,報到,2026-07-09,2026-07-09,taoyuan-lienchiang,previous_year_reference,115年7月9日9時至11時；來源簡章頁 II。
+kh-115-change,就學區變更,變更就學區申請,2026-04-23,2026-04-30,kaohsiung,previous_year_reference,115年4月23日至4月30日；來源簡章頁 I。
+kh-115-score-review,積分查詢,比序積分查詢,2026-06-05,2026-06-05,kaohsiung,previous_year_reference,115年6月5日12時後；複查為6月8日至9日中午12時；來源簡章頁 I。
+kh-115-quota,名額公告,公告實際招生名額及個人序位,2026-06-18,2026-06-24,kaohsiung,previous_year_reference,115年6月18日17時後至6月24日12時；來源簡章頁 I。
+kh-115-registration,報名送件,個別報名,2026-06-28,2026-06-30,kaohsiung,previous_year_reference,115年6月28日至30日，8時30分至12時、13時30分至16時；集體報名為6月29日至30日；來源簡章頁 II。
+kh-115-placement,分發結果,分發結果公告,2026-07-07,2026-07-07,kaohsiung,previous_year_reference,115年7月7日11時；來源簡章頁 II。
+kh-115-report,新生報到,報到,2026-07-09,2026-07-09,kaohsiung,previous_year_reference,115年7月9日9時至11時；來源簡章頁 II。

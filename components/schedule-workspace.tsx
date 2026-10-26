@@ -7,7 +7,7 @@ import { readStoredDistrict, subscribeToDistrict, type DistrictCode } from "@/li
 import { getDistrictAdmissionSchedule, nationalAdmissionSchedule, type AdmissionScheduleStatus } from "@/lib/admission-schedules";
 import { defaultProgress, PROGRESS_STORAGE_KEY, readProgress, type ProgressState } from "@/lib/progress";
 import { SERVICE_YEAR, SOURCE_ACADEMIC_YEAR } from "@/lib/trust";
-import scheduleTasksContent from "@/content/schedule/tasks.json";
+import scheduleTasksContent from "@/content/schools/generated/schedule-tasks.json";
 
 export type ScheduleView = "overview" | "timeline" | "countdown" | "now" | "tasks" | "compare" | "export" | "open-days";
 type ImportantDate = { id: string; title: string; description: string; eventDate?: string; status?: AdmissionScheduleStatus; sourcePages?: string; sourceUrl?: string; academicYear?: string; district?: string; version?: number; verifiedAt?: string; enabled?: number; sentAt?: string | null };

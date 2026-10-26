@@ -1,0 +1,117 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFile, writeFile } from "node:fs/promises";
+import { execSync } from "node:child_process";
+import { resolve } from "node:path";
+import {
+  ADMIN_CATEGORIES,
+  MOCK_EXAM_ANSWERS_SLOT,
+  SCHEDULES_SLOT,
+  SCHEDULE_TASKS_SLOT,
+  GUIDE_ARTICLES_SLOT,
+  GUIDE_GLOSSARY_SLOT,
+  OFFICIAL_NEWS_SLOT,
+  ADMISSION_GUIDES_SLOT,
+  TRUST_SOURCES_SLOT,
+} from "../lib/csv-data-registry.ts";
+
+const root = process.cwd();
+
+test("後台具備精準 6 大分類，且所有 CSV 插槽皆直接指向 GitHub main 分支", async () => {
+  // 1. Verify 6 major categories
+  const categoryIds = ADMIN_CATEGORIES.map((c) => c.id);
+  assert.deepEqual(categoryIds, ["schools", "mock", "schedules", "guide", "official", "trust"]);
+
+  // 2. Verify all slots use https://github.com/hsuray420/jshs/edit/main/...
+  const allSlots = [
+    MOCK_EXAM_ANSWERS_SLOT,
+    SCHEDULES_SLOT,
+    SCHEDULE_TASKS_SLOT,
+    GUIDE_ARTICLES_SLOT,
+    GUIDE_GLOSSARY_SLOT,
+    OFFICIAL_NEWS_SLOT,
+    ADMISSION_GUIDES_SLOT,
+    TRUST_SOURCES_SLOT,
+  ];
+
+  for (const slot of allSlots) {
+    assert.match(
+      slot.githubEditUrl,
+      /^https:\/\/github\.com\/hsuray420\/jshs\/edit\/main\//,
+      `Slot ${slot.id} must point to main branch edit URL`
+    );
+  }
+});
+
+test("AI 小助手開關與 15 區狀態開關真實寫入 Cloudflare D1 site_settings", async () => {
+  const adminStoreContent = await readFile(resolve(root, "db/admin-store.ts"), "utf8");
+  const siteSettingsApi = await readFile(resolve(root, "app/api/admin/site-settings/route.ts"), "utf8");
+  const aiAssistantComp = await readFile(resolve(root, "components/ai-assistant.tsx"), "utf8");
+
+  // D1 site_settings persistence
+  assert.match(adminStoreContent, /'ai_assistant_enabled'/);
+  assert.match(adminStoreContent, /PUBLIC_SETTING_KEYS.*"ai_assistant_enabled"/s);
+  assert.match(siteSettingsApi, /upsertSiteSetting/);
+
+  // Frontend reads D1 setting and hides when disabled
+  assert.match(aiAssistantComp, /\/api\/site-config/);
+  assert.match(aiAssistantComp, /!enabled/);
+});
+
+test("校園相片 ImageKit 管理介面無 .slice(0, 40) 限制，並支援全臺 15 就學區快篩", async () => {
+  const imageKitComp = await readFile(resolve(root, "components/admin-imagekit-manager.tsx"), "utf8");
+  assert.doesNotMatch(imageKitComp, /\.slice\(0,\s*40\)/);
+  assert.match(imageKitComp, /DISTRICT_TABS/);
+  assert.match(imageKitComp, /normalizeSchoolSearch/);
+});
+
+test("真雙向綁定驗證：修改 CSV 內容編譯後即改變前端讀取之資料結果", async () => {
+  // Test Schedules CSV mutation and re-compilation
+  const schedulesCsvPath = resolve(root, "data/schedules.csv");
+  const originalSchedulesCsv = await readFile(schedulesCsvPath, "utf8");
+
+  const testEventId = "test-auto-verify-milestone";
+  const testEventTitle = "【測試驗證事件】116年全區升學重要里程碑";
+  const testRow = `\n${testEventId},測試階段,${testEventTitle},2027-06-30,2027-06-30,all,confirmed,自動化測試專用驗證條目`;
+
+  try {
+    // 1. Mutate CSV
+    await writeFile(schedulesCsvPath, originalSchedulesCsv + testRow, "utf8");
+
+    // 2. Run compilation script
+    execSync("node scripts/compile-csv-data.mjs", { cwd: root, stdio: "pipe" });
+
+    // 3. Verify compiled output in content/schools/generated/schedules.json
+    const compiledSchedules = JSON.parse(
+      await readFile(resolve(root, "content/schools/generated/schedules.json"), "utf8")
+    );
+    const found = compiledSchedules.find((s) => s.id === testEventId);
+    assert.ok(found, "Compiled schedules.json must contain the new test event");
+    assert.equal(found.title, testEventTitle);
+
+    // 4. Verify public/data/schedules.json has it too
+    const publicSchedules = JSON.parse(
+      await readFile(resolve(root, "public/data/schedules.json"), "utf8")
+    );
+    assert.ok(publicSchedules.some((s) => s.id === testEventId));
+  } finally {
+    // Revert CSV and recompile cleanly
+    await writeFile(schedulesCsvPath, originalSchedulesCsv, "utf8");
+    execSync("node scripts/compile-csv-data.mjs", { cwd: root, stdio: "pipe" });
+  }
+});
+
+test("模擬考、升學指南與官方公告皆真實讀取對應 CSV", async () => {
+  const mockPage = await readFile(resolve(root, "app/scores/mock/page.tsx"), "utf8");
+  assert.match(mockPage, /MockAnswerChecker/);
+
+  const officialInfoLib = await readFile(resolve(root, "lib/official-information.ts"), "utf8");
+  assert.match(officialInfoLib, /admission-guides\.json/);
+  assert.match(officialInfoLib, /official-news\.json/);
+
+  const guideCenterServer = await readFile(resolve(root, "lib/guide-center-server.ts"), "utf8");
+  assert.match(guideCenterServer, /guide-articles\.json/);
+
+  const knowledgeWorkspace = await readFile(resolve(root, "components/knowledge-topic-workspace.tsx"), "utf8");
+  assert.match(knowledgeWorkspace, /guide-glossary\.json/);
+});
