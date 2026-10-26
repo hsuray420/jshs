@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useMemo } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import type { SchoolReview } from "@/db/school-review-store";
@@ -45,6 +45,33 @@ export type AdminCategoryTab =
   | "map"
   | "scores"
   | "shares";
+
+export const GEOGRAPHIC_ZONES = [
+  {
+    id: "north",
+    name: "北部就學區",
+    tag: "基北・桃連・竹苗・宜蘭",
+    districtIds: ["tp", "taoyuan-lienchiang", "hsinchu-miaoli", "ilan"],
+  },
+  {
+    id: "central",
+    name: "中部就學區",
+    tag: "中投・彰化・雲林",
+    districtIds: ["ct", "changhua", "yunlin"],
+  },
+  {
+    id: "south",
+    name: "南部就學區",
+    tag: "嘉義・臺南・高雄・屏東",
+    districtIds: ["chiayi", "tainan", "kaohsiung", "pingtung"],
+  },
+  {
+    id: "east_islands",
+    name: "東部與離島就學區",
+    tag: "花蓮・臺東・澎湖・金門",
+    districtIds: ["hualien", "taitung", "penghu", "kinmen"],
+  },
+] as const;
 
 function broadcastRegionSync(regionId: string, status: string) {
   if (typeof window === "undefined") return;
@@ -114,6 +141,21 @@ export function AdminSegmentedConsole({
   });
   const [togglingRegionId, setTogglingRegionId] = useState<string | null>(null);
   const [toast, setToast] = useState<{ message: string; type: "success" | "error" } | null>(null);
+
+  // District status filter: "all" | "available" | "verifying"
+  const [districtStatusFilter, setDistrictStatusFilter] = useState<"all" | "available" | "verifying">("all");
+
+  const availableCount = useMemo(() => {
+    return REGIONAL_SCHOOL_SLOTS.filter(
+      (slot) => (regionStatuses[slot.id] || slot.status) === "available"
+    ).length;
+  }, [regionStatuses]);
+
+  const verifyingCount = useMemo(() => {
+    return REGIONAL_SCHOOL_SLOTS.filter(
+      (slot) => (regionStatuses[slot.id] || slot.status) !== "available"
+    ).length;
+  }, [regionStatuses]);
 
   // Determine active main category
   const rawTab = userTab ?? urlTab ?? defaultTab;
@@ -212,11 +254,6 @@ export function AdminSegmentedConsole({
     }
   };
 
-  const totalRegionalSchools = REGIONAL_SCHOOL_SLOTS.reduce(
-    (sum, slot) => sum + slot.rowCount,
-    0
-  );
-
   return (
     <div className="space-y-6">
       {/* 1. Apple Minimalist Overview Bar with AI Assistant Toggle & Reports */}
@@ -232,36 +269,30 @@ export function AdminSegmentedConsole({
 
         {/* Global D1 Switches & Badges */}
         <div className="flex flex-wrap items-center gap-3">
-          {/* AI Assistant Switch (D1 Persistent) */}
-          <div className="flex items-center gap-2 bg-slate-100/90 px-3.5 py-1.5 rounded-full border border-slate-200 shadow-2xs">
-            <span className="text-xs font-bold text-slate-700 flex items-center gap-1">
-              <span>🤖</span>
-              <span>AI 小助手</span>
-            </span>
-            <button
-              type="button"
-              disabled={togglingAi}
-              onClick={handleToggleAiAssistant}
-              className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors duration-200 focus:outline-none cursor-pointer ${
-                aiEnabled ? "bg-[#0071e3]" : "bg-slate-300"
-              }`}
-              title={aiEnabled ? "點擊將全站右下角 AI 小助手隱藏" : "點擊將全站右下角 AI 小助手開啟顯示"}
-              aria-label="切換 AI 小助手顯示狀態"
-            >
-              <span
-                className={`inline-block h-4 w-4 transform rounded-full bg-white transition duration-200 ease-in-out shadow-xs ${
-                  aiEnabled ? "translate-x-6" : "translate-x-1"
-                }`}
-              />
-            </button>
+          {/* AI Assistant Switch (D1 Persistent) - Single High-Contrast Capsule */}
+          <button
+            type="button"
+            disabled={togglingAi}
+            onClick={handleToggleAiAssistant}
+            className={`px-3.5 py-1.5 rounded-full text-xs transition flex items-center gap-2 cursor-pointer shadow-2xs disabled:opacity-50 ${
+              aiEnabled
+                ? "bg-emerald-100 text-emerald-900 border border-emerald-300 font-bold hover:bg-emerald-200"
+                : "bg-white text-slate-700 border border-slate-300 font-medium hover:bg-slate-100"
+            }`}
+            title={aiEnabled ? "點擊將全站右下角 AI 小助手隱藏" : "點擊將全站右下角 AI 小助手開啟顯示"}
+            aria-label="切換 AI 小助手顯示狀態"
+          >
             <span
-              className={`text-[10px] font-bold px-1.5 py-0.2 rounded-full ${
-                aiEnabled ? "bg-emerald-100 text-emerald-800" : "bg-slate-200 text-slate-600"
+              className={`w-2 h-2 rounded-full inline-block ${
+                aiEnabled ? "bg-emerald-600 animate-pulse" : "bg-slate-400"
               }`}
-            >
-              {aiEnabled ? "🟢 開啟" : "⚪ 隱藏"}
+            />
+            <span>
+              {aiEnabled
+                ? "🤖 AI 小助手：已開啟 (全站顯示)"
+                : "🤖 AI 小助手：已隱藏 (點擊開啟)"}
             </span>
-          </div>
+          </button>
 
           <Link
             href="/admin/data/reports"
@@ -339,62 +370,67 @@ export function AdminSegmentedConsole({
       ========================================================================= */}
       {activeTab === "schools" && (
         <section aria-label="找學校資料維護槽" className="space-y-6 animate-fadeIn">
-          {/* Sub-feature Pills for Category 1 */}
+          {/* Sub-feature Pills for Category 1 (Apple 藍白清新體系) */}
           <div className="flex items-center gap-2 overflow-x-auto pb-1 border-b border-slate-200/70">
             <button
               type="button"
               onClick={() => setSchoolsSubTab("directory")}
-              className={`px-3 py-1.5 rounded-lg text-xs font-bold transition ${
+              className={`px-3.5 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 cursor-pointer ${
                 schoolsSubTab === "directory"
-                  ? "bg-slate-900 text-white"
-                  : "bg-white text-slate-600 border border-slate-200 hover:bg-slate-50"
+                  ? "bg-[#0071e3] text-white shadow-xs admin-btn-primary"
+                  : "bg-white text-[#1d1d1f] border border-slate-300 hover:bg-slate-50"
               }`}
+              style={schoolsSubTab === "directory" ? { color: "#ffffff" } : undefined}
             >
-              ① 全國校科查詢 (15 區)
+              <span>🏫 全國校科查詢 (15 區)</span>
             </button>
             <button
               type="button"
               onClick={() => setSchoolsSubTab("photos")}
-              className={`px-3 py-1.5 rounded-lg text-xs font-bold transition ${
+              className={`px-3.5 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 cursor-pointer ${
                 schoolsSubTab === "photos"
-                  ? "bg-slate-900 text-white"
-                  : "bg-white text-slate-600 border border-slate-200 hover:bg-slate-50"
+                  ? "bg-[#0071e3] text-white shadow-xs admin-btn-primary"
+                  : "bg-white text-[#1d1d1f] border border-slate-300 hover:bg-slate-50"
               }`}
+              style={schoolsSubTab === "photos" ? { color: "#ffffff" } : undefined}
             >
-              ② 校園相片 (ImageKit 全臺 15 區)
+              <span>📸 校園相片 (ImageKit 15 區)</span>
             </button>
             <button
               type="button"
               onClick={() => setSchoolsSubTab("map")}
-              className={`px-3 py-1.5 rounded-lg text-xs font-bold transition ${
+              className={`px-3.5 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 cursor-pointer ${
                 schoolsSubTab === "map"
-                  ? "bg-slate-900 text-white"
-                  : "bg-white text-slate-600 border border-slate-200 hover:bg-slate-50"
+                  ? "bg-[#0071e3] text-white shadow-xs admin-btn-primary"
+                  : "bg-white text-[#1d1d1f] border border-slate-300 hover:bg-slate-50"
               }`}
+              style={schoolsSubTab === "map" ? { color: "#ffffff" } : undefined}
             >
-              ③ 學校地圖 ({MAP_COORDINATES_SLOT.rowCount} 筆座標)
+              <span>🗺️ 學校地圖 ({MAP_COORDINATES_SLOT.rowCount} 筆)</span>
             </button>
             <button
               type="button"
               onClick={() => setSchoolsSubTab("scores")}
-              className={`px-3 py-1.5 rounded-lg text-xs font-bold transition ${
+              className={`px-3.5 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 cursor-pointer ${
                 schoolsSubTab === "scores"
-                  ? "bg-slate-900 text-white"
-                  : "bg-white text-slate-600 border border-slate-200 hover:bg-slate-50"
+                  ? "bg-[#0071e3] text-white shadow-xs admin-btn-primary"
+                  : "bg-white text-[#1d1d1f] border border-slate-300 hover:bg-slate-50"
               }`}
+              style={schoolsSubTab === "scores" ? { color: "#ffffff" } : undefined}
             >
-              ④ 歷年錄取 ({ADMISSION_SCORES_SLOT.rowCount} 筆標準)
+              <span>📊 歷年錄取 ({ADMISSION_SCORES_SLOT.rowCount} 筆)</span>
             </button>
             <button
               type="button"
               onClick={() => setSchoolsSubTab("shares")}
-              className={`px-3 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-1.5 ${
+              className={`px-3.5 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 cursor-pointer ${
                 schoolsSubTab === "shares"
-                  ? "bg-slate-900 text-white"
-                  : "bg-white text-slate-600 border border-slate-200 hover:bg-slate-50"
+                  ? "bg-[#0071e3] text-white shadow-xs admin-btn-primary"
+                  : "bg-white text-[#1d1d1f] border border-slate-300 hover:bg-slate-50"
               }`}
+              style={schoolsSubTab === "shares" ? { color: "#ffffff" } : undefined}
             >
-              <span>⑤ 學長姐分享</span>
+              <span>💬 學長姐分享</span>
               {reviews.length > 0 && (
                 <span className="bg-amber-500 text-white text-[10px] px-1.5 py-0.2 rounded-full font-bold">
                   {reviews.length} 待審
@@ -431,76 +467,159 @@ export function AdminSegmentedConsole({
                 </div>
               </div>
 
-              {/* 15 District Grid */}
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-                {REGIONAL_SCHOOL_SLOTS.map((slot) => {
-                  const currentStatus = regionStatuses[slot.id] || slot.status;
-                  const isAvailable = currentStatus === "available";
-                  const isToggling = togglingRegionId === slot.id;
+              {/* Status Filter Capsule Row */}
+              <div className="flex flex-wrap items-center gap-2 bg-slate-100/90 p-2.5 rounded-2xl border border-slate-200">
+                <span className="text-xs font-bold text-[#1d1d1f] ml-1 mr-2">狀態快篩：</span>
+                <button
+                  type="button"
+                  onClick={() => setDistrictStatusFilter("all")}
+                  className={`px-3 py-1.5 rounded-full text-xs font-bold transition cursor-pointer ${
+                    districtStatusFilter === "all"
+                      ? "bg-[#0071e3] text-white shadow-2xs admin-btn-primary"
+                      : "bg-white text-[#1d1d1f] border border-slate-300 hover:bg-slate-50"
+                  }`}
+                  style={districtStatusFilter === "all" ? { color: "#ffffff" } : undefined}
+                >
+                  全部就學區 (15)
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setDistrictStatusFilter("available")}
+                  className={`px-3 py-1.5 rounded-full text-xs font-bold transition flex items-center gap-1.5 cursor-pointer ${
+                    districtStatusFilter === "available"
+                      ? "bg-emerald-600 text-white shadow-2xs"
+                      : "bg-white text-emerald-800 border border-emerald-300 hover:bg-emerald-50"
+                  }`}
+                  style={districtStatusFilter === "available" ? { color: "#ffffff" } : undefined}
+                >
+                  <span className="w-2 h-2 rounded-full bg-current" />
+                  <span>已啟用開放 ({availableCount} 區)</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setDistrictStatusFilter("verifying")}
+                  className={`px-3 py-1.5 rounded-full text-xs font-bold transition flex items-center gap-1.5 cursor-pointer ${
+                    districtStatusFilter === "verifying"
+                      ? "bg-amber-600 text-white shadow-2xs"
+                      : "bg-white text-amber-800 border border-amber-300 hover:bg-amber-50"
+                  }`}
+                  style={districtStatusFilter === "verifying" ? { color: "#ffffff" } : undefined}
+                >
+                  <span className="w-2 h-2 rounded-full bg-current" />
+                  <span>資料驗證中 ({verifyingCount} 區)</span>
+                </button>
+              </div>
+
+              {/* Geographic Zones (4 Zones) */}
+              <div className="space-y-8">
+                {GEOGRAPHIC_ZONES.map((zone) => {
+                  const zoneSlots = REGIONAL_SCHOOL_SLOTS.filter((s) => (zone.districtIds as readonly string[]).includes(s.id));
+                  const matchingSlots = zoneSlots.filter((slot) => {
+                    const currentStatus = regionStatuses[slot.id] || slot.status;
+                    if (districtStatusFilter === "available") return currentStatus === "available";
+                    if (districtStatusFilter === "verifying") return currentStatus !== "available";
+                    return true;
+                  });
+
+                  if (matchingSlots.length === 0) return null;
 
                   return (
-                    <article
-                      key={slot.id}
-                      className="bg-white rounded-2xl border border-slate-200/90 p-5 shadow-2xs hover:shadow-xs transition flex flex-col justify-between gap-4"
-                    >
-                      <div className="space-y-2">
-                        <div className="flex items-start justify-between gap-2">
-                          <h3 className="text-base font-bold text-slate-900 m-0 flex items-center gap-2">
-                            <span>{slot.name}</span>
-                            <span className="text-xs font-mono font-medium text-slate-500">
-                              #{slot.id}
-                            </span>
+                    <div key={zone.id} className="space-y-3">
+                      {/* Zone Header with Clear Badge */}
+                      <div className="flex items-center justify-between pb-2 border-b-2 border-slate-200">
+                        <div className="flex items-center gap-2">
+                          <h3 className="text-base font-extrabold text-[#1d1d1f] m-0">
+                            【{zone.name}】
                           </h3>
-
-                          {/* D1 Status Toggle Switch */}
-                          <button
-                            type="button"
-                            disabled={isToggling}
-                            onClick={() => handleToggleRegionStatus(slot.id, currentStatus)}
-                            className={`px-2.5 py-1 rounded-full text-xs font-bold transition flex items-center gap-1.5 cursor-pointer disabled:opacity-50 ${
-                              isAvailable
-                                ? "bg-emerald-50 text-emerald-800 border border-emerald-300 hover:bg-emerald-100"
-                                : "bg-amber-50 text-amber-800 border border-amber-300 hover:bg-amber-100"
-                            }`}
-                            title="點擊即時寫入 Cloudflare D1 切換前台開放狀態"
-                          >
-                            <span className="inline-block w-2 h-2 rounded-full bg-current" />
-                            <span>{isAvailable ? "🟢 已啟用" : "🟠 資料驗證中"}</span>
-                          </button>
+                          <span className="text-xs font-semibold text-slate-600 bg-slate-100 px-2 py-0.5 rounded-md">
+                            {zone.tag}
+                          </span>
                         </div>
-
-                        <div className="text-xs text-slate-500 space-y-1">
-                          <div className="flex items-center justify-between">
-                            <span>收錄學校</span>
-                            <strong className="text-slate-800">{slot.rowCount} 所</strong>
-                          </div>
-                          <div className="flex items-center justify-between">
-                            <span>檔案路徑</span>
-                            <span className="font-mono text-[11px] text-slate-600 truncate max-w-[180px]">
-                              {slot.fileName}
-                            </span>
-                          </div>
-                        </div>
+                        <span className="text-xs font-bold text-slate-700 bg-white border border-slate-300 px-2.5 py-0.5 rounded-full shadow-2xs">
+                          {matchingSlots.length} 區
+                        </span>
                       </div>
 
-                      <div className="pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
-                        <a
-                          href={slot.githubEditUrl}
-                          target="_blank"
-                          rel="noreferrer"
-                          className="px-3.5 py-1.5 rounded-full text-xs font-bold text-white bg-[#0071e3] hover:bg-[#0077ed] transition shadow-2xs"
-                        >
-                          前往 GitHub 編輯 ↗
-                        </a>
-                        <Link
-                          href={`/schools?district=${slot.id}`}
-                          target="_blank"
-                          className="text-xs text-slate-500 hover:text-slate-800 font-semibold"
-                        >
-                          前台預覽 →
-                        </Link>
+                      {/* District Cards Grid */}
+                      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                        {matchingSlots.map((slot) => {
+                          const currentStatus = regionStatuses[slot.id] || slot.status;
+                          const isAvailable = currentStatus === "available";
+                          const isToggling = togglingRegionId === slot.id;
+
+                          return (
+                            <article
+                              key={slot.id}
+                              className={`bg-white rounded-2xl border border-slate-200/90 p-5 shadow-2xs hover:shadow-xs transition flex flex-col justify-between gap-4 border-l-4 ${
+                                isAvailable ? "border-l-emerald-500" : "border-l-amber-500"
+                              }`}
+                            >
+                              <div className="space-y-3">
+                                <div className="flex items-center justify-between gap-2">
+                                  <h4 className="text-lg font-bold text-[#1d1d1f] m-0 flex items-center gap-2">
+                                    <span>{slot.name}</span>
+                                  </h4>
+
+                                  {/* D1 Status Toggle Switch - Clear Single Capsule */}
+                                  <button
+                                    type="button"
+                                    disabled={isToggling}
+                                    onClick={() => handleToggleRegionStatus(slot.id, currentStatus)}
+                                    className={`px-3 py-1 rounded-full text-xs font-bold transition flex items-center gap-1.5 cursor-pointer disabled:opacity-50 ${
+                                      isAvailable
+                                        ? "bg-emerald-100 text-emerald-900 border border-emerald-300 hover:bg-emerald-200"
+                                        : "bg-amber-100 text-amber-900 border border-amber-300 hover:bg-amber-200"
+                                    }`}
+                                    title="點擊即時寫入 Cloudflare D1 切換前台開放狀態"
+                                  >
+                                    <span
+                                      className={`w-2 h-2 rounded-full inline-block ${
+                                        isAvailable ? "bg-emerald-600" : "bg-amber-600"
+                                      }`}
+                                    />
+                                    <span>
+                                      {isAvailable ? "● 已啟用（點擊切換）" : "● 資料驗證中（點擊切換）"}
+                                    </span>
+                                  </button>
+                                </div>
+
+                                <div className="text-xs space-y-1.5 bg-slate-50 p-2.5 rounded-xl border border-slate-100">
+                                  <div className="flex items-center justify-between">
+                                    <span className="text-[#424245] font-semibold">收錄學校</span>
+                                    <strong className="text-[#1d1d1f] font-bold">{slot.rowCount} 所</strong>
+                                  </div>
+                                  <div className="flex items-center justify-between">
+                                    <span className="text-[#424245] font-semibold">檔案名稱</span>
+                                    <span className="font-mono text-[11px] text-[#1d1d1f] font-medium truncate max-w-[190px]">
+                                      {slot.fileName}
+                                    </span>
+                                  </div>
+                                </div>
+                              </div>
+
+                              <div className="pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
+                                <a
+                                  href={slot.githubEditUrl}
+                                  target="_blank"
+                                  rel="noreferrer"
+                                  className="admin-btn-primary inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold !text-white bg-[#0071e3] hover:bg-[#0077ed] transition shadow-2xs"
+                                  style={{ color: "#ffffff" }}
+                                >
+                                  前往 GitHub 編輯 ↗
+                                </a>
+                                <Link
+                                  href={`/schools?district=${slot.id}`}
+                                  target="_blank"
+                                  className="text-xs text-slate-600 hover:text-slate-900 font-semibold"
+                                >
+                                  前台預覽 →
+                                </Link>
+                              </div>
+                            </article>
+                          );
+                        })}
                       </div>
-                    </article>
+                    </div>
                   );
                 })}
               </div>
@@ -529,7 +648,8 @@ export function AdminSegmentedConsole({
                     href={MAP_COORDINATES_SLOT.githubEditUrl}
                     target="_blank"
                     rel="noreferrer"
-                    className="px-4 py-2 rounded-full text-xs font-bold text-white bg-[#0071e3] hover:bg-[#0077ed] transition"
+                    className="admin-btn-primary inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-bold !text-white bg-[#0071e3] hover:bg-[#0077ed] transition shadow-2xs"
+                    style={{ color: "#ffffff" }}
                   >
                     前往 GitHub 編輯座標 CSV ↗
                   </a>
@@ -566,7 +686,8 @@ export function AdminSegmentedConsole({
                     href={ADMISSION_SCORES_SLOT.githubEditUrl}
                     target="_blank"
                     rel="noreferrer"
-                    className="px-4 py-2 rounded-full text-xs font-bold text-white bg-[#0071e3] hover:bg-[#0077ed] transition"
+                    className="admin-btn-primary inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-bold !text-white bg-[#0071e3] hover:bg-[#0077ed] transition shadow-2xs"
+                    style={{ color: "#ffffff" }}
                   >
                     前往 GitHub 編輯錄取分數 CSV ↗
                   </a>
@@ -604,7 +725,8 @@ export function AdminSegmentedConsole({
                       href={SENIOR_SHARES_SLOT.githubEditUrl}
                       target="_blank"
                       rel="noreferrer"
-                      className="px-4 py-2 rounded-full text-xs font-bold text-white bg-[#0071e3] hover:bg-[#0077ed] transition"
+                      className="admin-btn-primary inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-bold !text-white bg-[#0071e3] hover:bg-[#0077ed] transition shadow-2xs"
+                      style={{ color: "#ffffff" }}
                     >
                       前往 GitHub 編輯分享 CSV ↗
                     </a>
@@ -654,7 +776,8 @@ export function AdminSegmentedConsole({
                   href={MOCK_EXAM_ANSWERS_SLOT.githubEditUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="px-5 py-2.5 rounded-full text-xs font-bold text-white bg-[#0071e3] hover:bg-[#0077ed] transition shadow-xs"
+                  className="admin-btn-primary inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full text-xs font-bold !text-white bg-[#0071e3] hover:bg-[#0077ed] transition shadow-xs"
+                  style={{ color: "#ffffff" }}
                 >
                   前往 GitHub 編輯答案 CSV ↗
                 </a>
@@ -743,7 +866,8 @@ export function AdminSegmentedConsole({
                   href={SCHEDULES_SLOT.githubEditUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="px-5 py-2.5 rounded-full text-xs font-bold text-white bg-[#0071e3] hover:bg-[#0077ed] transition shadow-xs"
+                  className="admin-btn-primary inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full text-xs font-bold !text-white bg-[#0071e3] hover:bg-[#0077ed] transition shadow-xs"
+                  style={{ color: "#ffffff" }}
                 >
                   前往 GitHub 編輯時程 CSV ↗
                 </a>
@@ -826,7 +950,8 @@ export function AdminSegmentedConsole({
                   href={SCHEDULE_TASKS_SLOT.githubEditUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="px-4 py-2 rounded-full text-xs font-bold text-white bg-[#0071e3] hover:bg-[#0077ed] transition"
+                  className="admin-btn-primary inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-bold !text-white bg-[#0071e3] hover:bg-[#0077ed] transition shadow-2xs"
+                  style={{ color: "#ffffff" }}
                 >
                   前往 GitHub 編輯待辦 CSV ↗
                 </a>
@@ -872,7 +997,8 @@ export function AdminSegmentedConsole({
                   href={GUIDE_ARTICLES_SLOT.githubEditUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="px-5 py-2.5 rounded-full text-xs font-bold text-white bg-[#0071e3] hover:bg-[#0077ed] transition shadow-xs"
+                  className="admin-btn-primary inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full text-xs font-bold !text-white bg-[#0071e3] hover:bg-[#0077ed] transition shadow-xs"
+                  style={{ color: "#ffffff" }}
                 >
                   前往 GitHub 編輯文章 CSV ↗
                 </a>
@@ -936,7 +1062,8 @@ export function AdminSegmentedConsole({
                   href={GUIDE_GLOSSARY_SLOT.githubEditUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="px-4 py-2 rounded-full text-xs font-bold text-white bg-[#0071e3] hover:bg-[#0077ed] transition"
+                  className="admin-btn-primary inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-bold !text-white bg-[#0071e3] hover:bg-[#0077ed] transition shadow-2xs"
+                  style={{ color: "#ffffff" }}
                 >
                   前往 GitHub 編輯百科 CSV ↗
                 </a>
@@ -982,7 +1109,8 @@ export function AdminSegmentedConsole({
                   href={OFFICIAL_NEWS_SLOT.githubEditUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="px-5 py-2.5 rounded-full text-xs font-bold text-white bg-[#0071e3] hover:bg-[#0077ed] transition shadow-xs"
+                  className="admin-btn-primary inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full text-xs font-bold !text-white bg-[#0071e3] hover:bg-[#0077ed] transition shadow-xs"
+                  style={{ color: "#ffffff" }}
                 >
                   前往 GitHub 編輯公告 CSV ↗
                 </a>
@@ -1046,7 +1174,8 @@ export function AdminSegmentedConsole({
                   href={ADMISSION_GUIDES_SLOT.githubEditUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="px-4 py-2 rounded-full text-xs font-bold text-white bg-[#0071e3] hover:bg-[#0077ed] transition"
+                  className="admin-btn-primary inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-bold !text-white bg-[#0071e3] hover:bg-[#0077ed] transition shadow-2xs"
+                  style={{ color: "#ffffff" }}
                 >
                   前往 GitHub 編輯簡章 CSV ↗
                 </a>
@@ -1092,7 +1221,8 @@ export function AdminSegmentedConsole({
                   href={TRUST_SOURCES_SLOT.githubEditUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="px-5 py-2.5 rounded-full text-xs font-bold text-white bg-[#0071e3] hover:bg-[#0077ed] transition shadow-xs"
+                  className="admin-btn-primary inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full text-xs font-bold !text-white bg-[#0071e3] hover:bg-[#0077ed] transition shadow-xs"
+                  style={{ color: "#ffffff" }}
                 >
                   前往 GitHub 編輯信任來源 CSV ↗
                 </a>

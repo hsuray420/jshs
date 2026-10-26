@@ -213,6 +213,15 @@ export function AdminImageKitManager({
     [schools, selectedSchoolCode]
   );
 
+  // Set of school codes that already have verified images (🟢 綠燈 vs 🟠 橘燈)
+  const schoolsWithImages = useMemo(() => {
+    const codes = new Set<string>();
+    for (const m of mediaList) {
+      if (m.school_code) codes.add(m.school_code);
+    }
+    return codes;
+  }, [mediaList]);
+
   // Handle File Change
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -561,18 +570,99 @@ export function AdminImageKitManager({
                     value={selectedSchoolCode}
                     onChange={(e) => {
                       setSelectedSchoolCode(e.target.value);
-                      setSearchFilter("");
                     }}
-                    className="w-full px-3 py-2.5 text-xs rounded-xl border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 cursor-pointer"
+                    className="w-full px-3 py-2.5 text-xs rounded-xl border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 cursor-pointer font-medium"
                     required
                   >
                     <option value="">-- 請選擇學校 ({filteredSchools.length} 所符合條件) --</option>
-                    {filteredSchools.map((s) => (
-                      <option key={s.code} value={s.code}>
-                        {s.name} ({s.code}) {s.district ? `· ${s.district}` : ""} {s.city ? `· ${s.city}` : ""}
-                      </option>
-                    ))}
+                    {filteredSchools.map((s) => {
+                      const hasImg = schoolsWithImages.has(s.code);
+                      return (
+                        <option key={s.code} value={s.code}>
+                          {hasImg ? "🟢 [已有照片]" : "🟠 [尚無照片]"} {s.name} ({s.code}) {s.district ? `· ${s.district}` : ""} {s.city ? `· ${s.city}` : ""}
+                        </option>
+                      );
+                    })}
                   </select>
+
+                  {/* 查詢清單與綠橘燈狀態速查面板 */}
+                  <div className="space-y-2 pt-2 border-t border-slate-100">
+                    <div className="flex flex-wrap items-center justify-between gap-2 text-xs px-1">
+                      <span className="font-bold text-slate-700">
+                        學校查詢清單 ({filteredSchools.length} 所符合)
+                      </span>
+                      <div className="flex items-center gap-2 text-[11px]">
+                        <span className="inline-flex items-center gap-1 font-bold text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200">
+                          🟢 已有照片: {filteredSchools.filter((s) => schoolsWithImages.has(s.code)).length}
+                        </span>
+                        <span className="inline-flex items-center gap-1 font-bold text-amber-800 bg-amber-50 px-2 py-0.5 rounded-full border border-amber-200">
+                          🟠 尚無照片: {filteredSchools.filter((s) => !schoolsWithImages.has(s.code)).length}
+                        </span>
+                      </div>
+                    </div>
+
+                    <div className="max-h-56 overflow-y-auto rounded-xl border border-slate-200 bg-slate-50/50 p-1.5 space-y-1 divide-y divide-slate-100">
+                      {filteredSchools.slice(0, 60).map((s) => {
+                        const hasImg = schoolsWithImages.has(s.code);
+                        const isSelected = selectedSchoolCode === s.code;
+
+                        return (
+                          <button
+                            key={s.code}
+                            type="button"
+                            onClick={() => {
+                              setSelectedSchoolCode(s.code);
+                            }}
+                            className={`w-full text-left p-2 rounded-lg text-xs transition flex items-center justify-between gap-2 cursor-pointer ${
+                              isSelected
+                                ? "bg-blue-50 border border-blue-400 text-blue-950 font-bold"
+                                : "bg-white hover:bg-slate-100/80 text-slate-800 border border-transparent"
+                            }`}
+                          >
+                            <div className="min-w-0 flex items-center gap-2">
+                              <span
+                                className={`w-2.5 h-2.5 rounded-full shrink-0 ${
+                                  hasImg ? "bg-emerald-500 shadow-2xs" : "bg-amber-500"
+                                }`}
+                                title={hasImg ? "已有相片" : "尚無相片"}
+                              />
+                              <span className="font-bold truncate">{s.name}</span>
+                              <span className="text-[11px] font-mono text-slate-500 shrink-0">
+                                ({s.code})
+                              </span>
+                              {s.district && (
+                                <span className="text-[10px] text-slate-500 bg-slate-100 px-1.5 py-0.2 rounded shrink-0">
+                                  {s.district}
+                                </span>
+                              )}
+                            </div>
+
+                            <div className="shrink-0 flex items-center gap-1.5">
+                              <span
+                                className={`text-[10px] px-2 py-0.5 rounded-full font-bold ${
+                                  hasImg
+                                    ? "bg-emerald-100 text-emerald-900 border border-emerald-300"
+                                    : "bg-amber-100 text-amber-900 border border-amber-300"
+                                }`}
+                              >
+                                {hasImg ? "🟢 已有照片" : "🟠 尚無照片"}
+                              </span>
+                              {isSelected && (
+                                <span className="text-[11px] font-bold text-blue-600">
+                                  ✓ 已選取
+                                </span>
+                              )}
+                            </div>
+                          </button>
+                        );
+                      })}
+                      {filteredSchools.length > 60 && (
+                        <div className="text-center py-1.5 text-[11px] text-slate-500 font-medium">
+                          已顯示前 60 所符合學校，請輸入關鍵字精確篩選
+                        </div>
+                      )}
+                    </div>
+                  </div>
                 </div>
               )}
             </div>

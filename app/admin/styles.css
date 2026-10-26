@@ -1544,14 +1544,27 @@ a.admin-btn-primary:visited,
 a.admin-btn-primary:hover,
 a.admin-btn-primary:active,
 .admin-btn-primary span,
-.admin-btn-primary * {
+.admin-btn-primary *,
+.admin-app-shell a.bg-\[\#0071e3\],
+a.bg-\[\#0071e3\],
+a.bg-\[\#0071e3\]:link,
+a.bg-\[\#0071e3\]:visited,
+a.bg-\[\#0071e3\]:hover,
+a.bg-\[\#0071e3\]:active,
+a.bg-\[\#0071e3\] span,
+a.bg-\[\#0071e3\] *,
+button.bg-\[\#0071e3\],
+button.bg-\[\#0071e3\] span,
+button.bg-\[\#0071e3\] * {
   color: #ffffff !important;
   background-color: #0071e3 !important;
   text-decoration: none !important;
 }
 
 .admin-btn-primary:hover,
-a.admin-btn-primary:hover {
+a.admin-btn-primary:hover,
+a.bg-\[\#0071e3\]:hover,
+button.bg-\[\#0071e3\]:hover {
   background-color: #0077ed !important;
   color: #ffffff !important;
 }
