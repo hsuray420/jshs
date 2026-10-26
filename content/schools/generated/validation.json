@@ -1354,6 +1354,7 @@
         "identicalFields": [
           "排名",
           "學校代碼",
+          "學校名稱",
           "公私立",
           "學制分類",
           "男女校",
@@ -1369,7 +1370,6 @@
           "生活資料來源"
         ],
         "regionSpecificFields": [
-          "學校名稱",
           "招生區",
           "官網",
           "電話",
@@ -2585,7 +2585,7 @@
       "hasBom": true,
       "encoding": "utf-8",
       "duplicateHeaders": [],
-      "sha256": "518d315656b71a58041ec6156826478b4d249871f390a582f4b0ac1ae392e3ff",
+      "sha256": "c5a489db3f3955517749014214c7c157046dd63ae127ad7af5047c2bf79fcb8f",
       "emptyColumns": {
         "排名": 96
       }
