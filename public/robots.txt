@@ -1,4 +1,8 @@
 User-agent: *
 Allow: /
+Disallow: /*.csv$
+Disallow: /data/*.csv
+Disallow: /api/schools.csv
 
 Sitemap: https://jshs.cc/sitemap.xml
+
