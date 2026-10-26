@@ -1,10 +1,10 @@
 import { cookies } from "next/headers";
-import { createAdminSessionCookie, resolveAdminRole } from "../../../../admin/auth";
+import { resolveAdminRole } from "../../../../admin/auth";
+import { startAdmin2FAChallenge } from "../../../../../lib/admin-2fa";
 import { listExtraAdminLineUserIds } from "../../../../../db/admin-store";
 import {
   exchangeLineCode,
   getAllowedLineUserIds,
-  notifyLineAdmins,
   verifyLineIdToken,
 } from "../../../../../lib/line";
 
@@ -42,36 +42,29 @@ export async function GET(request: Request) {
       ...(await listExtraAdminLineUserIds()),
     ];
     if (!allowedIds.length) {
-      return redirectTo(
-        url,
-        `/admin/login?error=line_allowlist&line_user_id=${encodeURIComponent(profile.userId)}`,
-      );
+      return redirectTo(url, "/admin/login?error=line_allowlist");
     }
     if (!allowedIds.includes(profile.userId)) {
-      return redirectTo(
-        url,
-        `/admin/login?error=line_forbidden&line_user_id=${encodeURIComponent(profile.userId)}`,
-      );
+      return redirectTo(url, "/admin/login?error=line_forbidden");
     }
 
-    await createAdminSessionCookie({
-      lineUserId: profile.userId,
-      displayName: profile.displayName,
-      pictureUrl: profile.pictureUrl,
-      role: resolveAdminRole(profile.userId),
+    const ip = request.headers.get("cf-connecting-ip") || request.headers.get("x-forwarded-for") || undefined;
+    const challengeResult = await startAdmin2FAChallenge({
+      admin: {
+        lineUserId: profile.userId,
+        displayName: profile.displayName,
+        pictureUrl: profile.pictureUrl,
+        role: resolveAdminRole(profile.userId),
+      },
+      ipAddress: ip,
     });
 
-    await notifyLineAdmins(
-      [
-        "後台登入通知",
-        `帳號：${profile.displayName}`,
-        `時間：${new Date().toLocaleString("zh-TW", { timeZone: "Asia/Taipei" })}`,
-        `網址：${origin}/admin`,
-      ].join("\n"),
-      profile.userId,
-    ).catch((pushError) => console.error("LINE login notification failed", pushError));
+    if (!challengeResult.ok) {
+      console.error("Failed to start admin 2FA challenge:", challengeResult.error);
+      return redirectTo(url, "/admin/login?error=email_send_failed");
+    }
 
-    return redirectTo(url, "/admin");
+    return redirectTo(url, "/admin/verify");
   } catch (callbackError) {
     console.error("LINE login callback failed", callbackError);
     return redirectTo(url, "/admin/login?error=line_failed");
