@@ -12,6 +12,9 @@ export async function POST(request: Request) {
   if (!id || !isModerationStatus(status)) return Response.json({ ok: false, error: "invalid_moderation" }, { status: 400 });
   try {
     const updated = await moderateDataReport(id, status, reviewNote);
+    if (request.headers.get("accept")?.includes("application/json")) {
+      return Response.json({ ok: true, status: updated ? status : "not_found" });
+    }
     return Response.redirect(new URL(`/admin/data/reports?updated=${updated ? status : "not_found"}`, request.url), 303);
   } catch {
     return Response.json({ ok: false, error: "report_service_unavailable" }, { status: 503 });

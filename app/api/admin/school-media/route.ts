@@ -29,7 +29,7 @@ import { syncSchoolPhotoToCsv, removeSchoolPhotoFromCsv } from "../../../../lib/
 export const dynamic = "force-dynamic";
 
 const MAX_IMAGE_BYTES = 5 * 1024 * 1024;
-const ALLOWED_TYPES = new Set(["image/jpeg", "image/png", "image/webp", "image/avif"]);
+const ALLOWED_TYPES = new Set(["image/jpeg", "image/jpg", "image/pjpeg", "image/png", "image/webp", "image/avif"]);
 const SOURCES = new Set([
   "jshs-owned",
   "official-school-site",
@@ -120,10 +120,15 @@ export async function POST(request: Request) {
   const modificationNotes = clean(form.get("modification_notes"), 300) || "照片依介面卡片規格調適呈現";
   const verificationStatus = (clean(form.get("verification_status"), 30) || "verified") as "verified" | "pending" | "manual_check";
 
-  if (!(upload instanceof File) || !upload.size || upload.size > MAX_IMAGE_BYTES || !ALLOWED_TYPES.has(upload.type)) {
+  if (!(upload instanceof File) || !upload.size || upload.size > MAX_IMAGE_BYTES) {
     return respond(request, "school_image_invalid_file");
   }
-  if (!SOURCES.has(source) || !license || (source !== "jshs-owned" && !isHttpsUrl(sourceUrl))) {
+  const isAllowedType = ALLOWED_TYPES.has(upload.type) || (Boolean(upload.name) && /\.(jpe?g|png|webp|avif)$/i.test(upload.name));
+  if (!isAllowedType) {
+    return respond(request, "school_image_invalid_file");
+  }
+  const requiresHttpsUrl = source !== "jshs-owned" && source !== "admin-provided";
+  if (!SOURCES.has(source) || !license || (requiresHttpsUrl && sourceUrl && !isHttpsUrl(sourceUrl))) {
     return respond(request, "school_image_invalid_provenance");
   }
   if (!getImageKitConfig()) return respond(request, "school_image_not_configured");

@@ -229,3 +229,31 @@ test("AI 搜尋與後台管理支援全臺 15 就學區（修正僅能改基北�
   assert.ok(mediaApi.includes("adminSchoolsData") || mediaApi.includes("getAllSchoolsSearchIndex"), "媒體發布 API 必須涵蓋全臺 15 區所有學校");
 });
 
+test("學校詳情封面滿版展示、後台支援 JPEG 與剪貼簿貼上、勘誤回報專頁與 AI 逐校審核流程", async () => {
+  const css = await readFile(resolve(root, "components/schools-v2.css"), "utf8");
+  const aiSearchComponent = await readFile(resolve(root, "components/admin-ai-media-search.tsx"), "utf8");
+  const imagekitManager = await readFile(resolve(root, "components/admin-imagekit-manager.tsx"), "utf8");
+  const reportPage = await readFile(resolve(root, "app/admin/data/reports/page.tsx"), "utf8");
+  const mediaRoute = await readFile(resolve(root, "app/api/admin/school-media/route.ts"), "utf8");
+
+  // 1. 學校詳情頁封面照片必須 100% 滿版填滿 hero 卡片，避免縮小擠在左上角
+  assert.ok(css.includes(".sv-detail-hero-media .sv-school-media-image"), "CSS 必須具備詳情頁封面照片規則");
+  assert.ok(css.includes("object-fit: cover !important"), "封面圖片必須強制以 cover 滿版裁切填滿");
+  assert.ok(css.includes("z-index: 5 !important"), "文字與操作按鈕遮罩必須置於上層");
+
+  // 2. 後台支援 JPEG/JPG 與剪貼簿直接貼上圖片（Cmd/Ctrl + V）
+  assert.ok(mediaRoute.includes("image/jpg") || mediaRoute.includes("jpe?g"), "API 必須明確支援 JPEG / JPG");
+  assert.ok(imagekitManager.includes("handlePaste"), "ImageKit 管理器必須支援剪貼簿貼上監聽");
+  assert.ok(aiSearchComponent.includes("handlePaste"), "AI 搜尋介面必須支援剪貼簿貼上監聽");
+
+  // 3. 上方使用者勘誤回報專頁已建立，避免 404 報錯
+  assert.ok(reportPage.includes("AdminDataReportsPage"), "必須提供獨立的使用者勘誤回報頁面");
+  assert.ok(reportPage.includes("listPendingDataReports"), "頁面必須載入 D1 待審核回報清單");
+
+  // 4. AI 搜尋完成後具備「查看結果」按鈕、逐校審核步進與專屬即時上傳欄位
+  assert.ok(aiSearchComponent.includes("查看結果"), "搜尋完成後必須呈現「查看結果」按鈕");
+  assert.ok(aiSearchComponent.includes("currentReviewIndex"), "必須具備逐校審核步進指標");
+  assert.ok(aiSearchComponent.includes("直接為「") || aiSearchComponent.includes("handleInlineUpload"), "每所學校下方必須具備專屬直接上傳相片欄位");
+});
+
+

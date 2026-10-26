@@ -234,19 +234,50 @@ export function AdminImageKitManager({
     return codes;
   }, [mediaList]);
 
+  // Process File (Selection / Drag-Drop / Clipboard Paste)
+  const processSelectedFile = (file: File) => {
+    if (file.size > 5 * 1024 * 1024) {
+      alert("檔案大小超過 5MB 限制");
+      return;
+    }
+    const isAllowed = file.type.startsWith("image/") || /\.(jpe?g|png|webp|avif)$/i.test(file.name);
+    if (!isAllowed) {
+      alert("僅支援 JPEG、PNG、WebP 或 AVIF 圖片格式");
+      return;
+    }
+    setSelectedFile(file);
+    const objUrl = URL.createObjectURL(file);
+    setPreviewUrl(objUrl);
+    setUploadToast({
+      type: "success",
+      message: `✓ 已載入圖片「${file.name}」（${(file.size / 1024).toFixed(1)} KB），可於第三步填寫授權後上傳`,
+    });
+  };
+
   // Handle File Change
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
-    if (file) {
-      if (file.size > 5 * 1024 * 1024) {
-        alert("檔案大小超過 5MB 限制");
-        return;
-      }
-      setSelectedFile(file);
-      const objUrl = URL.createObjectURL(file);
-      setPreviewUrl(objUrl);
-    }
+    if (file) processSelectedFile(file);
   };
+
+  // Clipboard Paste Support (Cmd/Ctrl + V)
+  useEffect(() => {
+    function handlePaste(event: ClipboardEvent) {
+      if (activeTab !== "manual-upload") return;
+      const imageItem = Array.from(event.clipboardData?.items || []).find(
+        (item) => item.kind === "file" && (item.type.startsWith("image/") || /\.(jpe?g|png|webp|avif)$/i.test(item.getAsFile()?.name || ""))
+      );
+      if (imageItem) {
+        const file = imageItem.getAsFile();
+        if (file) {
+          event.preventDefault();
+          processSelectedFile(file);
+        }
+      }
+    }
+    window.addEventListener("paste", handlePaste);
+    return () => window.removeEventListener("paste", handlePaste);
+  }, [activeTab]);
 
   // Handle Ultra-Minimal Upload
   const handleUpload = async (e: React.FormEvent) => {
@@ -760,17 +791,24 @@ export function AdminImageKitManager({
               <div className="space-y-4">
                 <div className="space-y-2">
                   <label htmlFor="school-photo-upload" className="text-xs font-bold text-slate-800 block">
-                    第二步：選擇/拖曳相片檔案（JPG / PNG / WEBP / AVIF，最大 5MB）
+                    第二步：選擇/拖曳相片檔案（支援 JPEG / JPG / PNG / WEBP，亦可直接使用 Cmd/Ctrl + V 貼上截圖）
                   </label>
 
-                  <div className="p-3.5 rounded-xl border border-dashed border-slate-300 bg-slate-50/50 hover:bg-slate-50 transition flex flex-col justify-center">
+                  <div
+                    onDragOver={(e) => e.preventDefault()}
+                    onDrop={(e) => {
+                      e.preventDefault();
+                      const f = e.dataTransfer.files[0];
+                      if (f) processSelectedFile(f);
+                    }}
+                    className="p-3.5 rounded-xl border border-dashed border-slate-300 bg-slate-50/50 hover:bg-slate-100/70 transition flex flex-col justify-center"
+                  >
                     <input
                       id="school-photo-upload"
                       type="file"
-                      accept="image/jpeg,image/png,image/webp,image/avif"
+                      accept="image/jpeg,image/jpg,image/png,image/webp,image/avif,.jpg,.jpeg,.png,.webp,.avif"
                       onChange={handleFileChange}
                       className="w-full text-xs text-slate-600 file:mr-3 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-xs file:font-bold file:bg-[#0071e3] file:text-white hover:file:bg-[#0077ed] cursor-pointer"
-                      required
                     />
 
                     {previewUrl && (

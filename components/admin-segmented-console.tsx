@@ -294,17 +294,23 @@ export function AdminSegmentedConsole({
             </span>
           </button>
 
-          <Link
-            href="/admin/data/reports"
-            className="px-3.5 py-1.5 rounded-full text-xs font-semibold text-slate-700 bg-white border border-slate-200 hover:bg-slate-50 transition shadow-2xs flex items-center gap-1.5"
+          <button
+            type="button"
+            onClick={() => {
+              handleCategoryChange("trust");
+              setTimeout(() => {
+                document.getElementById("data-reports-section")?.scrollIntoView({ behavior: "smooth" });
+              }, 60);
+            }}
+            className="px-3.5 py-1.5 rounded-full text-xs font-semibold text-slate-700 bg-white border border-slate-200 hover:bg-slate-50 transition shadow-2xs flex items-center gap-1.5 cursor-pointer"
           >
-            <span>使用者勘誤回報</span>
+            <span>🚨 使用者勘誤回報</span>
             {dataReportsCount > 0 ? (
               <span className="px-1.5 py-0.2 rounded-full bg-amber-100 text-amber-800 text-[10px] font-bold">
                 {dataReportsCount}
               </span>
             ) : null}
-          </Link>
+          </button>
         </div>
       </div>
 
@@ -1253,7 +1259,7 @@ export function AdminSegmentedConsole({
           </div>
 
           {/* Slot 2: User Data Error Reports from D1 */}
-          <div className="bg-white rounded-2xl border border-slate-200/90 p-6 shadow-2xs space-y-4">
+          <div id="data-reports-section" className="bg-white rounded-2xl border border-slate-200/90 p-6 shadow-2xs space-y-4 scroll-mt-6">
             <div className="flex items-center justify-between pb-3 border-b border-slate-100">
               <div>
                 <h3 className="text-lg font-bold text-slate-900 m-0">
