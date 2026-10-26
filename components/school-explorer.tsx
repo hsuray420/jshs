@@ -322,14 +322,15 @@ export function SchoolExplorer({
     () => false
   );
 
-  // Lock body scroll and handle Escape for mobile bottom sheet
+  // Lock body scroll and handle Escape for mobile bottom sheets (District & Advanced)
   useEffect(() => {
-    if (isAdvancedOpen && isMobile) {
+    if ((isAdvancedOpen || isDistrictMenuOpen) && isMobile) {
       const originalOverflow = document.body.style.overflow;
       document.body.style.overflow = "hidden";
       const handleKeyDown = (e: KeyboardEvent) => {
         if (e.key === "Escape") {
           setIsAdvancedOpen(false);
+          setIsDistrictMenuOpen(false);
         }
       };
       document.addEventListener("keydown", handleKeyDown);
@@ -338,7 +339,7 @@ export function SchoolExplorer({
         document.removeEventListener("keydown", handleKeyDown);
       };
     }
-  }, [isAdvancedOpen, isMobile]);
+  }, [isAdvancedOpen, isDistrictMenuOpen, isMobile]);
 
   const drawer = useRef<HTMLDialogElement>(null);
   const districtDropdownRef = useRef<HTMLDivElement>(null);
@@ -834,8 +835,8 @@ export function SchoolExplorer({
               </button>
             </motion.div>
 
-            {/* Embedded District Picker with Popover */}
-            <div className={`relative shrink-0 w-full sm:w-auto ${isDistrictMenuOpen ? "z-30" : ""}`} ref={districtDropdownRef}>
+            {/* Embedded District Picker with Popover (Desktop only in top row) */}
+            <div className={`stitch-desktop-district-wrap relative shrink-0 w-full sm:w-auto ${isDistrictMenuOpen ? "z-30" : ""}`} ref={districtDropdownRef}>
               <button
                 aria-expanded={isDistrictMenuOpen}
                 aria-haspopup="true"
@@ -875,8 +876,8 @@ export function SchoolExplorer({
                 ))}
               </select>
 
-              {/* 15 Districts Dropdown Popover via Portal */}
-              {mounted &&
+              {/* 15 Districts Dropdown Popover via Portal for Desktop */}
+              {mounted && !isMobile &&
                 createPortal(
                   <AnimatePresence>
                     {isDistrictMenuOpen && (
@@ -943,114 +944,142 @@ export function SchoolExplorer({
             </div>
           </div>
 
-          {/* Categorized Filter Chips Strip */}
-          <div className="stitch-chips-row">
-            <motion.button
-              className={`stitch-chip-btn ${activeChip === "all" ? "is-active" : ""}`}
-              type="button"
-              whileTap={{ scale: 0.94 }}
-              transition={{ duration: 0.12 }}
-              onClick={() => {
-                setActiveChip("all");
-                setShowFavorites(false);
-                setCurrentPage(1);
-              }}
-            >
-              <ExplorerIcon name="grid" size={15} className="text-[15px]" />
-              <span>全部學校</span>
-            </motion.button>
-            <motion.button
-              className={`stitch-chip-btn ${activeChip === "public" ? "is-active" : ""}`}
-              type="button"
-              whileTap={{ scale: 0.94 }}
-              transition={{ duration: 0.12 }}
-              onClick={() => {
-                setActiveChip(activeChip === "public" ? "all" : "public");
-                setCurrentPage(1);
-              }}
-            >
-              <ExplorerIcon name="school" size={15} className="text-[15px]" />
-              <span>公立高中</span>
-            </motion.button>
-            <motion.button
-              className={`stitch-chip-btn ${activeChip === "private" ? "is-active" : ""}`}
-              type="button"
-              whileTap={{ scale: 0.94 }}
-              transition={{ duration: 0.12 }}
-              onClick={() => {
-                setActiveChip(activeChip === "private" ? "all" : "private");
-                setCurrentPage(1);
-              }}
-            >
-              <ExplorerIcon name="school" size={15} className="text-[15px]" />
-              <span>私立高中</span>
-            </motion.button>
-            <motion.button
-              className={`stitch-chip-btn ${activeChip === "vocational" ? "is-active" : ""}`}
-              type="button"
-              whileTap={{ scale: 0.94 }}
-              transition={{ duration: 0.12 }}
-              onClick={() => {
-                setActiveChip(activeChip === "vocational" ? "all" : "vocational");
-                setCurrentPage(1);
-              }}
-            >
-              <ExplorerIcon name="sparkle" size={15} className="text-[15px]" />
-              <span>技術型高中 (高職)</span>
-            </motion.button>
-            <motion.button
-              className={`stitch-chip-btn ${activeChip === "comprehensive" ? "is-active" : ""}`}
-              type="button"
-              whileTap={{ scale: 0.94 }}
-              transition={{ duration: 0.12 }}
-              onClick={() => {
-                setActiveChip(activeChip === "comprehensive" ? "all" : "comprehensive");
-                setCurrentPage(1);
-              }}
-            >
-              <ExplorerIcon name="book" size={15} className="text-[15px]" />
-              <span>綜合高中</span>
-            </motion.button>
-            <motion.button
-              className={`stitch-chip-btn ${activeChip === "special" ? "is-active" : ""}`}
-              type="button"
-              whileTap={{ scale: 0.94 }}
-              transition={{ duration: 0.12 }}
-              onClick={() => {
-                setActiveChip(activeChip === "special" ? "all" : "special");
-                setCurrentPage(1);
-              }}
-            >
-              <ExplorerIcon name="sparkle" size={15} className="text-[15px]" />
-              <span>特色實驗班</span>
-            </motion.button>
-            <motion.button
-              className={`stitch-chip-btn ${activeChip === "college" ? "is-active" : ""}`}
-              type="button"
-              whileTap={{ scale: 0.94 }}
-              transition={{ duration: 0.12 }}
-              onClick={() => {
-                setActiveChip(activeChip === "college" ? "all" : "college");
-                setCurrentPage(1);
-              }}
-            >
-              <ExplorerIcon name="school" size={15} className="text-[15px]" />
-              <span>五專專區</span>
-            </motion.button>
+          {/* Mobile Tier 2: 50% / 50% Dual Control Pill Grid (District Switch + More Filters) */}
+          <div className="stitch-mobile-dual-controls">
             <button
-              className={`stitch-chip-advance-btn ${activeAdvancedCount > 0 ? "is-filtered" : ""} ${isAdvancedOpen ? "is-active" : ""}`}
-              id="toggleAdvancedFilter"
               type="button"
-              aria-expanded={isAdvancedOpen}
-              aria-haspopup="dialog"
-              onClick={() => setIsAdvancedOpen((prev) => !prev)}
+              className="stitch-mobile-dual-btn"
+              onClick={() => setIsDistrictMenuOpen((prev) => !prev)}
+              aria-label={`切換就學區，目前為${regionName}`}
             >
-              <ExplorerIcon name="more" size={15} className="text-[15px]" />
+              <ExplorerIcon name="route" size={16} className="text-blue-600 shrink-0" />
+              <span className="truncate">就學區：<strong>{regionName}</strong></span>
+              <ExplorerIcon name="chevron-down" size={14} className="text-slate-400 shrink-0 ml-auto" />
+            </button>
+            <button
+              type="button"
+              className={`stitch-mobile-dual-btn ${activeAdvancedCount > 0 ? "is-filtered" : ""} ${isAdvancedOpen ? "is-active" : ""}`}
+              onClick={() => setIsAdvancedOpen((prev) => !prev)}
+              aria-label="更多篩選條件"
+            >
+              <ExplorerIcon name="more" size={16} className="text-blue-600 shrink-0" />
               <span>更多篩選</span>
               {activeAdvancedCount > 0 ? (
                 <span className="stitch-chip-badge">{activeAdvancedCount}</span>
               ) : null}
             </button>
+          </div>
+
+          {/* Tier 3: 7 Category Quick Filters Rail (Single-row Horizontal Momentum Scroll Rail on Mobile) */}
+          <div className="stitch-chips-scroll-wrap">
+            <div className="stitch-chips-row">
+              <motion.button
+                className={`stitch-chip-btn ${activeChip === "all" ? "is-active" : ""}`}
+                type="button"
+                whileTap={{ scale: 0.94 }}
+                transition={{ duration: 0.12 }}
+                onClick={() => {
+                  setActiveChip("all");
+                  setShowFavorites(false);
+                  setCurrentPage(1);
+                }}
+              >
+                <ExplorerIcon name="grid" size={15} className="text-[15px]" />
+                <span>全部學校</span>
+              </motion.button>
+              <motion.button
+                className={`stitch-chip-btn ${activeChip === "public" ? "is-active" : ""}`}
+                type="button"
+                whileTap={{ scale: 0.94 }}
+                transition={{ duration: 0.12 }}
+                onClick={() => {
+                  setActiveChip(activeChip === "public" ? "all" : "public");
+                  setCurrentPage(1);
+                }}
+              >
+                <ExplorerIcon name="school" size={15} className="text-[15px]" />
+                <span>公立高中</span>
+              </motion.button>
+              <motion.button
+                className={`stitch-chip-btn ${activeChip === "private" ? "is-active" : ""}`}
+                type="button"
+                whileTap={{ scale: 0.94 }}
+                transition={{ duration: 0.12 }}
+                onClick={() => {
+                  setActiveChip(activeChip === "private" ? "all" : "private");
+                  setCurrentPage(1);
+                }}
+              >
+                <ExplorerIcon name="school" size={15} className="text-[15px]" />
+                <span>私立高中</span>
+              </motion.button>
+              <motion.button
+                className={`stitch-chip-btn ${activeChip === "vocational" ? "is-active" : ""}`}
+                type="button"
+                whileTap={{ scale: 0.94 }}
+                transition={{ duration: 0.12 }}
+                onClick={() => {
+                  setActiveChip(activeChip === "vocational" ? "all" : "vocational");
+                  setCurrentPage(1);
+                }}
+              >
+                <ExplorerIcon name="sparkle" size={15} className="text-[15px]" />
+                <span>技術型高中 (高職)</span>
+              </motion.button>
+              <motion.button
+                className={`stitch-chip-btn ${activeChip === "comprehensive" ? "is-active" : ""}`}
+                type="button"
+                whileTap={{ scale: 0.94 }}
+                transition={{ duration: 0.12 }}
+                onClick={() => {
+                  setActiveChip(activeChip === "comprehensive" ? "all" : "comprehensive");
+                  setCurrentPage(1);
+                }}
+              >
+                <ExplorerIcon name="book" size={15} className="text-[15px]" />
+                <span>綜合高中</span>
+              </motion.button>
+              <motion.button
+                className={`stitch-chip-btn ${activeChip === "special" ? "is-active" : ""}`}
+                type="button"
+                whileTap={{ scale: 0.94 }}
+                transition={{ duration: 0.12 }}
+                onClick={() => {
+                  setActiveChip(activeChip === "special" ? "all" : "special");
+                  setCurrentPage(1);
+                }}
+              >
+                <ExplorerIcon name="sparkle" size={15} className="text-[15px]" />
+                <span>特色實驗班</span>
+              </motion.button>
+              <motion.button
+                className={`stitch-chip-btn ${activeChip === "college" ? "is-active" : ""}`}
+                type="button"
+                whileTap={{ scale: 0.94 }}
+                transition={{ duration: 0.12 }}
+                onClick={() => {
+                  setActiveChip(activeChip === "college" ? "all" : "college");
+                  setCurrentPage(1);
+                }}
+              >
+                <ExplorerIcon name="school" size={15} className="text-[15px]" />
+                <span>五專專區</span>
+              </motion.button>
+              <button
+                className={`stitch-chip-advance-btn stitch-desktop-only-btn ${activeAdvancedCount > 0 ? "is-filtered" : ""} ${isAdvancedOpen ? "is-active" : ""}`}
+                id="toggleAdvancedFilter"
+                type="button"
+                aria-expanded={isAdvancedOpen}
+                aria-haspopup="dialog"
+                onClick={() => setIsAdvancedOpen((prev) => !prev)}
+              >
+                <ExplorerIcon name="more" size={15} className="text-[15px]" />
+                <span>更多篩選</span>
+                {activeAdvancedCount > 0 ? (
+                  <span className="stitch-chip-badge">{activeAdvancedCount}</span>
+                ) : null}
+              </button>
+            </div>
           </div>
 
           {/* Desktop Collapsible Advanced Filters Dropdown */}
@@ -1281,6 +1310,113 @@ export function SchoolExplorer({
                           }}
                         >
                           查看 {filteredSchools.length} 所符合學校
+                        </button>
+                      </div>
+                    </motion.div>
+                  </div>
+                )}
+              </AnimatePresence>,
+              document.body
+            )
+          }
+
+          {/* Mobile Native Bottom Sheet Drawer for District Selection */}
+          {mounted && isMobile &&
+            createPortal(
+              <AnimatePresence>
+                {isDistrictMenuOpen && (
+                  <div className="stitch-bottom-sheet-root">
+                    <motion.div
+                      className="stitch-bottom-sheet-backdrop"
+                      initial={{ opacity: 0 }}
+                      animate={{ opacity: 1 }}
+                      exit={{ opacity: 0 }}
+                      transition={{ duration: 0.18 }}
+                      onClick={() => setIsDistrictMenuOpen(false)}
+                    />
+                    <motion.div
+                      className="stitch-bottom-sheet-content"
+                      id="districtBottomSheetMobile"
+                      initial={{ y: "100%" }}
+                      animate={{ y: 0 }}
+                      exit={{ y: "100%" }}
+                      transition={{ type: "spring", damping: 28, stiffness: 320 }}
+                      role="dialog"
+                      aria-modal="true"
+                      aria-label="選擇就學區"
+                    >
+                      <div
+                        className="stitch-bottom-sheet-handle-wrap"
+                        onClick={() => setIsDistrictMenuOpen(false)}
+                      >
+                        <div className="stitch-bottom-sheet-handle" />
+                      </div>
+
+                      <div className="stitch-bottom-sheet-header">
+                        <div>
+                          <h3 className="stitch-bottom-sheet-title">選擇就學區</h3>
+                          <p className="stitch-bottom-sheet-subtitle">全臺 15 個國中升高成就學區</p>
+                        </div>
+                        <button
+                          type="button"
+                          className="stitch-bottom-sheet-close"
+                          onClick={() => setIsDistrictMenuOpen(false)}
+                          aria-label="關閉就學區選單"
+                        >
+                          <ExplorerIcon name="close" size={18} />
+                        </button>
+                      </div>
+
+                      <div className="stitch-bottom-sheet-body">
+                        <div className="stitch-district-mobile-list">
+                          {regions.map((r) => {
+                            const isSelected = district === r.id;
+                            const isAvailable = r.schoolDataStatus === "available";
+                            return (
+                              <button
+                                key={r.id}
+                                className={`stitch-district-mobile-item ${isSelected ? "is-selected" : ""} ${
+                                  !isAvailable ? "opacity-60" : ""
+                                }`}
+                                type="button"
+                                onClick={() => {
+                                  changeDistrict(r.id);
+                                  setIsDistrictMenuOpen(false);
+                                }}
+                              >
+                                <div className="flex items-center gap-2.5">
+                                  <ExplorerIcon
+                                    name={isSelected ? "check" : "route"}
+                                    size={18}
+                                    className={isSelected ? "text-blue-600 font-bold" : "text-slate-400"}
+                                  />
+                                  <span className="font-semibold text-[15px] text-slate-800">
+                                    {r.name}
+                                  </span>
+                                </div>
+                                <div>
+                                  {r.schoolDataStatus === "verifying" ? (
+                                    <span className="stitch-district-badge verifying">資料驗證中</span>
+                                  ) : isSelected ? (
+                                    <span className="stitch-district-badge active">目前選擇</span>
+                                  ) : (
+                                    <span className="stitch-district-badge available">已開放</span>
+                                  )}
+                                </div>
+                              </button>
+                            );
+                          })}
+                        </div>
+                      </div>
+
+                      <div className="stitch-bottom-sheet-footer">
+                        <button
+                          type="button"
+                          className="stitch-bottom-sheet-apply"
+                          style={{ width: "100%" }}
+                          onClick={() => setIsDistrictMenuOpen(false)}
+                        >
+                          完成
                         </button>
                       </div>
                     </motion.div>

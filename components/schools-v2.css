@@ -5344,8 +5344,190 @@ input.stitch-search-input-field {
   background: #0066cc;
 }
 
+/* Desktop District & Advance Controls Visibility */
+.stitch-mobile-dual-controls {
+  display: none;
+}
+
+.stitch-desktop-district-wrap {
+  display: block;
+}
+
+.stitch-desktop-only-btn {
+  display: inline-flex;
+}
+
+.stitch-chips-scroll-wrap {
+  width: 100%;
+}
+
+/* District Mobile Bottom Sheet Styles */
+.stitch-district-mobile-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 4px 0;
+  max-height: 58vh;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.stitch-district-mobile-item {
+  min-height: 48px;
+  width: 100%;
+  padding: 10px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-radius: 14px;
+  border: 1px solid transparent;
+  background-color: #f8fafc;
+  font-size: 14.5px;
+  font-weight: 600;
+  color: #1e293b;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.stitch-district-mobile-item:active {
+  transform: scale(0.98);
+  background-color: #f1f5f9;
+}
+
+.stitch-district-mobile-item.is-selected {
+  background-color: #eff6ff !important;
+  border-color: #bfdbfe !important;
+  color: #0071e3 !important;
+  font-weight: 700 !important;
+}
+
+.stitch-district-badge {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 9999px;
+  display: inline-flex;
+  align-items: center;
+}
+
+.stitch-district-badge.active {
+  background-color: #0071e3;
+  color: #ffffff;
+}
+
+.stitch-district-badge.available {
+  background-color: #dcfce7;
+  color: #166534;
+}
+
+.stitch-district-badge.verifying {
+  background-color: #fef3c7;
+  color: #92400e;
+}
+
 @media (max-width: 767px) {
-  /* 1. Categorized chips scroll smoothly in a single momentum strip */
+  /* Prevent iOS Safari auto-zoom on input focus by guaranteeing 16px font size */
+  input:not([type="checkbox"]):not([type="radio"]),
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+
+  /* 1. Mobile Tier 1: Search Top Row (Full-width Search Pill) */
+  .stitch-search-top-row {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    width: 100% !important;
+    gap: 0 !important;
+  }
+
+  .stitch-search-input-pill {
+    width: 100% !important;
+    height: 48px !important;
+    min-height: 48px !important;
+    padding: 0 6px 0 16px !important;
+    display: flex !important;
+    align-items: center !important;
+    border-radius: 9999px !important;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04) !important;
+  }
+
+  .stitch-search-input-field {
+    font-size: 16px !important;
+    flex: 1 1 0% !important;
+    min-width: 0 !important;
+    width: auto !important;
+    padding: 0 4px !important;
+  }
+
+  .stitch-search-submit-btn {
+    width: auto !important;
+    flex-shrink: 0 !important;
+    height: 38px !important;
+    padding: 0 16px !important;
+    font-size: 13.5px !important;
+    font-weight: 600 !important;
+    border-radius: 9999px !important;
+  }
+
+  .stitch-desktop-district-wrap {
+    display: none !important;
+  }
+
+  /* 2. Mobile Tier 2: 50% / 50% Dual Button Grid (District + More Filters) */
+  .stitch-mobile-dual-controls {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 10px !important;
+    width: 100% !important;
+    margin-top: 2px !important;
+  }
+
+  .stitch-mobile-dual-btn {
+    height: 42px !important;
+    min-height: 42px !important;
+    width: 100% !important;
+    border-radius: 9999px !important;
+    background-color: #f1f5f9 !important;
+    border: 1px solid #e2e8f0 !important;
+    color: #0f172a !important;
+    font-size: 13.5px !important;
+    font-weight: 600 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 6px !important;
+    padding: 0 12px !important;
+    cursor: pointer !important;
+    transition: all 0.16s cubic-bezier(0.16, 1, 0.3, 1) !important;
+    -webkit-tap-highlight-color: transparent !important;
+  }
+
+  .stitch-mobile-dual-btn:active {
+    transform: scale(0.97) !important;
+    background-color: #e2e8f0 !important;
+  }
+
+  .stitch-mobile-dual-btn.is-filtered,
+  .stitch-mobile-dual-btn.is-active {
+    background-color: #eff6ff !important;
+    border-color: #93c5fd !important;
+    color: #0071e3 !important;
+  }
+
+  /* 3. Mobile Tier 3: 7 Category Quick Filters Rail (Single-row Horizontal Momentum Scroll Rail) */
+  .stitch-chips-scroll-wrap {
+    position: relative !important;
+    width: 100% !important;
+    margin: 2px -16px 0 -16px !important;
+    padding: 0 16px !important;
+    overflow: hidden !important;
+    mask-image: linear-gradient(to right, black calc(100% - 24px), transparent 100%);
+    -webkit-mask-image: linear-gradient(to right, black calc(100% - 24px), transparent 100%);
+  }
+
   .stitch-chips-row {
     display: flex !important;
     flex-wrap: nowrap !important;
@@ -5353,8 +5535,8 @@ input.stitch-search-input-field {
     -webkit-overflow-scrolling: touch !important;
     scrollbar-width: none !important;
     -ms-overflow-style: none !important;
-    padding: 6px 16px 10px 16px !important;
-    margin: 0 -16px !important;
+    padding: 4px 20px 6px 0 !important;
+    margin: 0 !important;
     gap: 8px !important;
     overscroll-behavior-x: contain !important;
     scroll-snap-type: x proximity;
@@ -5379,51 +5561,28 @@ input.stitch-search-input-field {
     -webkit-tap-highlight-color: transparent;
   }
 
-  .stitch-chip-advance-btn {
-    flex: 0 0 auto !important;
-    white-space: nowrap !important;
-    height: 38px !important;
-    min-height: 38px !important;
-    padding: 0 14px !important;
+  .stitch-chip-advance-btn.stitch-desktop-only-btn {
+    display: none !important;
+  }
+
+  /* 4. Touch Targets & Card Ergonomics (Apple iOS HIG) */
+  .stitch-card-bookmark {
+    min-width: 44px !important;
+    min-height: 44px !important;
+    width: 44px !important;
+    height: 44px !important;
+    border-radius: 14px !important;
+  }
+
+  .stitch-card-action-btn {
+    min-height: 44px !important;
+  }
+
+  .sv-detail-actions a,
+  .sv-detail-actions button {
+    min-height: 42px !important;
+    padding: 0 16px !important;
     font-size: 13.5px !important;
-    font-weight: 550 !important;
-    border-radius: 9999px !important;
-    margin-left: 0 !important;
-    scroll-snap-align: end;
-    -webkit-tap-highlight-color: transparent;
-  }
-
-  /* 2. Compact Search Top Row */
-  .stitch-search-top-row {
-    display: flex !important;
-    flex-direction: column !important;
-    align-items: stretch !important;
-    gap: 8px !important;
-  }
-
-  .stitch-search-input-pill {
-    width: 100% !important;
-    height: 48px !important;
-    min-height: 48px !important;
-    padding: 0 6px 0 14px !important;
-    display: flex !important;
-    align-items: center !important;
-  }
-
-  .stitch-search-submit-btn {
-    width: auto !important;
-    flex-shrink: 0 !important;
-    height: 36px !important;
-    padding: 0 14px !important;
-    font-size: 13px !important;
-  }
-
-  .stitch-district-picker-btn {
-    width: 100% !important;
-    height: 42px !important;
-    justify-content: space-between !important;
-    font-size: 13px !important;
-    padding: 0 14px !important;
   }
 
   .stitch-portal-container {

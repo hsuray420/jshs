@@ -40,6 +40,7 @@ html {
   color: var(--text-primary);
   max-width: 100%;
   scroll-behavior: smooth;
+  overflow-x: hidden;
 }
 
 body {
@@ -51,6 +52,17 @@ body {
   line-height: 1.7;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* Apple iOS HIG Mobile Standards */
+@media (max-width: 767px) {
+  /* Prevent iOS Safari auto-zoom on input focus by guaranteeing 16px font size */
+  input:not([type="checkbox"]):not([type="radio"]),
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
 }
 
 body.jshs-nav-open { overflow: hidden; overscroll-behavior: none; }

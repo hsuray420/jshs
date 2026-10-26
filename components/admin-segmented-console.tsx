@@ -170,11 +170,12 @@ export function AdminSegmentedConsole({
         </div>
       )}
 
-      {/* 2. Apple Segmented Control (精簡標籤，無右側裁切) */}
-      <div className="flex justify-center">
+      {/* 2. Apple Segmented Control (支援手機單行慣性滑動，無裁切) */}
+      <div className="flex justify-start sm:justify-center overflow-x-auto w-full pb-1" style={{ WebkitOverflowScrolling: "touch", scrollbarWidth: "none" }}>
         <nav
           aria-label="5 大功能分割槽切換"
-          className="inline-flex p-1.5 rounded-2xl bg-slate-200/80 border border-slate-300/70 shadow-inner gap-1 max-w-full overflow-x-auto"
+          className="inline-flex p-1.5 rounded-2xl bg-slate-200/80 border border-slate-300/70 shadow-inner gap-1 max-w-full overflow-x-auto shrink-0"
+          style={{ WebkitOverflowScrolling: "touch", scrollbarWidth: "none" }}
         >
           <button
             type="button"

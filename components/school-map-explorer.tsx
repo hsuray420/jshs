@@ -1,23 +1,22 @@
 "use client";
 
 import Link from "next/link";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
+import { createPortal } from "react-dom";
 import type { Map as LeafletMap, LayerGroup } from "leaflet";
 import { useSchoolSearchIndex } from "@/components/school-static-data";
 import { getSchoolCoordinate } from "@/lib/school-geocode";
 import { normalizeDistrict, readStoredDistrict, writeStoredDistrict } from "@/lib/district-context";
-import { getAvailableSchoolDataRegions, getRegionById, getRegionRegistry, type RegionStatus } from "@/lib/region-registry";
+import { getRegionById, getRegionRegistry, type RegionStatus } from "@/lib/region-registry";
 import { SCHOOL_MAP_ATTRIBUTION, SCHOOL_MAP_DEFAULT_CENTER, SCHOOL_MAP_DEFAULT_ZOOM, SCHOOL_MAP_MAX_ZOOM, SCHOOL_MAP_TILE_URL } from "@/lib/school-map-config";
 import type { SchoolSearchIndexEntry } from "@/lib/school-search-index";
-import { getSchoolShortName, matchesSchoolFuzzy, normalizeSchoolSearch } from "@/lib/school-search";
+import { getSchoolShortName, matchesSchoolFuzzy } from "@/lib/school-search";
 import "@/components/school-discovery.css";
 import "@/components/school-animations.css";
 
 type LocatedSchool = Readonly<{ school: SchoolSearchIndexEntry; latitude: number; longitude: number }>;
 type Bounds = Readonly<{ north: number; south: number; east: number; west: number }>;
 
-const regions = getAvailableSchoolDataRegions();
-const normalize = normalizeSchoolSearch;
 const unique = (values: readonly string[]) => [...new Set(values.filter(Boolean))].sort((a, b) => a.localeCompare(b, "zh-Hant"));
 const escapeHtml = (value: string) =>
   value.replace(/[&<>"']/g, (character) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[character] || character);
@@ -144,6 +143,41 @@ export function SchoolMapExplorer({
   const [viewportBounds, setViewportBounds] = useState<Bounds | null>(null);
   const [mapRevision, setMapRevision] = useState(0);
   const [mobileSheetMode, setMobileSheetMode] = useState<"collapsed" | "half" | "full">("half");
+
+  const isMobile = useSyncExternalStore(
+    (callback) => {
+      const mql = window.matchMedia("(max-width: 767px)");
+      mql.addEventListener("change", callback);
+      return () => mql.removeEventListener("change", callback);
+    },
+    () => window.matchMedia("(max-width: 767px)").matches,
+    () => false
+  );
+
+  const mounted = useSyncExternalStore(
+    () => () => {},
+    () => true,
+    () => false
+  );
+
+  // Lock body scroll and handle Escape for mobile bottom sheets (District & Advanced)
+  useEffect(() => {
+    if ((isAdvancedOpen || isDistrictMenuOpen) && isMobile) {
+      const originalOverflow = document.body.style.overflow;
+      document.body.style.overflow = "hidden";
+      const handleKeyDown = (e: KeyboardEvent) => {
+        if (e.key === "Escape") {
+          setIsAdvancedOpen(false);
+          setIsDistrictMenuOpen(false);
+        }
+      };
+      window.addEventListener("keydown", handleKeyDown);
+      return () => {
+        document.body.style.overflow = originalOverflow;
+        window.removeEventListener("keydown", handleKeyDown);
+      };
+    }
+  }, [isAdvancedOpen, isDistrictMenuOpen, isMobile]);
 
   const [favorites, setFavorites] = useState<Set<string>>(() => {
     if (typeof window === "undefined") return new Set<string>();
@@ -628,8 +662,8 @@ export function SchoolMapExplorer({
               </button>
             </div>
 
-            {/* Embedded District Picker with Popover */}
-            <div className="relative shrink-0" ref={districtDropdownRef}>
+            {/* Embedded District Picker with Popover (Desktop only in top row) */}
+            <div className={`stitch-desktop-district-wrap relative shrink-0 ${isDistrictMenuOpen ? "z-30" : ""}`} ref={districtDropdownRef}>
               <button
                 aria-expanded={isDistrictMenuOpen}
                 aria-haspopup="true"
@@ -671,8 +705,8 @@ export function SchoolMapExplorer({
                 ))}
               </select>
 
-              {/* 15 Districts Dropdown Popover */}
-              {isDistrictMenuOpen && (
+              {/* 15 Districts Dropdown Popover for Desktop */}
+              {isDistrictMenuOpen && !isMobile && (
                 <div className="stitch-district-dropdown" id="districtMenu" style={{ transformOrigin: "top right" }}>
                   <span className="font-semibold text-[11px] text-slate-400 px-2 py-1">
                     切換全臺 15 個就學區
@@ -707,6 +741,32 @@ export function SchoolMapExplorer({
             </div>
           </div>
 
+          {/* Mobile Tier 2: 50% / 50% Dual Button Grid (District Switch + More Filters) */}
+          <div className="stitch-mobile-dual-controls">
+            <button
+              type="button"
+              className="stitch-mobile-dual-btn"
+              onClick={() => setIsDistrictMenuOpen((prev) => !prev)}
+              aria-label={`切換就學區，目前為${regionName}`}
+            >
+              <span className="material-symbols-outlined text-[16px] text-[#0071e3] shrink-0">near_me</span>
+              <span className="truncate">就學區：<strong>{regionName}</strong></span>
+              <span className="material-symbols-outlined text-[14px] text-slate-400 shrink-0 ml-auto">expand_more</span>
+            </button>
+            <button
+              type="button"
+              className={`stitch-mobile-dual-btn ${activeFiltersCount > 0 ? "is-filtered" : ""} ${isAdvancedOpen ? "is-active" : ""}`}
+              onClick={() => setIsAdvancedOpen((prev) => !prev)}
+              aria-label="更多篩選條件"
+            >
+              <span className="material-symbols-outlined text-[16px] text-[#0071e3] shrink-0">tune</span>
+              <span>更多篩選</span>
+              {activeFiltersCount > 0 ? (
+                <span className="stitch-chip-badge">{activeFiltersCount}</span>
+              ) : null}
+            </button>
+          </div>
+
           {/* Autocomplete Suggestions Dropdown */}
           {searchOpen && searchSuggestions.length > 0 ? (
             <div id="sm-search-listbox" className="sm-search-suggestions" role="listbox" aria-label="學校搜尋建議">
@@ -738,84 +798,86 @@ export function SchoolMapExplorer({
             </div>
           ) : null}
 
-          {/* Second Row: 7 Full Categorized Filter Chips + More Filters */}
-          <div className="stitch-chips-row">
-            <button
-              type="button"
-              className={`stitch-chip-btn ${activeChip === "all" ? "is-active" : ""}`}
-              onClick={() => {
-                setActiveChip("all");
-                setShowFavorites(false);
-              }}
-            >
-              <span className="material-symbols-outlined text-[15px]">grid_view</span>
-              <span>全部學校</span>
-            </button>
-            <button
-              type="button"
-              className={`stitch-chip-btn ${activeChip === "public" ? "is-active" : ""}`}
-              onClick={() => setActiveChip(activeChip === "public" ? "all" : "public")}
-            >
-              <span className="material-symbols-outlined text-[15px]">school</span>
-              <span>公立高中</span>
-            </button>
-            <button
-              type="button"
-              className={`stitch-chip-btn ${activeChip === "private" ? "is-active" : ""}`}
-              onClick={() => setActiveChip(activeChip === "private" ? "all" : "private")}
-            >
-              <span className="material-symbols-outlined text-[15px]">corporate_fare</span>
-              <span>私立高中</span>
-            </button>
-            <button
-              type="button"
-              className={`stitch-chip-btn ${activeChip === "vocational" ? "is-active" : ""}`}
-              onClick={() => setActiveChip(activeChip === "vocational" ? "all" : "vocational")}
-            >
-              <span className="material-symbols-outlined text-[15px]">precision_manufacturing</span>
-              <span>技術型高中 (高職)</span>
-            </button>
-            <button
-              type="button"
-              className={`stitch-chip-btn ${activeChip === "comprehensive" ? "is-active" : ""}`}
-              onClick={() => setActiveChip(activeChip === "comprehensive" ? "all" : "comprehensive")}
-            >
-              <span className="material-symbols-outlined text-[15px]">auto_stories</span>
-              <span>綜合高中</span>
-            </button>
-            <button
-              type="button"
-              className={`stitch-chip-btn ${activeChip === "special" ? "is-active" : ""}`}
-              onClick={() => setActiveChip(activeChip === "special" ? "all" : "special")}
-            >
-              <span className="material-symbols-outlined text-[15px]">auto_awesome</span>
-              <span>特色實驗班</span>
-            </button>
-            <button
-              type="button"
-              className={`stitch-chip-btn ${activeChip === "college" ? "is-active" : ""}`}
-              onClick={() => setActiveChip(activeChip === "college" ? "all" : "college")}
-            >
-              <span className="material-symbols-outlined text-[15px]">account_balance</span>
-              <span>五專專區</span>
-            </button>
-            <button
-              type="button"
-              id="toggleAdvancedFilter"
-              className={`stitch-chip-advance-btn ${isAdvancedOpen || activeFiltersCount > 0 ? "is-active" : ""}`}
-              onClick={() => setIsAdvancedOpen((prev) => !prev)}
-              aria-expanded={isAdvancedOpen}
-            >
-              <span className="material-symbols-outlined text-[15px]">tune</span>
-              <span>更多篩選</span>
-              {activeFiltersCount > 0 ? (
-                <span className="sm-filter-badge">{activeFiltersCount}</span>
-              ) : null}
-            </button>
+          {/* Tier 3: 7 Category Quick Filters Rail (Single-row Horizontal Momentum Scroll Rail on Mobile) */}
+          <div className="stitch-chips-scroll-wrap">
+            <div className="stitch-chips-row">
+              <button
+                type="button"
+                className={`stitch-chip-btn ${activeChip === "all" ? "is-active" : ""}`}
+                onClick={() => {
+                  setActiveChip("all");
+                  setShowFavorites(false);
+                }}
+              >
+                <span className="material-symbols-outlined text-[15px]">grid_view</span>
+                <span>全部學校</span>
+              </button>
+              <button
+                type="button"
+                className={`stitch-chip-btn ${activeChip === "public" ? "is-active" : ""}`}
+                onClick={() => setActiveChip(activeChip === "public" ? "all" : "public")}
+              >
+                <span className="material-symbols-outlined text-[15px]">school</span>
+                <span>公立高中</span>
+              </button>
+              <button
+                type="button"
+                className={`stitch-chip-btn ${activeChip === "private" ? "is-active" : ""}`}
+                onClick={() => setActiveChip(activeChip === "private" ? "all" : "private")}
+              >
+                <span className="material-symbols-outlined text-[15px]">corporate_fare</span>
+                <span>私立高中</span>
+              </button>
+              <button
+                type="button"
+                className={`stitch-chip-btn ${activeChip === "vocational" ? "is-active" : ""}`}
+                onClick={() => setActiveChip(activeChip === "vocational" ? "all" : "vocational")}
+              >
+                <span className="material-symbols-outlined text-[15px]">precision_manufacturing</span>
+                <span>技術型高中 (高職)</span>
+              </button>
+              <button
+                type="button"
+                className={`stitch-chip-btn ${activeChip === "comprehensive" ? "is-active" : ""}`}
+                onClick={() => setActiveChip(activeChip === "comprehensive" ? "all" : "comprehensive")}
+              >
+                <span className="material-symbols-outlined text-[15px]">auto_stories</span>
+                <span>綜合高中</span>
+              </button>
+              <button
+                type="button"
+                className={`stitch-chip-btn ${activeChip === "special" ? "is-active" : ""}`}
+                onClick={() => setActiveChip(activeChip === "special" ? "all" : "special")}
+              >
+                <span className="material-symbols-outlined text-[15px]">auto_awesome</span>
+                <span>特色實驗班</span>
+              </button>
+              <button
+                type="button"
+                className={`stitch-chip-btn ${activeChip === "college" ? "is-active" : ""}`}
+                onClick={() => setActiveChip(activeChip === "college" ? "all" : "college")}
+              >
+                <span className="material-symbols-outlined text-[15px]">account_balance</span>
+                <span>五專專區</span>
+              </button>
+              <button
+                type="button"
+                id="toggleAdvancedFilter"
+                className={`stitch-chip-advance-btn stitch-desktop-only-btn ${isAdvancedOpen || activeFiltersCount > 0 ? "is-active" : ""}`}
+                onClick={() => setIsAdvancedOpen((prev) => !prev)}
+                aria-expanded={isAdvancedOpen}
+              >
+                <span className="material-symbols-outlined text-[15px]">tune</span>
+                <span>更多篩選</span>
+                {activeFiltersCount > 0 ? (
+                  <span className="sm-filter-badge">{activeFiltersCount}</span>
+                ) : null}
+              </button>
+            </div>
           </div>
 
-          {/* Collapsible Advanced Filters Drawer */}
-          {isAdvancedOpen ? (
+          {/* Desktop Collapsible Advanced Filters Drawer */}
+          {isAdvancedOpen && !isMobile ? (
             <div className="sm-advanced-panel animate-fadeIn" aria-label="細部篩選條件">
               <div className="sm-advanced-grid">
                 <label>
@@ -857,6 +919,193 @@ export function SchoolMapExplorer({
               </div>
             </div>
           ) : null}
+
+          {/* Mobile Native Bottom Sheet Drawer for Map District Selection */}
+          {mounted && isMobile &&
+            createPortal(
+              isDistrictMenuOpen ? (
+                <div className="stitch-bottom-sheet-root">
+                  <div
+                    className="stitch-bottom-sheet-backdrop"
+                    onClick={() => setIsDistrictMenuOpen(false)}
+                  />
+                  <div
+                    className="stitch-bottom-sheet-content"
+                    id="districtBottomSheetMobileMap"
+                    role="dialog"
+                    aria-modal="true"
+                    aria-label="選擇就學區"
+                  >
+                    <div
+                      className="stitch-bottom-sheet-handle-wrap"
+                      onClick={() => setIsDistrictMenuOpen(false)}
+                    >
+                      <div className="stitch-bottom-sheet-handle" />
+                    </div>
+
+                    <div className="stitch-bottom-sheet-header">
+                      <div>
+                        <h3 className="stitch-bottom-sheet-title">選擇就學區</h3>
+                        <p className="stitch-bottom-sheet-subtitle">切換全臺 15 個就學區地圖</p>
+                      </div>
+                      <button
+                        type="button"
+                        className="stitch-bottom-sheet-close"
+                        onClick={() => setIsDistrictMenuOpen(false)}
+                        aria-label="關閉就學區選單"
+                      >
+                        <span className="material-symbols-outlined text-[18px]">close</span>
+                      </button>
+                    </div>
+
+                    <div className="stitch-bottom-sheet-body">
+                      <div className="stitch-district-mobile-list">
+                        {regions.map((r) => {
+                          const isSelected = region === r.id;
+                          const isAvailable = r.schoolDataStatus === "available";
+                          return (
+                            <button
+                              key={r.id}
+                              className={`stitch-district-mobile-item ${isSelected ? "is-selected" : ""} ${
+                                !isAvailable ? "opacity-60" : ""
+                              }`}
+                              type="button"
+                              onClick={() => {
+                                changeRegion(r.id);
+                                setIsDistrictMenuOpen(false);
+                              }}
+                            >
+                              <div className="flex items-center gap-2.5">
+                                <span className={`material-symbols-outlined text-[18px] ${isSelected ? "text-[#0071e3] font-bold" : "text-slate-400"}`}>
+                                  {isSelected ? "check" : "near_me"}
+                                </span>
+                                <span className="font-semibold text-[15px] text-slate-800">
+                                  {r.name}
+                                </span>
+                              </div>
+                              <div>
+                                {r.schoolDataStatus === "verifying" ? (
+                                  <span className="stitch-district-badge verifying">資料驗證中</span>
+                                ) : isSelected ? (
+                                  <span className="stitch-district-badge active">目前選擇</span>
+                                ) : (
+                                  <span className="stitch-district-badge available">已開放</span>
+                                )}
+                              </div>
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </div>
+
+                    <div className="stitch-bottom-sheet-footer">
+                      <button
+                        type="button"
+                        className="stitch-bottom-sheet-apply"
+                        style={{ width: "100%" }}
+                        onClick={() => setIsDistrictMenuOpen(false)}
+                      >
+                        完成
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              ) : null,
+              document.body
+            )
+          }
+
+          {/* Mobile Native Bottom Sheet Drawer for Map Advanced Filters */}
+          {mounted && isMobile &&
+            createPortal(
+              isAdvancedOpen ? (
+                <div className="stitch-bottom-sheet-root">
+                  <div
+                    className="stitch-bottom-sheet-backdrop"
+                    onClick={() => setIsAdvancedOpen(false)}
+                  />
+                  <div
+                    className="stitch-bottom-sheet-content"
+                    id="mapAdvancedFilterMobile"
+                    role="dialog"
+                    aria-modal="true"
+                    aria-label="細部篩選條件"
+                  >
+                    <div
+                      className="stitch-bottom-sheet-handle-wrap"
+                      onClick={() => setIsAdvancedOpen(false)}
+                    >
+                      <div className="stitch-bottom-sheet-handle" />
+                    </div>
+
+                    <div className="stitch-bottom-sheet-header">
+                      <div>
+                        <h3 className="stitch-bottom-sheet-title">細部篩選條件</h3>
+                        <p className="stitch-bottom-sheet-subtitle">縮小地圖標記與學校清單</p>
+                      </div>
+                      <button
+                        type="button"
+                        className="stitch-bottom-sheet-close"
+                        onClick={() => setIsAdvancedOpen(false)}
+                        aria-label="關閉篩選"
+                      >
+                        <span className="material-symbols-outlined text-[18px]">close</span>
+                      </button>
+                    </div>
+
+                    <div className="stitch-bottom-sheet-body">
+                      <div className="stitch-filter-group">
+                        <label className="stitch-filter-group-title">縣市行政區</label>
+                        <select className="w-full h-11 px-3 rounded-xl border border-slate-200 bg-white" value={city} onChange={(e) => setCity(e.target.value)}>
+                          <option value="">全部縣市</option>
+                          {cities.map((val) => <option key={val} value={val}>{val}</option>)}
+                        </select>
+                      </div>
+                      <div className="stitch-filter-group">
+                        <label className="stitch-filter-group-title">公立 / 私立</label>
+                        <select className="w-full h-11 px-3 rounded-xl border border-slate-200 bg-white" value={ownership} onChange={(e) => setOwnership(e.target.value)}>
+                          <option value="">全部公私立</option>
+                          {ownerships.map((val) => <option key={val} value={val}>{val}</option>)}
+                        </select>
+                      </div>
+                      <div className="stitch-filter-group">
+                        <label className="stitch-filter-group-title">學校類型</label>
+                        <select className="w-full h-11 px-3 rounded-xl border border-slate-200 bg-white" value={schoolType} onChange={(e) => setSchoolType(e.target.value)}>
+                          <option value="">全部學制</option>
+                          {schoolTypes.map((val) => <option key={val} value={val}>{val}</option>)}
+                        </select>
+                      </div>
+                      <div className="stitch-filter-group">
+                        <label className="stitch-filter-group-title">招生科別</label>
+                        <select className="w-full h-11 px-3 rounded-xl border border-slate-200 bg-white" value={department} onChange={(e) => setDepartment(e.target.value)}>
+                          <option value="">全部科別</option>
+                          {departments.map((val) => <option key={val} value={val}>{val}</option>)}
+                        </select>
+                      </div>
+                    </div>
+
+                    <div className="stitch-bottom-sheet-footer">
+                      <button
+                        type="button"
+                        className="stitch-bottom-sheet-reset"
+                        onClick={resetFilters}
+                      >
+                        重設
+                      </button>
+                      <button
+                        type="button"
+                        className="stitch-bottom-sheet-apply"
+                        onClick={() => setIsAdvancedOpen(false)}
+                      >
+                        套用 ({filteredSchools.length} 所符合)
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              ) : null,
+              document.body
+            )
+          }
         </section>
 
         {/* 3. Dual-Column Workbench: Left School List (~35%), Right Interactive Map (~65%) */}
@@ -883,20 +1132,27 @@ export function SchoolMapExplorer({
                     <span className="material-symbols-outlined">near_me</span>
                     {regionName} · 共 {filteredSchools.length} 所學校
                   </span>
-                  <button
-                    type="button"
-                    className="sm-sheet-toggle-btn"
-                    aria-label={mobileSheetMode === "full" ? "縮小清單" : "展開完整清單"}
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      setMobileSheetMode((m) => (m === "full" ? "half" : "full"));
-                    }}
-                  >
-                    <span>{mobileSheetMode === "full" ? "收起清單" : `清單 (${filteredSchools.length})`}</span>
-                    <span className="material-symbols-outlined">
-                      {mobileSheetMode === "full" ? "expand_more" : "expand_less"}
-                    </span>
-                  </button>
+                  <div className="sm-sheet-mode-pills" onClick={(e) => e.stopPropagation()}>
+                    <button
+                      type="button"
+                      className={`sm-mode-pill ${mobileSheetMode === "collapsed" ? "is-active" : ""}`}
+                      onClick={() => setMobileSheetMode("collapsed")}
+                      aria-label="切換為全螢幕地圖模式"
+                    >
+                      🗺️ 地圖
+                    </button>
+                    <button
+                      type="button"
+                      className={`sm-sheet-toggle-btn sm-mode-pill ${mobileSheetMode !== "collapsed" ? "is-active" : ""}`}
+                      onClick={() => setMobileSheetMode((m) => (m === "full" ? "half" : "full"))}
+                      aria-label={mobileSheetMode === "full" ? "縮小清單" : "展開完整清單"}
+                    >
+                      <span>📋 清單 ({filteredSchools.length})</span>
+                      <span className="material-symbols-outlined text-[15px]">
+                        {mobileSheetMode === "full" ? "expand_more" : "expand_less"}
+                      </span>
+                    </button>
+                  </div>
                 </div>
               </div>
 
