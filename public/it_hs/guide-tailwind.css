@@ -745,9 +745,6 @@
   .w-\[min\(1180px\,calc\(100\%-32px\)\)\] {
     width: min(1180px, calc(100% - 32px));
   }
-  .w-\[min\(1280px\,calc\(100\%-32px\)\)\] {
-    width: min(1280px, calc(100% - 32px));
-  }
   .w-fit {
     width: fit-content;
   }
@@ -1906,9 +1903,6 @@
   .text-\[20px\] {
     font-size: 20px;
   }
-  .text-\[34px\] {
-    font-size: 34px;
-  }
   .leading-5 {
     --tw-leading: calc(var(--spacing) * 5);
     line-height: calc(var(--spacing) * 5);
@@ -3048,11 +3042,6 @@
       padding-inline: calc(var(--spacing) * 6);
     }
   }
-  .sm\:py-8 {
-    @media (width >= 40rem) {
-      padding-block: calc(var(--spacing) * 8);
-    }
-  }
   .sm\:py-10 {
     @media (width >= 40rem) {
       padding-block: calc(var(--spacing) * 10);
@@ -3074,11 +3063,6 @@
     @media (width >= 40rem) {
       font-size: var(--text-sm);
       line-height: var(--tw-leading, var(--text-sm--line-height));
-    }
-  }
-  .sm\:text-\[42px\] {
-    @media (width >= 40rem) {
-      font-size: 42px;
     }
   }
   .md\:sticky {

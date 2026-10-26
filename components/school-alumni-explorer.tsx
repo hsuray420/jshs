@@ -7,6 +7,8 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { AlumniSharing } from "@/components/alumni-sharing";
 import { SchoolReviewModal } from "@/components/school-review-modal";
 import { SiteIcon } from "@/components/site-icons";
+import "@/components/school-discovery.css";
+import "@/components/school-animations.css";
 
 type Review = Readonly<{
   id: string;
@@ -122,35 +124,36 @@ export function SchoolAlumniExplorer({
 
   return (
     <>
-      <section className="mx-auto w-[min(1280px,calc(100%-32px))] py-6 sm:py-8">
-        {/* Apple HIG Eyebrow + Headline Header */}
-        <header className="mb-6">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
-            <div>
-              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#eef2ff] border border-[#0071e3]/15 text-[#0071e3] text-[13px] font-semibold mb-2">
-                <SiteIcon name="book" size={16} />
-                <span>學長姐分享</span>
-              </div>
-              <h1 className="text-[34px] sm:text-[42px] font-bold text-[#1d1d1f] tracking-tight leading-tight">
-                學長姐經驗與心得分享
-              </h1>
-            </div>
+      <div className="sd-root stitch-portal-canvas">
+        <div className="stitch-portal-container">
+          {/* 1. Apple HIG Header */}
+          <header className="sv-hero border-0 bg-transparent p-0 m-0">
+            <div className="stitch-hero-wrap animate-fadeInUp delay-1">
+              <div className="stitch-page-header flex flex-col md:flex-row md:items-end justify-between gap-5 w-full">
+                <div className="stitch-hero-copy">
+                  <div className="stitch-hero-eyebrow">
+                    <SiteIcon name="book" size={16} />
+                    <span>學長姐分享</span>
+                  </div>
+                  <h1 className="stitch-hero-title">學長姐經驗與心得分享</h1>
+                </div>
 
-            {/* Top Right Action Pill */}
-            <div className="flex items-center gap-2.5 shrink-0">
-              <button
-                type="button"
-                aria-label="＋ 投稿我的錄取成績與心得"
-                onClick={() => setIsModalOpen(true)}
-                className="inline-flex items-center gap-1.5 rounded-full bg-[#0071e3] px-4 py-2 text-[13px] font-bold !text-white shadow-sm hover:bg-[#0077ed] transition-all transform hover:-translate-y-0.5"
-              >
-                <span aria-hidden="true">✍️</span>
-                <span>投稿我的錄取成績與心得</span>
-                <span className="sr-only">＋ 投稿我的錄取成績與心得</span>
-              </button>
+                {/* Top Right Action Pill */}
+                <div className="flex items-center gap-2.5 shrink-0">
+                  <button
+                    type="button"
+                    aria-label="＋ 投稿我的錄取成績與心得"
+                    onClick={() => setIsModalOpen(true)}
+                    className="inline-flex items-center gap-1.5 rounded-full bg-[#0071e3] px-4 py-2 text-[13px] font-bold !text-white shadow-sm hover:bg-[#0077ed] transition-all transform hover:-translate-y-0.5"
+                  >
+                    <SiteIcon name="pencil" size={15} className="text-white shrink-0" />
+                    <span>投稿我的錄取成績與心得</span>
+                    <span className="sr-only">＋ 投稿我的錄取成績與心得</span>
+                  </button>
+                </div>
+              </div>
             </div>
-          </div>
-        </header>
+          </header>
 
         {/* Unified Search & Discovery Console (stitch-search-card) */}
         <section className="stitch-search-card rounded-[28px] p-4 sm:p-5 bg-white border border-slate-100 shadow-[0_4px_24px_rgba(0,0,0,0.04)] mb-6">
@@ -345,7 +348,8 @@ export function SchoolAlumniExplorer({
             <p className="mt-3 text-sm leading-6 jshs-muted-copy">先從上方選擇學校，就可以留下第一則待審核經驗。</p>
           </div>
         ) : null}
-      </section>
+          </div>
+        </div>
 
       <SchoolReviewModal
         isOpen={isModalOpen}

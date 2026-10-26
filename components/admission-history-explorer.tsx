@@ -6,6 +6,8 @@ import { SiteIcon } from "@/components/site-icons";
 import { SchoolReviewModal } from "@/components/school-review-modal";
 import { POPULAR_SCHOOL_ALIASES, normalizeSchoolSearch } from "@/lib/school-search";
 import { readStoredDistrict, writeStoredDistrict, subscribeToDistrict } from "@/lib/district-context";
+import "@/components/school-discovery.css";
+import "@/components/school-animations.css";
 
 export type SourceType = "official" | "school_official" | "committee_official" | "community" | "jshs_derived";
 
@@ -661,44 +663,45 @@ export function AdmissionHistoryExplorer({
       )}
 
       {/* Main Exploration Section */}
-      <section className="mx-auto w-[min(1280px,calc(100%-32px))] py-6 sm:py-8">
-        {/* Apple HIG Eyebrow + Headline Header */}
-        <header className="mb-6">
-          <span className="sr-only">歷年錄取資料探索</span>
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
-            <div>
-              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#eef2ff] border border-[#0071e3]/15 text-[#0071e3] text-[13px] font-semibold mb-2">
-                <SiteIcon name="history" size={16} />
-                <span>歷年錄取</span>
-              </div>
-              <h1 className="text-[34px] sm:text-[42px] font-bold text-[#1d1d1f] tracking-tight leading-tight">
-                查詢歷年錄取分數參考
-              </h1>
-            </div>
+      <div className="sd-root stitch-portal-canvas">
+        <div className="stitch-portal-container">
+          {/* 1. Apple HIG Header (使用與學校地圖完全相同的 stitch-hero-* class) */}
+          <header className="sv-hero border-0 bg-transparent p-0 m-0">
+            <span className="sr-only">歷年錄取資料探索</span>
+            <div className="stitch-hero-wrap animate-fadeInUp delay-1">
+              <div className="stitch-page-header flex flex-col md:flex-row md:items-end justify-between gap-5 w-full">
+                <div className="stitch-hero-copy">
+                  <div className="stitch-hero-eyebrow">
+                    <SiteIcon name="history" size={16} />
+                    <span>歷年錄取</span>
+                  </div>
+                  <h1 className="stitch-hero-title">查詢歷年錄取分數參考</h1>
+                </div>
 
-            {/* Top Right Action Pills (Aligned with Headline Baseline) */}
-            <div className="flex items-center gap-2.5 shrink-0 flex-wrap">
-              <button
-                type="button"
-                onClick={() => setIsDisclaimerOpen(true)}
-                className="inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-[13px] font-semibold text-slate-700 bg-white hover:bg-slate-50 border border-slate-200 shadow-sm transition-all"
-              >
-                <span className="text-[#0071e3] font-bold">ⓘ</span>
-                <span>免責與採樣說明</span>
-              </button>
-              <button
-                type="button"
-                aria-label="＋ 投稿我的錄取成績與心得"
-                onClick={() => setIsReviewModalOpen(true)}
-                className="inline-flex items-center gap-1.5 rounded-full bg-[#0071e3] px-4 py-2 text-[13px] font-bold !text-white shadow-sm hover:bg-[#0077ed] transition-all transform hover:-translate-y-0.5"
-              >
-                <SiteIcon name="pencil" size={15} className="text-white shrink-0" />
-                <span>投稿我的錄取成績與心得</span>
-                <span className="sr-only">＋ 投稿我的錄取成績與心得</span>
-              </button>
+                {/* 右側按鈕區 */}
+                <div className="flex items-center gap-2.5 shrink-0 flex-wrap">
+                  <button
+                    type="button"
+                    onClick={() => setIsDisclaimerOpen(true)}
+                    className="inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-[13px] font-semibold text-slate-700 bg-white hover:bg-slate-50 border border-slate-200 shadow-sm transition-all"
+                  >
+                    <span className="text-[#0071e3] font-bold">ⓘ</span>
+                    <span>免責與採樣說明</span>
+                  </button>
+                  <button
+                    type="button"
+                    aria-label="＋ 投稿我的錄取成績與心得"
+                    onClick={() => setIsReviewModalOpen(true)}
+                    className="inline-flex items-center gap-1.5 rounded-full bg-[#0071e3] px-4 py-2 text-[13px] font-bold !text-white shadow-sm hover:bg-[#0077ed] transition-all transform hover:-translate-y-0.5"
+                  >
+                    <SiteIcon name="pencil" size={15} className="text-white shrink-0" />
+                    <span>投稿我的錄取成績與心得</span>
+                    <span className="sr-only">＋ 投稿我的錄取成績與心得</span>
+                  </button>
+                </div>
+              </div>
             </div>
-          </div>
-        </header>
+          </header>
 
         {/* Unified Search & Discovery Console (stitch-search-card, rounded-full capsules) */}
         <section className="stitch-search-card rounded-[28px] p-4 sm:p-5 bg-white border border-slate-100 shadow-[0_4px_24px_rgba(0,0,0,0.04)] mb-6">
@@ -1118,7 +1121,8 @@ export function AdmissionHistoryExplorer({
             </section>
           </div>
         ) : null}
-      </section>
+        </div>
+      </div>
 
       {/* Hidden legacy select for backward test compatibility */}
       <div className="sr-only" aria-hidden="true">
