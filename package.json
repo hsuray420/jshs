@@ -39,7 +39,13 @@
     "schools:prepare": "pnpm run schools:generate && pnpm run schools:validate",
     "schools:generate": "node scripts/generate-schools.mjs",
     "schools:geocode": "node scripts/geocode-schools.mjs",
-    "schools:images": "node scripts/resolve-school-images.mjs"
+    "schools:images": "node scripts/resolve-school-images.mjs",
+    "line:richmenu:create": "node scripts/line-richmenu.mjs create",
+    "line:richmenu:upload": "node scripts/line-richmenu.mjs upload-image",
+    "line:richmenu:default": "node scripts/line-richmenu.mjs set-default",
+    "line:richmenu:list": "node scripts/line-richmenu.mjs list",
+    "line:richmenu:delete": "node scripts/line-richmenu.mjs delete",
+    "line:richmenu:dry-run": "node scripts/line-richmenu.mjs create --dry-run"
   },
   "dependencies": {
     "drizzle-orm": "0.45.2",

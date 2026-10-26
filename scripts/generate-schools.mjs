@@ -145,6 +145,15 @@ if(audit.errors.length){
   const allSearchIndex15 = allNormalizedSchools.map(toSearchIndex);
   write('all-schools-search-index', allSearchIndex15);
   fs.writeFileSync(path.join(root, 'public/data/all-schools-search-index.json'), JSON.stringify({ generatedNotice, schools: allSearchIndex15 }) + '\n');
+
+  // Ensure all 545 schools across all 15 regional CSVs have their individual detail JSON available
+  for (const school of allNormalizedSchools) {
+    fs.writeFileSync(
+      path.join(detailDir, `${school.code}.json`),
+      JSON.stringify({ generatedNotice, sourceModel: 'regional_csv_15_districts', school }) + '\n'
+    );
+  }
+  write('schools-by-code', Object.fromEntries(allNormalizedSchools.map(s => [s.code, s])));
 }
 console.log(JSON.stringify({
   generatedNotice,

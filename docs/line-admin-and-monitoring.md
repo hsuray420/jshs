@@ -15,10 +15,12 @@
 
 2. Messaging API channel / LINE 官方帳號
    - Webhook URL: `https://jshs.cc/api/line/webhook`
-   - 需要填到 Sites 環境變數：
-     - `LINE_CHANNEL_SECRET`
-     - `LINE_CHANNEL_ACCESS_TOKEN`
-     - `LINE_ALERT_USER_IDS`
+   - 完整上線清單、D1 資料庫遷移與圖文選單步驟：請參閱 [LINE 官方帳號 AI 小幫手上線檢查清單](./line-go-live-checklist.md)
+   - 需要設定的環境變數（使用 `wrangler secret put <名稱>`）：
+     - `LINE_MESSAGING_CHANNEL_SECRET`（Messaging API 頻道的 Channel Secret，用於 Webhook 簽章驗證）
+     - `LINE_CHANNEL_ACCESS_TOKEN`（Messaging API 頻道的長期 Channel Access Token，用於回覆訊息與載入動畫）
+     - `LINE_ALERT_USER_IDS`（管理員警報接收者）
+     - `LINE_CHANNEL_SECRET`（向下相容備用）
 
 ## 管理員允許名單
 

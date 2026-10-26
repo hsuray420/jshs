@@ -1,4 +1,4 @@
-const VERSION = "jshs-pwa-v1";
+const VERSION = "jshs-pwa-v2";
 const PRECACHE = ["/", "/offline.html", "/manifest.webmanifest", "/icons/icon-192.png", "/icons/icon-512.png"];
 
 self.addEventListener("install", (event) => {
@@ -16,16 +16,20 @@ self.addEventListener("fetch", (event) => {
   if (url.pathname.startsWith("/api/") || request.headers.has("rsc") || request.headers.has("next-router-state-tree")) return;
   if (request.mode === "navigate") {
     event.respondWith(fetch(request).then((response) => {
-      const copy = response.clone();
-      caches.open(VERSION).then((cache) => cache.put(request, copy));
+      if (response && response.status === 200) {
+        const copy = response.clone();
+        caches.open(VERSION).then((cache) => cache.put(request, copy));
+      }
       return response;
     }).catch(() => caches.match(request).then((cached) => cached || caches.match("/offline.html"))));
     return;
   }
   if (url.pathname.startsWith("/data/") || url.pathname.startsWith("/icons/") || url.pathname.endsWith(".css") || url.pathname.endsWith(".js")) {
     event.respondWith(caches.match(request).then((cached) => cached || fetch(request).then((response) => {
-      const copy = response.clone();
-      caches.open(VERSION).then((cache) => cache.put(request, copy));
+      if (response && response.status === 200) {
+        const copy = response.clone();
+        caches.open(VERSION).then((cache) => cache.put(request, copy));
+      }
       return response;
     })));
   }

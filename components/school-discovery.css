@@ -581,8 +581,9 @@
   .sm-layout {
     display: flex;
     flex-direction: column;
-    height: calc(100dvh - 140px);
-    min-height: 540px;
+    height: calc(100dvh - 200px);
+    margin-bottom: calc(5rem + env(safe-area-inset-bottom, 0px));
+    min-height: 480px;
     border-radius: 18px;
     overflow: hidden;
     position: relative;

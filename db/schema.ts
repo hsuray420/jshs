@@ -88,3 +88,18 @@ export const importantDates = sqliteTable("important_dates", {
   version: integer("version").notNull().default(1),
   verifiedAt: text("verified_at"),
 }, (table) => [index("idx_important_dates_dispatch").on(table.enabled, table.sendAt, table.sentAt)]);
+
+export const lineAiRateLimits = sqliteTable("line_ai_rate_limits", {
+  userHash: text("user_hash").notNull(),
+  date: text("date").notNull(),
+  count: integer("count").notNull().default(0),
+  updatedAt: text("updated_at").notNull(),
+}, (table) => [
+  unique("line_ai_rate_limits_user_date_unique").on(table.userHash, table.date),
+]);
+
+export const lineWebhookDedup = sqliteTable("line_webhook_dedup", {
+  eventId: text("event_id").primaryKey(),
+  createdAt: text("created_at").notNull(),
+});
+

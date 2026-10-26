@@ -1,3 +1,5 @@
+"use client";
+
 import Link from "next/link";
 
 type Article = { title: string; summary: string; category: string; academicYear: string; districts: readonly string[]; publishedAt: string; updatedAt: string; lastCheckedAt: string; body: string; sections: readonly string[][]; relatedTools: readonly string[][]; sources: readonly { label: string; url: string; note?: string }[] };

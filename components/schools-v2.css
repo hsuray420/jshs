@@ -1009,9 +1009,14 @@
 .sv-detail-tags { display: flex; flex-wrap: wrap; gap: 7px; }
 .sv-detail-tags span { background: rgba(255, 255, 255, 0.16); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border: 1px solid rgba(255, 255, 255, 0.28); border-radius: 9999px; font-size: 12px; font-weight: 600; padding: 4px 11px; color: #fff; }
 .sv-detail-overlay p { align-items: center; display: flex; font-size: 13.5px; gap: 7px; margin: 10px 0 0; color: rgba(255, 255, 255, 0.85); }
+.sv-detail-hero-media .sv-poster-track { display: none !important; }
 .sv-detail-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
-.sv-detail-actions a { background: #fff; border-radius: 9999px; color: var(--sv-blue); font-size: 12.5px; font-weight: 700; padding: 7px 15px; text-decoration: none; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15); transition: transform 160ms ease; }
-.sv-detail-actions a:hover { transform: scale(1.04); }
+.sv-detail-actions a,
+.sv-detail-actions button { background: #fff; border: 0; border-radius: 9999px; color: var(--sv-blue); font-size: 12.5px; font-weight: 700; padding: 7px 15px; text-decoration: none; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15); transition: transform 160ms ease; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; -webkit-tap-highlight-color: transparent; }
+.sv-detail-actions a:hover,
+.sv-detail-actions button:hover { transform: scale(1.04); }
+.sv-detail-actions a:active,
+.sv-detail-actions button:active { transform: scale(0.96); }
 .sv-detail-content { padding-bottom: calc(100px + env(safe-area-inset-bottom)); padding-top: 0; }
 .sv-accordion { background: #fff; border: 1px solid rgba(15, 23, 42, 0.07); border-radius: 16px; margin: 10px 0; overflow: hidden; box-shadow: 0 1px 3px rgba(15, 23, 42, 0.02); transition: border-color 180ms ease, box-shadow 180ms ease; }
 .sv-accordion:hover { border-color: rgba(37, 99, 235, 0.25); box-shadow: 0 4px 16px -2px rgba(15, 23, 42, 0.04); }
@@ -1059,11 +1064,12 @@
   .sv-filter-row label { justify-content: space-between; }
   .sv-filter-row select { flex: 1; }
   .sv-data-note { width: calc(100% - 36px); }
-  .sv-detail-hero-media { border-radius: 16px; height: 380px; min-height: 340px; position: relative; overflow: hidden; }
-  .sv-detail-overlay { position: absolute !important; bottom: 0 !important; left: 0 !important; right: 0 !important; padding: 48px 18px 18px !important; background: linear-gradient(0deg, rgba(15, 23, 42, 0.95) 0%, rgba(15, 23, 42, 0.60) 65%, transparent 100%) !important; }
+  .sv-detail-hero-media { border-radius: 16px; height: auto; min-height: 380px; position: relative; overflow: hidden; }
+  .sv-detail-overlay { position: absolute !important; bottom: 0 !important; left: 0 !important; right: 0 !important; padding: 48px 18px 20px !important; background: linear-gradient(0deg, rgba(15, 23, 42, 0.96) 0%, rgba(15, 23, 42, 0.65) 60%, transparent 100%) !important; }
   .sv-detail-overlay h1 { font-size: 26px; }
   .sv-detail-overlay p { font-size: 12px; }
-  .sv-detail-actions a { font-size: 12px; padding: 7px 13px; }
+  .sv-detail-actions a,
+  .sv-detail-actions button { font-size: 12px; padding: 7px 13px; }
   .sv-accordion summary { gap: 11px; min-height: 60px; padding: 12px 14px; }
   .sv-accordion-icon { flex: 0 0 32px; height: 32px; width: 32px; border-radius: 9px; }
   .sv-accordion-copy strong { font-size: 16px; }
@@ -4815,13 +4821,15 @@ input.stitch-search-input-field {
   border-radius: 0 !important;
   box-shadow: none !important;
   color: #0f172a;
-  font-size: 15px;
+  font-size: 14.5px;
   font-weight: 500;
   height: 100%;
   min-height: unset !important;
   outline: none !important;
-  padding: 0 8px;
-  width: 100%;
+  padding: 0 6px;
+  flex: 1 1 0% !important;
+  min-width: 0 !important;
+  width: auto !important;
 }
 
 .stitch-search-submit-btn {
@@ -4979,6 +4987,20 @@ input.stitch-search-input-field {
 
 .stitch-search-card {
   position: relative;
+  z-index: 20;
+}
+
+.stitch-search-card.is-menu-open {
+  z-index: 35;
+}
+
+.stitch-search-top-row {
+  position: relative;
+  z-index: 2;
+}
+
+.stitch-search-top-row.is-menu-open {
+  z-index: 30;
 }
 
 .stitch-chips-row {
@@ -5019,11 +5041,14 @@ input.stitch-search-input-field {
 
 .stitch-district-dropdown,
 #districtMenu {
-  top: calc(100% + 8px) !important;
-  right: 0 !important;
-  left: auto !important;
-  width: 260px !important;
-  max-height: 380px !important;
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  left: auto;
+  bottom: auto;
+  width: 260px;
+  max-width: calc(100vw - 24px);
+  max-height: 380px;
   overflow-y: auto !important;
   overscroll-behavior: contain;
   background: #fff !important;
@@ -5033,8 +5058,20 @@ input.stitch-search-input-field {
   border-radius: 16px !important;
   box-shadow: 0 16px 40px -8px rgba(15, 23, 42, .16), 0 2px 6px rgba(15, 23, 42, .04) !important;
   padding: 8px !important;
-  z-index: 999 !important;
+  z-index: 9999 !important;
   will-change: transform, opacity;
+}
+
+.stitch-district-dropdown.is-dropup,
+#districtMenu.is-dropup {
+  top: auto;
+  bottom: calc(100% + 8px);
+}
+
+.stitch-district-dropdown.is-align-left,
+#districtMenu.is-align-left {
+  right: auto;
+  left: 0;
 }
 
 .stitch-directory-header,
@@ -5071,9 +5108,355 @@ input.stitch-search-input-field {
   font-weight: 700;
 }
 
+/* ==========================================================================
+   Mobile-First School Explorer Polish & Native Bottom Sheet Drawer
+   ========================================================================== */
+
+/* Active indicator & badge for Advanced Filter Trigger Chip */
+.stitch-chip-advance-btn.is-filtered {
+  background: #eff6ff !important;
+  border-color: #0071e3 !important;
+  color: #0071e3 !important;
+  font-weight: 600 !important;
+}
+
+.stitch-chip-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 9999px;
+  background: #0071e3;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 700;
+  margin-left: 4px;
+}
+
+/* Global clearance so cards and pagination are never covered by mobile nav or floating AI button */
+.stitch-portal-container {
+  padding-bottom: calc(7.5rem + env(safe-area-inset-bottom, 0px)) !important;
+}
+
+/* Native Mobile Bottom Sheet Drawer for Advanced Filters */
+.stitch-bottom-sheet-root {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  pointer-events: auto;
+}
+
+.stitch-bottom-sheet-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.48);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  z-index: 10001;
+}
+
+.stitch-bottom-sheet-content {
+  position: relative;
+  z-index: 10002;
+  background: #ffffff;
+  border-top-left-radius: 28px;
+  border-top-right-radius: 28px;
+  box-shadow: 0 -16px 48px -8px rgba(15, 23, 42, 0.24);
+  max-height: min(88vh, 720px);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  will-change: transform;
+}
+
+.stitch-bottom-sheet-handle-wrap {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 12px 0 6px;
+  cursor: pointer;
+  touch-action: none;
+}
+
+.stitch-bottom-sheet-handle {
+  width: 44px;
+  height: 5px;
+  border-radius: 9999px;
+  background: #cbd5e1;
+}
+
+.stitch-bottom-sheet-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 8px 20px 14px;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.06);
+}
+
+.stitch-bottom-sheet-title {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 750;
+  color: #0f172a;
+  letter-spacing: -0.02em;
+}
+
+.stitch-bottom-sheet-subtitle {
+  margin: 3px 0 0;
+  font-size: 13px;
+  color: #64748b;
+}
+
+.stitch-bottom-sheet-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 9999px;
+  background: #f1f5f9;
+  border: 0;
+  color: #475569;
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.15s ease;
+}
+
+.stitch-bottom-sheet-close:active {
+  transform: scale(0.92);
+}
+
+.stitch-bottom-sheet-body {
+  padding: 16px 20px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.stitch-filter-group {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.stitch-filter-group-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #1e293b;
+}
+
+.stitch-filter-pills-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.stitch-filter-pill-option {
+  display: inline-flex;
+  align-items: center;
+  padding: 7px 14px;
+  border-radius: 9999px;
+  background: #f8fafc;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  color: #334155;
+  font-size: 13px;
+  font-weight: 550;
+  cursor: pointer;
+  transition: all 0.15s cubic-bezier(0.16, 1, 0.3, 1);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.stitch-filter-pill-option:active {
+  transform: scale(0.95);
+}
+
+.stitch-filter-pill-option.is-active {
+  background: #0071e3 !important;
+  border-color: #0071e3 !important;
+  color: #ffffff !important;
+  font-weight: 650 !important;
+  box-shadow: 0 3px 10px rgba(0, 113, 227, 0.28) !important;
+}
+
+.stitch-bottom-sheet-footer {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 20px calc(14px + env(safe-area-inset-bottom, 0px));
+  border-top: 1px solid rgba(15, 23, 42, 0.07);
+  background: #ffffff;
+}
+
+.stitch-bottom-sheet-reset {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 46px;
+  padding: 0 18px;
+  border-radius: 9999px;
+  background: #f1f5f9;
+  border: 1px solid rgba(15, 23, 42, 0.06);
+  color: #475569;
+  font-size: 14px;
+  font-weight: 650;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.15s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.stitch-bottom-sheet-reset:active {
+  transform: scale(0.96);
+  background: #e2e8f0;
+}
+
+.stitch-bottom-sheet-apply {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 46px;
+  padding: 0 20px;
+  border-radius: 9999px;
+  background: #0071e3;
+  border: 0;
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(0, 113, 227, 0.32);
+  transition: all 0.15s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.stitch-bottom-sheet-apply:active {
+  transform: scale(0.97);
+  background: #0066cc;
+}
+
 @media (max-width: 767px) {
+  /* 1. Categorized chips scroll smoothly in a single momentum strip */
   .stitch-chips-row {
-    flex-wrap: wrap;
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch !important;
+    scrollbar-width: none !important;
+    -ms-overflow-style: none !important;
+    padding: 6px 16px 10px 16px !important;
+    margin: 0 -16px !important;
+    gap: 8px !important;
+    overscroll-behavior-x: contain !important;
+    scroll-snap-type: x proximity;
+  }
+
+  .stitch-chips-row::-webkit-scrollbar {
+    display: none !important;
+    width: 0 !important;
+    height: 0 !important;
+  }
+
+  .stitch-chip-btn {
+    flex: 0 0 auto !important;
+    white-space: nowrap !important;
+    height: 38px !important;
+    min-height: 38px !important;
+    padding: 0 14px !important;
+    font-size: 13.5px !important;
+    font-weight: 550 !important;
+    border-radius: 9999px !important;
+    scroll-snap-align: start;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .stitch-chip-advance-btn {
+    flex: 0 0 auto !important;
+    white-space: nowrap !important;
+    height: 38px !important;
+    min-height: 38px !important;
+    padding: 0 14px !important;
+    font-size: 13.5px !important;
+    font-weight: 550 !important;
+    border-radius: 9999px !important;
+    margin-left: 0 !important;
+    scroll-snap-align: end;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* 2. Compact Search Top Row */
+  .stitch-search-top-row {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 8px !important;
+  }
+
+  .stitch-search-input-pill {
+    width: 100% !important;
+    height: 48px !important;
+    min-height: 48px !important;
+    padding: 0 6px 0 14px !important;
+    display: flex !important;
+    align-items: center !important;
+  }
+
+  .stitch-search-submit-btn {
+    width: auto !important;
+    flex-shrink: 0 !important;
+    height: 36px !important;
+    padding: 0 14px !important;
+    font-size: 13px !important;
+  }
+
+  .stitch-district-picker-btn {
+    width: 100% !important;
+    height: 42px !important;
+    justify-content: space-between !important;
+    font-size: 13px !important;
+    padding: 0 14px !important;
+  }
+
+  .stitch-portal-container {
+    padding-left: 14px !important;
+    padding-right: 14px !important;
+    padding-top: 1rem !important;
+    padding-bottom: calc(7.5rem + env(safe-area-inset-bottom, 0px)) !important;
+    gap: 1rem !important;
+  }
+
+  .stitch-page-header {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 10px !important;
+  }
+
+  .stitch-hero-title {
+    font-size: clamp(1.75rem, 5.5vw, 2.25rem) !important;
+    line-height: 1.25 !important;
+  }
+
+  .stitch-favorites-pill {
+    align-self: flex-start !important;
+    height: 34px !important;
+    font-size: 12.5px !important;
+    padding: 0 12px !important;
+  }
+
+  .stitch-directory-header {
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    margin: 0.75rem 0 !important;
   }
 }
 

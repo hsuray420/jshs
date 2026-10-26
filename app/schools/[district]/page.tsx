@@ -4,13 +4,13 @@ import { SchoolDetailClient } from "@/components/school-detail-client";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { getDynamicRegionById } from "@/lib/region-registry";
-import { getSchoolSearchEntryByCode, getSchoolSearchIndex } from "@/lib/school-search-index";
+import { getSchoolSearchEntryByCode, getAllSchoolsSearchIndex } from "@/lib/school-search-index";
 import { getEffectiveRegionStatuses } from "@/db/admin-store";
 
 export const dynamic = "force-dynamic";
 
 export function generateStaticParams() {
-  return getSchoolSearchIndex().map((s) => ({ district: s.code }));
+  return getAllSchoolsSearchIndex().map((s) => ({ district: s.code }));
 }
 
 export async function generateMetadata({
