@@ -139,3 +139,41 @@ test("歷年與學長姐資料保留在獨立工具，不混入全國校科查�
   assert.match(store, /school_reviews/);
   assert.match(store, /ORDER BY created_at DESC LIMIT \?/);
 });
+
+test("歷年錄取與學長姐頁面對齊全站標準設計：拔除舊版 FeatureHero、免責彈窗與圓角控制台", async () => {
+  const [historyPage, alumniPage, historyExplorer, alumniExplorer] = await Promise.all([
+    read("app/schools/history/page.tsx"),
+    read("app/schools/alumni/page.tsx"),
+    read("components/admission-history-explorer.tsx"),
+    read("components/school-alumni-explorer.tsx"),
+  ]);
+
+  // 1. 徹底移除舊版 FeatureHero
+  assert.doesNotMatch(historyPage, /FeatureHero/);
+  assert.doesNotMatch(alumniPage, /FeatureHero/);
+
+  // 2. 頂部 Eyebrow 與大標
+  assert.match(historyExplorer, /歷年錄取/);
+  assert.match(historyExplorer, /查詢歷年錄取分數參考/);
+  assert.match(alumniExplorer, /學長姐分享/);
+  assert.match(alumniExplorer, /學長姐經驗與心得分享/);
+
+  // 3. 右側按鈕與單一投稿入口（不重複投稿按鈕）
+  assert.match(historyExplorer, /免責與採樣說明/);
+  assert.match(historyExplorer, /投稿我的錄取成績與心得/);
+  assert.match(alumniExplorer, /投稿我的錄取成績與心得/);
+
+  // 4. 免責聲明彈窗 (Modal Dialog)
+  assert.match(historyExplorer, /免試入學門檻與採樣說明/);
+  assert.match(historyExplorer, /我已了解，開始查詢/);
+  assert.match(historyExplorer, /sessionStorage/);
+
+  // 5. 搜尋卡片與簡稱匹配
+  assert.match(historyExplorer, /stitch-search-card/);
+  assert.match(historyExplorer, /stitch-search-input-pill/);
+  assert.match(historyExplorer, /二中/);
+  assert.match(historyExplorer, /建中/);
+  assert.match(historyExplorer, /中一中/);
+  assert.match(historyExplorer, /rounded-full/);
+  assert.match(alumniExplorer, /stitch-search-card/);
+});
