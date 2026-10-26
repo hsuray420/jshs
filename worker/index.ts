@@ -151,7 +151,8 @@ const worker = {
     if (canonicalHomePaths.has(url.pathname)) return redirectToCanonicalHome(request);
     if (legacyGuidePaths.has(url.pathname)) return redirectToGuide(request);
 
-    if (url.pathname === "/data/schools.csv") {
+    // Block public direct downloading of all CSV files across the site (excluding authenticated /api/ routes)
+    if (url.pathname.toLowerCase().endsWith(".csv") && !url.pathname.startsWith("/api/")) {
       return new Response("Not Found", { status: 404 });
     }
 
