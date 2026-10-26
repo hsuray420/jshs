@@ -19,6 +19,7 @@ const fallbackIcons: Readonly<Record<string, SiteIconName>> = {
   "升學總覽": "calendar", "重要時程": "calendar", "現在該做什麼": "check", "我的待辦": "check",
   "升學入門": "book", "志願與積分": "calculator", "特殊入學與資格": "shield", "升學百科": "knowledge", "生涯探索": "target", "升學動態": "bell", "官方公告": "knowledge", "官方簡章與規則": "file", "官方招生時程": "calendar", "官方招生平台": "school",
   "資料來源": "shield", "資料更新狀態": "history", "15 區建置進度": "chart", "試算與分析方法": "calculator", "資料版本紀錄": "history", "錯誤回報": "messages", "平台可信度說明": "shield", "資料更新紀錄": "history",
+  "官方資料來源與方法": "shield", "15 區建置與更新狀態": "chart", "分享錄取成績／學長姐經驗": "pencil",
   "關於本站": "knowledge", "贊助與編輯獨立": "shield", "支持／合作": "messages", "聯絡我們": "messages", "服務狀態": "check", "隱私權政策": "shield", "服務條款": "file", "Cookie／資料使用說明": "file",
 };
 
@@ -67,7 +68,105 @@ export function NavDropdownSection({ section, onNavigate, mobile = false, theme 
   </section>;
 }
 
+export function NavTrustDropdownGrid({ onNavigate, mobile = false }: { onNavigate?: () => void; mobile?: boolean }) {
+  const theme = featureThemeFor("資料與信任");
+  return (
+    <div className={`jshs-nav-trust-wrap ${mobile ? "is-mobile" : ""}`}>
+      {/* 上層：主視覺區（左右兩欄，共 4 個大圖標按鈕） */}
+      <div className={`grid gap-4 ${mobile ? "grid-cols-1" : "grid-cols-2"}`}>
+        {/* 左欄：來源與進度 */}
+        <div className="flex flex-col gap-1.5">
+          <h3 className="px-1 text-xs font-bold uppercase tracking-wider text-slate-500">來源與進度</h3>
+          <div className="flex flex-col gap-1">
+            <Link
+              href="/trust/sources"
+              onClick={onNavigate}
+              role="menuitem"
+              className={`jshs-nav-mega-item jshs-nav-theme--${theme}${mobile ? " is-mobile" : ""}`}
+            >
+              <span className="jshs-nav-mega-icon" aria-hidden="true"><SiteIcon name="shield" size={20} /></span>
+              <span className="jshs-nav-mega-item-copy"><b>官方資料來源與方法</b></span>
+              <SiteIcon name="chevron-right" size={16} className="jshs-nav-mega-chevron" />
+            </Link>
+            <Link
+              href="/trust/status"
+              onClick={onNavigate}
+              role="menuitem"
+              className={`jshs-nav-mega-item jshs-nav-theme--${theme}${mobile ? " is-mobile" : ""}`}
+            >
+              <span className="jshs-nav-mega-icon" aria-hidden="true"><SiteIcon name="chart" size={20} /></span>
+              <span className="jshs-nav-mega-item-copy"><b>15 區建置與更新狀態</b></span>
+              <SiteIcon name="chevron-right" size={16} className="jshs-nav-mega-chevron" />
+            </Link>
+          </div>
+        </div>
+
+        {/* 右欄：社群分享與回報 */}
+        <div className="flex flex-col gap-1.5">
+          <h3 className="px-1 text-xs font-bold uppercase tracking-wider text-slate-500">社群分享與回報</h3>
+          <div className="flex flex-col gap-1">
+            <Link
+              href="/schools/alumni?action=submit"
+              onClick={onNavigate}
+              role="menuitem"
+              className={`jshs-nav-mega-item jshs-nav-theme--${theme}${mobile ? " is-mobile" : ""}`}
+            >
+              <span className="jshs-nav-mega-icon" aria-hidden="true"><SiteIcon name="pencil" size={20} /></span>
+              <span className="jshs-nav-mega-item-copy"><b>分享錄取成績／學長姐經驗</b></span>
+              <SiteIcon name="chevron-right" size={16} className="jshs-nav-mega-chevron" />
+            </Link>
+            <Link
+              href="/trust/report"
+              onClick={onNavigate}
+              role="menuitem"
+              className={`jshs-nav-mega-item jshs-nav-theme--${theme}${mobile ? " is-mobile" : ""}`}
+            >
+              <span className="jshs-nav-mega-icon" aria-hidden="true"><SiteIcon name="messages" size={20} /></span>
+              <span className="jshs-nav-mega-item-copy"><b>錯誤回報</b></span>
+              <SiteIcon name="chevron-right" size={16} className="jshs-nav-mega-chevron" />
+            </Link>
+          </div>
+        </div>
+      </div>
+
+      {/* 下層：面板底部輕量連結列 Bottom Footer Bar */}
+      <div className="border-t border-slate-100 pt-3 mt-3 flex flex-wrap items-center justify-between gap-y-2 text-xs text-slate-500">
+        <div className="flex flex-wrap items-center gap-1.5">
+          <Link href="/trust/about" onClick={onNavigate} className="hover:text-[#0071e3] transition-colors">
+            關於本站
+          </Link>
+          <span className="text-slate-300">·</span>
+          <Link href="/trust/sponsor" onClick={onNavigate} className="hover:text-[#0071e3] transition-colors">
+            贊助與編輯獨立
+          </Link>
+          <span className="text-slate-300">·</span>
+          <Link href="/support" onClick={onNavigate} className="hover:text-[#0071e3] transition-colors">
+            支持／合作
+          </Link>
+        </div>
+        <span className="hidden sm:inline text-slate-300">｜</span>
+        <div className="flex flex-wrap items-center gap-1.5">
+          <Link href="/trust/privacy" onClick={onNavigate} className="hover:text-[#0071e3] transition-colors">
+            隱私權政策
+          </Link>
+          <span className="text-slate-300">·</span>
+          <Link href="/trust/terms" onClick={onNavigate} className="hover:text-[#0071e3] transition-colors">
+            服務條款
+          </Link>
+          <span className="text-slate-300">·</span>
+          <Link href="/trust/credibility" onClick={onNavigate} className="hover:text-[#0071e3] transition-colors">
+            Cookie／資料使用說明
+          </Link>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export function NavDropdownGrid({ group, onNavigate, mobile = false }: { group: MenuGroup; onNavigate?: () => void; mobile?: boolean }) {
+  if (group.label === "資料與信任") {
+    return <NavTrustDropdownGrid onNavigate={onNavigate} mobile={mobile} />;
+  }
   const theme = featureThemeFor(group.label);
   return <div className={`jshs-nav-mega-grid jshs-nav-theme--${theme}${mobile ? " is-mobile" : ""}`}>{groupMenuSections(group).map((section, index) => <NavDropdownSection key={`${section.label || "items"}-${index}`} section={section} onNavigate={onNavigate} mobile={mobile} theme={theme} />)}</div>;
 }

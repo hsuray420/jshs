@@ -24,6 +24,7 @@ export type SiteIconName =
   | "heart"
   | "messages"
   | "route"
+  | "pencil"
   | "target";
 
 type SiteIconProps = {
@@ -96,6 +97,8 @@ export function SiteIcon({ name, size = 20, className }: SiteIconProps) {
       return <svg {...props}><path d="M12 3.5 19 6v5.4c0 4.4-2.7 7.5-7 9.1-4.3-1.6-7-4.7-7-9.1V6l7-2.5Z" /><path d="m9 12 2 2 4-4" /></svg>;
     case "sparkle":
       return <svg {...props}><path d="m12 3 1.3 5.7L19 10l-5.7 1.3L12 17l-1.3-5.7L5 10l5.7-1.3L12 3ZM19 16l.6 2.4L22 19l-2.4.6L19 22l-.6-2.4L16 19l2.4-.6L19 16Z" /></svg>;
+    case "pencil":
+      return <svg {...props}><path d="M12 20h9" /><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z" /></svg>;
     default:
       return null;
   }

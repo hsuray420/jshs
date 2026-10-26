@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useState } from "react";
+import { SchoolReviewModal } from "@/components/school-review-modal";
 
 export type SourceType = "official" | "school_official" | "committee_official" | "community" | "jshs_derived";
 
@@ -184,6 +185,7 @@ export function AdmissionHistoryExplorer({
   const [viewMode, setViewMode] = useState<ViewMode>("matrix");
   const [expandedSchools, setExpandedSchools] = useState<Set<string>>(new Set());
   const [toastMessage, setToastMessage] = useState<string | null>(null);
+  const [isReviewModalOpen, setIsReviewModalOpen] = useState(false);
 
   const [state, setState] = useState<"loading" | "success" | "error">("loading");
   const [errorKind, setErrorKind] = useState<"service" | "invalid">("service");
@@ -390,7 +392,16 @@ export function AdmissionHistoryExplorer({
       {/* Main Exploration Section */}
       <section className="mx-auto w-[min(1200px,calc(100%-32px))] py-6 md:py-10">
         {/* Eyebrow for navigation & tests */}
-        <p className="jshs-eyebrow mb-2">歷年錄取資料探索</p>
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-2">
+          <p className="jshs-eyebrow mb-2">歷年錄取資料探索</p>
+          <button
+            type="button"
+            onClick={() => setIsReviewModalOpen(true)}
+            className="inline-flex items-center gap-1.5 self-start sm:self-auto rounded-xl bg-[#0071e3] px-3.5 py-2 text-xs md:text-sm font-bold text-white shadow-sm hover:bg-[#0077ed] transition-all transform hover:-translate-y-0.5"
+          >
+            <span>＋ 投稿我的錄取成績與心得</span>
+          </button>
+        </div>
 
         {/* Trust & Transparency Banner (Apple Callout Card) */}
         <div className="mb-6 rounded-2xl border border-[var(--jshs-theme-border,#BFDBFE)] bg-[var(--jshs-theme-surface,#EFF6FF)] p-5 text-slate-800 shadow-sm md:p-6">
@@ -409,6 +420,13 @@ export function AdmissionHistoryExplorer({
               </div>
             </div>
             <div className="flex shrink-0 flex-wrap gap-2 pt-2 md:pt-0">
+              <button
+                type="button"
+                onClick={() => setIsReviewModalOpen(true)}
+                className="inline-flex items-center gap-1.5 rounded-xl bg-[#0071e3] px-3 py-2 text-xs font-semibold text-white shadow-sm hover:bg-[#0077ed] transition-colors"
+              >
+                <span>✍️ 投稿我的成績與心得</span>
+              </button>
               <a
                 href="https://forms.gle/4w7FjAov89D3csm49"
                 target="_blank"
@@ -927,6 +945,12 @@ export function AdmissionHistoryExplorer({
           </div>
         ) : null}
       </section>
+      <SchoolReviewModal
+        isOpen={isReviewModalOpen}
+        onClose={() => setIsReviewModalOpen(false)}
+        initialDistrict={district !== "all" ? district : "tp"}
+        initialSchoolCode={school !== "all" ? school : ""}
+      />
     </>
   );
 }
