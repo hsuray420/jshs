@@ -7,6 +7,11 @@ import {
   QUICK_REPLY_QUESTIONS,
   buildQuickReply,
 } from "../lib/line-quick-replies.ts";
+import {
+  isAdminHiddenCommand,
+  isLineUserAdmin,
+  buildAdminCommandReply,
+} from "../lib/line-admin-command.ts";
 import { RICH_MENU_PAYLOAD } from "../scripts/line-richmenu.mjs";
 
 const root = new URL("../", import.meta.url);
@@ -225,4 +230,60 @@ test("LINE webhook handles Developer Verify empty events, deduplication, and sin
 
   // 5. Quota exhaustion omits quick reply but includes web link
   assert.match(webhookCode, /https:\/\/jshs\.cc\/ai/);
+});
+
+test("hidden admin command (/admin) returns backend link and enforces identity verification", async () => {
+  const webhookCode = await read("app/api/line/webhook/route.ts");
+
+  // 1. Matches hidden commands (/admin, case-insensitive, fullwidth slash, brackets)
+  assert.equal(isAdminHiddenCommand("/admin"), true);
+  assert.equal(isAdminHiddenCommand("/Admin"), true);
+  assert.equal(isAdminHiddenCommand("/ADMIN"), true);
+  assert.equal(isAdminHiddenCommand("／admin"), true);
+  assert.equal(isAdminHiddenCommand(" /admin "), true);
+  assert.equal(isAdminHiddenCommand("【/admin】"), true);
+  assert.equal(isAdminHiddenCommand("/後台"), true);
+
+  // Does not match normal questions
+  assert.equal(isAdminHiddenCommand("admin"), false);
+  assert.equal(isAdminHiddenCommand("想了解建中"), false);
+  assert.equal(isAdminHiddenCommand("後台資料是什麼"), false);
+
+  // 2. buildAdminCommandReply outputs backend link and explains identity verification
+  const unauthorizedReply = buildAdminCommandReply({
+    userId: "U_test_guest_12345",
+    isAuthorized: false,
+  });
+  assert.match(unauthorizedReply, /https:\/\/jshs\.cc\/admin/);
+  assert.match(unauthorizedReply, /身分核驗/);
+  assert.match(unauthorizedReply, /LINE 管理員白名單/);
+  assert.match(unauthorizedReply, /Email OTP/);
+  assert.match(unauthorizedReply, /Google Authenticator/);
+  assert.match(unauthorizedReply, /U_test_guest_12345/);
+
+  const authorizedReply = buildAdminCommandReply({
+    userId: "U_test_admin_88888",
+    isAuthorized: true,
+  });
+  assert.match(authorizedReply, /https:\/\/jshs\.cc\/admin/);
+  assert.match(authorizedReply, /已核對確認您的 LINE 帳號具備後台管理權限/);
+  assert.match(authorizedReply, /Email OTP/);
+  assert.match(authorizedReply, /Google Authenticator/);
+
+  // 3. isLineUserAdmin checks environment whitelist
+  const originalEnv = process.env.ADMIN_LINE_USER_IDS;
+  try {
+    process.env.ADMIN_LINE_USER_IDS = "U_test_admin_88888,U_another_admin";
+    assert.equal(await isLineUserAdmin("U_test_admin_88888"), true);
+    assert.equal(await isLineUserAdmin("U_another_admin"), true);
+    assert.equal(await isLineUserAdmin("U_test_guest_12345"), false);
+    assert.equal(await isLineUserAdmin(""), false);
+  } finally {
+    process.env.ADMIN_LINE_USER_IDS = originalEnv;
+  }
+
+  // 4. Webhook integrates hidden admin command before quota check
+  assert.match(webhookCode, /isAdminHiddenCommand/);
+  assert.match(webhookCode, /isLineUserAdmin/);
+  assert.match(webhookCode, /buildAdminCommandReply/);
 });

@@ -18,6 +18,11 @@ import {
   buildQuickReply,
   type QuickReplyCategory,
 } from "@/lib/line-quick-replies";
+import {
+  isAdminHiddenCommand,
+  isLineUserAdmin,
+  buildAdminCommandReply,
+} from "@/lib/line-admin-command";
 
 export const dynamic = "force-dynamic";
 
@@ -300,6 +305,14 @@ async function handleLineEvent(event: LineWebhookEvent) {
       GUIDANCE_MESSAGES[menuCategory],
       buildQuickReply(menuCategory)
     );
+    return;
+  }
+
+  // 6.1 Handle hidden admin command (/admin) without deducting AI quota
+  if (isAdminHiddenCommand(normalizedQuestion)) {
+    const isAuthorized = await isLineUserAdmin(userId);
+    const replyText = buildAdminCommandReply({ userId, isAuthorized });
+    await sendReply(replyText, buildQuickReply("general"));
     return;
   }
 
