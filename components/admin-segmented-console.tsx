@@ -9,6 +9,7 @@ import {
   REGIONAL_SCHOOL_SLOTS,
   MAP_COORDINATES_SLOT,
   ADMISSION_SCORES_SLOT,
+  REGIONAL_ADMISSION_SLOTS,
   SENIOR_SHARES_SLOT,
   MOCK_EXAM_ANSWERS_SLOT,
   SCHEDULES_SLOT,
@@ -156,6 +157,21 @@ export function AdminSegmentedConsole({
       (slot) => (regionStatuses[slot.id] || slot.status) !== "available"
     ).length;
   }, [regionStatuses]);
+
+  // Admission District filter: "all" | "has_data" | "empty"
+  const [admissionDistrictFilter, setAdmissionDistrictFilter] = useState<"all" | "has_data" | "empty">("all");
+
+  const admissionWithDataCount = useMemo(() => {
+    return REGIONAL_ADMISSION_SLOTS.filter((slot) => slot.rowCount > 0).length;
+  }, []);
+
+  const admissionEmptyCount = useMemo(() => {
+    return REGIONAL_ADMISSION_SLOTS.filter((slot) => slot.rowCount === 0).length;
+  }, []);
+
+  const totalAdmissionScoresCount = useMemo(() => {
+    return REGIONAL_ADMISSION_SLOTS.reduce((acc, s) => acc + s.rowCount, 0);
+  }, []);
 
   // Determine active main category
   const rawTab = userTab ?? urlTab ?? defaultTab;
@@ -675,40 +691,216 @@ export function AdminSegmentedConsole({
             </div>
           )}
 
-          {/* Sub-view 4: Admission Scores Slot */}
+          {/* Sub-view 4: Admission Scores Slot (15 Regional Segments Grouped by 4 Geographic Zones) */}
           {schoolsSubTab === "scores" && (
-            <div className="bg-white rounded-2xl border border-slate-200/90 p-6 shadow-2xs space-y-4">
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-100">
-                <div>
-                  <h3 className="text-lg font-bold text-slate-900 m-0">
-                    📊 {ADMISSION_SCORES_SLOT.name}
-                  </h3>
-                  <p className="text-slate-500 text-xs mt-1 mb-0">
-                    {ADMISSION_SCORES_SLOT.description}
-                  </p>
+            <div className="space-y-6">
+              {/* Top Summary Card */}
+              <div className="bg-white rounded-2xl border border-slate-200/90 p-6 shadow-2xs space-y-4">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-100">
+                  <div>
+                    <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#eef2ff] text-[#0071e3] border border-[#0071e3]/15 mb-2">
+                      <span>全臺 15 就學區獨立分槽</span>
+                      <span>•</span>
+                      <span>北中南東離島 4 大分區</span>
+                    </div>
+                    <h3 className="text-lg font-bold text-slate-900 m-0">
+                      📊 歷年錄取分數與會考落點庫（15 大就學區獨立分割槽）
+                    </h3>
+                    <p className="text-slate-500 text-xs mt-1 mb-0">
+                      完全比照【找學校】架構，全臺 15 就學區各自獨立一檔 <code className="bg-slate-100 px-1 py-0.5 rounded font-mono">admission-history.csv</code>，依北中南東離島 4 大分區管理，改哪一區就只動該區。
+                    </p>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <Link
+                      href="/schools/history"
+                      target="_blank"
+                      className="px-3.5 py-2 rounded-full text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 transition"
+                    >
+                      前往前台歷年錄取 ↗
+                    </Link>
+                  </div>
                 </div>
-                <div className="flex items-center gap-2">
-                  <a
-                    href={ADMISSION_SCORES_SLOT.githubEditUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="admin-btn-primary inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-bold !text-white bg-[#0071e3] hover:bg-[#0077ed] transition shadow-2xs"
-                    style={{ color: "#ffffff" }}
-                  >
-                    前往 GitHub 編輯錄取分數 CSV ↗
-                  </a>
-                  <Link
-                    href="/schools/history"
-                    target="_blank"
-                    className="px-3.5 py-2 rounded-full text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 transition"
-                  >
-                    前往前台歷年錄取 ↗
-                  </Link>
+
+                <div className="flex flex-wrap items-center justify-between gap-3 text-xs text-slate-600">
+                  <div className="flex flex-wrap items-center gap-4">
+                    <div>已建置門檻就學區：<strong>{admissionWithDataCount} 區</strong></div>
+                    <div>待擴建就學區：<strong>{admissionEmptyCount} 區</strong></div>
+                    <div>全臺總門檻筆數：<strong className="text-[#0071e3]">{totalAdmissionScoresCount} 筆</strong></div>
+                  </div>
+                  <div className="text-[11px] text-slate-400">
+                    底層槽位相容識別碼：<code>{ADMISSION_SCORES_SLOT.id}</code> · 彙整路徑：<code>{ADMISSION_SCORES_SLOT.filePath}</code>
+                  </div>
                 </div>
               </div>
-              <div className="text-xs text-slate-600 space-y-1">
-                <div>檔案路徑：<code className="bg-slate-100 px-1 py-0.5 rounded font-mono">{ADMISSION_SCORES_SLOT.filePath}</code></div>
-                <div>錄取標準紀錄：<strong>{ADMISSION_SCORES_SLOT.rowCount} 筆</strong></div>
+
+              {/* District Status Filter Pills */}
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="text-xs font-bold text-slate-600 mr-1">門檻狀態快篩：</span>
+                <button
+                  type="button"
+                  onClick={() => setAdmissionDistrictFilter("all")}
+                  className={`px-3 py-1.5 rounded-full text-xs font-bold transition flex items-center gap-1.5 cursor-pointer ${
+                    admissionDistrictFilter === "all"
+                      ? "bg-slate-900 text-white shadow-2xs"
+                      : "bg-white text-slate-700 border border-slate-200 hover:bg-slate-50"
+                  }`}
+                  style={admissionDistrictFilter === "all" ? { color: "#ffffff" } : undefined}
+                >
+                  <span>全部就學區 (15 區)</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setAdmissionDistrictFilter("has_data")}
+                  className={`px-3 py-1.5 rounded-full text-xs font-bold transition flex items-center gap-1.5 cursor-pointer ${
+                    admissionDistrictFilter === "has_data"
+                      ? "bg-emerald-600 text-white shadow-2xs"
+                      : "bg-white text-emerald-800 border border-emerald-300 hover:bg-emerald-50"
+                  }`}
+                  style={admissionDistrictFilter === "has_data" ? { color: "#ffffff" } : undefined}
+                >
+                  <span className="w-2 h-2 rounded-full bg-current" />
+                  <span>已收錄門檻 ({admissionWithDataCount} 區)</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setAdmissionDistrictFilter("empty")}
+                  className={`px-3 py-1.5 rounded-full text-xs font-bold transition flex items-center gap-1.5 cursor-pointer ${
+                    admissionDistrictFilter === "empty"
+                      ? "bg-amber-600 text-white shadow-2xs"
+                      : "bg-white text-amber-800 border border-amber-300 hover:bg-amber-50"
+                  }`}
+                  style={admissionDistrictFilter === "empty" ? { color: "#ffffff" } : undefined}
+                >
+                  <span className="w-2 h-2 rounded-full bg-current" />
+                  <span>資料擴建中 ({admissionEmptyCount} 區)</span>
+                </button>
+              </div>
+
+              {/* Geographic Zones (4 Zones: North, Central, South, East & Islands) */}
+              <div className="space-y-8">
+                {GEOGRAPHIC_ZONES.map((zone) => {
+                  const zoneSlots = REGIONAL_ADMISSION_SLOTS.filter((s) =>
+                    (zone.districtIds as readonly string[]).includes(s.id)
+                  );
+                  const matchingSlots = zoneSlots.filter((slot) => {
+                    if (admissionDistrictFilter === "has_data") return slot.rowCount > 0;
+                    if (admissionDistrictFilter === "empty") return slot.rowCount === 0;
+                    return true;
+                  });
+
+                  if (matchingSlots.length === 0) return null;
+
+                  return (
+                    <div key={zone.id} className="space-y-3">
+                      {/* Zone Header with Clear Badge */}
+                      <div className="flex items-center justify-between pb-2 border-b-2 border-slate-200">
+                        <div className="flex items-center gap-2">
+                          <h3 className="text-base font-extrabold text-[#1d1d1f] m-0">
+                            【{zone.name}】
+                          </h3>
+                          <span className="text-xs font-semibold text-slate-600 bg-slate-100 px-2 py-0.5 rounded-md">
+                            {zone.tag}
+                          </span>
+                        </div>
+                        <span className="text-xs font-bold text-slate-700 bg-white border border-slate-300 px-2.5 py-0.5 rounded-full shadow-2xs">
+                          {matchingSlots.length} 區
+                        </span>
+                      </div>
+
+                      {/* District Cards Grid */}
+                      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                        {matchingSlots.map((slot) => {
+                          const hasData = slot.rowCount > 0;
+
+                          return (
+                            <article
+                              key={slot.id}
+                              className={`bg-white rounded-2xl border border-slate-200/90 p-5 shadow-2xs hover:shadow-xs transition flex flex-col justify-between gap-4 border-l-4 ${
+                                hasData ? "border-l-emerald-500" : "border-l-amber-500"
+                              }`}
+                            >
+                              <div className="space-y-3">
+                                <div className="flex items-center justify-between gap-2">
+                                  <h4 className="text-lg font-bold text-[#1d1d1f] m-0 flex items-center gap-2">
+                                    <span>{slot.name}</span>
+                                  </h4>
+
+                                  {/* Status Capsule */}
+                                  <span
+                                    className={`px-3 py-1 rounded-full text-xs font-bold flex items-center gap-1.5 ${
+                                      hasData
+                                        ? "bg-emerald-100 text-emerald-900 border border-emerald-300"
+                                        : "bg-amber-100 text-amber-900 border border-amber-300"
+                                    }`}
+                                  >
+                                    <span
+                                      className={`w-2 h-2 rounded-full inline-block ${
+                                        hasData ? "bg-emerald-600" : "bg-amber-600"
+                                      }`}
+                                    />
+                                    <span>
+                                      {hasData ? `已收錄 (${slot.rowCount} 筆)` : "資料擴建中 (0 筆)"}
+                                    </span>
+                                  </span>
+                                </div>
+
+                                <div className="text-xs space-y-1.5 bg-slate-50 p-2.5 rounded-xl border border-slate-100">
+                                  <div className="flex items-center justify-between">
+                                    <span className="text-[#424245] font-semibold">門檻紀錄</span>
+                                    <strong className={`font-bold ${hasData ? "text-[#0071e3]" : "text-slate-500"}`}>
+                                      {slot.rowCount} 筆
+                                    </strong>
+                                  </div>
+                                  <div className="flex items-center justify-between">
+                                    <span className="text-[#424245] font-semibold">檔案名稱</span>
+                                    <span className="font-mono text-[11px] text-[#1d1d1f] font-medium truncate max-w-[190px]">
+                                      {slot.fileName}
+                                    </span>
+                                  </div>
+                                  <div className="flex items-center justify-between">
+                                    <span className="text-[#424245] font-semibold">分槽路徑</span>
+                                    <span className="font-mono text-[10px] text-slate-500 truncate max-w-[190px]" title={slot.csvPath}>
+                                      {slot.csvPath}
+                                    </span>
+                                  </div>
+                                </div>
+                              </div>
+
+                              <div className="pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
+                                <div className="flex items-center gap-2">
+                                  <a
+                                    href={slot.githubEditUrl}
+                                    target="_blank"
+                                    rel="noreferrer"
+                                    className="admin-btn-primary inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold !text-white bg-[#0071e3] hover:bg-[#0077ed] transition shadow-2xs"
+                                    style={{ color: "#ffffff" }}
+                                  >
+                                    GitHub 編輯 ↗
+                                  </a>
+                                  <a
+                                    href={slot.githubRawUrl}
+                                    target="_blank"
+                                    rel="noreferrer"
+                                    className="inline-flex items-center px-2.5 py-1.5 rounded-full text-xs font-medium text-slate-600 bg-slate-100 hover:bg-slate-200 transition"
+                                  >
+                                    檢視 CSV
+                                  </a>
+                                </div>
+                                <Link
+                                  href={`/schools/history?district=${slot.id}`}
+                                  target="_blank"
+                                  className="text-xs text-slate-600 hover:text-slate-900 font-semibold"
+                                >
+                                  前台預覽 →
+                                </Link>
+                              </div>
+                            </article>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  );
+                })}
               </div>
             </div>
           )}

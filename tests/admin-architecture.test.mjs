@@ -11,6 +11,7 @@ test("admin console exposes 4 core segmented slots and a shared shell", async ()
   assert.match(consoleComp, /REGIONAL_SCHOOL_SLOTS/);
   assert.match(consoleComp, /MAP_COORDINATES_SLOT/);
   assert.match(consoleComp, /ADMISSION_SCORES_SLOT/);
+  assert.match(consoleComp, /REGIONAL_ADMISSION_SLOTS/);
   assert.match(consoleComp, /SENIOR_SHARES_SLOT/);
 });
 
