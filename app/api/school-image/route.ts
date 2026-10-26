@@ -1,4 +1,5 @@
 import cache from "@/content/schools/generated/school-image-cache.json";
+import schoolPhotosData from "@/content/schools/generated/school-photos.json" with { type: "json" };
 import { getSchoolMediaMetadata } from "@/db/school-media-store";
 import { getSchoolSearchIndex } from "@/lib/school-search-index";
 
@@ -14,11 +15,28 @@ export async function GET(request: Request) {
   } catch {
     // The static resolver remains usable in local preview environments without D1.
   }
-  return Response.json({
-    ok: true,
-    schoolCode: code,
-    image: record,
-    adminMedia: override ? {
+
+  // Fallback to canonical compiled CSV data (data/school_photos.csv) if D1 has no override
+  const csvRecord = (schoolPhotosData as { map?: Record<string, {
+    schoolCode?: string;
+    schoolName?: string;
+    imageUrl?: string;
+    thumbnailUrl?: string;
+    authorName?: string;
+    licenseName?: string;
+    licenseUrl?: string;
+    sourceType?: string;
+    sourceArticleUrl?: string;
+    sourceFilePageUrl?: string;
+    modificationNotes?: string;
+    verificationStatus?: string;
+    publicationStatus?: string;
+    updatedAt?: string;
+  }> })?.map?.[code];
+
+  let adminMedia = null;
+  if (override) {
+    adminMedia = {
       coverImage: override.storage_provider === "imagekit" && /^https:\/\//.test(override.image_url) ? override.image_url : `/api/school-media?code=${encodeURIComponent(code)}`,
       source: override.source,
       sourceUrl: override.source_url,
@@ -36,6 +54,33 @@ export async function GET(request: Request) {
       verificationStatus: override.verification_status || "verified",
       publicationStatus: override.publication_status || "published",
       verifiedAt: override.verified_at || "",
-    } : null,
+    };
+  } else if (csvRecord && csvRecord.imageUrl) {
+    adminMedia = {
+      coverImage: csvRecord.imageUrl,
+      source: csvRecord.sourceType || "wikimedia-commons",
+      sourceUrl: csvRecord.sourceFilePageUrl || csvRecord.sourceArticleUrl || "",
+      alt: csvRecord.schoolName || school.name,
+      updatedAt: csvRecord.updatedAt || "",
+      sourceType: csvRecord.sourceType || "wikimedia_commons",
+      sourceArticleUrl: csvRecord.sourceArticleUrl || "",
+      sourceFilePageUrl: csvRecord.sourceFilePageUrl || "",
+      sourceImageUrl: csvRecord.imageUrl,
+      authorName: csvRecord.authorName || "",
+      licenseName: csvRecord.licenseName || "",
+      licenseUrl: csvRecord.licenseUrl || "",
+      attributionText: `${csvRecord.authorName || ""} · ${csvRecord.licenseName || ""}`,
+      modificationNotes: csvRecord.modificationNotes || "",
+      verificationStatus: csvRecord.verificationStatus || "verified",
+      publicationStatus: csvRecord.publicationStatus || "published",
+      verifiedAt: csvRecord.updatedAt || "",
+    };
+  }
+
+  return Response.json({
+    ok: true,
+    schoolCode: code,
+    image: record,
+    adminMedia,
   }, { headers: { "cache-control": "public, max-age=60, s-maxage=300, stale-while-revalidate=3600" } });
 }

@@ -23,6 +23,7 @@ import { AdminAuthorizationError, requireAdminRole } from "../../../admin/auth";
 import { getSchoolSearchIndex } from "../../../../lib/school-search-index";
 import { deleteImageKitFile, getImageKitConfig, uploadSchoolImageToImageKit } from "../../../../lib/imagekit-server";
 import { assertSameOrigin } from "../../../../lib/admin-security";
+import { syncSchoolPhotoToCsv, removeSchoolPhotoFromCsv } from "../../../../lib/school-photo-sync";
 
 export const dynamic = "force-dynamic";
 
@@ -90,6 +91,7 @@ export async function POST(request: Request) {
       catch { return respond(request, "school_image_delete_failed"); }
     }
     await deleteSchoolMediaMetadata(schoolCode);
+    await removeSchoolPhotoFromCsv(schoolCode);
     if (current?.storage_provider !== "imagekit" && current) await deleteAdminFile(current.file_id);
     if (current) await writeMediaAudit(admin.user.lineUserId, admin.user.displayName, "publish", schoolCode, school.name, current.file_id, "");
     return respond(request, "school_image_removed");
@@ -208,6 +210,22 @@ export async function POST(request: Request) {
         updated_at: createdAt,
       });
       await markSchoolMediaDraftPublished(draft.id, admin.user.lineUserId);
+      await syncSchoolPhotoToCsv({
+        school_code: schoolCode,
+        school_name: school.name,
+        image_url: image.url,
+        thumbnail_url: image.thumbnailUrl,
+        author_name: draft.author_name || draft.credit || "學校官方",
+        license_name: draft.license_name || draft.license || "學校官方公開／JSHS 授權",
+        license_url: draft.license_url || "",
+        source_type: draft.source_type || "licensed-public",
+        source_article_url: draft.source_article_url || "",
+        source_file_page_url: draft.source_file_page_url || "",
+        modification_notes: draft.modification_notes || "照片依介面卡片規格調適呈現",
+        verification_status: draft.verification_status || "verified",
+        publication_status: "published",
+        updated_at: createdAt,
+      });
       await writeMediaAudit(admin.user.lineUserId, admin.user.displayName, "publish", schoolCode, school.name, previousDraft?.file_id || "", image.fileId);
       return respond(request, "school_image_published", { fileId: image.fileId, url: image.url, schoolCode });
     } catch (pubErr) {
@@ -247,6 +265,22 @@ async function publishDraft(request: Request, form: FormData, adminId: string, a
     updated_at: publishedAt,
   });
   await markSchoolMediaDraftPublished(draftId, adminId);
+  await syncSchoolPhotoToCsv({
+    school_code: draft.school_code,
+    school_name: school.name,
+    image_url: draft.image_url,
+    thumbnail_url: draft.thumbnail_url,
+    author_name: draft.author_name || draft.credit || "學校官方",
+    license_name: draft.license_name || draft.license || "學校官方公開／JSHS 授權",
+    license_url: draft.license_url || "",
+    source_type: draft.source_type || "wikimedia-commons",
+    source_article_url: draft.source_article_url || "",
+    source_file_page_url: draft.source_file_page_url || "",
+    modification_notes: draft.modification_notes || "照片依介面卡片規格調適呈現",
+    verification_status: draft.verification_status || "verified",
+    publication_status: "published",
+    updated_at: publishedAt,
+  });
   await writeMediaAudit(adminId, adminName, "publish", draft.school_code, school.name, current?.file_id || "", draft.file_id);
   if (current && current.file_id !== draft.file_id) await cleanUpUnpersistedImage(current.file_id, "replaced_published_image");
   return respond(request, "school_image_published", { fileId: draft.file_id, url: draft.image_url, schoolCode: draft.school_code });
@@ -356,6 +390,22 @@ async function importWikipediaPhoto(
   if (directPublish) {
     await saveSchoolMediaMetadata(metadataPayload);
     await markSchoolMediaDraftPublished(draft.id, adminId);
+    await syncSchoolPhotoToCsv({
+      school_code: school.code,
+      school_name: school.name,
+      image_url: imageUrl,
+      thumbnail_url: thumbnailUrl,
+      author_name: authorName,
+      license_name: licenseName,
+      license_url: licenseUrl,
+      source_type: "wikimedia-commons",
+      source_article_url: sourceArticleUrl,
+      source_file_page_url: sourceFilePageUrl,
+      modification_notes: "照片尺寸依介面卡片規格調適呈現，未進行實質改作",
+      verification_status: "verified",
+      publication_status: "published",
+      updated_at: createdAt,
+    });
     await writeMediaAudit(adminId, adminName, "publish", school.code, school.name, current?.file_id || "", fileId);
     return respond(request, "school_image_published", { fileId, url: imageUrl, schoolCode: school.code });
   }

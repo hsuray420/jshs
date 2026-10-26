@@ -202,6 +202,21 @@ export const REGIONAL_SCHOOL_SLOTS: readonly RegionalSchoolSlot[] = [
   },
 ];
 
+export const SCHOOL_PHOTOS_SLOT = {
+  id: "school_photos",
+  name: "學校實景照片與 CC 授權資料庫",
+  featureName: "校園相片與 CC 授權",
+  featureHref: "/schools",
+  fileName: "school_photos.csv",
+  filePath: "data/school_photos.csv",
+  rowCount: 9,
+  columnsCount: 14,
+  lastUpdated: "2026-10-26",
+  description: "全臺學校實景封面照片、作者署名、Creative Commons 授權條款與原始檔案說明頁連結；在 GitHub 修改後前台照片與授權區塊即刻同步。",
+  githubEditUrl: getGitHubEditUrl("data/school_photos.csv"),
+  githubRawUrl: getGitHubRawUrl("data/school_photos.csv"),
+} as const;
+
 export const MAP_COORDINATES_SLOT = {
   id: "coordinates",
   name: "學校經緯度座標主檔",
@@ -419,5 +434,43 @@ export function formatReviewToCsvRow(review: {
     escape(review.content),
     escape("published"),
     escape(new Date().toISOString()),
+  ].join(",");
+}
+
+export function formatSchoolPhotoToCsvRow(photo: {
+  school_code: string;
+  school_name: string;
+  image_url: string;
+  thumbnail_url?: string;
+  author_name: string;
+  license_name: string;
+  license_url?: string;
+  source_type?: string;
+  source_article_url?: string;
+  source_file_page_url?: string;
+  modification_notes?: string;
+  verification_status?: string;
+  publication_status?: string;
+  updated_at?: string;
+}): string {
+  const escape = (val: string | undefined | null) => {
+    if (!val) return '""';
+    return `"${String(val).replace(/"/g, '""')}"`;
+  };
+  return [
+    escape(photo.school_code),
+    escape(photo.school_name),
+    escape(photo.image_url),
+    escape(photo.thumbnail_url || photo.image_url),
+    escape(photo.author_name),
+    escape(photo.license_name),
+    escape(photo.license_url || ""),
+    escape(photo.source_type || "wikimedia-commons"),
+    escape(photo.source_article_url || ""),
+    escape(photo.source_file_page_url || ""),
+    escape(photo.modification_notes || "裁切為 16:9 封面，依原授權條款分享"),
+    escape(photo.verification_status || "verified"),
+    escape(photo.publication_status || "published"),
+    escape(photo.updated_at || new Date().toISOString()),
   ].join(",");
 }

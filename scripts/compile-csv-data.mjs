@@ -229,6 +229,40 @@ async function compileSeniorShares() {
   console.log(`Compiled senior-shares: ${records.length} records`);
 }
 
+// 10. School Photos & CC Licensing
+async function compileSchoolPhotos() {
+  const path = resolve(root, "data/school_photos.csv");
+  if (!existsSync(path)) return;
+  const raw = await readFile(path, "utf8");
+  const parsed = parseCsv(raw);
+  const map = {};
+  const list = [];
+  for (const row of parsed) {
+    const code = row["school_code"] || row["學校代碼"] || "";
+    if (!code) continue;
+    const item = {
+      schoolCode: code,
+      schoolName: row["school_name"] || row["學校名稱"] || "",
+      imageUrl: row["image_url"] || row["照片網址"] || "",
+      thumbnailUrl: row["thumbnail_url"] || row["縮圖網址"] || row["image_url"] || "",
+      authorName: row["author_name"] || row["作者署名"] || "",
+      licenseName: row["license_name"] || row["授權名稱"] || "",
+      licenseUrl: row["license_url"] || row["授權條款網址"] || "",
+      sourceType: row["source_type"] || row["來源類型"] || "wikimedia-commons",
+      sourceArticleUrl: row["source_article_url"] || row["條目網址"] || "",
+      sourceFilePageUrl: row["source_file_page_url"] || row["檔案說明頁網址"] || "",
+      modificationNotes: row["modification_notes"] || row["修改說明"] || "",
+      verificationStatus: row["verification_status"] || row["審核狀態"] || "verified",
+      publicationStatus: row["publication_status"] || row["發布狀態"] || "published",
+      updatedAt: row["updated_at"] || row["更新時間"] || new Date().toISOString(),
+    };
+    map[code] = item;
+    list.push(item);
+  }
+  await writeOutputs("school-photos", { map, list });
+  console.log(`Compiled school-photos: ${list.length} records`);
+}
+
 async function run() {
   await compileMockAnswers();
   await compileSchedules();
@@ -239,6 +273,7 @@ async function run() {
   await compileAdmissionGuides();
   await compileTrustSources();
   await compileSeniorShares();
+  await compileSchoolPhotos();
   console.log("All CSV data successfully compiled into production JSON artifacts!");
 }
 

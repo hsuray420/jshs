@@ -153,3 +153,40 @@ test("後台支援 AI 維基百科搜尋與人工上傳之完整工作流", asyn
   assert.ok(imagekitManager.includes("AI 搜尋維基百科照片"), "介面具備 AI 搜尋學校照片操作入口");
   assert.ok(aiSearchComponent.includes("handleImportPhoto"), "AI 搜尋介面具備匯入/核准發布工作流程");
 });
+
+test("發布與 CC 授權資料具備專屬 GitHub CSV（data/school_photos.csv），支援雙向綁定與 GitHub 線上編輯", async () => {
+  const { SCHOOL_PHOTOS_SLOT } = await import("../lib/csv-data-registry.ts");
+  const photosCsv = await readFile(resolve(root, "data/school_photos.csv"), "utf8");
+  const photosJson = JSON.parse(await readFile(resolve(root, "content/schools/generated/school-photos.json"), "utf8"));
+  const mediaApi = await readFile(resolve(root, "app/api/admin/school-media/route.ts"), "utf8");
+  const imageApi = await readFile(resolve(root, "app/api/school-image/route.ts"), "utf8");
+  const managerComponent = await readFile(resolve(root, "components/admin-imagekit-manager.tsx"), "utf8");
+
+  // 1. data/school_photos.csv 存在且包含完整 CC 授權與相片中繼資料欄位
+  assert.ok(photosCsv.includes("school_code,school_name,image_url"), "CSV 必須包含學校與照片欄位");
+  assert.ok(photosCsv.includes("author_name,license_name,license_url"), "CSV 必須包含 CC 授權與作者欄位");
+
+  // 2. 編譯產物 content/schools/generated/school-photos.json 正常產出
+  assert.ok(photosJson.map && Object.keys(photosJson.map).length > 0, "編譯 JSON 需包含 map 查找表");
+  assert.ok(photosJson.map["353301"], "必須收錄建國中學校園實景照片");
+  assert.equal(photosJson.map["353301"].authorName, "Yu tptw");
+  assert.equal(photosJson.map["353301"].licenseName, "CC BY-SA 4.0");
+
+  // 3. 後台插槽登記直接指向 GitHub main 分支
+  assert.equal(
+    SCHOOL_PHOTOS_SLOT.githubEditUrl,
+    "https://github.com/hsuray420/jshs/edit/main/data/school_photos.csv",
+    "後台按鈕必須直接指向 GitHub main 分支編輯頁面"
+  );
+
+  // 4. 前台讀取 API 具備 CSV 回退綁定
+  assert.ok(imageApi.includes("schoolPhotosData"), "學校圖片 API 必須引入編譯後之學校相片 JSON");
+  assert.ok(imageApi.includes("csvRecord"), "若 D1 無覆蓋資料，必須讀取 CSV 中繼資料");
+
+  // 5. 後台發布動作同步寫入 CSV
+  assert.ok(mediaApi.includes("syncSchoolPhotoToCsv"), "發布照片時必須調用 syncSchoolPhotoToCsv 同步寫入 CSV");
+  assert.ok(mediaApi.includes("removeSchoolPhotoFromCsv"), "移除照片時必須調用 removeSchoolPhotoFromCsv 保持同步");
+
+  // 6. 後台介面具備前往 GitHub 編輯 CC 授權 CSV 按鈕
+  assert.ok(managerComponent.includes("前往 GitHub 編輯 CC 授權 CSV ↗"), "管理介面必須包含前往 GitHub 編輯按鈕");
+});
