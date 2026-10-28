@@ -23,6 +23,7 @@ export type AdminChallengePayload = {
   otpSalt: string;
   expires: number;
   attempts: number;
+  emailVerified?: boolean;
 };
 
 export type TotpConfig = {
@@ -89,6 +90,7 @@ export async function startAdmin2FAChallenge({
     otpSalt,
     expires: Date.now() + OTP_VALIDITY_SECONDS * 1000,
     attempts: 0,
+    emailVerified: false,
   };
 
   // Dispatch the email
@@ -107,13 +109,131 @@ export async function startAdmin2FAChallenge({
 }
 
 /**
+ * Verify only the Email OTP against the active challenge (Step 1).
+ * On success, sets emailVerified = true in the challenge cookie.
+ */
+export async function verifyAdminEmailOtp({
+  emailCode,
+}: {
+  emailCode: string;
+}): Promise<
+  | { success: true }
+  | {
+      success: false;
+      reason: "no_challenge" | "expired" | "max_attempts" | "invalid_email_code";
+      attempts: number;
+    }
+> {
+  const challenge = await getAdminChallenge();
+  if (!challenge) {
+    return { success: false, reason: "no_challenge", attempts: 0 };
+  }
+
+  if (Date.now() > challenge.expires) {
+    await clearAdminChallengeCookie();
+    return { success: false, reason: "expired", attempts: challenge.attempts };
+  }
+
+  if (challenge.attempts >= MAX_VERIFY_ATTEMPTS) {
+    await clearAdminChallengeCookie();
+    return { success: false, reason: "max_attempts", attempts: challenge.attempts };
+  }
+
+  const secret = getSessionSecret();
+  const candidateHash = await hashOtpCode(emailCode.trim(), secret, challenge.otpSalt);
+  if (!constantTimeEqual(candidateHash, challenge.otpHash)) {
+    challenge.attempts += 1;
+    if (challenge.attempts >= MAX_VERIFY_ATTEMPTS) {
+      await clearAdminChallengeCookie();
+      return { success: false, reason: "max_attempts", attempts: challenge.attempts };
+    }
+    await setChallengeCookie(challenge);
+    return { success: false, reason: "invalid_email_code", attempts: challenge.attempts };
+  }
+
+  // Mark step 1 email verified
+  challenge.emailVerified = true;
+  await setChallengeCookie(challenge);
+  return { success: true };
+}
+
+/**
+ * Verify only the Google Authenticator TOTP against the active challenge (Step 2).
+ * Requires emailVerified to be true.
+ */
+export async function verifyAdminTotp({
+  totpCode,
+}: {
+  totpCode: string;
+}): Promise<
+  | { success: true; session: Omit<AdminSession, "email"> }
+  | {
+      success: false;
+      reason: "no_challenge" | "expired" | "max_attempts" | "email_not_verified" | "invalid_totp_code";
+      attempts: number;
+    }
+> {
+  const challenge = await getAdminChallenge();
+  if (!challenge) {
+    return { success: false, reason: "no_challenge", attempts: 0 };
+  }
+
+  if (Date.now() > challenge.expires) {
+    await clearAdminChallengeCookie();
+    return { success: false, reason: "expired", attempts: challenge.attempts };
+  }
+
+  if (challenge.attempts >= MAX_VERIFY_ATTEMPTS) {
+    await clearAdminChallengeCookie();
+    return { success: false, reason: "max_attempts", attempts: challenge.attempts };
+  }
+
+  if (!challenge.emailVerified) {
+    return { success: false, reason: "email_not_verified", attempts: challenge.attempts };
+  }
+
+  const totpConfig = await getAdminTotpConfig();
+  const isTotpValid = await verifyTotpToken(totpCode.trim(), totpConfig.secret, {
+    window: 1, // allow +/- 30s
+  });
+
+  if (!isTotpValid) {
+    challenge.attempts += 1;
+    if (challenge.attempts >= MAX_VERIFY_ATTEMPTS) {
+      await clearAdminChallengeCookie();
+      return { success: false, reason: "max_attempts", attempts: challenge.attempts };
+    }
+    await setChallengeCookie(challenge);
+    return { success: false, reason: "invalid_totp_code", attempts: challenge.attempts };
+  }
+
+  // If first time, confirm TOTP
+  if (!totpConfig.confirmed) {
+    await confirmAdminTotp();
+  }
+
+  // Clear challenge cookie
+  await clearAdminChallengeCookie();
+
+  return {
+    success: true,
+    session: {
+      lineUserId: challenge.lineUserId,
+      displayName: challenge.displayName,
+      pictureUrl: challenge.pictureUrl,
+      role: challenge.role,
+    },
+  };
+}
+
+/**
  * Verify both Email OTP and Google Authenticator TOTP against the active challenge.
  */
 export async function verifyAdmin2FA({
   emailCode,
   totpCode,
 }: {
-  emailCode: string;
+  emailCode?: string;
   totpCode: string;
 }): Promise<
   | { success: true; session: Omit<AdminSession, "email"> }
@@ -134,13 +254,19 @@ export async function verifyAdmin2FA({
     return { success: false, reason: "max_attempts" };
   }
 
-  // 1. Verify Email OTP
-  const secret = getSessionSecret();
-  const candidateHash = await hashOtpCode(emailCode.trim(), secret, challenge.otpSalt);
-  if (!constantTimeEqual(candidateHash, challenge.otpHash)) {
-    challenge.attempts += 1;
-    await setChallengeCookie(challenge);
-    return { success: false, reason: "invalid_email_code" };
+  // 1. Verify Email OTP if not already marked verified
+  if (!challenge.emailVerified) {
+    if (!emailCode) {
+      return { success: false, reason: "invalid_email_code" };
+    }
+    const secret = getSessionSecret();
+    const candidateHash = await hashOtpCode(emailCode.trim(), secret, challenge.otpSalt);
+    if (!constantTimeEqual(candidateHash, challenge.otpHash)) {
+      challenge.attempts += 1;
+      await setChallengeCookie(challenge);
+      return { success: false, reason: "invalid_email_code" };
+    }
+    challenge.emailVerified = true;
   }
 
   // 2. Verify Google Authenticator TOTP
@@ -188,6 +314,7 @@ export async function resendAdminOtpEmail(ipAddress?: string): Promise<{ ok: boo
   challenge.otpHash = otpHash;
   challenge.expires = Date.now() + OTP_VALIDITY_SECONDS * 1000;
   challenge.attempts = 0; // reset attempts for fresh code
+  challenge.emailVerified = false; // reset email verification for fresh code
 
   const emailResult = await sendAdminOtpEmail({
     to: challenge.email,
