@@ -27,6 +27,13 @@ export function SchoolReviewModal({
   const [selectedSchoolName, setSelectedSchoolName] = useState(initialSchoolName);
   const [schools, setSchools] = useState<readonly SchoolSearchIndexEntry[]>([]);
 
+  // Keep district in sync when parent initialDistrict changes and modal is not locked
+  const [prevInitialDistrict, setPrevInitialDistrict] = useState(initialDistrict);
+  if (!lockSchool && initialDistrict !== prevInitialDistrict) {
+    setPrevInitialDistrict(initialDistrict);
+    setSelectedDistrict(initialDistrict);
+  }
+
   const district = lockSchool ? initialDistrict : selectedDistrict;
   const schoolCode = lockSchool ? initialSchoolCode : selectedSchoolCode;
   const schoolName = lockSchool ? initialSchoolName : selectedSchoolName;
@@ -141,8 +148,14 @@ export function SchoolReviewModal({
   }
 
   // Filtered schools for select dropdown
+  const districtLabel = schoolDistrictOptions.find((opt) => opt.code === district)?.label;
   const districtSchools = schools.filter(
-    (s) => !district || district === "all" || s.admissionDistricts.some((d) => d.includes(district))
+    (s) =>
+      !district ||
+      district === "all" ||
+      (districtLabel
+        ? s.admissionDistricts.some((d) => d === districtLabel || (districtLabel !== "基北區" && d.includes(districtLabel)) || districtLabel.includes(d))
+        : false)
   );
 
   return (

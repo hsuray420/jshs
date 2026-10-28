@@ -81,6 +81,46 @@ const DISTRICT_GUIDES: Record<string, { title: string; subtitle: string; tip: st
     subtitle: "會考總分 30 分＋多元學習表現 50 分",
     tip: "超額比序先比總分，同分再比多元分數與會考單科成績。臺南一中、臺南女中落點約落在 5A 26~30 分之間。",
   },
+  yunlin: {
+    title: "雲林區免試入學門檻解析",
+    subtitle: "超額比序總積分 100 分（會考 30 分、多元學習 40 分、志願序 30 分）",
+    tip: "會考滿分 30 分（各科精熟 6 分、基礎 4 分、待加強 2 分）。同分超額比序依序比總積分、多元學習表現、會考總積分，再比會考各科標示（國、英、數、自、社）與各科點數。斗六高中、虎尾高中落點約落在 2A3B~3A2B 之間。",
+  },
+  chiayi: {
+    title: "嘉義區（嘉義市、嘉義縣）免試入學門檻解析",
+    subtitle: "超額比序總積分 90 分（會考 30 分、多元表現 30 分、志願序 30 分）",
+    tip: "會考五科各科 6 分（精熟 6分、基礎 4分、待加強 2分），五科滿分 30 分。同分超額比序依序採計會考總積點（各科 A++ 7點至 C 1點，上限 35 點）、單科精熟標記。第一志願嘉義高中、嘉義女中落點約為 5A 或 4A1B 18~24 點以上。",
+  },
+  pingtung: {
+    title: "屏東區免試入學門檻解析",
+    subtitle: "超額比序總積分 90 分（會考 30 分、多元學習 30 分、志願序 30 分）",
+    tip: "會考五科每科精熟 6 分、基礎 4 分、待加強 2 分，合計 30 分。同分超額比序時先比多元學習表現，次比會考五科總積分與各科等級標示。屏東高中、屏東女中落點約在 2A3B~3A2B 左右。",
+  },
+  ilan: {
+    title: "宜蘭區免試入學門檻解析",
+    subtitle: "超額比序總積分 50 分（會考滿分 15 分＋均衡學習 15 分＋多元學習 15 分＋志願序 5 分）",
+    tip: "會考各科精熟 3 分、基礎 2 分、待加強 1 分，合計 15 分。同分超額比序時先比五科總積點（A++ 7點至 C 1點，上限 35 點）與國英數單科標示。宜蘭高中、羅東高中落點通常需 5A 或 4A1B，並依標記點數篩選。",
+  },
+  hualien: {
+    title: "花蓮區免試入學門檻解析",
+    subtitle: "超額比序總分 100 分（會考 30 分、多元學習 40 分、志願序 30 分）",
+    tip: "會考五科各科精熟 6 分、基礎 4 分、待加強 2 分，滿分 30 分。超額比序同分時依序比多元學習表現、會考總積點（35點制）與寫作測驗級分。花蓮高中、花蓮女中普通科標準約在 3A2B~4A1B 左右。",
+  },
+  taitung: {
+    title: "臺東區免試入學門檻解析",
+    subtitle: "超額比序總積分 100 分（會考 30 分、多元學習表現 40 分、志願序 30 分）",
+    tip: "會考成績採三等第積分（每科精熟 6 分、基礎 4 分、待加強 2 分）。同分超額比序優先檢視多元學習與弱勢扶助，再比會考總積點與單科標示。臺東高中、臺東女中落點約在 1A4B~2A3B 以上。",
+  },
+  penghu: {
+    title: "澎湖區免試入學門檻解析",
+    subtitle: "超額比序總積分 100 分（會考 30 分、多元學習表現 40 分、志願序 30 分）",
+    tip: "會考五科滿分 30 分（精熟 6 分、基礎 4 分、待加強 2 分）。超額比序先比多元表現、弱勢身分，再比會考各科等級與寫作測驗。馬公高中普通科落點約在 1A4B~5B 之間。",
+  },
+  kinmen: {
+    title: "金門區免試入學門檻解析",
+    subtitle: "超額比序總積分 100 分（會考 30 分、健全體魄與多元學習 40 分、志願序 30 分）",
+    tip: "會考各科精熟 6 分、基礎 4 分、待加強 2 分。同分時比序依序採計多元學習分數、會考各科標記點數（A++~C）。金門高中錄取門檻約在 5B 左右。",
+  },
 };
 
 const COMMON_ALIASES: Record<string, string[]> = {
@@ -176,6 +216,141 @@ function matchesHistoryRecord(record: HistoryRecord, rawQuery: string): boolean 
   return false;
 }
 
+// Score format classifier
+export function getScoreFormat(str: string): "grades" | "integrals" | "points" | "unknown" {
+  if (!str) return "unknown";
+  if (/[A-Ca-c]/.test(str)) {
+    return "grades";
+  }
+  if (str.includes("分")) {
+    return "integrals";
+  }
+  if (str.includes("點") || /\d+[\s/-]+\d+/.test(str) || /\d+\s*\(\d+\)/.test(str) || /^\d+(\.\d+)?$/.test(str.trim())) {
+    return "points";
+  }
+  return "unknown";
+}
+
+// Parses letter grade breakdown into a comparable numeric weight
+function parseGradeWeight(str: string): number {
+  if (!str) return 0;
+  let a = 0;
+  let b = 0;
+  let c = 0;
+
+  const match5A = str.match(/5A/i);
+  const match5B = str.match(/5B/i);
+  const match5C = str.match(/5C/i);
+
+  if (match5A) a = 5;
+  else if (match5B) b = 5;
+  else if (match5C) c = 5;
+  else {
+    const mA = str.match(/(\d+)A/i);
+    const mB = str.match(/(\d+)B/i);
+    const mC = str.match(/(\d+)C/i);
+    if (mA) a = parseInt(mA[1], 10);
+    if (mB) b = parseInt(mB[1], 10);
+    if (mC) c = parseInt(mC[1], 10);
+  }
+
+  let plus = 0;
+  const mPlus = str.match(/(\d+)\s*\+/);
+  if (mPlus) {
+    plus = parseInt(mPlus[1], 10);
+  } else {
+    const plusCount = (str.match(/\+/g) || []).length;
+    if (plusCount > 0) plus = plusCount;
+  }
+
+  let essay = 0;
+  const mEssay = str.match(/作文\s*(\d+)/);
+  if (mEssay) essay = parseInt(mEssay[1], 10);
+
+  let pts = 0;
+  const mPts = str.match(/(\d+)\s*點/);
+  if (mPts) pts = parseInt(mPts[1], 10);
+
+  return a * 10000 + b * 1000 + c * 100 + plus * 10 + pts + essay * 0.1;
+}
+
+// Parses integrals (e.g. 34.6分 / 111點)
+function parseIntegralWeight(str: string): number {
+  if (!str) return 0;
+  const mScore = str.match(/(\d+(?:\.\d+)?)\s*分/);
+  const mPts = str.match(/(\d+)\s*點/);
+  const score = mScore ? parseFloat(mScore[1]) : 0;
+  const pts = mPts ? parseFloat(mPts[1]) : 0;
+  return score * 1000 + pts;
+}
+
+// Parses points (e.g. 89 (60), 40 點, 83-93)
+function parsePointsWeight(str: string): number {
+  if (!str) return 0;
+  const mPts = str.match(/(\d+(?:\.\d+)?)\s*點/);
+  if (mPts) return parseFloat(mPts[1]);
+  const mParen = str.match(/^(\d+(?:\.\d+)?)/);
+  if (mParen) return parseFloat(mParen[1]);
+  const m = str.match(/(\d+(?:\.\d+)?)/);
+  return m ? parseFloat(m[1]) : 0;
+}
+
+// Global score weight for sorting
+function parseSingleScoreWeight(str: string): number {
+  if (!str) return 0;
+  const fmt = getScoreFormat(str);
+  if (fmt === "grades") {
+    return parseGradeWeight(str);
+  }
+  if (fmt === "integrals") {
+    const mScore = str.match(/(\d+(?:\.\d+)?)\s*分/);
+    const mPts = str.match(/(\d+)\s*點/);
+    const score = mScore ? parseFloat(mScore[1]) : 0;
+    const pts = mPts ? parseFloat(mPts[1]) : 0;
+    return score * 1500 + pts;
+  }
+  if (fmt === "points") {
+    const pts = parsePointsWeight(str);
+    return pts * 400;
+  }
+  return parsePointsWeight(str);
+}
+
+function parseScoreWeight(scoreStr: string): number {
+  if (!scoreStr) return 0;
+  const parts = scoreStr.split("／").map((s) => s.trim());
+  let maxW = 0;
+  for (const part of parts) {
+    const w = parseSingleScoreWeight(part);
+    if (w > maxW) maxW = w;
+  }
+  return maxW;
+}
+
+function compareScores(latest: string, prev: string, format: "grades" | "integrals" | "points"): { trend: "up" | "down" | "flat" | "single"; label: string } {
+  let lScore = 0;
+  let pScore = 0;
+
+  if (format === "grades") {
+    lScore = parseGradeWeight(latest);
+    pScore = parseGradeWeight(prev);
+  } else if (format === "integrals") {
+    lScore = parseIntegralWeight(latest);
+    pScore = parseIntegralWeight(prev);
+  } else if (format === "points") {
+    lScore = parsePointsWeight(latest);
+    pScore = parsePointsWeight(prev);
+  }
+
+  if (isNaN(lScore) || isNaN(pScore) || (lScore === 0 && pScore === 0)) {
+    return { trend: "single", label: "歷年走勢" };
+  }
+
+  if (lScore > pScore) return { trend: "up", label: "微幅上升 ↑" };
+  if (lScore < pScore) return { trend: "down", label: "微幅下降 ↓" };
+  return { trend: "flat", label: "穩健持平 ─" };
+}
+
 // Determines trend by comparing latest year with prior year
 function calculateTrend(scoresByYear: Record<string, string>, years: string[]): { trend: "up" | "down" | "flat" | "single"; label: string } {
   const sortedYears = [...years].sort().reverse();
@@ -187,22 +362,33 @@ function calculateTrend(scoresByYear: Record<string, string>, years: string[]): 
   const latestStr = scoresByYear[latestYear];
   const prevStr = scoresByYear[prevYear];
 
-  const extractNum = (str: string): number | null => {
-    const match = str.match(/(\d+(?:\.\d+)?)/);
-    return match ? parseFloat(match[1]) : null;
-  };
+  if (!latestStr || !prevStr) return { trend: "single", label: "單年紀錄" };
+  if (latestStr === prevStr) return { trend: "flat", label: "穩健持平 ─" };
 
-  const lNum = extractNum(latestStr);
-  const pNum = extractNum(prevStr);
+  const lParts = latestStr.split("／").map((s) => s.trim());
+  const pParts = prevStr.split("／").map((s) => s.trim());
 
-  if (lNum !== null && pNum !== null && !isNaN(lNum) && !isNaN(pNum)) {
-    if (lNum > pNum) return { trend: "up", label: "微幅上升 ↑" };
-    if (lNum < pNum) return { trend: "down", label: "微幅下降 ↓" };
-    return { trend: "flat", label: "穩健持平 ─" };
+  // Check if primary parts match
+  const lFormat = getScoreFormat(lParts[0]);
+  const pFormat = getScoreFormat(pParts[0]);
+
+  if (lFormat === pFormat && lFormat !== "unknown") {
+    return compareScores(lParts[0], pParts[0], lFormat);
   }
 
-  if (latestStr === prevStr) return { trend: "flat", label: "穩健持平 ─" };
-  return { trend: "single", label: "歷年走勢" };
+  // If primary mismatch, see if any cross-parts match format
+  for (const lp of lParts) {
+    for (const pp of pParts) {
+      const lf = getScoreFormat(lp);
+      const pf = getScoreFormat(pp);
+      if (lf === pf && lf !== "unknown") {
+        return compareScores(lp, pp, lf);
+      }
+    }
+  }
+
+  // Cross-system records (e.g. 3A2B vs 87 點) cannot compare with arrows
+  return { trend: "single", label: "跨制紀錄" };
 }
 
 // Special class detector
@@ -223,20 +409,67 @@ function isSpecialClass(record: HistoryRecord): boolean {
   );
 }
 
-// Helper to determine school system type
+// Multi-tag matching for school system filters
+function recordMatchesSchoolType(record: HistoryRecord, filter: SchoolTypeFilter): boolean {
+  if (filter === "all") return true;
+  if (filter === "special") return isSpecialClass(record);
+
+  const notes = record.notes || "";
+  const name = record.schoolName || "";
+  const prog = record.programName || "";
+
+  const isPrivate = notes.includes("【私立") || name.includes("私立") || name.includes("財團法人");
+
+  if (filter === "private") {
+    return isPrivate;
+  }
+  if (filter === "college") {
+    return notes.includes("【五專") || name.includes("專科") || name.includes("五專") || prog.includes("專科") || prog.includes("五專");
+  }
+  if (filter === "comprehensive") {
+    return notes.includes("【綜高】") || prog.includes("綜合高中") || prog.includes("綜高");
+  }
+  if (filter === "vocational") {
+    const isVocByNoteOrName =
+      notes.includes("【技高】") ||
+      notes.includes("【高職】") ||
+      name.includes("工業") ||
+      name.includes("商業") ||
+      name.includes("高工") ||
+      name.includes("高商") ||
+      name.includes("家商") ||
+      name.includes("農工") ||
+      name.includes("海事") ||
+      name.includes("商工");
+    const isVocByProg =
+      prog !== "普通科" &&
+      !prog.includes("綜合高中") &&
+      !prog.includes("綜高") &&
+      !prog.includes("五專") &&
+      (prog.includes("科") || prog.includes("學程"));
+    return isVocByNoteOrName || isVocByProg;
+  }
+  if (filter === "senior") {
+    return !isPrivate && (notes.includes("【高中】") || prog === "普通科");
+  }
+
+  return true;
+}
+
+// Helper to determine primary display badge for a school/program
 function getSchoolTypeTag(record: HistoryRecord): { label: string; kind: SchoolTypeFilter } {
   const notes = record.notes || "";
-  const name = record.schoolName;
-  const prog = record.programName;
+  const name = record.schoolName || "";
+  const prog = record.programName || "";
 
   if (notes.includes("【五專") || name.includes("專科") || name.includes("五專") || prog.includes("五專")) {
     return { label: "五專專區", kind: "college" };
   }
-  if (notes.includes("【私立") || name.includes("私立") || name.includes("財團法人")) {
-    return { label: "私立高中", kind: "private" };
-  }
-  if (
+  const isPrivate = notes.includes("【私立") || name.includes("私立") || name.includes("財團法人");
+  const isComp = notes.includes("【綜高】") || prog.includes("綜合高中") || prog.includes("綜高");
+  const isVoc =
     notes.includes("【技高】") ||
+    notes.includes("【高職】") ||
     name.includes("工業") ||
     name.includes("商業") ||
     name.includes("高工") ||
@@ -244,12 +477,17 @@ function getSchoolTypeTag(record: HistoryRecord): { label: string; kind: SchoolT
     name.includes("家商") ||
     name.includes("農工") ||
     name.includes("海事") ||
-    (prog && prog !== "普通科" && (prog.includes("科") || prog.includes("學程")))
-  ) {
-    return { label: "技術型高中", kind: "vocational" };
+    name.includes("商工") ||
+    (prog && prog !== "普通科" && !prog.includes("綜合高中") && !prog.includes("綜高") && (prog.includes("科") || prog.includes("學程")));
+
+  if (isComp) {
+    return { label: isPrivate ? "私立綜高" : "綜合高中", kind: "comprehensive" };
   }
-  if (notes.includes("【綜高】") || prog.includes("綜合高中") || prog.includes("綜高")) {
-    return { label: "綜合高中", kind: "comprehensive" };
+  if (isVoc) {
+    return { label: isPrivate ? "私立技高" : "技術型高中", kind: "vocational" };
+  }
+  if (isPrivate) {
+    return { label: "私立高中", kind: "private" };
   }
   return { label: "公立高中", kind: "senior" };
 }
@@ -360,8 +598,15 @@ export function AdmissionHistoryExplorer({
   const [query, setQuery] = useState("");
 
   // Strict single-district isolation: never default to "all".
-  // Priority: 1. valid initialDistrict from props/URL, 2. storedDistrict in localStorage, 3. default "tp" (基北區).
+  // Priority: 1. URL search param district, 2. valid initialDistrict from props, 3. storedDistrict in localStorage, 4. default "tp" (基北區).
   const [district, setDistrict] = useState<string>(() => {
+    if (typeof window !== "undefined") {
+      const params = new URLSearchParams(window.location.search);
+      const urlDist = params.get("district");
+      if (urlDist && districtOptions.some((d) => d.code === urlDist)) {
+        return urlDist;
+      }
+    }
     if (initialDistrict && initialDistrict !== "all" && districtOptions.some((d) => d.code === initialDistrict)) {
       return initialDistrict;
     }
@@ -376,21 +621,30 @@ export function AdmissionHistoryExplorer({
   const [program, setProgram] = useState("all");
   const [year, setYear] = useState("all");
   const [schoolType, setSchoolType] = useState<SchoolTypeFilter>("all");
+  const [sortBy, setSortBy] = useState<"default" | "name">("default");
   const [viewMode, setViewMode] = useState<ViewMode>("matrix");
   const [expandedSchools, setExpandedSchools] = useState<Set<string>>(new Set());
   const [isReviewModalOpen, setIsReviewModalOpen] = useState(false);
   const [isDistrictMenuOpen, setIsDistrictMenuOpen] = useState(false);
   const districtDropdownRef = useRef<HTMLDivElement>(null);
+  const resultsSectionRef = useRef<HTMLElement>(null);
 
-  // Lazy initializer for modal
-  const [isDisclaimerOpen, setIsDisclaimerOpen] = useState(() => {
-    if (typeof window === "undefined") return false;
-    return !sessionStorage.getItem("jshs_history_disclaimer_seen");
-  });
+  // Lazy initializer for modal (default false to prevent dual-modal collisions on first visit)
+  const [isDisclaimerOpen, setIsDisclaimerOpen] = useState(false);
 
   const [state, setState] = useState<"loading" | "success" | "error">("loading");
   const [errorKind, setErrorKind] = useState<"service" | "invalid">("service");
   const [reloadToken, setReloadToken] = useState(0);
+
+  // Sync district with URL query params
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const url = new URL(window.location.href);
+    if (url.searchParams.get("district") !== district) {
+      url.searchParams.set("district", district);
+      window.history.replaceState({}, "", url.toString());
+    }
+  }, [district]);
 
   // Sync with cross-tab / shared district changes
   useEffect(() => {
@@ -475,8 +729,7 @@ export function AdmissionHistoryExplorer({
       } else if (schoolType === "special") {
         matchesType = isSpecialClass(record);
       } else {
-        const typeInfo = getSchoolTypeTag(record);
-        matchesType = typeInfo.kind === schoolType;
+        matchesType = recordMatchesSchoolType(record, schoolType);
       }
 
       return matchesQuery && matchesDistrict && matchesSchool && matchesProgram && matchesYear && matchesType;
@@ -539,12 +792,21 @@ export function AdmissionHistoryExplorer({
         map.set(key, item);
       }
 
-      item.scoresByYear[record.schoolYear] = record.scoreValue;
+      const cleanScore = (record.scoreValue || "").replace(/作\s+文/g, "作文").trim();
+      const existing = item.scoresByYear[record.schoolYear];
+      if (existing) {
+        if (!existing.includes(cleanScore)) {
+          item.scoresByYear[record.schoolYear] = `${existing} ／ ${cleanScore}`;
+        }
+      } else {
+        item.scoresByYear[record.schoolYear] = cleanScore;
+      }
+
       item.recordsByYear[record.schoolYear] = record;
       if (!item.sourceUrl && record.sourceUrl) item.sourceUrl = record.sourceUrl;
     }
 
-    return [...map.values()].map((row) => {
+    const rows = [...map.values()].map((row) => {
       const trendInfo = calculateTrend(row.scoresByYear, allAvailableYears);
       const latestYear = allAvailableYears.find((y) => row.scoresByYear[y]);
       const latestScore = latestYear ? row.scoresByYear[latestYear] : "";
@@ -555,8 +817,20 @@ export function AdmissionHistoryExplorer({
         latestYear,
         latestScore,
       };
-    }).sort((a, b) => a.schoolName.localeCompare(b.schoolName, "zh-TW") || a.programName.localeCompare(b.programName, "zh-TW"));
-  }, [allAvailableYears, filtered]);
+    });
+
+    if (sortBy === "name") {
+      return rows.sort((a, b) => a.schoolName.localeCompare(b.schoolName, "zh-TW") || a.programName.localeCompare(b.programName, "zh-TW"));
+    }
+
+    // Default: Sort by cutoff score (high to low)
+    return rows.sort((a, b) => {
+      const wA = parseScoreWeight(a.latestScore);
+      const wB = parseScoreWeight(b.latestScore);
+      if (wB !== wA) return wB - wA;
+      return a.schoolName.localeCompare(b.schoolName, "zh-TW") || a.programName.localeCompare(b.programName, "zh-TW");
+    });
+  }, [allAvailableYears, filtered, sortBy]);
 
   // Group rows by school to allow expanding multi-department vocational schools
   const schoolGroups = useMemo(() => {
@@ -703,6 +977,21 @@ export function AdmissionHistoryExplorer({
             </div>
           </header>
 
+          {/* Inline Sampling & Disclaimer Notice Banner */}
+          <div className="mb-4 flex items-center justify-between gap-3 rounded-2xl bg-blue-50/50 border border-blue-100/80 px-4 py-2.5 text-xs text-slate-600 shadow-xs">
+            <div className="flex items-center gap-2">
+              <span className="font-bold text-[#0071e3]">ⓘ 採樣說明：</span>
+              <span>歷史錄取分數為國中輔導室放榜與社群回報之非官方採樣，各校不公告官方最低錄取分數，僅供選填志願排列參考。</span>
+            </div>
+            <button
+              type="button"
+              onClick={() => setIsDisclaimerOpen(true)}
+              className="shrink-0 font-bold text-[#0071e3] hover:text-[#0077ed] hover:underline"
+            >
+              完整說明 →
+            </button>
+          </div>
+
         {/* Unified Search & Discovery Console (stitch-search-card, rounded-full capsules) */}
         <section className="stitch-search-card rounded-[28px] p-4 sm:p-5 bg-white border border-slate-100 shadow-[0_4px_24px_rgba(0,0,0,0.04)] mb-6">
           {/* Top Row: Left Search Input (80%) + Right Single District Picker (20%) */}
@@ -738,8 +1027,11 @@ export function AdmissionHistoryExplorer({
                 </button>
               ) : null}
               <button
-                className="stitch-search-submit-btn inline-flex items-center gap-1 bg-[#0071e3] text-white rounded-full px-4 py-1.5 text-xs font-bold hover:bg-[#0077ed] transition-all shrink-0"
+                className="stitch-search-submit-btn inline-flex items-center gap-1 bg-[#0071e3] text-white rounded-full px-4 py-1.5 text-xs font-bold hover:bg-[#0077ed] transition-all shrink-0 cursor-pointer"
                 type="button"
+                onClick={() => {
+                  resultsSectionRef.current?.scrollIntoView({ behavior: "smooth" });
+                }}
               >
                 <span>搜尋</span>
                 <span aria-hidden="true">→</span>
@@ -857,7 +1149,7 @@ export function AdmissionHistoryExplorer({
         {state === "success" ? (
           <div className="grid gap-6">
             {/* Primary Section with Single-Row Results Meta Bar */}
-            <section aria-labelledby="history-results-meta">
+            <section ref={resultsSectionRef} aria-labelledby="history-results-meta">
               <h2 id="history-results-meta" className="sr-only">社群參考資料</h2>
 
               {/* Results Meta Bar: Clean single row, no box-in-pill */}
@@ -867,8 +1159,21 @@ export function AdmissionHistoryExplorer({
                   共找到 <strong className="font-bold text-slate-900">{aggregatedRows.length}</strong> 筆歷年錄取參考
                 </div>
 
-                {/* Right: Year selector + pure vector segmented switcher */}
-                <div className="flex items-center gap-3">
+                {/* Right: Sort selector + Year selector + pure vector segmented switcher */}
+                <div className="flex items-center gap-2.5 flex-wrap">
+                  <div className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3 py-1.5 text-xs shadow-sm">
+                    <span className="text-slate-400 font-medium">排序：</span>
+                    <select
+                      value={sortBy}
+                      onChange={(e) => setSortBy(e.target.value as "default" | "name")}
+                      className="bg-transparent text-slate-800 font-semibold outline-none cursor-pointer text-xs pr-1 border-0 focus:ring-0"
+                      aria-label="排序依據"
+                    >
+                      <option value="default">依錄取門檻（高 → 低）</option>
+                      <option value="name">依學校名稱排序</option>
+                    </select>
+                  </div>
+
                   <div className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3 py-1.5 text-xs shadow-sm">
                     <span className="text-slate-400 font-medium">年度：</span>
                     <select
@@ -943,10 +1248,10 @@ export function AdmissionHistoryExplorer({
                               學制屬性
                             </th>
                             <th scope="col" className="px-3 py-3.5 text-left w-[20%]">
-                              最新錄取參考 (113年)
+                              最新落點參考
                             </th>
                             <th scope="col" className="px-3 py-3.5 text-left w-[20%]">
-                              過往年度對照 (112 / 111年)
+                              歷年比對與走勢
                             </th>
                             <th scope="col" className="py-3.5 pl-3 pr-5 text-right w-[13%]">
                               學校詳情
@@ -1016,7 +1321,10 @@ export function AdmissionHistoryExplorer({
 
                           {/* Multi-Year Timeline Pills inside Card */}
                           <div className="mt-4 space-y-1.5 rounded-2xl bg-slate-50/80 p-3.5 border border-slate-100">
-                            {["113", "112", "111"].map((yr) => {
+                            {(Object.keys(row.scoresByYear).length > 0
+                              ? Object.keys(row.scoresByYear).sort().reverse()
+                              : ["113", "112", "111"]
+                            ).map((yr) => {
                               const scoreVal = row.scoresByYear[yr];
                               if (!scoreVal && year !== "all" && year !== yr) return null;
                               return (
@@ -1050,6 +1358,28 @@ export function AdmissionHistoryExplorer({
                     ))}
                   </div>
                 )
+              ) : records.filter((r) => r.district === district).length === 0 ? (
+                <div className="mt-6 rounded-3xl border border-dashed border-blue-200 bg-blue-50/40 p-8 text-center backdrop-blur-sm">
+                  <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-blue-100 text-[#0071e3] mb-3">
+                    <SiteIcon name="pencil" size={24} />
+                  </div>
+                  <h2 className="text-xl font-bold text-slate-800">
+                    本區尚無已核對的民間回報樣本
+                  </h2>
+                  <p className="mt-2 text-sm leading-6 text-slate-600 max-w-lg mx-auto">
+                    本區目前尚無已核對的民間回報樣本，歡迎點擊上方「投稿我的錄取成績與心得」成為本區第一位分享者！
+                  </p>
+                  <div className="mt-5">
+                    <button
+                      type="button"
+                      onClick={() => setIsReviewModalOpen(true)}
+                      className="inline-flex items-center gap-2 rounded-full bg-[#0071e3] px-6 py-2.5 text-sm font-bold text-white shadow-sm hover:bg-[#0077ed] transition-all"
+                    >
+                      <SiteIcon name="pencil" size={16} />
+                      <span>投稿本區第一筆錄取成績與心得</span>
+                    </button>
+                  </div>
+                </div>
               ) : (
                 <StateCard
                   title="目前沒有符合條件的錄取參考紀錄。"
@@ -1183,6 +1513,8 @@ function ReactGroup({
     scoresByYear: Record<string, string>;
     trend: string;
     trendLabel: string;
+    latestYear?: string;
+    latestScore?: string;
   }[];
   isMulti: boolean;
   isExpanded: boolean;
@@ -1193,6 +1525,13 @@ function ReactGroup({
     <>
       {displayedRows.map((row, idx) => {
         const isFirst = idx === 0;
+        const primaryYear = row.scoresByYear["113"] ? "113" : row.latestYear;
+        const primaryScore = primaryYear ? row.scoresByYear[primaryYear] : "";
+        const pastYears = Object.keys(row.scoresByYear)
+          .filter((y) => y !== primaryYear)
+          .sort()
+          .reverse();
+
         return (
           <tr
             key={`${schoolCode}-${row.programName}-${idx}`}
@@ -1246,31 +1585,32 @@ function ReactGroup({
               </span>
             </td>
 
-            {/* 3. 113 Year Latest Cutoff Reference (20% width) */}
+            {/* 3. Latest Cutoff Reference (20% width) */}
             <td className="px-3 py-4 align-middle whitespace-nowrap w-[20%]">
-              {row.scoresByYear["113"] ? (
-                <span className="inline-flex items-center bg-[#f0f4ff] text-[#0071e3] font-bold text-[14px] px-3 py-1 rounded-full">
-                  {row.scoresByYear["113"]}
+              {primaryScore ? (
+                <span className="inline-flex items-center gap-1.5 bg-[#f0f4ff] text-[#0071e3] font-bold text-[14px] px-3 py-1 rounded-full">
+                  <span>{primaryScore}</span>
+                  {primaryYear && primaryYear !== "113" && (
+                    <span className="text-[11px] font-normal text-slate-500">({primaryYear}年)</span>
+                  )}
                 </span>
               ) : (
                 <span className="text-slate-300 font-normal text-sm px-2">─</span>
               )}
             </td>
 
-            {/* 4. Past Year Comparison (112 / 111 Year) (20% width) */}
+            {/* 4. Past Year Comparison & Trend (20% width) */}
             <td className="px-3 py-4 align-middle whitespace-nowrap w-[20%]">
               <div className="flex flex-col gap-1 text-xs">
-                <div className="flex items-center gap-2 font-medium text-slate-700">
-                  {row.scoresByYear["112"] ? (
-                    <span>112年: {row.scoresByYear["112"]}</span>
-                  ) : null}
-                  {row.scoresByYear["111"] ? (
-                    <span className={row.scoresByYear["112"] ? "text-slate-400" : ""}>
-                      {row.scoresByYear["112"] ? "/ 111年: " : "111年: "}
-                      {row.scoresByYear["111"]}
-                    </span>
-                  ) : null}
-                  {!row.scoresByYear["112"] && !row.scoresByYear["111"] && (
+                <div className="flex items-center gap-1.5 flex-wrap font-medium text-slate-700">
+                  {pastYears.length > 0 ? (
+                    pastYears.map((yr, i) => (
+                      <span key={yr} className={i > 0 ? "text-slate-500" : ""}>
+                        {i > 0 && <span className="text-slate-300 mr-1.5">/</span>}
+                        <span>{yr}年: {row.scoresByYear[yr]}</span>
+                      </span>
+                    ))
+                  ) : (
                     <span className="text-slate-300">─</span>
                   )}
                 </div>

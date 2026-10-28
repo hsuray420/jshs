@@ -3,7 +3,9 @@ import path from "node:path";
 import { REGION_REGISTRY } from "../lib/school-data/regional-loader.mjs";
 import { parseCsvRows } from "../lib/school-catalog.mjs";
 
-const root = process.cwd();
+const root = fs.existsSync(path.resolve(process.cwd(), "data/admission_scores.csv"))
+  ? process.cwd()
+  : path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
 const rawScoresPath = path.resolve(root, "data/admission_scores.csv");
 
 const nameToId = {

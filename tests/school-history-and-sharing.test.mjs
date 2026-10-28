@@ -177,3 +177,54 @@ test("歷年錄取與學長姐頁面對齊全站標準設計：拔除舊版 Feat
   assert.match(historyExplorer, /rounded-full/);
   assert.match(alumniExplorer, /stitch-search-card/);
 });
+
+test("歷年錄取查詢與投稿彈窗修復與體驗最佳化驗證", async () => {
+  const [modal, historyExplorer, scoresCsv, historicalRecords] = await Promise.all([
+    read("components/school-review-modal.tsx"),
+    read("components/admission-history-explorer.tsx"),
+    read("data/admission_scores.csv"),
+    read("public/it_hs/historical-records.json"),
+  ]);
+
+  // 1. 投稿彈窗就學區標籤比對與同步
+  assert.match(modal, /schoolDistrictOptions\.find/);
+  assert.match(modal, /districtLabel/);
+  assert.match(modal, /setSelectedDistrict\(initialDistrict\)/);
+
+  // 2. 歷年資料同校同科同年度合併與非 113 年度標註
+  assert.match(historyExplorer, /item\.scoresByYear\[record\.schoolYear\] = `\${existing} ／ \${cleanScore}`/);
+  assert.match(historyExplorer, /最新落點參考/);
+  assert.match(historyExplorer, /歷年比對與走勢/);
+  assert.match(historyExplorer, /primaryYear !== "113"/);
+
+  // 3. 跨計分制走勢計算與單位分類
+  assert.match(historyExplorer, /getScoreFormat/);
+  assert.match(historyExplorer, /跨制紀錄/);
+
+  // 4. 學制分類多標籤匹配與 notes 技高支援
+  assert.match(historyExplorer, /recordMatchesSchoolType/);
+  assert.match(historyExplorer, /【技高】/);
+  assert.match(historyExplorer, /【高職】/);
+
+  // 5. 首次進入雙層彈窗衝突解決
+  assert.match(historyExplorer, /useState\(false\)/);
+
+  // 6. 排序切換、URL 參數同步與搜尋按鈕捲動
+  assert.match(historyExplorer, /依錄取門檻（高 → 低）/);
+  assert.match(historyExplorer, /依學校名稱排序/);
+  assert.match(historyExplorer, /resultsSectionRef\.current\?\.scrollIntoView/);
+  assert.match(historyExplorer, /window\.history\.replaceState/);
+
+  // 7. 補齊 15 區比序說明與無資料區投稿引導
+  for (const d of ["yunlin", "chiayi", "pingtung", "ilan", "hualien", "taitung", "penghu", "kinmen"]) {
+    assert.match(historyExplorer, new RegExp(`${d}:`));
+  }
+  assert.match(historyExplorer, /本區目前尚無已核對的民間回報樣本，歡迎點擊上方「投稿我的錄取成績與心得」成為本區第一位分享者！/);
+
+  // 8. 清理中投區 CSV 備註誤植
+  assert.doesNotMatch(scoresCsv, /115學年度中投區高級中等學校免試入學委員會「招生名額查詢」/);
+  assert.doesNotMatch(scoresCsv, /3A2B8\+\s+作\s+文\s+4/);
+  assert.match(scoresCsv, /中投區國中輔導室放榜統計與社群回報/);
+  assert.match(scoresCsv, /3A2B8\+ 作文4/);
+  assert.doesNotMatch(historicalRecords, /115學年度中投區高級中等學校免試入學委員會「招生名額查詢」/);
+});

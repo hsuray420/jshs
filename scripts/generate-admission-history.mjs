@@ -1,9 +1,12 @@
+import { existsSync } from "node:fs";
 import { readFile, writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import { parseCsvRows } from "../lib/school-catalog.mjs";
 import { allRegions, regionalAdmissionHistoryPath } from "./school-csv-source.mjs";
 
-const root = process.cwd();
+const root = existsSync(resolve(process.cwd(), "public/it_hs/district-metadata.json"))
+  ? process.cwd()
+  : resolve(new URL(".", import.meta.url).pathname, "..");
 const metadata = JSON.parse(await readFile(resolve(root, "public/it_hs/district-metadata.json"), "utf8"));
 const districtCodes = allRegions.map((region) => region.id);
 
