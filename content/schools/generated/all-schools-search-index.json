@@ -797,7 +797,8 @@
     "transportStatus": "confirmed",
     "hasSchoolBus": true,
     "hasPublicTransport": true,
-    "normalizedSearchText": "013304市立板橋高中板橋高中新北市板橋區公立高中男女兼收基北區男(6)女(6)男(6):6;女(6):6"
+    "normalizedSearchText": "013304市立板橋高中板橋高中新北市板橋區公立高中男女兼收基北區男(6)女(6)男(6):6;女(6):6",
+    "coverImage": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/06/%E6%9D%BF%E6%A9%8B%E9%AB%98%E4%B8%AD.JPG/800px-%E6%9D%BF%E6%A9%8B%E9%AB%98%E4%B8%AD.JPG"
   },
   {
     "code": "013339",
@@ -2320,7 +2321,8 @@
     "transportStatus": "confirmed",
     "hasSchoolBus": true,
     "hasPublicTransport": true,
-    "normalizedSearchText": "330301國立師大附中師大附中臺北市大安區公立高中男女兼收基北區普通科普通科(男):463;普通科(女):198"
+    "normalizedSearchText": "330301國立師大附中師大附中臺北市大安區公立高中男女兼收基北區普通科普通科(男):463;普通科(女):198",
+    "coverImage": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ec/The_Main_Gate_of_The_Affiliated_Senior_High_School_of_NTNU.jpg/800px-The_Main_Gate_of_The_Affiliated_Senior_High_School_of_NTNU.jpg"
   },
   {
     "code": "380301",
@@ -2522,7 +2524,8 @@
     "transportStatus": "confirmed",
     "hasSchoolBus": true,
     "hasPublicTransport": true,
-    "normalizedSearchText": "353303市立北一女中北一女中臺北市中正區公立高中女校基北區普通科普通科(女):704"
+    "normalizedSearchText": "353303市立北一女中北一女中臺北市中正區公立高中女校基北區普通科普通科(女):704",
+    "coverImage": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/Taipei_First_Girls_High_School_gate_20221120.jpg/800px-Taipei_First_Girls_High_School_gate_20221120.jpg"
   },
   {
     "code": "373302",
@@ -2826,7 +2829,8 @@
     "transportStatus": "confirmed",
     "hasSchoolBus": true,
     "hasPublicTransport": true,
-    "normalizedSearchText": "353301市立建國中學建國中學臺北市中正區公立高中男女兼收基北區普通科普通科(男):840"
+    "normalizedSearchText": "353301市立建國中學建國中學臺北市中正區公立高中男女兼收基北區普通科普通科(男):840",
+    "coverImage": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9d/%E5%8F%B0%E5%8C%97%E5%B8%82%E7%AB%8B%E5%BB%BA%E5%9C%8B%E4%B8%AD%E5%AD%B8%E7%B4%85%E6%A8%93%E8%B3%80%E7%BF%8A%E6%96%B0%E6%A0%A1%E9%95%B7%E9%8A%98%E6%96%87%E6%AD%A3%E9%9D%A2.jpg/800px-%E5%8F%B0%E5%8C%97%E5%B8%82%E7%AB%8B%E5%BB%BA%E5%9C%8B%E4%B8%AD%E5%AD%B8%E7%B4%85%E6%A8%93%E8%B3%80%E7%BF%8A%E6%96%B0%E6%A0%A1%E9%95%B7%E9%8A%98%E6%96%87%E6%AD%A3%E9%9D%A2.jpg"
   },
   {
     "code": "423301",
@@ -4267,7 +4271,8 @@
     "transportStatus": "confirmed",
     "hasSchoolBus": true,
     "hasPublicTransport": true,
-    "normalizedSearchText": "033306市立武陵高中武陵高中桃園市桃園區公立高中男女校桃連區日間部普通科普通科:651"
+    "normalizedSearchText": "033306市立武陵高中武陵高中桃園市桃園區公立高中男女校桃連區日間部普通科普通科:651",
+    "coverImage": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f6/%E6%AD%A6%E9%99%B5%E9%AB%98%E4%B8%AD%E5%9C%8B%E7%AB%8B%E6%99%82%E4%BB%A3%E5%A4%A7%E9%96%80.jpg/800px-%E6%AD%A6%E9%99%B5%E9%AB%98%E4%B8%AD%E5%9C%8B%E7%AB%8B%E6%99%82%E4%BB%A3%E5%A4%A7%E9%96%80.jpg"
   },
   {
     "code": "033316",
@@ -7042,7 +7047,8 @@
     "transportStatus": "confirmed",
     "hasSchoolBus": true,
     "hasPublicTransport": true,
-    "normalizedSearchText": "063401臺中市立豐原商業高級中等學校臺中市立豐原商業高中臺中市豐原區公立高職不限中投區免試入學日間部商業經營科國際貿易科資料處理科應用英語科商業經營科:133(不限);國際貿易科:135(不限);資料處理科:102(不限);應用英語科:69(不限)"
+    "normalizedSearchText": "063401臺中市立豐原商業高級中等學校臺中市立豐原商業高中臺中市豐原區公立高職不限中投區免試入學日間部商業經營科國際貿易科資料處理科應用英語科商業經營科:133(不限);國際貿易科:135(不限);資料處理科:102(不限);應用英語科:69(不限)",
+    "coverImage": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b8/%E5%9C%8B%E7%AB%8B%E8%B1%90%E5%8E%9F%E9%AB%98%E7%B4%9A%E5%95%86%E6%A5%AD%E8%81%B7%E6%A5%AD%E5%AD%B8%E6%A0%A1.jpg/800px-%E5%9C%8B%E7%AB%8B%E8%B1%90%E5%8E%9F%E9%AB%98%E7%B4%9A%E5%95%86%E6%A5%AD%E8%81%B7%E6%A5%AD%E5%AD%B8%E6%A0%A1.jpg"
   },
   {
     "code": "063402",
@@ -8763,7 +8769,8 @@
     "transportStatus": "confirmed",
     "hasSchoolBus": true,
     "hasPublicTransport": true,
-    "normalizedSearchText": "193302臺中市立臺中第一高級中等學校臺中市立臺中第一高中臺中市北區公立高中男生中投區免試入學日間部普通科普通科:795(男生)"
+    "normalizedSearchText": "193302臺中市立臺中第一高級中等學校臺中市立臺中第一高中臺中市北區公立高中男生中投區免試入學日間部普通科普通科:795(男生)",
+    "coverImage": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/TCFSH_main_gate_20060726.jpg/800px-TCFSH_main_gate_20060726.jpg"
   },
   {
     "code": "193303",
@@ -10917,7 +10924,8 @@
     "transportStatus": "confirmed",
     "hasSchoolBus": true,
     "hasPublicTransport": true,
-    "normalizedSearchText": "070307國立彰化高級中學彰化高中彰化縣彰化市公立高中男生彰化區免試入學日間部普通科普通科:494(男生)"
+    "normalizedSearchText": "070307國立彰化高級中學彰化高中彰化縣彰化市公立高中男生彰化區免試入學日間部普通科普通科:494(男生)",
+    "coverImage": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b6/%E5%9C%8B%E7%AB%8B%E5%BD%B0%E5%8C%96%E9%AB%98%E4%B8%AD%E6%A0%A1%E9%96%80_Changhua_Senior_High_School%27s_school_gate.jpg/800px-%E5%9C%8B%E7%AB%8B%E5%BD%B0%E5%8C%96%E9%AB%98%E4%B8%AD%E6%A0%A1%E9%96%80_Changhua_Senior_High_School%27s_school_gate.jpg"
   },
   {
     "code": "070316",
@@ -14235,7 +14243,8 @@
     "transportStatus": "confirmed",
     "hasSchoolBus": true,
     "hasPublicTransport": true,
-    "normalizedSearchText": "210305國立臺南第一高級中學臺南第一高中臺南市東區公立高中男校臺南區免試入學日間部普通科普通科:572(男生)"
+    "normalizedSearchText": "210305國立臺南第一高級中學臺南第一高中臺南市東區公立高中男校臺南區免試入學日間部普通科普通科:572(男生)",
+    "coverImage": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d3/P1060292_min.jpg/800px-P1060292_min.jpg"
   },
   {
     "code": "210306",

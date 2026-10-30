@@ -628,6 +628,9 @@
   .h-20 {
     height: calc(var(--spacing) * 20);
   }
+  .h-340 {
+    height: calc(var(--spacing) * 340);
+  }
   .h-full {
     height: 100%;
   }

@@ -7,6 +7,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { getRegionRegistry, type RegionStatus } from "@/lib/region-registry";
 import type { SchoolSearchIndexEntry } from "@/lib/school-search-index";
 import { SiteIcon, type SiteIconName } from "@/components/site-icons";
+import { formatImageKitThumbnail } from "@/lib/imagekit-url";
 
 import { matchSchoolSingleToken, normalizeSchoolSearch } from "@/lib/school-search";
 
@@ -55,22 +56,44 @@ function ExplorerIcon({ name, size = 18, className }: { name: ExplorerIconName; 
 }
 
 
+// Frontend in-memory cache to eliminate N+1 cascade API fetches
+export const imageMemoryCache = new Map<string, string>();
+
 // ImageKit dynamic loader: reads from database ImageKit metadata via /api/school-image
 // "没有就没有，不要硬塞" — if no cover image exists, renders nothing.
 function SchoolCardImage({
   code,
   name,
+  coverImage,
   isFavorited,
   onToggleFavorite,
 }: {
   code: string;
   name: string;
+  coverImage?: string;
   isFavorited?: boolean;
   onToggleFavorite?: (code: string) => void;
 }) {
-  const [imageUrl, setImageUrl] = useState<string | null>(null);
+  const resolvedPropImage = coverImage ? formatImageKitThumbnail(coverImage) : null;
+  const [fetchedUrl, setFetchedUrl] = useState<string | null>(() => {
+    return imageMemoryCache.get(code) || null;
+  });
+
+  const imageUrl = resolvedPropImage || fetchedUrl;
 
   useEffect(() => {
+    // 1. If precompiled coverImage exists, cache it and skip network request
+    if (resolvedPropImage) {
+      imageMemoryCache.set(code, resolvedPropImage);
+      return;
+    }
+
+    // 2. If memory cache already has result (including "" for verified no-image), skip
+    if (imageMemoryCache.has(code)) {
+      return;
+    }
+
+    // 3. Fallback to API query with global in-memory caching
     let cancelled = false;
     fetch(`/api/school-image?code=${encodeURIComponent(code)}`)
       .then((res) =>
@@ -80,16 +103,21 @@ function SchoolCardImage({
       )
       .then((data) => {
         if (cancelled || !data) return;
-        const url = data.adminMedia?.coverImage || data.image?.localPath;
-        if (url && (url.startsWith("https://") || url.startsWith("/images/") || url.startsWith("/media/"))) {
-          setImageUrl(url);
+        const rawUrl = data.adminMedia?.coverImage || data.image?.localPath;
+        if (rawUrl && (rawUrl.startsWith("https://") || rawUrl.startsWith("/images/") || rawUrl.startsWith("/media/"))) {
+          const optimized = formatImageKitThumbnail(rawUrl);
+          imageMemoryCache.set(code, optimized);
+          setFetchedUrl(optimized);
+        } else {
+          imageMemoryCache.set(code, "");
+          setFetchedUrl(null);
         }
       })
       .catch(() => {});
     return () => {
       cancelled = true;
     };
-  }, [code]);
+  }, [code, resolvedPropImage]);
 
   return (
     <div className="stitch-school-card-image-wrap">
@@ -191,6 +219,7 @@ function SchoolCard({
         <SchoolCardImage
           code={school.code}
           name={school.name}
+          coverImage={school.coverImage}
           isFavorited={isFavorited}
           onToggleFavorite={handleFavoriteClick}
         />

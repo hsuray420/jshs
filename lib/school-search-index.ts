@@ -1,7 +1,9 @@
 import data from "../content/schools/generated/school-search-index.json" with { type: "json" };
 import allData from "../content/schools/generated/all-schools-search-index.json" with { type: "json" };
 
-export type SchoolSearchIndexEntry = (typeof data)[number];
+export type SchoolSearchIndexEntry = (typeof data)[number] & {
+  coverImage?: string;
+};
 
 const rawIndex = data as SchoolSearchIndexEntry[];
 const rawAllIndex = (allData as unknown as SchoolSearchIndexEntry[]) || rawIndex;
@@ -51,12 +53,14 @@ export function unifyContinuingEducationSchools(list: readonly SchoolSearchIndex
         const combinedSchoolTypes = Array.from(new Set([...(daySchool.schoolTypes || []), ...(s.schoolTypes || []), "進修部"]));
         const unifiedName = daySchool.name.includes("進修部") ? daySchool.name : `${daySchool.name}（含進修部）`;
         const combinedSearchText = `${daySchool.normalizedSearchText || ""} ${s.code} ${s.name} 進修部 ${unifiedName}`.toLowerCase();
+        const coverImage = daySchool.coverImage || s.coverImage || existingUpdate.coverImage;
         updates.set(daySchool.code, {
           ...existingUpdate,
           name: unifiedName,
           departmentNames: combinedDepts,
           schoolTypes: combinedSchoolTypes,
           normalizedSearchText: combinedSearchText,
+          ...(coverImage ? { coverImage } : {}),
         });
       }
     }

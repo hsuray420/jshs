@@ -259,6 +259,15 @@ async function compileSeniorShares() {
   console.log(`Compiled senior-shares: ${records.length} records`);
 }
 
+function formatImageKitThumbnail(url, transform = "w-540,h-340,c-maintain_ratio,f-auto,q-80") {
+  if (!url || typeof url !== "string") return "";
+  const trimmed = url.trim();
+  if (!trimmed.includes("ik.imagekit.io")) return trimmed;
+  if (trimmed.includes("tr:") || trimmed.includes("tr=")) return trimmed;
+  const sep = trimmed.includes("?") ? "&" : "?";
+  return `${trimmed}${sep}tr=${transform}`;
+}
+
 // 10. School Photos & CC Licensing (15 Regional Partitioned Slots + Consolidated data/school_photos.csv)
 async function compileSchoolPhotos() {
   const regionsDir = resolve(root, "content/schools/regions");
@@ -304,7 +313,7 @@ async function compileSchoolPhotos() {
       schoolCode: code,
       schoolName: row["school_name"] || row["學校名稱"] || "",
       imageUrl: row["image_url"] || row["照片網址"] || "",
-      thumbnailUrl: row["thumbnail_url"] || row["縮圖網址"] || row["image_url"] || "",
+      thumbnailUrl: formatImageKitThumbnail(row["thumbnail_url"] || row["縮圖網址"] || row["image_url"] || ""),
       authorName: row["author_name"] || row["作者署名"] || "",
       licenseName: row["license_name"] || row["授權名稱"] || "",
       licenseUrl: row["license_url"] || row["授權條款網址"] || "",

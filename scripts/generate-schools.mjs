@@ -57,6 +57,57 @@ if (fs.existsSync(centralCoordinatesFile)) {
     }
   }
 }
+
+function formatImageKitThumbnail(url, transform = 'w-540,h-340,c-maintain_ratio,f-auto,q-80') {
+  if (!url || typeof url !== 'string') return '';
+  const trimmed = url.trim();
+  if (!trimmed.includes('ik.imagekit.io')) return trimmed;
+  if (trimmed.includes('tr:') || trimmed.includes('tr=')) return trimmed;
+  const sep = trimmed.includes('?') ? '&' : '?';
+  return `${trimmed}${sep}tr=${transform}`;
+}
+
+const schoolPhotoMap = new Map();
+const regionsDir = path.join(runtimeSource, 'regions');
+if (fs.existsSync(regionsDir)) {
+  for (const folder of fs.readdirSync(regionsDir)) {
+    const regCsv = path.join(regionsDir, folder, 'school-photos.csv');
+    if (fs.existsSync(regCsv)) {
+      const raw = fs.readFileSync(regCsv, 'utf8');
+      for (const row of parseCsv(raw).rows || []) {
+        const code = row['school_code'] || row['學校代碼'];
+        const url = row['thumbnail_url'] || row['縮圖網址'] || row['image_url'] || row['照片網址'];
+        if (code && url && !schoolPhotoMap.has(code)) {
+          schoolPhotoMap.set(code, formatImageKitThumbnail(url));
+        }
+      }
+    }
+  }
+}
+const centralPhotosFile = path.join(root, 'data/school_photos.csv');
+if (fs.existsSync(centralPhotosFile)) {
+  const raw = fs.readFileSync(centralPhotosFile, 'utf8');
+  for (const row of parseCsv(raw).rows || []) {
+    const code = row['school_code'] || row['學校代碼'];
+    const url = row['thumbnail_url'] || row['縮圖網址'] || row['image_url'] || row['照片網址'];
+    if (code && url && !schoolPhotoMap.has(code)) {
+      schoolPhotoMap.set(code, formatImageKitThumbnail(url));
+    }
+  }
+}
+const genPhotosFile = path.join(output, 'school-photos.json');
+if (fs.existsSync(genPhotosFile)) {
+  try {
+    const genPhotos = JSON.parse(fs.readFileSync(genPhotosFile, 'utf8'));
+    if (genPhotos.map) {
+      for (const [code, item] of Object.entries(genPhotos.map)) {
+        if (!schoolPhotoMap.has(code) && (item.thumbnailUrl || item.imageUrl)) {
+          schoolPhotoMap.set(code, formatImageKitThumbnail(item.thumbnailUrl || item.imageUrl));
+        }
+      }
+    }
+  } catch {}
+}
 const verifiedGeocodes=schools.filter(s=>{const r=geocodeCache[s.code];return r&&r.schoolCode===s.code&&r.verificationStatus==='verified'&&normalizeAddress(r.normalizedAddress)===normalizeAddress(s.address)&&Number.isFinite(r.latitude)&&Number.isFinite(r.longitude)&&(r.provider||r.sourceType)&&r.source&&r.verifiedAt;});
 const geocodeQueue=JSON.parse(fs.readFileSync(path.join(runtimeSource,'geocode-review-queue.json'),'utf8'));
 const geocodeRetry=fs.existsSync(path.join(runtimeSource,'geocode-retry-queue.json'))?JSON.parse(fs.readFileSync(path.join(runtimeSource,'geocode-retry-queue.json'),'utf8')):[];
@@ -210,7 +261,8 @@ function toSearchIndex(school){
     ...departmentNames,
     school.departmentRaw,
   ];
-  return {
+  const coverImage = schoolPhotoMap.get(school.code);
+  const entry = {
     code:school.code,
     name:school.name,
     ownership:school.ownership,
@@ -230,4 +282,8 @@ function toSearchIndex(school){
     hasPublicTransport:school.hasPublicTransport,
     normalizedSearchText:normalizeSearch(searchableAliases.join(' ')),
   };
+  if (coverImage) {
+    entry.coverImage = coverImage;
+  }
+  return entry;
 }

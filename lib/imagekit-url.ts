@@ -22,14 +22,6 @@ export function formatImageKitThumbnail(
     return trimmed;
   }
 
-  try {
-    const parsed = new URL(trimmed);
-    if (!parsed.searchParams.has("tr")) {
-      parsed.searchParams.set("tr", transform);
-    }
-    return parsed.toString();
-  } catch {
-    const sep = trimmed.includes("?") ? "&" : "?";
-    return `${trimmed}${sep}tr=${transform}`;
-  }
+  const sep = trimmed.includes("?") ? "&" : "?";
+  return `${trimmed}${sep}tr=${transform}`;
 }
