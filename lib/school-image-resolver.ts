@@ -1,3 +1,5 @@
+export { formatImageKitThumbnail, DEFAULT_IMAGEKIT_THUMBNAIL_PARAMS } from "./imagekit-url";
+
 export type ImageConfidence = "very_high" | "high" | "medium" | "low";
 
 export type SchoolImageRecord = Readonly<{

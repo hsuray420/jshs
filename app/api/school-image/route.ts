@@ -3,6 +3,7 @@ import schoolPhotosData from "@/content/schools/generated/school-photos.json" wi
 import { getSchoolMediaMetadata } from "@/db/school-media-store";
 import { getSchoolSearchIndex, getSchoolSearchEntryByCode, getAllSchoolsSearchIndex } from "@/lib/school-search-index";
 import adminSchoolsData from "@/content/schools/generated/admin-schools.json";
+import { formatImageKitThumbnail } from "@/lib/imagekit-url";
 
 export async function GET(request: Request) {
   const code = new URL(request.url).searchParams.get("code")?.trim() || "";
@@ -40,8 +41,9 @@ export async function GET(request: Request) {
 
   let adminMedia = null;
   if (override) {
+    const rawCover = override.storage_provider === "imagekit" && /^https:\/\//.test(override.image_url) ? override.image_url : `/api/school-media?code=${encodeURIComponent(code)}`;
     adminMedia = {
-      coverImage: override.storage_provider === "imagekit" && /^https:\/\//.test(override.image_url) ? override.image_url : `/api/school-media?code=${encodeURIComponent(code)}`,
+      coverImage: formatImageKitThumbnail(rawCover),
       source: override.source,
       sourceUrl: override.source_url,
       alt: override.alt,
@@ -60,8 +62,9 @@ export async function GET(request: Request) {
       verifiedAt: override.verified_at || "",
     };
   } else if (csvRecord && csvRecord.imageUrl) {
+    const rawCover = csvRecord.thumbnailUrl || csvRecord.imageUrl;
     adminMedia = {
-      coverImage: csvRecord.imageUrl,
+      coverImage: formatImageKitThumbnail(rawCover),
       source: csvRecord.sourceType || "wikimedia-commons",
       sourceUrl: csvRecord.sourceFilePageUrl || csvRecord.sourceArticleUrl || "",
       alt: csvRecord.schoolName || school.name,
@@ -86,5 +89,5 @@ export async function GET(request: Request) {
     schoolCode: code,
     image: record,
     adminMedia,
-  }, { headers: { "cache-control": "public, max-age=60, s-maxage=300, stale-while-revalidate=3600" } });
+  }, { headers: { "cache-control": "public, max-age=86400, s-maxage=604800, stale-while-revalidate=86400" } });
 }
