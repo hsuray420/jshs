@@ -77,17 +77,6 @@ function ExploreIcon({ size = 16, className }: { size?: number; className?: stri
   );
 }
 
-function TuneIcon({ size = 15, className }: { size?: number; className?: string }) {
-  return (
-    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden="true">
-      <line x1="4" y1="21" x2="4" y2="14" /><line x1="4" y1="10" x2="4" y2="3" />
-      <line x1="12" y1="21" x2="12" y2="12" /><line x1="12" y1="8" x2="12" y2="3" />
-      <line x1="20" y1="21" x2="20" y2="16" /><line x1="20" y1="12" x2="20" y2="3" />
-      <line x1="1" y1="14" x2="7" y2="14" /><line x1="9" y1="8" x2="15" y2="8" /><line x1="17" y1="16" x2="23" y2="16" />
-    </svg>
-  );
-}
-
 function PinIcon({ size = 15, className }: { size?: number; className?: string }) {
   return (
     <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden="true">
@@ -118,93 +107,13 @@ function LocationOffIcon({ size = 16, className }: { size?: number; className?: 
 }
 
 const SCHOOL_TYPE_FILTERS = [
-  {
-    id: "all",
-    label: "全部學校",
-    icon: (
-      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-        <rect x="3" y="3" width="7" height="7" rx="1.5" />
-        <rect x="14" y="3" width="7" height="7" rx="1.5" />
-        <rect x="3" y="14" width="7" height="7" rx="1.5" />
-        <rect x="14" y="14" width="7" height="7" rx="1.5" />
-      </svg>
-    ),
-  },
-  {
-    id: "public",
-    label: "公立高中",
-    icon: (
-      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-        <path d="m4 10 8-5 8 5-8 5-8-5Z" />
-        <path d="M6 12.5v5c3 2 9 2 12 0v-5" />
-        <path d="M20 10v6" />
-      </svg>
-    ),
-  },
-  {
-    id: "private",
-    label: "私立高中",
-    icon: (
-      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-        <rect width="16" height="20" x="4" y="2" rx="2" />
-        <path d="M9 22v-4h6v4" />
-        <path d="M8 6h.01" />
-        <path d="M16 6h.01" />
-        <path d="M12 6h.01" />
-        <path d="M12 10h.01" />
-        <path d="M12 14h.01" />
-        <path d="M16 10h.01" />
-        <path d="M16 14h.01" />
-        <path d="M8 10h.01" />
-        <path d="M8 14h.01" />
-      </svg>
-    ),
-  },
-  {
-    id: "vocational",
-    label: "技術型高中 (高職)",
-    icon: (
-      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-        <rect x="3" y="19" width="18" height="2" rx="1" />
-        <path d="M5 19v-2.5a2.5 2.5 0 0 1 2.5-2.5h1.5" />
-        <path d="M9 14 13 6l4 2-3 7" />
-        <circle cx="13" cy="6" r="1.5" />
-        <path d="m18 10 3 2.5" />
-        <path d="m19 7 2.5.5" />
-      </svg>
-    ),
-  },
-  {
-    id: "comprehensive",
-    label: "綜合高中",
-    icon: (
-      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-        <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20" />
-        <path d="M6 6h10M6 10h10" />
-      </svg>
-    ),
-  },
-  {
-    id: "special",
-    label: "特色實驗班",
-    icon: (
-      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-        <path d="m12 3 1.5 5.5L19 10l-5.5 1.5L12 17l-1.5-5.5L5 10l5.5-1.5L12 3Z" />
-        <path d="m18 15 .8 2.2L21 18l-2.2.8L18 21l-.8-2.2L15 18l2.2-.8.8-2.2Z" />
-      </svg>
-    ),
-  },
-  {
-    id: "college",
-    label: "五專專區",
-    icon: (
-      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-        <path d="m3 9 9-5 9 5v2H3V9Z" />
-        <path d="M5 11v8M9 11v8M15 11v8M19 11v8" />
-        <path d="M2 19h20v2H2v-2Z" />
-      </svg>
-    ),
-  },
+  { id: "all", label: "全部學校", icon: "grid" as const },
+  { id: "public", label: "公立高中", icon: "school" as const },
+  { id: "private", label: "私立高中", icon: "school" as const },
+  { id: "vocational", label: "技術型高中 (高職)", icon: "sparkle" as const },
+  { id: "comprehensive", label: "綜合高中", icon: "book" as const },
+  { id: "special", label: "特色實驗班", icon: "sparkle" as const },
+  { id: "college", label: "五專專區", icon: "school" as const },
 ] as const;
 
 type LocatedSchool = Readonly<{ school: SchoolSearchIndexEntry; latitude: number; longitude: number }>;
@@ -794,11 +703,11 @@ export function SchoolMapExplorer({
         </header>
 
         {/* 2. Full-Width Search & Filter Console (100% width, identical to /schools) */}
-        <section className="stitch-search-card animate-fadeInUp delay-2">
+        <section className="stitch-search-card py-4 sm:py-5 px-5 sm:px-6 animate-fadeInUp delay-2">
           {/* Top Row: Left Search Pill (80%) + Right District Picker (20%) */}
           <div className="stitch-search-top-row">
             <div className="stitch-search-input-pill flex-1">
-              <SiteIcon name="search" size={18} className="text-slate-400 mr-2 shrink-0 ml-1" />
+              <SiteIcon name="search" size={20} className="text-slate-400 mr-2 shrink-0 ml-1 text-[20px]" />
               <label className="sr-only" htmlFor="school-map-search-input">
                 搜尋學校名稱、地區或科別
               </label>
@@ -832,7 +741,7 @@ export function SchoolMapExplorer({
                     setSearchOpen(false);
                   }}
                 >
-                  <SiteIcon name="close" size={16} />
+                  <SiteIcon name="close" size={18} className="text-[18px]" />
                 </button>
               ) : null}
               <button
@@ -847,9 +756,7 @@ export function SchoolMapExplorer({
                 }}
               >
                 <span>搜尋</span>
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                  <path d="M5 12h14M12 5l7 7-7 7" />
-                </svg>
+                <SiteIcon name="chevron-right" size={16} className="text-[16px]" />
               </button>
             </div>
 
@@ -863,14 +770,14 @@ export function SchoolMapExplorer({
                 type="button"
                 onClick={() => setIsDistrictMenuOpen((prev) => !prev)}
               >
-                <SiteIcon name="route" size={15} className="text-[#0071e3] shrink-0" />
+                <SiteIcon name="route" size={17} className="text-[17px] text-blue-600 shrink-0" />
                 <span className="text-slate-500 font-medium text-[12px]">就學區：</span>
                 <span className="text-slate-900 font-bold text-[14px]" id="currentDistrictText">
                   {regionName}
                 </span>
                 <SiteIcon
                   name="chevron-down"
-                  size={14}
+                  size={16}
                   className={`text-slate-400 shrink-0 transition-transform duration-200 ${
                     isDistrictMenuOpen ? "rotate-180" : ""
                   }`}
@@ -940,7 +847,7 @@ export function SchoolMapExplorer({
               onClick={() => setIsDistrictMenuOpen((prev) => !prev)}
               aria-label={`切換就學區，目前為${regionName}`}
             >
-              <SiteIcon name="route" size={15} className="text-[#0071e3] shrink-0" />
+              <SiteIcon name="route" size={16} className="text-blue-600 shrink-0" />
               <span className="truncate">就學區：<strong>{regionName}</strong></span>
               <SiteIcon name="chevron-down" size={14} className="text-slate-400 shrink-0 ml-auto" />
             </button>
@@ -950,7 +857,7 @@ export function SchoolMapExplorer({
               onClick={() => setIsAdvancedOpen((prev) => !prev)}
               aria-label="更多篩選條件"
             >
-              <TuneIcon size={15} className="text-[#0071e3] shrink-0" />
+              <SiteIcon name="more" size={16} className="text-blue-600 shrink-0" />
               <span>更多篩選</span>
               {activeFiltersCount > 0 ? (
                 <span className="stitch-chip-badge">{activeFiltersCount}</span>
@@ -1012,7 +919,7 @@ export function SchoolMapExplorer({
                       }
                     }}
                   >
-                    {item.icon}
+                    <SiteIcon name={item.icon} size={15} className="text-[15px]" />
                     <span>{item.label}</span>
                   </button>
                 );
@@ -1024,10 +931,10 @@ export function SchoolMapExplorer({
                 onClick={() => setIsAdvancedOpen((prev) => !prev)}
                 aria-expanded={isAdvancedOpen}
               >
-                <TuneIcon size={15} />
+                <SiteIcon name="more" size={15} className="text-[15px]" />
                 <span>更多篩選</span>
                 {activeFiltersCount > 0 ? (
-                  <span className="sm-filter-badge">{activeFiltersCount}</span>
+                  <span className="stitch-chip-badge">{activeFiltersCount}</span>
                 ) : null}
               </button>
             </div>
@@ -1065,6 +972,47 @@ export function SchoolMapExplorer({
                     {departments.map((val) => <option key={val} value={val}>{val}</option>)}
                   </select>
                 </label>
+              </div>
+
+              {/* Map-specific Transport & Campus Feature Quick Switches */}
+              <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-slate-200/60">
+                <span className="text-[12px] font-semibold text-slate-500 mr-1">地圖快捷條件：</span>
+                <button
+                  type="button"
+                  className={`h-8 px-3 rounded-xl text-[12.5px] font-medium transition-colors flex items-center gap-1.5 border ${
+                    metroOnly
+                      ? "bg-[#0071e3] text-white border-[#0071e3]"
+                      : "bg-white text-slate-700 border-slate-200 hover:bg-slate-50"
+                  }`}
+                  onClick={() => setMetroOnly((prev) => !prev)}
+                >
+                  <SiteIcon name="route" size={13} className={metroOnly ? "text-white" : "text-blue-600"} />
+                  <span>捷運／公車直達</span>
+                </button>
+                <button
+                  type="button"
+                  className={`h-8 px-3 rounded-xl text-[12.5px] font-medium transition-colors flex items-center gap-1.5 border ${
+                    dormOnly
+                      ? "bg-[#0071e3] text-white border-[#0071e3]"
+                      : "bg-white text-slate-700 border-slate-200 hover:bg-slate-50"
+                  }`}
+                  onClick={() => setDormOnly((prev) => !prev)}
+                >
+                  <SiteIcon name="home" size={13} className={dormOnly ? "text-white" : "text-blue-600"} />
+                  <span>提供學生宿舍</span>
+                </button>
+                <button
+                  type="button"
+                  className={`h-8 px-3 rounded-xl text-[12.5px] font-medium transition-colors flex items-center gap-1.5 border ${
+                    gender === "coed"
+                      ? "bg-[#0071e3] text-white border-[#0071e3]"
+                      : "bg-white text-slate-700 border-slate-200 hover:bg-slate-50"
+                  }`}
+                  onClick={() => setGender((prev) => (prev === "coed" ? "" : "coed"))}
+                >
+                  <SiteIcon name="account" size={13} className={gender === "coed" ? "text-white" : "text-blue-600"} />
+                  <span>男女兼收</span>
+                </button>
               </div>
               <div className="sm-advanced-actions">
                 <button type="button" className="sm-reset-btn" onClick={resetFilters}>
@@ -1213,6 +1161,49 @@ export function SchoolMapExplorer({
                     </div>
 
                     <div className="stitch-bottom-sheet-body">
+                      {/* Map-specific Transport & Campus Quick Toggles */}
+                      <div className="stitch-filter-group">
+                        <label className="stitch-filter-group-title">地圖快捷條件</label>
+                        <div className="flex flex-wrap gap-2 pt-1">
+                          <button
+                            type="button"
+                            className={`h-9 px-3.5 rounded-xl text-[13px] font-medium transition-colors flex items-center gap-1.5 border ${
+                              metroOnly
+                                ? "bg-[#0071e3] text-white border-[#0071e3]"
+                                : "bg-white text-slate-700 border-slate-200 hover:bg-slate-50"
+                            }`}
+                            onClick={() => setMetroOnly((prev) => !prev)}
+                          >
+                            <SiteIcon name="route" size={14} className={metroOnly ? "text-white" : "text-blue-600"} />
+                            <span>捷運／公車直達</span>
+                          </button>
+                          <button
+                            type="button"
+                            className={`h-9 px-3.5 rounded-xl text-[13px] font-medium transition-colors flex items-center gap-1.5 border ${
+                              dormOnly
+                                ? "bg-[#0071e3] text-white border-[#0071e3]"
+                                : "bg-white text-slate-700 border-slate-200 hover:bg-slate-50"
+                            }`}
+                            onClick={() => setDormOnly((prev) => !prev)}
+                          >
+                            <SiteIcon name="home" size={14} className={dormOnly ? "text-white" : "text-blue-600"} />
+                            <span>提供學生宿舍</span>
+                          </button>
+                          <button
+                            type="button"
+                            className={`h-9 px-3.5 rounded-xl text-[13px] font-medium transition-colors flex items-center gap-1.5 border ${
+                              gender === "coed"
+                                ? "bg-[#0071e3] text-white border-[#0071e3]"
+                                : "bg-white text-slate-700 border-slate-200 hover:bg-slate-50"
+                            }`}
+                            onClick={() => setGender((prev) => (prev === "coed" ? "" : "coed"))}
+                          >
+                            <SiteIcon name="account" size={14} className={gender === "coed" ? "text-white" : "text-blue-600"} />
+                            <span>男女兼收</span>
+                          </button>
+                        </div>
+                      </div>
+
                       <div className="stitch-filter-group">
                         <label className="stitch-filter-group-title">縣市行政區</label>
                         <select className="w-full h-11 px-3 rounded-xl border border-slate-200 bg-white" value={city} onChange={(e) => setCity(e.target.value)}>

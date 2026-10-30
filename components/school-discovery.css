@@ -731,15 +731,110 @@
   background-color: #0077ed !important;
 }
 
-.stitch-chip-btn,
-.stitch-chip-advance-btn {
-  border-radius: 9999px !important;
+/* Search Card specs matching '找學校' standard */
+.sd-root .stitch-search-card {
+  background-color: #ffffff !important;
+  border: 1px solid rgba(15, 23, 42, 0.08) !important;
+  box-shadow: 0 4px 20px -2px rgba(30, 58, 138, 0.04), 0 1px 3px rgba(0, 0, 0, 0.02) !important;
+  border-radius: 20px !important;
+  padding: 18px 22px !important;
+  transition: box-shadow 0.25s ease, border-color 0.2s ease !important;
 }
 
-.stitch-chip-btn.is-active {
+@media (min-width: 640px) {
+  .sd-root .stitch-search-card {
+    border-radius: 24px !important;
+    padding: 20px 24px !important;
+  }
+}
+
+.sd-root .stitch-search-card:hover {
+  border-color: rgba(30, 58, 138, 0.16) !important;
+  box-shadow: 0 10px 28px -4px rgba(30, 58, 138, 0.07) !important;
+}
+
+/* Search input pill & District Picker button matching 48px height and full pills */
+.sd-root .stitch-search-input-pill {
+  background-color: #f1f5f9 !important;
+  border: 1px solid #e2e8f0 !important;
+  border-radius: 9999px !important;
+  height: 48px !important;
+  min-height: 48px !important;
+  padding: 0 6px 0 16px !important;
+}
+
+.sd-root .stitch-search-submit-btn {
+  background-color: #0071e3 !important;
+  border-radius: 9999px !important;
+  height: 38px !important;
+  padding: 0 18px !important;
+  color: #ffffff !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.01em !important;
+  transition: background-color 0.18s ease, transform 0.15s ease !important;
+}
+
+.sd-root .stitch-search-submit-btn:hover {
+  background-color: #0077ed !important;
+  transform: scale(1.02) !important;
+}
+
+.sd-root .stitch-district-picker-btn {
+  border-radius: 9999px !important;
+  height: 48px !important;
+  min-height: 48px !important;
+  background-color: #ffffff !important;
+  border: 1px solid #e2e8f0 !important;
+  padding: 0 18px !important;
+  transition: background-color 0.18s ease, border-color 0.18s ease !important;
+}
+
+.sd-root .stitch-district-picker-btn:hover {
+  background-color: #f8fafc !important;
+  border-color: #cbd5e1 !important;
+}
+
+/* Micro-rounded rectangle (rounded-2xl, ~14px) for Category Chips matching '找學校' */
+.sd-root .stitch-chip-btn,
+.sd-root .stitch-chip-advance-btn {
+  border-radius: 14px !important;
+  height: 38px !important;
+  min-height: 38px !important;
+  padding: 0 14px !important;
+  font-size: 13.5px !important;
+  font-weight: 550 !important;
+  background-color: #f8fafc !important;
+  border: 1px solid #e2e8f0 !important;
+  color: #334155 !important;
+  transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.15s ease !important;
+}
+
+.sd-root .stitch-chip-btn:hover,
+.sd-root .stitch-chip-advance-btn:hover {
+  background-color: #f1f5f9 !important;
+  border-color: #cbd5e1 !important;
+  color: #0f172a !important;
+  transform: translateY(-1px) !important;
+}
+
+.sd-root .stitch-chip-btn.is-active {
   background-color: #0071e3 !important;
   border-color: #0071e3 !important;
   color: #ffffff !important;
+  box-shadow: 0 2px 8px rgba(0, 113, 227, 0.25) !important;
+}
+
+.sd-root .stitch-chip-btn.is-active svg {
+  color: #ffffff !important;
+  stroke: #ffffff !important;
+}
+
+.sd-root .stitch-chip-advance-btn.is-active,
+.sd-root .stitch-chip-advance-btn.is-filtered {
+  border-color: #0071e3 !important;
+  color: #0071e3 !important;
+  background-color: #eff6ff !important;
+  font-weight: 600 !important;
 }
 
 /* ==========================================================================
@@ -758,15 +853,6 @@
   transform: translateY(-4px) !important;
   box-shadow: 0 14px 36px -6px rgba(15, 23, 42, 0.10), 0 4px 12px -2px rgba(15, 23, 42, 0.05) !important;
   border-color: rgba(37, 99, 235, 0.35) !important;
-}
-
-/* Ensure all interactive search and filter capsules in .sd-root have full rounded corners */
-.sd-root .stitch-search-submit-btn,
-.sd-root .stitch-district-picker-btn,
-.sd-root .stitch-chip-btn,
-.sd-root .stitch-chip-advance-btn,
-.sd-root .stitch-search-input-pill {
-  border-radius: 9999px !important;
 }
 
 /* SVG Vector Icon Alignments & Crisp Zero-Latency Rendering */
