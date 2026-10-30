@@ -1155,6 +1155,9 @@
     --tw-border-style: dashed;
     border-style: dashed;
   }
+  .border-\[\#0071e3\] {
+    border-color: #0071e3;
+  }
   .border-\[\#0071e3\]\/15 {
     border-color: color-mix(in oklab, #0071e3 15%, transparent);
   }
@@ -2029,6 +2032,9 @@
   }
   .text-\[11px\] {
     font-size: 11px;
+  }
+  .text-\[12\.5px\] {
+    font-size: 12.5px;
   }
   .text-\[12px\] {
     font-size: 12px;
@@ -3362,6 +3368,11 @@
   .sm\:px-6 {
     @media (width >= 40rem) {
       padding-inline: calc(var(--spacing) * 6);
+    }
+  }
+  .sm\:py-5 {
+    @media (width >= 40rem) {
+      padding-block: calc(var(--spacing) * 5);
     }
   }
   .sm\:py-10 {
