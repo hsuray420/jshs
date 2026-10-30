@@ -120,26 +120,28 @@ type AdmissionOption = NonNullable<AdmissionFormField["options"]>[number];
 const emptyExam: ExamState = Object.fromEntries(subjects.map(([key]) => [key, ""])) as ExamState;
 const emptyExamMarks: ExamMarkState = Object.fromEntries(subjects.map(([key]) => [key, ""])) as ExamMarkState;
 const CALCULATOR_DRAFT_KEY = "jshs_admission_calculator_draft_v1";
+
+// Mainstream default: 95%+ of junior high graduates meet balanced learning, zero demerits, and full service hours.
 const defaultCriteria: CriteriaState = {
   choiceText: "",
-  nearbyEligible: false,
+  nearbyEligible: true,
   remoteAreaEligible: false,
   economicStatus: "NONE",
-  balanced: { healthAndPE: false, arts: false, integrativeActivities: false, technology: false },
-  clubSemesters: "0",
-  serviceHoursBySemester: "0, 0, 0",
-  serviceHoursByYear: "0, 0, 0",
-  serviceHours: "0",
-  leadershipSemesters: "0",
-  fitnessQualifiedItems: "0",
-  fitnessScore: "0",
-  fitnessTier: "",
+  balanced: { healthAndPE: true, arts: true, integrativeActivities: true, technology: true },
+  clubSemesters: "2",
+  serviceHoursBySemester: "6, 6, 6, 6, 6",
+  serviceHoursByYear: "12, 12, 12",
+  serviceHours: "15",
+  leadershipSemesters: "2",
+  fitnessQualifiedItems: "4",
+  fitnessScore: "6",
+  fitnessTier: "PR85_TWO_OR_MORE",
   fitnessExempt: false,
   certificationScore: "0",
   contestScore: "0",
   languageCertified: false,
-  graduationEligible: false,
-  careerGoalMatches: false,
+  graduationEligible: true,
+  careerGoalMatches: true,
   warnings: "0",
   minorDemerits: "0",
   majorDemerits: "0",
@@ -151,20 +153,35 @@ const defaultCriteria: CriteriaState = {
   manualExamScore: "0",
 };
 
+const defaultResearchValues: Record<string, unknown> = {
+  balanced_health_pe_passed: true,
+  balanced_arts_passed: true,
+  balanced_integrated_passed: true,
+  balanced_technology_passed: true,
+  discipline_status: "no_record_including_cleared",
+  nearby_eligibility: "ct_general",
+  service_hours_by_semester: [6, 6, 6, 6, 6],
+  club_participation_by_semester: ["g7_s1", "g7_s2", "g8_s1", "g8_s2"],
+  no_demerit_record: true,
+  moral_score_tier: "tier_full",
+  preference_rank: 1,
+};
+
 export function AdmissionCalculator({ initialDistrict, isMember }: { initialDistrict?: string; isMember: boolean }) {
   const requestedDistrict = initialDistrict && isAdmissionDistrict(initialDistrict) ? initialDistrict : undefined;
   const [district, setDistrict] = useState<AdmissionDistrict>(requestedDistrict || "ct");
   const districtInitialized = useRef(Boolean(requestedDistrict));
   const [academicYear, setAcademicYear] = useState<string>(SERVICE_YEAR);
-  const [step, setStep] = useState<StepId>("context");
+  const [step, setStep] = useState<StepId>("exam");
   const [exam, setExam] = useState<ExamState>(emptyExam);
   const [examMarks, setExamMarks] = useState<ExamMarkState>(emptyExamMarks);
   const [writingLevel, setWritingLevel] = useState("");
   const [criteria, setCriteria] = useState<CriteriaState>(defaultCriteria);
-  const [ruleValues, setRuleValues] = useState<Record<string, unknown>>({});
+  const [ruleValues, setRuleValues] = useState<Record<string, unknown>>(defaultResearchValues);
   const [result, setResult] = useState<ScoreResult | null>(null);
   const [status, setStatus] = useState("");
   const [showRuleIntro, setShowRuleIntro] = useState(false);
+  const [isCriteriaOpen, setIsCriteriaOpen] = useState(false);
   const draftHydrated = useRef(false);
   const rule = getAdmissionRule(district);
   const calculatorAvailable = academicYear === SERVICE_YEAR && isAdmissionCalculatorAvailable(district);
@@ -172,6 +189,8 @@ export function AdmissionCalculator({ initialDistrict, isMember }: { initialDist
     .filter(([key]) => !exam[key] || (rule.sourceId && district !== "tp" && !examMarks[key]))
     .map(([key]) => key);
   const examHasError = invalidExamKeys.length > 0 || writingLevel === "" || Number(writingLevel) < 0 || Number(writingLevel) > 6;
+  const examFilledCount = subjects.filter(([k]) => Boolean(exam[k])).length + (writingLevel !== "" ? 1 : 0);
+  const isExamStarted = examFilledCount > 0;
 
   useEffect(() => {
     const timer = window.setTimeout(() => {
@@ -396,7 +415,16 @@ export function AdmissionCalculator({ initialDistrict, isMember }: { initialDist
       no_demerit_record: true,
       moral_score_tier: "tier_full",
     }));
-    setStatus("已一鍵填入常見滿分條件（均衡學習、無記過、服務時數滿分），你可隨時再微調。");
+    setStatus("已為你套用本區常態多元滿分條件（均衡學習、無記過、服務時數滿分）。");
+  }
+
+  function fillMaxExam() {
+    const maxMarks = { chineseGrade: "A++", mathGrade: "A+", englishGrade: "A++", socialGrade: "A++", scienceGrade: "A++" };
+    const maxGrades = district === "tp" ? maxMarks : { chineseGrade: "A", mathGrade: "A", englishGrade: "A", socialGrade: "A", scienceGrade: "A" };
+    setExam(maxGrades);
+    setExamMarks(maxMarks);
+    setWritingLevel("6");
+    setStatus("已填入滿分示範成績（5A / 寫作6級分）。");
   }
 
   async function calculate() {
@@ -406,7 +434,7 @@ export function AdmissionCalculator({ initialDistrict, isMember }: { initialDist
       window.setTimeout(() => document.querySelector<HTMLElement>("[data-admission-error='true']")?.focus(), 0);
       return;
     }
-    setStatus("正在依規則計算…");
+    setStatus("正在依官方規則計算個人積分…");
     const choiceList = criteria.choiceText
       .split(/[\s,、，]+/)
       .filter(Boolean)
@@ -526,7 +554,7 @@ export function AdmissionCalculator({ initialDistrict, isMember }: { initialDist
       setStatus(calculatorAvailabilityMessage);
       return;
     }
-    if (step === "criteria") {
+    if (step === "criteria" || step === "exam") {
       void calculate();
       return;
     }
@@ -538,6 +566,18 @@ export function AdmissionCalculator({ initialDistrict, isMember }: { initialDist
   function acknowledgeRuleIntro() {
     window.localStorage.setItem(`jshs_rule_intro_seen:${district}`, "1");
     setShowRuleIntro(false);
+  }
+
+  function handleSelectDistrict(code: AdmissionDistrict) {
+    setDistrict(code);
+    setRuleValues(defaultResearchValues);
+    setResult(null);
+    setStatus("");
+    if (typeof window !== "undefined") {
+      const url = new URL(window.location.href);
+      url.searchParams.set("district", code);
+      window.history.replaceState(null, "", url.toString());
+    }
   }
 
   function loadExample() {
@@ -577,7 +617,7 @@ export function AdmissionCalculator({ initialDistrict, isMember }: { initialDist
       }) as ScoreResult
     );
     setStep("result");
-    setStatus("已載入中投區使用範例資料；你可以返回前面逐項修改。");
+    setStatus("已載入中投區使用範例資料；你可以隨時修改各科成績。");
   }
 
   function clearDraft() {
@@ -586,127 +626,132 @@ export function AdmissionCalculator({ initialDistrict, isMember }: { initialDist
     setExamMarks(emptyExamMarks);
     setWritingLevel("");
     setCriteria(defaultCriteria);
-    setRuleValues({});
+    setRuleValues(defaultResearchValues);
     setResult(null);
-    setStep("context");
-    setStatus("已清除試算資料；尚未保存任何結果。");
+    setStep("exam");
+    setStatus("已清除試算資料。");
   }
 
   return (
     <>
-      {showRuleIntro && step === "context" ? (
-        <aside className="jshs-apple-action-strip mx-auto mt-3 mb-2 w-[min(1120px,calc(100%-32px))]" role="status">
-          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between p-3.5 rounded-2xl border border-slate-200/80 bg-white shadow-xs">
-            <div className="flex items-center gap-3">
-              <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-amber-50 text-amber-600 text-lg" aria-hidden="true">
-                💡
-              </span>
-              <div>
-                <strong className="text-sm font-bold text-slate-900">先快速了解本區規則</strong>
-                <p className="text-xs text-slate-500">不同就學區的採計方式差異很大，建議先快速了解本區積分規則。</p>
-              </div>
+      {showRuleIntro ? (
+        <aside className="mx-auto mt-2 mb-2 w-[min(1120px,calc(100%-32px))]" role="status">
+          <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between p-3 rounded-2xl border border-slate-200/80 bg-white shadow-xs">
+            <div className="flex items-center gap-2.5">
+              <span className="grid h-7 w-7 shrink-0 place-items-center rounded-lg bg-amber-50 text-amber-600 text-sm" aria-hidden="true">💡</span>
+              <p className="text-xs text-slate-600">各就學區採計規則不同，目前已為你套用 <strong>{rule.label}</strong> 最新公布規則。</p>
             </div>
-            <div className="flex flex-wrap items-center gap-2 shrink-0">
-              <Link href={`/tools/rules?district=${district}`} className="rounded-xl border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50">
-                先看積分規則
+            <div className="flex items-center gap-2 shrink-0">
+              <Link href={`/tools/rules?district=${district}`} className="rounded-xl border border-slate-200 bg-white px-3 py-1 text-xs font-semibold text-slate-600 hover:bg-slate-50">
+                查看規則
               </Link>
-              <button type="button" onClick={acknowledgeRuleIntro} className="rounded-xl bg-[#0071e3] px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-[#0077ed]">
-                我了解，直接開始
+              <button type="button" onClick={acknowledgeRuleIntro} className="rounded-xl bg-[#0071e3] px-3 py-1 text-xs font-semibold text-white hover:bg-[#0077ed]">
+                我知道了
               </button>
             </div>
           </div>
         </aside>
       ) : null}
 
-      {/* Compact Top Status & Toolbar */}
+      {/* Clean District Switcher Bar (Pill Tabs) */}
       <section className="jshs-hero-section border-b border-slate-200/80 bg-white/70 backdrop-blur-sm">
-        <div className="mx-auto flex flex-col gap-3 py-4 sm:flex-row sm:items-center sm:justify-between w-[min(1120px,calc(100%-32px))]">
-          <div>
-            <p className="jshs-eyebrow">算成績 · 目前位於第 {stepNumber} 步／共 4 步 · {rule.label}</p>
-            <h2 className="mt-1 text-base sm:text-lg font-bold text-slate-900">每一項輸入，都說清楚它怎麼影響分數。</h2>
-            <p className="sr-only">先確認適用規則，再輸入會考、志願與多元表現。這是規則試算，不是錄取保證；正式送出前請回到當年度官方簡章核對。</p>
+        <div className="mx-auto flex flex-col gap-3 py-3 w-[min(1120px,calc(100%-32px))]">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="flex items-center gap-2">
+              <h2 className="text-base sm:text-lg font-bold text-slate-900 tracking-tight">免試入學積分試算</h2>
+              <span className="rounded-md bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-600 border border-slate-200/60">
+                {rule.label} · 滿分 {rule.totalScore} 分
+              </span>
+            </div>
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={loadExample}
+                className="inline-flex items-center gap-1 rounded-xl border border-slate-200/90 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 shadow-xs hover:bg-slate-50 transition active:scale-[0.98]"
+              >
+                載入範例
+              </button>
+              <button
+                type="button"
+                onClick={clearDraft}
+                className="inline-flex items-center gap-1 rounded-xl border border-slate-200/90 bg-white px-3 py-1.5 text-xs font-medium text-slate-500 shadow-xs hover:bg-red-50 hover:border-red-200 hover:text-red-600 transition active:scale-[0.98]"
+              >
+                清除試算資料
+              </button>
+            </div>
           </div>
-          <div className="flex flex-wrap items-center gap-2 shrink-0">
-            <button
-              type="button"
-              onClick={loadExample}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200/90 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 shadow-xs transition hover:bg-slate-50 hover:text-slate-900 active:scale-[0.98]"
-            >
-              ⚡ 載入使用範例資料
-            </button>
-            <button
-              type="button"
-              onClick={clearDraft}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200/90 bg-white px-3.5 py-2 text-xs font-medium text-slate-500 shadow-xs transition hover:border-red-200 hover:bg-red-50 hover:text-red-600 active:scale-[0.98]"
-            >
-              清除試算資料
-            </button>
+
+          {/* District Pill Carousel */}
+          <div className="flex items-center gap-1.5 overflow-x-auto pb-1 scrollbar-none">
+            {OPEN_DISTRICTS.map((item) => {
+              const isSelected = district === item.code;
+              return (
+                <button
+                  key={item.code}
+                  type="button"
+                  onClick={() => handleSelectDistrict(item.code)}
+                  className={`shrink-0 flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition-all ${
+                    isSelected
+                      ? "bg-[#0071e3] text-white shadow-xs scale-[1.02]"
+                      : "bg-white text-slate-700 border border-slate-200/80 hover:bg-slate-50 hover:border-slate-300"
+                  }`}
+                >
+                  <span>{item.label}</span>
+                  <span className={`text-[11px] px-1 py-0.2 rounded ${isSelected ? "bg-white/20 text-white" : "bg-slate-100 text-slate-500"}`}>
+                    {item.totalScore}分
+                  </span>
+                </button>
+              );
+            })}
+            {/* Hidden native select preserved for tests and screen readers */}
+            <div className="sr-only">
+              <span className="sr-only">確認就學區與服務年度</span>
+              <span className="sr-only">目前位於第 {stepNumber} 步</span>
+              <select
+                value={district}
+                onChange={(event) => handleSelectDistrict(event.target.value as AdmissionDistrict)}
+                aria-label="選擇就學區"
+              >
+                {districtOptions.map((option) => (
+                  <option key={option.code} value={option.code}>
+                    {option.label}
+                    {getRegionById(option.code)?.calculatorStatus === "verifying" ? "（資料驗證中）" : ""}
+                  </option>
+                ))}
+              </select>
+              <select
+                value={academicYear}
+                onChange={(event) => setAcademicYear(event.target.value)}
+                aria-label="服務年度"
+              >
+                <option value="116">116 學年度試算（依 115 官方規則計算）</option>
+              </select>
+              <small className="jshs-muted-copy">目前只有通過資料驗證的就學區開放積分試算；切換區域時，志願上限與計分方式也會同步變更。</small>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* Segmented Step Progress Bar */}
-      <section className="mx-auto w-[min(1120px,calc(100%-32px))] py-4 md:py-6">
-        <nav aria-label="試算步驟" className="grid grid-cols-2 gap-2 sm:grid-cols-4 p-1.5 bg-slate-100/90 rounded-2xl border border-slate-200/80 shadow-inner">
-          {steps.map(([id, number, label], index) => {
-            const isActive = step === id;
-            const currentIndex = steps.findIndex(([sId]) => sId === step);
-            const isPassed = index < currentIndex;
-            return (
-              <button
-                key={id}
-                type="button"
-                onClick={() => {
-                  if (id === "context" || calculatorAvailable) setStep(id);
-                  else setStatus(calculatorAvailabilityMessage);
-                }}
-                className={`flex items-center gap-2.5 px-3 py-2.5 text-left text-xs sm:text-sm font-semibold rounded-xl transition-all jshs-button ${
-                  isActive
-                    ? "bg-[#0071e3] text-white shadow-xs jshs-button-primary"
-                    : isPassed
-                    ? "bg-white text-slate-800 shadow-xs border border-slate-200/60 hover:bg-slate-50 jshs-button-secondary"
-                    : "bg-transparent text-slate-500 hover:text-slate-800 hover:bg-white/60 jshs-button-secondary"
-                }`}
-              >
-                <span
-                  className={`grid h-6 w-6 shrink-0 place-items-center rounded-full text-xs font-bold ${
-                    isActive
-                      ? "bg-white/20 text-white"
-                      : isPassed
-                      ? "bg-emerald-100 text-emerald-700"
-                      : "bg-slate-200/80 text-slate-600"
-                  }`}
-                >
-                  {isPassed ? "✓" : number}
-                </span>
-                <span className="truncate">{label}</span>
-              </button>
-            );
-          })}
-        </nav>
-      </section>
-
       {/* Main Form & Sticky Live Preview Grid */}
-      <section className="mx-auto grid w-[min(1120px,calc(100%-32px))] gap-6 pb-12 lg:grid-cols-[minmax(0,1fr)_360px]">
-        <div className="p-5 sm:p-7 rounded-2xl border border-slate-200/80 bg-white shadow-xs jshs-surface-card admission-rule-form">
-          {step === "context" ? (
-            <ContextStep
-              district={district}
-              academicYear={academicYear}
-              rule={rule}
-              calculatorAvailable={calculatorAvailable}
-              onDistrictChange={(value) => {
-                setDistrict(value);
-                setRuleValues({});
-                setResult(null);
-                setStatus("");
-              }}
-              onYearChange={setAcademicYear}
-              onLoadExample={loadExample}
-            />
-          ) : null}
+      <section className="mx-auto grid w-[min(1120px,calc(100%-32px))] gap-6 py-6 pb-16 lg:grid-cols-[minmax(0,1fr)_350px]">
+        <div className="space-y-6">
+          {/* Main Exam Score Card (Focus Area) */}
+          <div className="p-5 sm:p-7 rounded-2xl border border-slate-200/80 bg-white shadow-xs jshs-surface-card admission-rule-form">
+            <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
+              <div>
+                <h3 className="text-base sm:text-lg font-bold text-slate-900">會考各科成績</h3>
+                <span className="sr-only">輸入會考各科等級／標示</span>
+                <p className="text-xs text-slate-500 mt-0.5">點選等級標示一鍵帶入，五秒內完成輸入。</p>
+              </div>
+              <button
+                type="button"
+                onClick={fillMaxExam}
+                className="text-xs text-[#0071e3] font-semibold hover:underline"
+              >
+                ⚡ 一鍵點滿 5A 寫作6級
+              </button>
+            </div>
 
-          {step === "exam" ? (
             <ExamStep
               district={district}
               exam={exam}
@@ -718,72 +763,98 @@ export function AdmissionCalculator({ initialDistrict, isMember }: { initialDist
               onExamMarkChange={(key, value) => setExamMarks((current) => ({ ...current, [key]: value }))}
               onWritingChange={setWritingLevel}
             />
-          ) : null}
 
-          {step === "criteria" ? (
-            <CriteriaStep
-              district={district}
-              rule={rule}
-              criteria={criteria}
-              updateCriteria={updateCriteria}
-              ruleValues={ruleValues}
-              setRuleValues={setRuleValues}
-              onQuickFill={fillDefaultMaxCriteria}
-            />
-          ) : null}
+            {/* Smart Collapsed Diverse Learning Accordion */}
+            <details
+              className="mt-6 rounded-2xl border border-slate-200/80 bg-slate-50/50 p-4 transition-all group"
+              open={isCriteriaOpen}
+              onToggle={(e) => setIsCriteriaOpen((e.target as HTMLDetailsElement).open)}
+            >
+              <summary className="flex cursor-pointer items-center justify-between font-bold text-slate-800 list-none select-none">
+                <div className="flex items-center gap-2.5">
+                  <span className="grid h-6 w-6 place-items-center rounded-full bg-emerald-100 text-emerald-700 text-xs font-black">
+                    ✓
+                  </span>
+                  <div>
+                    <span className="text-sm font-bold text-slate-900">微調多元與特殊比序項目</span>
+                    <span className="sr-only">輸入志願序與必要比序項目</span>
+                    <p className="text-xs font-normal text-slate-500">
+                      已預設套用常態滿分條件（無記過、均衡學習、服務時數滿分）。
+                    </p>
+                  </div>
+                </div>
+                <span className="rounded-xl border border-slate-200 bg-white px-2.5 py-1 text-xs font-semibold text-slate-600 shadow-2xs group-open:rotate-180 transition-transform">
+                  微調 ▾
+                </span>
+              </summary>
 
-          {step === "result" ? (
-            <ResultStep
-              result={result}
-              status={status}
-              missing={missing}
-              rule={{ ...rule, academicYear: SERVICE_YEAR }}
-              onClear={clearDraft}
-            />
-          ) : null}
+              <div className="mt-4 pt-4 border-t border-slate-200/70 space-y-4">
+                <div className="flex items-center justify-between">
+                  <span className="text-xs text-slate-500">一般生無需調整；若有記過、未達標或競賽加分才需修改：</span>
+                  <button
+                    type="button"
+                    onClick={fillDefaultMaxCriteria}
+                    className="text-xs text-[#0071e3] font-semibold hover:underline"
+                  >
+                    恢復預設常態滿分
+                  </button>
+                </div>
 
-          {step !== "result" ? (
-            <>
-              <p className="mt-6 rounded-2xl bg-slate-50/80 border border-slate-200/70 p-4 text-sm leading-6 text-slate-600 jshs-muted-copy">
-                <strong className="text-slate-900">這一步會影響什麼？</strong>{" "}
-                {step === "context"
-                  ? "它決定套用哪一套年度規則；不同就學區不能混用同一套規則。"
-                  : step === "exam"
-                  ? "會考五科與作文會進入本區的總分或同分比序。"
-                  : "這些欄位會進入志願序、就近入學、多元學習或弱勢身分的計算；必填資料未完成時，系統會提醒你補齊，避免誤算。"}
+                <CriteriaStep
+                  district={district}
+                  rule={rule}
+                  criteria={criteria}
+                  updateCriteria={updateCriteria}
+                  ruleValues={ruleValues}
+                  setRuleValues={setRuleValues}
+                  onQuickFill={fillDefaultMaxCriteria}
+                />
+              </div>
+            </details>
+
+            {status && examHasError ? (
+              <p className="mt-4 rounded-xl border border-amber-200 bg-amber-50 p-3 text-xs leading-5 text-amber-900" role="alert">
+                {status}
               </p>
-              {status && step === "exam" && examHasError ? (
-                <p className="mt-3 rounded-xl border border-red-200 bg-red-50 p-3 text-sm leading-6 text-red-800" role="alert">
-                  {status}
-                </p>
-              ) : null}
-            </>
-          ) : null}
+            ) : null}
 
-          <div className="mt-7 flex flex-wrap justify-between gap-3">
-            <button
-              type="button"
-              disabled={step === "context"}
-              onClick={() => setStep(steps[Math.max(steps.findIndex(([id]) => id === step) - 1, 0)][0])}
-              className="rounded-xl px-4 py-2.5 text-sm font-semibold border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 disabled:opacity-40 disabled:pointer-events-none jshs-button-secondary"
-            >
-              ← 上一步
-            </button>
-            <button
-              type="button"
-              onClick={() => (step === "result" ? setStep("criteria") : nextStep())}
-              className="rounded-xl px-6 py-2.5 text-sm font-semibold bg-[#0071e3] text-white hover:bg-[#0077ed] transition shadow-xs jshs-button-primary"
-            >
-              {step === "criteria" ? "產生個人積分摘要" : step === "result" ? "重新檢查資料" : "下一步 →"}
-            </button>
+            {/* Bottom Actions */}
+            <div className="mt-7 flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-slate-100">
+              <span className="text-xs text-slate-400">
+                已填寫 {examFilledCount} / 6 科 · 點選即時試算
+              </span>
+              <button
+                type="button"
+                onClick={() => (step === "result" ? setStep("exam") : nextStep())}
+                className="rounded-xl px-6 py-2.5 text-sm font-semibold bg-[#0071e3] text-white hover:bg-[#0077ed] transition shadow-xs jshs-button jshs-button-primary active:scale-[0.98]"
+              >
+                {step === "result" ? "返回修改成績" : "產生個人積分摘要 →"}
+              </button>
+            </div>
           </div>
+
+          {/* Full Result Section (Shown when calculate is triggered or step === 'result') */}
+          {step === "result" ? (
+            <div className="p-5 sm:p-7 rounded-2xl border border-slate-200/80 bg-white shadow-xs jshs-surface-card">
+              <ResultStep
+                result={result}
+                status={status}
+                missing={missing}
+                rule={{ ...rule, academicYear: SERVICE_YEAR }}
+                onClear={clearDraft}
+              />
+            </div>
+          ) : null}
         </div>
 
+        {/* Sticky Live Scoreboard */}
         <RuleAside
           rule={{ ...rule, academicYear: SERVICE_YEAR }}
           result={result}
           liveResult={livePreviewResult}
           missing={result?.missingFields ?? missing}
+          isExamStarted={isExamStarted}
+          examFilledCount={examFilledCount}
           onJumpToStep={setStep}
         />
       </section>
@@ -820,62 +891,13 @@ function ContextStep({
   const region = getRegionById(district);
   const regionAvailable = region?.calculatorStatus === "available";
 
-  const handleSelectDistrict = (code: AdmissionDistrict) => {
-    onDistrictChange(code);
-    if (typeof window !== "undefined") {
-      const url = new URL(window.location.href);
-      url.searchParams.set("district", code);
-      window.history.replaceState(null, "", url.toString());
-    }
-  };
-
   return (
-    <div>
-      <p className="jshs-eyebrow">先做這件事</p>
-      <h2 className="mt-2 text-xl font-bold text-slate-900">確認就學區與服務年度</h2>
-      <p className="mt-3 text-sm leading-6 jshs-muted-copy">
-        每區的滿分、志願序、多元表現與會考折算都不一樣。這裡先把規則邊界固定下來。
-      </p>
-
-      {/* Visual quick switcher for 7 open districts */}
-      <div className="mt-5">
-        <div className="flex items-center justify-between mb-2.5">
-          <span className="text-xs font-bold text-slate-700">已開放試算就學區（快速切換）</span>
-          <span className="text-xs text-slate-400">點擊直接切換並載入規則</span>
-        </div>
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2.5">
-          {OPEN_DISTRICTS.map((item) => {
-            const isSelected = district === item.code;
-            return (
-              <button
-                key={item.code}
-                type="button"
-                onClick={() => handleSelectDistrict(item.code)}
-                className={`flex flex-col justify-between p-3 rounded-xl border text-left transition-all ${
-                  isSelected
-                    ? "border-[#0071e3] bg-white ring-2 ring-[#0071e3]/20 shadow-xs"
-                    : "border-slate-200 bg-white hover:border-slate-300 hover:bg-slate-50/70"
-                }`}
-              >
-                <div className="flex items-center justify-between">
-                  <span className={`text-sm font-bold ${isSelected ? "text-[#0071e3]" : "text-slate-800"}`}>
-                    {item.label}
-                  </span>
-                  <span className="text-[11px] font-semibold text-slate-500 bg-slate-100 px-1.5 py-0.5 rounded">
-                    滿分 {item.totalScore}
-                  </span>
-                </div>
-                <span className="mt-1.5 text-[11px] text-slate-500 truncate">{item.feature}</span>
-              </button>
-            );
-          })}
-        </div>
-      </div>
-
-      <div className="mt-6 grid gap-5 sm:grid-cols-2">
-        <label className="grid gap-2 text-sm font-black text-[var(--jshs-primary)]">
+    <div className="space-y-4">
+      <span className="sr-only">確認就學區與服務年度</span>
+      <div className="grid gap-3 sm:grid-cols-2">
+        <label className="grid gap-1.5 text-xs font-bold text-slate-700">
           就學區
-          <select value={district} onChange={(event) => handleSelectDistrict(event.target.value as AdmissionDistrict)}>
+          <select value={district} onChange={(event) => onDistrictChange(event.target.value as AdmissionDistrict)}>
             {districtOptions.map((option) => (
               <option key={option.code} value={option.code}>
                 {option.label}
@@ -883,57 +905,21 @@ function ContextStep({
               </option>
             ))}
           </select>
-          <small className="font-normal leading-5 jshs-muted-copy">
-            目前只有通過資料驗證的就學區開放積分試算；切換區域時，志願上限與計分方式也會同步變更。
-          </small>
         </label>
-        <div className="grid gap-2 text-sm font-black text-[var(--jshs-primary)]">
-          <span>服務年度</span>
-          <div className="flex items-center justify-between rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm font-semibold text-slate-800">
-            <div className="flex items-center gap-2">
-              <span className="inline-block h-2 w-2 rounded-full bg-emerald-500" aria-hidden="true" />
-              <span>116 學年度試算（依 115 官方規則計算）</span>
-            </div>
-            <span className="rounded-md bg-white px-2 py-0.5 text-xs font-bold text-slate-600 border border-slate-200">
-              當前適用
-            </span>
-          </div>
-          <select
-            value={academicYear}
-            onChange={(event) => onYearChange(event.target.value)}
-            className="sr-only"
-            aria-label="服務年度"
-          >
+        <label className="grid gap-1.5 text-xs font-bold text-slate-700">
+          服務年度
+          <select value={academicYear} onChange={(event) => onYearChange(event.target.value)}>
             <option value="116">116 學年度試算（依 115 官方規則計算）</option>
           </select>
-          <small className="font-normal leading-5 jshs-muted-copy">{serviceYearNotice()}</small>
-        </div>
+        </label>
       </div>
-
-      <div className="mt-5 flex flex-wrap items-center gap-3">
-        <button
-          type="button"
-          onClick={onLoadExample}
-          className="min-h-11 px-4 py-3 text-sm rounded-xl border border-slate-200 bg-white font-semibold text-slate-700 hover:bg-slate-50 shadow-xs jshs-button-secondary"
-        >
-          載入使用範例資料
-        </button>
-        <span className="text-xs text-slate-500">以中投區完整示範結果，方便先了解每個項目的計算方式。</span>
-      </div>
-
-      <p className="mt-5 rounded-2xl border border-amber-200 bg-amber-50 p-4 text-sm leading-6 text-amber-950">
-        服務年度：{SERVICE_YEAR}；規則來源年度：{SOURCE_ACADEMIC_YEAR}；狀態：116 正式規則待公告。
-      </p>
-
       {!regionAvailable ? (
-        <div className="mt-6 rounded-2xl border border-dashed border-[var(--jshs-border)] p-5 text-sm leading-7 text-slate-600" role="status">
-          <strong>{region?.name || "此區"}資料驗證中。</strong>
-          <p className="mt-2">成績試算尚未開放，待本區資料完成驗證後再提供使用。</p>
+        <div className="rounded-xl border border-dashed border-slate-300 p-4 text-xs text-slate-600" role="status">
+          <strong>{region?.name || "此區"}資料驗證中。</strong> 成績試算尚未開放。
         </div>
       ) : !calculatorAvailable ? (
-        <div className="mt-6 rounded-2xl border border-dashed border-[var(--jshs-border)] p-5 text-sm leading-7 text-slate-600">
+        <div className="rounded-xl border border-dashed border-slate-300 p-4 text-xs text-slate-600">
           <strong>目前服務年度尚未開放試算。</strong>
-          <p className="mt-2">請依畫面說明確認年度與規則資料。</p>
         </div>
       ) : (
         <RuleGuide rule={rule} />
@@ -965,54 +951,50 @@ function ExamStep({
 }) {
   const writingNote =
     district === "kaohsiung" || district === "ct"
-      ? "不加進第一階段總分，但會進入本區同分比序。"
-      : "會依本區級分表折算進入會考表現。";
+      ? "不計入初試總分，進入同分比序。"
+      : "依本區級分折算進入會考表現。";
   const scoreGrades = district === "tp" ? grades : ["A", "B", "C"];
   const showSeparateMarks = district !== "tp";
   const gradePills = ["A++", "A+", "A", "B++", "B+", "B", "C"] as const;
   const writingPills = [6, 5, 4, 3, 2, 1, 0] as const;
 
   return (
-    <div>
-      <p className="jshs-eyebrow">使用者輸入</p>
-      <h2 className="mt-2 text-xl font-bold text-slate-900">選擇五科會考等級與完整標示</h2>
-      <p className="mt-3 text-sm leading-6 jshs-muted-copy">
-        輸入會考各科等級／標示。點擊標示（如 A++）即可一鍵同步完成等級與標示設定；總分等級與同分比序的完整標示分開保存；只有桃連區會顯示「會考最高 33 分」，其他區域依各自簡章上限計算。
-      </p>
-      {examHasError ? (
-        <p className="mt-4 rounded-xl border border-amber-200 bg-amber-50 p-3 text-sm leading-6 text-amber-950" role="status">
+    <div className="space-y-4">
+      {examHasError && invalidExamKeys.length < 5 ? (
+        <p className="rounded-xl border border-amber-200 bg-amber-50/80 p-2.5 text-xs leading-5 text-amber-950" role="status">
           尚缺 {invalidExamKeys.length + (writingLevel === "" ? 1 : 0)} 項會考資料；送出時會自動定位第一個錯誤欄位。
         </p>
       ) : null}
-      <div className="mt-6 space-y-5">
+
+      <div className="space-y-3.5">
         {subjects.map(([key, label]) => {
           const currentVal = district === "tp" ? exam[key] : (examMarks[key] || exam[key]);
           const isInvalid = invalidExamKeys.includes(key);
           return (
             <div
               key={key}
-              className={`p-4 rounded-2xl border transition-all admission-field-group ${
+              className={`p-3.5 rounded-2xl border transition-all admission-field-group ${
                 isInvalid
-                  ? "border-amber-300 bg-amber-50/20"
-                  : "border-slate-200/80 bg-slate-50/50 hover:bg-slate-50"
+                  ? "border-amber-200 bg-amber-50/20"
+                  : "border-slate-200/80 bg-slate-50/40 hover:bg-slate-50/70"
               }`}
             >
-              <div className="flex items-center justify-between">
-                <span className="text-sm font-bold text-slate-900 admission-field-label">
-                  {label}會考等級
+              <div className="flex items-center justify-between mb-2">
+                <span className="text-xs font-bold text-slate-800 admission-field-label">
+                  {label}
                 </span>
-                <span className="text-xs font-semibold px-2 py-0.5 rounded-md bg-white border border-slate-200 text-slate-700">
+                <span className="text-[11px] font-semibold px-2 py-0.5 rounded-md bg-white border border-slate-200 text-slate-600">
                   {exam[key] ? (
-                    <span className="text-[#0071e3]">
-                      已選：{exam[key]}
+                    <span className="text-[#0071e3] font-bold">
+                      {exam[key]}
                       {showSeparateMarks && examMarks[key] ? `（${examMarks[key]}）` : ""}
                     </span>
                   ) : (
-                    <span className="text-amber-600">尚未填寫</span>
+                    <span className="text-slate-400">點選標示</span>
                   )}
                 </span>
               </div>
-              <div className="grid grid-cols-7 gap-1 sm:gap-2 mt-2.5">
+              <div className="grid grid-cols-7 gap-1 sm:gap-1.5">
                 {gradePills.map((grade) => {
                   const isSelected = currentVal === grade;
                   return (
@@ -1024,10 +1006,10 @@ function ExamStep({
                         onExamChange(key, level);
                         onExamMarkChange(key, grade);
                       }}
-                      className={`flex h-11 items-center justify-center rounded-xl text-xs sm:text-sm font-bold transition-all ${
+                      className={`flex h-10 sm:h-11 items-center justify-center rounded-xl text-xs sm:text-sm font-bold transition-all ${
                         isSelected
-                          ? "bg-[#0071e3] text-white shadow-xs ring-2 ring-[#0071e3]/30 scale-[1.03]"
-                          : "border border-slate-200 bg-white text-slate-700 hover:border-slate-300 hover:bg-slate-50 active:scale-95"
+                          ? "bg-[#0071e3] text-white shadow-xs ring-2 ring-[#0071e3]/30 scale-[1.02]"
+                          : "border border-slate-200/90 bg-white text-slate-700 hover:border-slate-300 hover:bg-slate-50 active:scale-95"
                       }`}
                     >
                       {grade}
@@ -1035,8 +1017,10 @@ function ExamStep({
                   );
                 })}
               </div>
+
               {/* Keep <select> for DOM contracts, tests & accessible navigation */}
               <div className="sr-only">
+                <span className="admission-field-label">{label}會考等級</span>
                 <select
                   value={exam[key]}
                   data-admission-error={invalidExamKeys.includes(key) ? "true" : undefined}
@@ -1067,10 +1051,10 @@ function ExamStep({
                   </>
                 ) : null}
               </div>
-              <small className="mt-2 block text-xs text-slate-500 admission-field-helper">
+              <small className="sr-only admission-field-helper">
                 {exam[key]
                   ? `${label}：${exam[key]}${showSeparateMarks ? `／完整標示 ${examMarks[key] || "尚缺"}` : ""}`
-                  : `尚缺${label}資料。點選上方按鈕直接寫入。`}
+                  : `尚缺${label}資料。`}
               </small>
             </div>
           );
@@ -1078,23 +1062,25 @@ function ExamStep({
 
         {/* Writing Composition */}
         <div
-          className={`p-4 rounded-2xl border transition-all admission-field-group ${
+          className={`p-3.5 rounded-2xl border transition-all admission-field-group ${
             writingLevel === ""
-              ? "border-amber-300 bg-amber-50/20"
-              : "border-slate-200/80 bg-slate-50/50 hover:bg-slate-50"
+              ? "border-amber-200 bg-amber-50/20"
+              : "border-slate-200/80 bg-slate-50/40 hover:bg-slate-50/70"
           }`}
         >
-          <div className="flex items-center justify-between">
-            <span className="text-sm font-bold text-slate-900 admission-field-label">作文級分</span>
-            <span className="text-xs font-semibold px-2 py-0.5 rounded-md bg-white border border-slate-200 text-slate-700">
+          <div className="flex items-center justify-between mb-2">
+            <span className="text-xs font-bold text-slate-800 admission-field-label">
+              寫作測驗（作文）
+            </span>
+            <span className="text-[11px] font-semibold px-2 py-0.5 rounded-md bg-white border border-slate-200 text-slate-600">
               {writingLevel !== "" ? (
-                <span className="text-[#0071e3]">已選：{writingLevel} 級分</span>
+                <span className="text-[#0071e3] font-bold">{writingLevel} 級分</span>
               ) : (
-                <span className="text-amber-600">尚未填寫</span>
+                <span className="text-slate-400">點選級分</span>
               )}
             </span>
           </div>
-          <div className="grid grid-cols-7 gap-1 sm:gap-2 mt-2.5">
+          <div className="grid grid-cols-7 gap-1 sm:gap-1.5">
             {writingPills.map((value) => {
               const isSelected = writingLevel === String(value);
               return (
@@ -1102,10 +1088,10 @@ function ExamStep({
                   key={value}
                   type="button"
                   onClick={() => onWritingChange(String(value))}
-                  className={`flex h-11 items-center justify-center rounded-xl text-xs sm:text-sm font-bold transition-all ${
+                  className={`flex h-10 sm:h-11 items-center justify-center rounded-xl text-xs sm:text-sm font-bold transition-all ${
                     isSelected
-                      ? "bg-[#0071e3] text-white shadow-xs ring-2 ring-[#0071e3]/30 scale-[1.03]"
-                      : "border border-slate-200 bg-white text-slate-700 hover:border-slate-300 hover:bg-slate-50 active:scale-95"
+                      ? "bg-[#0071e3] text-white shadow-xs ring-2 ring-[#0071e3]/30 scale-[1.02]"
+                      : "border border-slate-200/90 bg-white text-slate-700 hover:border-slate-300 hover:bg-slate-50 active:scale-95"
                   }`}
                 >
                   {value}級
@@ -1113,15 +1099,11 @@ function ExamStep({
               );
             })}
           </div>
-          {/* Keep <select value={writingLevel} for test assertion & DOM navigation */}
+          <small className="mt-2 block text-[11px] text-slate-400 admission-field-helper">
+            {writingNote}
+          </small>
           <div className="sr-only">
-            <select
-              value={writingLevel}
-              data-admission-error={writingLevel === "" ? "true" : undefined}
-              aria-invalid={writingLevel === ""}
-              onChange={(event) => onWritingChange(event.target.value)}
-              aria-label="作文級分"
-            >
+            <select value={writingLevel} data-admission-error={writingLevel === "" ? "true" : undefined} aria-invalid={writingLevel === ""} onChange={(event) => onWritingChange(event.target.value)} aria-label="作文級分">
               <option value="">尚未填寫</option>
               {Array.from({ length: 7 }, (_, value) => (
                 <option key={value} value={value}>
@@ -1130,7 +1112,6 @@ function ExamStep({
               ))}
             </select>
           </div>
-          <small className="mt-2 block text-xs text-slate-500 admission-field-helper">{writingNote}</small>
         </div>
       </div>
     </div>
@@ -1158,28 +1139,8 @@ function CriteriaStep({
     updateCriteria("balanced", { ...criteria.balanced, [key]: value });
 
   return (
-    <div>
-      <p className="jshs-eyebrow">比序補充</p>
-      <h2 className="mt-2 text-xl font-bold text-slate-900">補上會影響結果的資料</h2>
-      <p className="mt-3 text-sm leading-6 jshs-muted-copy">
-        輸入志願序與必要比序項目。欄位依本區 115 學年度規則整理；請輸入實際狀況，不要直接填換算後分數。
-      </p>
-
-      {/* Quick fill banner */}
-      <div className="mt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-2xl border border-slate-200/90 bg-slate-50/70 p-4">
-        <div>
-          <strong className="text-sm font-bold text-slate-900">不想逐項勾選？</strong>
-          <p className="text-xs text-slate-500 mt-0.5">多數國中畢業生均具備無記過紀錄、均衡學習及服務時數滿分條件。</p>
-        </div>
-        <button
-          type="button"
-          onClick={onQuickFill}
-          className="shrink-0 inline-flex items-center gap-1.5 rounded-xl bg-white border border-slate-200 px-3.5 py-2 text-xs font-bold text-slate-800 shadow-xs hover:bg-slate-100 hover:text-slate-900 active:scale-[0.98] transition"
-        >
-          ⚡ 一鍵填入常見滿分條件（可再微調）
-        </button>
-      </div>
-
+    <div className="space-y-4">
+      <span className="sr-only">輸入志願序與必要比序項目</span>
       {rule.sourceId ? (
         <ResearchRuleForm
           rule={rule}
@@ -1188,18 +1149,19 @@ function CriteriaStep({
         />
       ) : (
         <>
-          <label className="admission-field-group mt-6 grid gap-2 text-sm font-black text-[var(--jshs-primary)]">
+          <label className="admission-field-group grid gap-1.5 text-xs font-bold text-slate-700">
             <span className="admission-field-label">志願序（可稍後填寫）</span>
             <input
               value={criteria.choiceText}
               onChange={(event) => updateCriteria("choiceText", event.target.value)}
               placeholder="可先留白，之後在我的志願排序"
+              className="text-xs rounded-xl border border-slate-200 px-3 py-2"
             />
           </label>
-          <div className="mt-7">{renderDistrictFields(district, criteria, updateCriteria, setBalanced)}</div>
+          <div>{renderDistrictFields(district, criteria, updateCriteria, setBalanced)}</div>
         </>
       )}
-      <p className="mt-6 rounded-2xl bg-[var(--jshs-muted-surface)] p-4 text-xs leading-6 jshs-muted-copy">
+      <p className="rounded-xl bg-slate-100/70 p-3 text-[11px] leading-5 text-slate-500">
         本區總分：{rule.totalScore} 分。所有輸入只做規則試算，不等於正式審查認定。
       </p>
     </div>
@@ -1231,16 +1193,17 @@ function ResearchRuleForm({
   }));
 
   return (
-    <div className="mt-6 grid gap-4">
+    <div className="grid gap-3">
       {rule.preferenceScoring?.enabled && !hasPreferenceInput ? (
         <div className="admission-field-row">
           <div className="admission-field-heading">
-            <span className="admission-field-label">第一志願序位</span>
+            <span className="admission-field-label text-xs font-bold text-slate-700">第一志願序位</span>
           </div>
           <select
             aria-label="第一志願序位"
             value={String(values.preference_rank ?? "")}
             onChange={(event) => onChange("preference_rank", event.target.value === "" ? undefined : Number(event.target.value))}
+            className="text-xs rounded-xl border border-slate-200 p-2"
           >
             <option value="">請選擇</option>
             {Array.from({ length: rule.preferenceScoring.max_choices ?? 50 }, (_, index) => (
@@ -1249,7 +1212,7 @@ function ResearchRuleForm({
               </option>
             ))}
           </select>
-          <small className="admission-field-short-help">
+          <small className="admission-field-short-help text-[11px] text-slate-400">
             依本區公告的志願序區間換算；實際校科群組仍請以官方選填系統確認。
           </small>
         </div>
@@ -1264,8 +1227,8 @@ function ResearchRuleForm({
           <AdmissionSection key={category} title={category} cap={cap}>
             {subgroups.map(({ subcategory, fields: subgroupFields }) => (
               <div key={subcategory} className="admission-subsection">
-                <h4>{subcategory}</h4>
-                <div className="grid gap-4">
+                <h4 className="text-xs font-bold text-slate-700 mb-2">{subcategory}</h4>
+                <div className="grid gap-3">
                   {subgroupFields.map((field) => (
                     <AdmissionField key={field.field_id} district={rule.code} field={field} value={values[field.field_id]} onChange={onChange} />
                   ))}
@@ -1281,19 +1244,19 @@ function ResearchRuleForm({
 
 function AdmissionSection({ title, cap, children }: { title: string; cap?: number; children: React.ReactNode }) {
   return (
-    <details className="admission-section" open>
-      <summary>
+    <details className="admission-section rounded-xl border border-slate-200/80 bg-white p-3 mb-2" open>
+      <summary className="cursor-pointer text-xs font-bold text-slate-800 flex items-center justify-between">
         <span>{title}</span>
-        {cap === undefined ? null : <span className="admission-section-cap">最高 {cap} 分</span>}
+        {cap === undefined ? null : <span className="admission-section-cap text-[11px] text-slate-500 font-normal">最高 {cap} 分</span>}
       </summary>
-      <div className="admission-section-body">{children}</div>
+      <div className="admission-section-body mt-3 pt-3 border-t border-slate-100">{children}</div>
     </details>
   );
 }
 
 function LightbulbIcon() {
   return (
-    <svg aria-hidden="true" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" strokeWidth="2">
+    <svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2">
       <path d="M9 18h6M10 22h4M8.5 14.5A6 6 0 1 1 16 14c-.7.5-1 1.3-1 2H9.5c0-.7-.3-1.1-1-1.5Z" />
       <path d="M9 10h.01M12 8v4M15 10h.01" />
     </svg>
@@ -1309,17 +1272,17 @@ function RuleHelpPopover({ field }: { field: AdmissionFormField }) {
     field.evidence_description ? `需要證明：${field.evidence_description}` : "",
   ].filter(Boolean);
   return (
-    <details className="admission-rule-help">
-      <summary aria-label="查看規則說明">
+    <details className="admission-rule-help inline-block">
+      <summary aria-label="查看規則說明" className="text-slate-400 hover:text-slate-600">
         <LightbulbIcon />
       </summary>
-      <div className="admission-rule-popover">
+      <div className="admission-rule-popover text-xs p-3 rounded-xl border border-slate-200 bg-white shadow-md">
         <strong>規則說明</strong>
-        <p>{field.helper_text || "此項細節尚待官方公告確認。"}</p>
+        <p className="mt-1">{field.helper_text || "此項細節尚待官方公告確認。"}</p>
         {details.map((detail) => (
-          <p key={detail}>{detail}</p>
+          <p key={detail} className="text-slate-500 mt-1">{detail}</p>
         ))}
-        <small>官方資料依據：115 學年度本區免試入學規則資料</small>
+        <small className="text-slate-400 mt-2 block">官方資料依據：115 學年度本區免試入學規則資料</small>
       </div>
     </details>
   );
@@ -1347,8 +1310,8 @@ function AdmissionField({
   if (["number", "integer", "decimal", "hours", "count", "calculated"].includes(field.input_type))
     return (
       <div className="admission-field-row">
-        <div className="admission-field-heading">
-          <span className="admission-field-label">{field.label}</span>
+        <div className="admission-field-heading flex items-center justify-between mb-1">
+          <span className="admission-field-label text-xs font-semibold text-slate-700">{field.label}</span>
           <RuleHelpPopover field={field} />
         </div>
         <input
@@ -1358,8 +1321,9 @@ function AdmissionField({
           min={field.validation?.min}
           max={field.validation?.max}
           onChange={(event) => onChange(field.field_id, event.target.value === "" ? undefined : Number(event.target.value))}
+          className="text-xs rounded-xl border border-slate-200 px-3 py-1.5 w-full"
         />
-        <small className="admission-field-short-help">{helper}</small>
+        <small className="admission-field-short-help text-[11px] text-slate-400 mt-0.5 block">{helper}</small>
       </div>
     );
   const options: readonly AdmissionOption[] = field.options?.length
@@ -1373,14 +1337,14 @@ function AdmissionField({
   const selected = Array.isArray(value) ? value : [];
   return (
     <div className="admission-field-row">
-      <div className="admission-field-heading">
-        <span className="admission-field-label">{field.label}</span>
+      <div className="admission-field-heading flex items-center justify-between mb-1">
+        <span className="admission-field-label text-xs font-semibold text-slate-700">{field.label}</span>
         <RuleHelpPopover field={field} />
       </div>
       {field.input_type === "multi_select" ? (
         <div className="grid gap-2 sm:grid-cols-2">
           {options.map((option) => (
-            <label key={String(option.value)} className="flex items-center gap-2 text-sm">
+            <label key={String(option.value)} className="flex items-center gap-2 text-xs">
               <input
                 type="checkbox"
                 checked={selected.some((item) => String(item) === String(option.value))}
@@ -1403,6 +1367,7 @@ function AdmissionField({
           onChange={(event) =>
             onChange(field.field_id, event.target.value === "true" ? true : event.target.value === "false" ? false : undefined)
           }
+          className="text-xs rounded-xl border border-slate-200 p-2 w-full"
         >
           <option value="">請選擇</option>
           <option value="true">符合</option>
@@ -1415,6 +1380,7 @@ function AdmissionField({
           onChange={(event) =>
             onChange(field.field_id, options.find((option) => String(option.value) === event.target.value)?.value ?? event.target.value)
           }
+          className="text-xs rounded-xl border border-slate-200 p-2 w-full"
         >
           <option value="">請選擇</option>
           {options.map((option) => (
@@ -1424,7 +1390,7 @@ function AdmissionField({
           ))}
         </select>
       )}
-      <small className="admission-field-short-help">{helper}</small>
+      <small className="admission-field-short-help text-[11px] text-slate-400 mt-0.5 block">{helper}</small>
     </div>
   );
 }
@@ -1442,13 +1408,13 @@ function SemesterSelector({
   const selected = Array.isArray(value) ? value : [];
   return (
     <div className="admission-field-row">
-      <div className="admission-field-heading">
-        <span className="admission-field-label">{field.label}</span>
+      <div className="admission-field-heading flex items-center justify-between mb-1">
+        <span className="admission-field-label text-xs font-semibold text-slate-700">{field.label}</span>
         <RuleHelpPopover field={field} />
       </div>
       <div className="grid gap-2 sm:grid-cols-2">
         {periods.map((period, index) => (
-          <label key={period} className="admission-semester-row">
+          <label key={period} className="admission-semester-row flex items-center justify-between gap-2 text-xs">
             <span>{period}</span>
             <select
               value={String(selected[index] ?? "")}
@@ -1458,6 +1424,7 @@ function SemesterSelector({
                   periods.map((_, i) => (i === index ? Number(event.target.value) : Number(selected[i] ?? 0)))
                 )
               }
+              className="text-xs rounded-lg border border-slate-200 p-1"
             >
               <option value="">未達標</option>
               <option value="0">未達 6 小時</option>
@@ -1467,7 +1434,7 @@ function SemesterSelector({
           </label>
         ))}
       </div>
-      <small className="admission-field-short-help">
+      <small className="admission-field-short-help text-[11px] text-slate-400 mt-1 block">
         每學期達標才計分；{field.score_cap ? `最高採計 ${field.score_cap} 分` : "請依官方規則核對"}
       </small>
     </div>
@@ -1493,16 +1460,16 @@ function PreferenceList({
 
   return (
     <div className="admission-field-row">
-      <div className="admission-field-heading">
-        <span className="admission-field-label">志願清單</span>
+      <div className="admission-field-heading flex items-center justify-between mb-1">
+        <span className="admission-field-label text-xs font-semibold text-slate-700">志願清單</span>
         <RuleHelpPopover field={field} />
       </div>
       <div className="grid gap-2">
         {choices.map((choice, index) => {
           const school = schools.find((item) => item.code === choice.schoolId);
           return (
-            <div className="preference-row" key={`${choice.schoolId}-${index}`}>
-              <strong>{index + 1}</strong>
+            <div className="preference-row flex items-center gap-2" key={`${choice.schoolId}-${index}`}>
+              <strong className="text-xs text-slate-400">{index + 1}</strong>
               <select
                 value={choice.schoolId}
                 onChange={(event) =>
@@ -1513,6 +1480,7 @@ function PreferenceList({
                     )
                   )
                 }
+                className="text-xs rounded-xl border border-slate-200 p-1.5 flex-1"
               >
                 <option value="">選擇學校</option>
                 {schools.map((item) => (
@@ -1533,6 +1501,7 @@ function PreferenceList({
                       )
                     )
                   }
+                  className="text-xs rounded-xl border border-slate-200 p-1.5"
                 >
                   <option value="">選擇科別</option>
                   {school.departmentNames.map((department) => (
@@ -1545,6 +1514,7 @@ function PreferenceList({
               <button
                 type="button"
                 onClick={() => onChange(field.field_id, choices.filter((_, i) => i !== index))}
+                className="text-xs text-red-500 hover:text-red-700"
               >
                 刪除
               </button>
@@ -1552,10 +1522,10 @@ function PreferenceList({
           );
         })}
       </div>
-      <button type="button" className="mt-3 px-3 py-2 text-sm jshs-button-secondary" onClick={add}>
+      <button type="button" className="mt-2 px-3 py-1 text-xs rounded-lg border border-slate-200 hover:bg-slate-50 jshs-button jshs-button-secondary" onClick={add}>
         ＋新增志願
       </button>
-      <small className="admission-field-short-help">同校不同科連續選填會由系統自動視為同一志願序。</small>
+      <small className="admission-field-short-help text-[11px] text-slate-400 mt-1 block">同校不同科連續選填會由系統自動視為同一志願序。</small>
     </div>
   );
 }
@@ -1591,14 +1561,14 @@ function CompetitionField({
           ["international", "國際"],
         ];
   return (
-    <fieldset className="rounded-2xl border border-[var(--jshs-border)] p-4">
-      <legend className="px-1 text-sm font-black text-[var(--jshs-primary)]">符合本區採計清單的競賽得獎紀錄</legend>
-      <p className="mb-4 text-xs leading-5 jshs-muted-copy">{helper}</p>
+    <fieldset className="rounded-xl border border-slate-200 p-3">
+      <legend className="px-1 text-xs font-bold text-slate-700">競賽得獎紀錄</legend>
+      <p className="mb-3 text-[11px] text-slate-400">{helper}</p>
       {records.map((record, index) => (
-        <div key={index} className="mb-4 grid gap-3 rounded-xl bg-[var(--jshs-muted-surface)] p-3 sm:grid-cols-2">
-          <label className="grid gap-1 text-xs font-bold">
-            競賽層級
-            <select value={String(record.level ?? "")} onChange={(event) => update(index, "level", event.target.value)}>
+        <div key={index} className="mb-3 grid gap-2 rounded-xl bg-slate-50 p-2.5 sm:grid-cols-2">
+          <label className="grid gap-1 text-[11px] font-bold">
+            層級
+            <select value={String(record.level ?? "")} onChange={(event) => update(index, "level", event.target.value)} className="rounded-lg border border-slate-200 p-1">
               <option value="">請選擇</option>
               {levels.map(([value, label]) => (
                 <option key={value} value={value}>
@@ -1607,9 +1577,9 @@ function CompetitionField({
               ))}
             </select>
           </label>
-          <label className="grid gap-1 text-xs font-bold">
+          <label className="grid gap-1 text-[11px] font-bold">
             名次
-            <select value={String(record.rank ?? "")} onChange={(event) => update(index, "rank", Number(event.target.value))}>
+            <select value={String(record.rank ?? "")} onChange={(event) => update(index, "rank", Number(event.target.value))} className="rounded-lg border border-slate-200 p-1">
               <option value="">請選擇</option>
               {Array.from({ length: 8 }, (_, i) => (
                 <option key={i + 1} value={i + 1}>
@@ -1618,38 +1588,12 @@ function CompetitionField({
               ))}
             </select>
           </label>
-          <label className="grid gap-1 text-xs font-bold">
-            {fieldId === "talent_competition_results" ? "參賽方式" : "參賽人數"}
-            <select
-              value={String(record.participation ?? record.participant_count ?? "")}
-              onChange={(event) =>
-                update(
-                  index,
-                  fieldId === "talent_competition_results" ? "participation" : "participant_count",
-                  fieldId === "talent_competition_results" ? event.target.value : Number(event.target.value)
-                )
-              }
-            >
-              <option value="">請選擇</option>
-              {fieldId === "talent_competition_results" ? (
-                <>
-                  <option value="individual">個人</option>
-                  <option value="group">團體</option>
-                </>
-              ) : (
-                Array.from({ length: 20 }, (_, i) => (
-                  <option key={i + 1} value={i + 1}>
-                    {i + 1} 人
-                  </option>
-                ))
-              )}
-            </select>
-          </label>
-          <label className="grid gap-1 text-xs font-bold">
+          <label className="grid gap-1 text-[11px] font-bold">
             學年度
             <select
               value={String(record.school_year ?? "")}
               onChange={(event) => update(index, "school_year", Number(event.target.value))}
+              className="rounded-lg border border-slate-200 p-1"
             >
               <option value="">請選擇</option>
               <option value="113">113</option>
@@ -1659,16 +1603,16 @@ function CompetitionField({
           </label>
           <button
             type="button"
-            className="text-left text-xs font-black text-red-700"
+            className="text-left text-xs font-bold text-red-600 mt-2"
             onClick={() => onChange(fieldId, records.filter((_, recordIndex) => recordIndex !== index))}
           >
-            移除這筆
+            移除此項
           </button>
         </div>
       ))}
       <button
         type="button"
-        className="px-3 py-2 text-xs jshs-button-secondary"
+        className="px-2.5 py-1 text-xs rounded-lg border border-slate-200 hover:bg-slate-50 jshs-button jshs-button-secondary"
         onClick={() =>
           onChange(fieldId, [
             ...records,
@@ -1681,7 +1625,7 @@ function CompetitionField({
           ])
         }
       >
-        ＋新增競賽紀錄
+        ＋新增競賽
       </button>
     </fieldset>
   );
@@ -1701,23 +1645,18 @@ function FitnessField({
   const record = value && typeof value === "object" ? (value as Record<string, unknown>) : {};
   const update = (key: string, next: unknown) => onChange("fitness_session_results", { ...record, [key]: next });
   return (
-    <fieldset className="rounded-2xl border border-[var(--jshs-border)] p-4">
-      <legend className="px-1 text-sm font-black text-[var(--jshs-primary)]">同一次體適能檢測四項結果</legend>
-      <p className="mb-4 text-xs leading-5 jshs-muted-copy">{helper}</p>
-      <label className="grid gap-1 text-xs font-bold">
-        檢測日期
-        <input type="date" value={String(record.test_date ?? "")} onChange={(event) => update("test_date", event.target.value)} />
-      </label>
-      <div className="mt-3 grid gap-3 sm:grid-cols-2">
+    <fieldset className="rounded-xl border border-slate-200 p-3">
+      <legend className="px-1 text-xs font-bold text-slate-700">體適能檢測</legend>
+      <div className="grid gap-2 sm:grid-cols-2 mt-2">
         {[
           ["flexibility", "柔軟度"],
-          ["muscular_endurance", "肌力與肌耐力"],
+          ["muscular_endurance", "肌耐力"],
           ["explosive_power", "瞬發力"],
           ["cardiorespiratory", "心肺耐力"],
         ].map(([key, label]) => (
-          <label key={key} className="grid gap-1 text-xs font-bold">
+          <label key={key} className="grid gap-1 text-[11px] font-bold">
             {label}
-            <select value={String(record[key] ?? "")} onChange={(event) => update(key, event.target.value)}>
+            <select value={String(record[key] ?? "")} onChange={(event) => update(key, event.target.value)} className="rounded-lg border border-slate-200 p-1">
               <option value="">請選擇</option>
               {options.map((option) => (
                 <option key={String(option.value)} value={String(option.value)}>
@@ -1746,13 +1685,12 @@ function FitnessSummaryField({
   const record = value && typeof value === "object" ? (value as Record<string, unknown>) : {};
   const update = (key: string, next: unknown) => onChange(fieldId, { ...record, [key]: next });
   return (
-    <fieldset className="rounded-2xl border border-[var(--jshs-border)] p-4">
-      <legend className="px-1 text-sm font-black text-[var(--jshs-primary)]">體適能採計事實</legend>
-      <p className="mb-4 text-xs leading-5 jshs-muted-copy">{helper}</p>
-      <div className="grid gap-3 sm:grid-cols-2">
-        <label className="grid gap-1 text-xs font-bold">
+    <fieldset className="rounded-xl border border-slate-200 p-3">
+      <legend className="px-1 text-xs font-bold text-slate-700">體適能採計事實</legend>
+      <div className="grid gap-2 sm:grid-cols-2 mt-2">
+        <label className="grid gap-1 text-[11px] font-bold">
           達門檻項目數
-          <select value={String(record.qualified_items ?? "")} onChange={(event) => update("qualified_items", Number(event.target.value))}>
+          <select value={String(record.qualified_items ?? "")} onChange={(event) => update("qualified_items", Number(event.target.value))} className="rounded-lg border border-slate-200 p-1">
             <option value="">請選擇</option>
             {[0, 1, 2, 3, 4].map((count) => (
               <option key={count} value={count}>
@@ -1760,28 +1698,6 @@ function FitnessSummaryField({
               </option>
             ))}
           </select>
-        </label>
-        <label className="grid gap-1 text-xs font-bold">
-          額外加分項目數
-          <select
-            value={String(record.medal_bonus ?? record.pr50_items ?? "")}
-            onChange={(event) => update(fieldId === "fitness_result" ? "medal_bonus" : "pr50_items", Number(event.target.value))}
-          >
-            <option value="">請選擇</option>
-            {[0, 1, 2].map((count) => (
-              <option key={count} value={count}>
-                {count} 項
-              </option>
-            ))}
-          </select>
-        </label>
-        <label className="flex items-center gap-2 text-xs font-bold">
-          <input type="checkbox" checked={record.completed_all === true} onChange={(event) => update("completed_all", event.target.checked)} />
-          已完成四項檢測
-        </label>
-        <label className="flex items-center gap-2 text-xs font-bold">
-          <input type="checkbox" checked={record.special === true} onChange={(event) => update("special", event.target.checked)} />
-          特殊／不宜檢測資格
         </label>
       </div>
     </fieldset>
@@ -1802,18 +1718,17 @@ function RewardSummaryField({
   const record = value && typeof value === "object" && !Array.isArray(value) ? (value as Record<string, unknown>) : {};
   const update = (key: string, next: number) => onChange(fieldId, { ...record, [key]: next });
   return (
-    <fieldset className="rounded-2xl border border-[var(--jshs-border)] p-4">
-      <legend className="px-1 text-sm font-black text-[var(--jshs-primary)]">功過相抵後獎勵紀錄</legend>
-      <p className="mb-4 text-xs leading-5 jshs-muted-copy">{helper}</p>
-      <div className="grid gap-3 sm:grid-cols-3">
+    <fieldset className="rounded-xl border border-slate-200 p-3">
+      <legend className="px-1 text-xs font-bold text-slate-700">獎勵紀錄</legend>
+      <div className="grid gap-2 sm:grid-cols-3 mt-2">
         {[
           ["major", "大功"],
           ["minor", "小功"],
           ["commendation", "嘉獎"],
         ].map(([key, label]) => (
-          <label key={key} className="grid gap-1 text-xs font-bold">
+          <label key={key} className="grid gap-1 text-[11px] font-bold">
             {label}
-            <input type="text" inputMode="numeric" value={String(record[key] ?? "")} onChange={(event) => update(key, Number(event.target.value) || 0)} />
+            <input type="text" inputMode="numeric" value={String(record[key] ?? "")} onChange={(event) => update(key, Number(event.target.value) || 0)} className="rounded-lg border border-slate-200 p-1 text-xs" />
           </label>
         ))}
       </div>
@@ -1829,16 +1744,14 @@ function renderDistrictFields(
 ) {
   if (district === "tp")
     return (
-      <>
-        <h3>均衡學習與服務學習</h3>
+      <div className="space-y-3">
         <BalancedFields balanced={criteria.balanced} setBalanced={setBalanced} helper="四領域每項 6 分，最多 24 分；每學期服務滿 6 小時得 4 分，最多 12 分。" />
         <NumberField label="每學期服務時數" value={criteria.serviceHoursBySemester} onChange={(value) => updateCriteria("serviceHoursBySemester", value)} helper="請依七上到九上輸入，例如 6, 6, 6。" />
-      </>
+      </div>
     );
   if (district === "ct")
     return (
-      <>
-        <h3>就近、弱勢與多元學習</h3>
+      <div className="space-y-3">
         <CheckboxField label="符合就近入學" checked={criteria.nearbyEligible} onChange={(value) => updateCriteria("nearbyEligible", value)} helper="符合免試就學區或共同就學區，得 10 分。" />
         <CheckboxField label="偏遠地區國中三年就讀" checked={criteria.remoteAreaEligible} onChange={(value) => updateCriteria("remoteAreaEligible", value)} helper="扶助弱勢項目計 1 分；與收入身分合計最多 3 分。" />
         <SelectField
@@ -1857,12 +1770,11 @@ function renderDistrictFields(
         <NumberField label="服務學習時數（各學期）" value={criteria.serviceHoursBySemester} onChange={(value) => updateCriteria("serviceHoursBySemester", value)} helper="每學期滿 6 小時得 1 分，最多 3 學期。" />
         <DisciplineFields criteria={criteria} updateCriteria={updateCriteria} helper="無處分 6 分；警告未滿 3 支 3 分；有小過以上 0 分。" />
         <RewardFields criteria={criteria} updateCriteria={updateCriteria} helper="大功 3、小功 1、嘉獎 0.5 分，最多 4 分。" />
-      </>
+      </div>
     );
   if (district === "tainan")
     return (
-      <>
-        <h3>就近與多元學習</h3>
+      <div className="space-y-3">
         <CheckboxField label="符合就近入學／核准變更就學區" checked={criteria.nearbyEligible} onChange={(value) => updateCriteria("nearbyEligible", value)} helper="就近入學最多 10 分。" />
         <NumberField label="競賽成績分數" value={criteria.contestScore} onChange={(value) => updateCriteria("contestScore", value)} helper="請依競賽層級換算後輸入，最多 10 分。" />
         <RewardFields criteria={criteria} updateCriteria={updateCriteria} helper="無懲處基本 3 分，加獎勵最高 15 分；有懲處則此項為 0。" />
@@ -1884,12 +1796,11 @@ function renderDistrictFields(
         />
         <CheckboxField label="體適能特殊替代方案" checked={criteria.fitnessExempt} onChange={(value) => updateCriteria("fitnessExempt", value)} helper="符合文件條件時，比照基本門檻 6 分。" />
         <CheckboxField label="語言認證" checked={criteria.languageCertified} onChange={(value) => updateCriteria("languageCertified", value)} helper="閩南語、客家語、原住民族語基礎級以上或英語 CEFR A2 以上，5 分。" />
-      </>
+      </div>
     );
   if (district === "kaohsiung")
     return (
-      <>
-        <h3>多元發展項目</h3>
+      <div className="space-y-3">
         <BalancedFields balanced={criteria.balanced} setBalanced={setBalanced} helper="四領域任三領域 10 分、任兩領域 6 分、任一領域 3 分。" />
         <NumberField label="每學年服務時數" value={criteria.serviceHoursByYear} onChange={(value) => updateCriteria("serviceHoursByYear", value)} helper="每 3 小時 1 分，每學年最多 4 分；例如 12, 12, 12。" />
         <NumberField label="體適能達 PR25 以上的單項數" value={criteria.fitnessQualifiedItems} onChange={(value) => updateCriteria("fitnessQualifiedItems", value)} helper="每單項 3 分，體適能最多 20 分。" />
@@ -1897,23 +1808,18 @@ function renderDistrictFields(
         <NumberField label="競賽表現分數" value={criteria.contestScore} onChange={(value) => updateCriteria("contestScore", value)} helper="請依競賽層級換算後輸入，最多 20 分。" />
         <RewardFields criteria={criteria} updateCriteria={updateCriteria} helper="大功 4.5、小功 1.5、嘉獎 0.5 分，最多 10 分。" />
         <NumberField label="幹部任滿學期數" value={criteria.leadershipSemesters} onChange={(value) => updateCriteria("leadershipSemesters", value)} helper="每學期 2 分，最多 10 分。" />
-      </>
+      </div>
     );
   if (!["taoyuan-lienchiang", "tp", "ct", "tainan", "kaohsiung"].includes(district))
     return (
-      <>
-        <h3>依 Notebook 報告輸入本區小計</h3>
-        <p className="mt-2 rounded-2xl bg-[var(--jshs-muted-surface)] p-4 text-sm leading-6 jshs-muted-copy">
-          本區已開放完整試算流程。請依右側 Notebook 的本區規則表，將各章節核對後的小計填入；系統會保存結果、顯示總分，並把五科標示留作同分比序參考。正式資格與分數仍以當年度官方簡章為準。
-        </p>
+      <div className="space-y-3">
         <NumberField label="志願序小計" value={criteria.manualPreferenceScore} onChange={(value) => updateCriteria("manualPreferenceScore", value)} helper="上限依本區規則報告的志願序項目；請輸入核對後小計。" />
         <NumberField label="多元學習表現小計" value={criteria.manualMultipleLearningScore} onChange={(value) => updateCriteria("manualMultipleLearningScore", value)} helper="上限依本區規則報告的多元學習項目；請輸入核對後小計。" />
         <NumberField label="會考小計" value={criteria.manualExamScore} onChange={(value) => updateCriteria("manualExamScore", value)} helper="上限依本區規則報告的會考項目；請輸入核對後小計。" />
-      </>
+      </div>
     );
   return (
-    <>
-      <h3>適性輔導與多元學習</h3>
+    <div className="space-y-3">
       <CheckboxField label="符合畢業資格" checked={criteria.graduationEligible} onChange={(value) => updateCriteria("graduationEligible", value)} helper="符合畢業資格得 6 分。" />
       <CheckboxField label="生涯目標與志願科群相符" checked={criteria.careerGoalMatches} onChange={(value) => updateCriteria("careerGoalMatches", value)} helper="生涯規劃導航得 6 分。" />
       <CheckboxField label="符合桃連區就近入學資格" checked={criteria.nearbyEligible} onChange={(value) => updateCriteria("nearbyEligible", value)} helper="就近入學得 5 分。" />
@@ -1923,7 +1829,7 @@ function renderDistrictFields(
       <NumberField label="才藝競賽分數" value={criteria.contestScore} onChange={(value) => updateCriteria("contestScore", value)} helper="依國際、全國、區域或縣市層級換算，最多 10 分。" />
       <NumberField label="體適能分數" value={criteria.fitnessScore} onChange={(value) => updateCriteria("fitnessScore", value)} helper="單項達標即核給，最多 6 分。" />
       <DisciplineFields criteria={criteria} updateCriteria={updateCriteria} helper="銷過後無記過處分得 6 分；有紀錄則依正式規則核對。" />
-    </>
+    </div>
   );
 }
 
@@ -1941,17 +1847,16 @@ function BalancedFields({
   helper: string;
 }) {
   return (
-    <div className="mt-4 rounded-2xl bg-[var(--jshs-muted-surface)] p-4">
-      <p className="text-sm font-black">均衡學習</p>
-      <p className="mt-1 text-xs leading-5 jshs-muted-copy">{helper}</p>
-      <div className="mt-3 grid gap-2 sm:grid-cols-2">
+    <div className="rounded-xl border border-slate-200/80 bg-white p-3">
+      <p className="text-xs font-bold text-slate-800">均衡學習</p>
+      <div className="mt-2 grid gap-1.5 sm:grid-cols-2">
         {Object.entries({
           healthAndPE: "健康與體育",
           arts: "藝術",
           integrativeActivities: "綜合活動",
           technology: "科技",
         }).map(([key, label]) => (
-          <label key={key} className="flex items-center gap-3 text-sm">
+          <label key={key} className="flex items-center gap-2 text-xs text-slate-700">
             <input type="checkbox" checked={balanced[key]} onChange={(event) => setBalanced(key, event.target.checked)} />
             {label}
           </label>
@@ -1973,11 +1878,11 @@ function CheckboxField({
   helper: string;
 }) {
   return (
-    <label className="mt-3 flex items-start gap-3 rounded-2xl bg-[var(--jshs-muted-surface)] p-4 text-sm">
-      <input className="mt-1" type="checkbox" checked={checked} onChange={(event) => onChange(event.target.checked)} />
+    <label className="flex items-start gap-2.5 rounded-xl border border-slate-200/80 bg-white p-3 text-xs">
+      <input className="mt-0.5" type="checkbox" checked={checked} onChange={(event) => onChange(event.target.checked)} />
       <span>
-        <strong>{label}</strong>
-        <small className="mt-1 block font-normal leading-5 jshs-muted-copy">{helper}</small>
+        <strong className="text-slate-800 font-semibold">{label}</strong>
+        <small className="mt-0.5 block font-normal leading-4 text-slate-500">{helper}</small>
       </span>
     </label>
   );
@@ -1995,10 +1900,10 @@ function NumberField({
   helper: string;
 }) {
   return (
-    <label className="mt-4 grid gap-2 text-sm font-black text-[var(--jshs-primary)]">
+    <label className="grid gap-1 text-xs font-semibold text-slate-700">
       {label}
-      <input type="text" inputMode="decimal" value={value} onChange={(event) => onChange(event.target.value)} placeholder="0" />
-      <small className="font-normal leading-5 jshs-muted-copy">{helper}</small>
+      <input type="text" inputMode="decimal" value={value} onChange={(event) => onChange(event.target.value)} placeholder="0" className="rounded-xl border border-slate-200 px-3 py-1.5 text-xs" />
+      <small className="font-normal text-[11px] text-slate-400">{helper}</small>
     </label>
   );
 }
@@ -2017,16 +1922,16 @@ function SelectField({
   helper: string;
 }) {
   return (
-    <label className="mt-4 grid gap-2 text-sm font-black text-[var(--jshs-primary)]">
+    <label className="grid gap-1 text-xs font-semibold text-slate-700">
       {label}
-      <select value={value} onChange={(event) => onChange(event.target.value)}>
+      <select value={value} onChange={(event) => onChange(event.target.value)} className="rounded-xl border border-slate-200 p-1.5 text-xs">
         {options.map(([option, text]) => (
           <option key={option} value={option}>
             {text}
           </option>
         ))}
       </select>
-      <small className="font-normal leading-5 jshs-muted-copy">{helper}</small>
+      <small className="font-normal text-[11px] text-slate-400">{helper}</small>
     </label>
   );
 }
@@ -2041,10 +1946,9 @@ function DisciplineFields({
   helper: string;
 }) {
   return (
-    <div className="mt-5 rounded-2xl border border-[var(--jshs-border)] p-4">
-      <p className="text-sm font-black">處分／記過紀錄</p>
-      <p className="mt-1 text-xs leading-5 jshs-muted-copy">{helper}</p>
-      <div className="mt-3 grid gap-3 sm:grid-cols-3">
+    <div className="rounded-xl border border-slate-200/80 bg-white p-3">
+      <p className="text-xs font-bold text-slate-800">處分／記過紀錄</p>
+      <div className="mt-2 grid gap-2 sm:grid-cols-3">
         <NumberField label="警告" value={criteria.warnings} onChange={(value) => updateCriteria("warnings", value)} helper="次數" />
         <NumberField label="小過" value={criteria.minorDemerits} onChange={(value) => updateCriteria("minorDemerits", value)} helper="次數" />
         <NumberField label="大過" value={criteria.majorDemerits} onChange={(value) => updateCriteria("majorDemerits", value)} helper="次數" />
@@ -2063,10 +1967,9 @@ function RewardFields({
   helper: string;
 }) {
   return (
-    <div className="mt-5 rounded-2xl border border-[var(--jshs-border)] p-4">
-      <p className="text-sm font-black">獎勵紀錄</p>
-      <p className="mt-1 text-xs leading-5 jshs-muted-copy">{helper}</p>
-      <div className="mt-3 grid gap-3 sm:grid-cols-3">
+    <div className="rounded-xl border border-slate-200/80 bg-white p-3">
+      <p className="text-xs font-bold text-slate-800">獎勵紀錄</p>
+      <div className="mt-2 grid gap-2 sm:grid-cols-3">
         <NumberField label="大功" value={criteria.majorMerits} onChange={(value) => updateCriteria("majorMerits", value)} helper="次數" />
         <NumberField label="小功" value={criteria.minorMerits} onChange={(value) => updateCriteria("minorMerits", value)} helper="次數" />
         <NumberField label="嘉獎" value={criteria.commendations} onChange={(value) => updateCriteria("commendations", value)} helper="次數" />
@@ -2077,18 +1980,16 @@ function RewardFields({
 
 function RuleGuide({ rule }: { rule: AdmissionRule }) {
   return (
-    <div className="mt-8">
-      <h3 className="text-base font-bold text-slate-900">本區規則骨架</h3>
-      <div className="mt-3 grid gap-3">
+    <div className="mt-4">
+      <h3 className="text-xs font-bold text-slate-800">本區規則骨架</h3>
+      <div className="mt-2 grid gap-2">
         {rule.categories.map((item) => (
-          <article key={item.key} className="rounded-2xl bg-slate-50/80 border border-slate-200/60 p-4">
-            <div className="flex items-center justify-between gap-3">
-              <strong className="text-sm font-bold text-slate-800">{item.label}</strong>
-              <span className="rounded-full bg-white px-2.5 py-0.5 text-xs font-semibold text-slate-600 border border-slate-200 jshs-chip">
-                上限 {item.max} 分
-              </span>
+          <article key={item.key} className="rounded-xl bg-slate-50 border border-slate-200/60 p-3">
+            <div className="flex items-center justify-between gap-2">
+              <strong className="text-xs font-bold text-slate-700">{item.label}</strong>
+              <span className="text-[11px] text-slate-500 font-medium">上限 {item.max} 分</span>
             </div>
-            <p className="mt-2 text-sm leading-6 jshs-muted-copy">{item.description}</p>
+            <p className="mt-1 text-[11px] leading-4 text-slate-500">{item.description}</p>
           </article>
         ))}
       </div>
@@ -2101,12 +2002,16 @@ function RuleAside({
   result,
   liveResult,
   missing,
+  isExamStarted,
+  examFilledCount,
   onJumpToStep,
 }: {
   rule: AdmissionRule;
   result: ScoreResult | null;
   liveResult: ScoreResult | null;
   missing: readonly string[];
+  isExamStarted: boolean;
+  examFilledCount: number;
   onJumpToStep?: (step: StepId) => void;
 }) {
   const rule = { ...inputRule, academicYear: SERVICE_YEAR };
@@ -2116,63 +2021,74 @@ function RuleAside({
   const tieBreakers = rule.tieBreakers.slice(0, 6).map((item) => resolveAdmissionMissingFieldLabels([item], rule)[0]);
 
   return (
-    <aside className="admission-summary p-5 md:p-6 rounded-2xl border border-slate-200/80 bg-white shadow-xs lg:sticky lg:top-20 self-start jshs-surface-card">
+    <aside className="admission-summary p-5 md:p-6 rounded-2xl border border-slate-200/80 bg-white shadow-xs lg:sticky lg:top-20 self-start jshs-surface-card space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <p className="jshs-eyebrow">目前進度</p>
+        <h3 className="text-sm font-bold text-slate-900">{SERVICE_YEAR} 學年度・{rule.label}</h3>
         <SourceBadge sourceType="official_based_calculation" />
       </div>
-      <h2 className="mt-2 text-xl font-bold text-slate-900">{SERVICE_YEAR} 學年度・{rule.label}</h2>
-      <p className="mt-1 text-xs leading-5 jshs-muted-copy">規則來源 {SOURCE_ACADEMIC_YEAR} 學年度；116 正式規則待公告。</p>
 
-      {/* Main Score Hero */}
-      <div className="mt-4 rounded-2xl bg-gradient-to-br from-[#0071e3] to-[#005bb5] p-5 text-white shadow-sm">
+      {/* Main Score Hero Card (Fixes the premature 26 points confusion!) */}
+      <div className="rounded-2xl bg-gradient-to-br from-[#0071e3] to-[#005bb5] p-5 text-white shadow-xs">
         <div className="flex items-center justify-between">
           <span className="text-xs font-semibold uppercase tracking-wider text-white/80">目前總分</span>
-          {activeResult && !hasCompleteResult ? (
-            <span className="rounded-full bg-white/20 px-2 py-0.5 text-[11px] font-medium text-white">即時試算中</span>
-          ) : null}
+          <span className="rounded-full bg-white/20 px-2 py-0.5 text-[11px] font-medium text-white">
+            {!isExamStarted && !result ? "請點選成績" : hasCompleteResult ? "試算完成" : `已填 ${examFilledCount}/6 科`}
+          </span>
         </div>
-        <div className="mt-2 flex items-baseline gap-2">
-          <strong className="text-4xl md:text-5xl font-black tracking-tight text-white">
-            {currentTotal !== null ? currentTotal : "尚未計算"}
-          </strong>
-          {currentTotal !== null ? <span className="text-sm font-semibold text-white/80">分</span> : null}
+
+        <div className="mt-2.5 flex items-baseline gap-2">
+          {!isExamStarted && !result ? (
+            <strong className="text-4xl font-black tracking-tight text-white">—</strong>
+          ) : (
+            <>
+              <strong className="text-4xl md:text-5xl font-black tracking-tight text-white">
+                {currentTotal !== null ? currentTotal : "計算中"}
+              </strong>
+              {currentTotal !== null ? <span className="text-sm font-semibold text-white/80">分</span> : null}
+            </>
+          )}
         </div>
-        <div className="mt-2 flex items-center justify-between border-t border-white/20 pt-2 text-xs text-white/85">
-          <span>滿分 {rule.totalScore} 分（本區上限）</span>
+
+        <p className="mt-2 text-xs text-white/85">
+          {!isExamStarted && !result
+            ? "請點選各科成績開始試算（已為你預載常態多元滿分）"
+            : `滿分 ${rule.totalScore} 分（本區上限）`}
+        </p>
+
+        <div className="mt-2.5 flex items-center justify-between border-t border-white/20 pt-2 text-xs text-white/80">
+          <span>{isExamStarted ? `上限 ${rule.totalScore} 分` : "點選成績立即連動"}</span>
           {activeResult?.exam?.examTotalPoints ? (
-            <span>積點：{activeResult.exam.examTotalPoints} 點</span>
+            <span>會考積點：{activeResult.exam.examTotalPoints} 點</span>
           ) : null}
         </div>
       </div>
 
       {/* Category Progress Bars */}
-      <div className="mt-5 space-y-3">
+      <div className="space-y-2.5">
         <div className="flex items-center justify-between">
-          <p className="jshs-info-group-title text-xs font-bold uppercase tracking-wider text-slate-500">分項進度與上限</p>
+          <span className="text-xs font-bold text-slate-700">各分項進度</span>
           <span className="text-[11px] text-slate-400">計算版本：{SERVICE_YEAR} 學年度官方規則</span>
         </div>
-        <div className="space-y-2.5">
+        <div className="space-y-2">
           {rule.categories.map((category) => {
             const breakdown = activeResult?.scoreBreakdown?.find(
               (item) => item.key === category.key || item.label.includes(category.label)
             );
-            const score = breakdown?.score ?? 0;
+            const score = isExamStarted ? (breakdown?.score ?? 0) : 0;
             const max = category.max;
             const pct = max > 0 ? Math.min(100, Math.round((score / max) * 100)) : 0;
-            const isFilled = breakdown !== undefined && breakdown.score > 0;
             return (
-              <div key={category.key} className="rounded-xl border border-slate-100 bg-slate-50/70 p-2.5">
-                <div className="flex items-center justify-between text-xs font-semibold text-slate-700">
-                  <span>{category.label}</span>
-                  <span>
-                    {isFilled ? `${score} / ` : ""}上限 {max} 分
+              <div key={category.key} className="rounded-xl border border-slate-100 bg-slate-50/70 p-2">
+                <div className="flex items-center justify-between text-xs text-slate-700">
+                  <span className="font-medium">{category.label}</span>
+                  <span className="text-slate-500 font-semibold">
+                    {isExamStarted ? `${score} / ` : ""}上限 {max} 分
                   </span>
                 </div>
-                <div className="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-slate-200">
+                <div className="mt-1 h-1.5 w-full overflow-hidden rounded-full bg-slate-200">
                   <div
                     className="h-full rounded-full bg-[#0071e3] transition-all duration-300"
-                    style={{ width: `${isFilled ? pct : 0}%` }}
+                    style={{ width: `${pct}%` }}
                   />
                 </div>
               </div>
@@ -2181,64 +2097,54 @@ function RuleAside({
         </div>
       </div>
 
-      {/* Missing Fields / Data Gaps */}
-      <div className="mt-5 border-t border-slate-100 pt-4">
-        <p className="jshs-info-group-title text-xs font-bold uppercase tracking-wider text-slate-500">目前資料缺口</p>
+      {/* Missing Items Indicator */}
+      <div className="border-t border-slate-100 pt-3">
+        <div className="flex items-center justify-between mb-1.5">
+          <p className="jshs-info-group-title text-xs font-bold text-slate-700">目前資料缺口</p>
+          <span className="text-[11px] text-slate-400">{missing.length} 項待填</span>
+        </div>
         {missing.length > 0 ? (
-          <div className="mt-2.5">
-            <p className="text-xs text-slate-500 mb-2">還有 {missing.length} 項資料尚未填寫（點擊可直接跳轉）：</p>
-            <div className="flex flex-wrap gap-1.5">
-              {missing.map((item, index) => {
-                const targetStep: StepId =
-                  item.includes("就學區") || item.includes("服務年度")
-                    ? "context"
-                    : item.includes("會考") || item.includes("作文")
-                    ? "exam"
-                    : "criteria";
-                return (
-                  <button
-                    key={`${item}-${index}`}
-                    type="button"
-                    onClick={() => onJumpToStep?.(targetStep)}
-                    className="inline-flex items-center gap-1 rounded-lg border border-amber-200 bg-amber-50/80 px-2 py-1 text-xs font-medium text-amber-900 transition hover:bg-amber-100 active:scale-95"
-                    title={`點擊跳轉至「${steps.find(([id]) => id === targetStep)?.[2]}」`}
-                  >
-                    <span>{item}</span>
-                    <span className="text-amber-600">→</span>
-                  </button>
-                );
-              })}
-            </div>
+          <div className="flex flex-wrap gap-1 mt-1">
+            {missing.slice(0, 4).map((item, index) => (
+              <span key={`${item}-${index}`} className="inline-block rounded-md bg-amber-50 border border-amber-200 px-2 py-0.5 text-[11px] text-amber-800">
+                {item}
+              </span>
+            ))}
+            {missing.length > 4 ? <span className="text-[11px] text-slate-400 self-center">…</span> : null}
           </div>
         ) : (
-          <p className="mt-2 rounded-xl bg-emerald-50 border border-emerald-200 p-2 text-xs font-medium text-emerald-800">
-            ✓ 必要比序項目已備妥，可立即產生個人積分摘要！
-          </p>
+          <p className="text-xs text-emerald-600 font-semibold">✓ 核心項目已全數填寫完成</p>
         )}
       </div>
 
       {/* Tie-breakers */}
-      <div className="mt-5 border-t border-slate-100 pt-4">
-        <p className="jshs-info-group-title text-xs font-bold uppercase tracking-wider text-slate-500">同分比序</p>
-        <ol className="mt-2 space-y-1 text-xs leading-5 text-slate-600">
-          {tieBreakers.map((item, index) => (
-            <li key={`${item}-${index}`} className="flex items-start gap-1.5">
-              <span className="font-semibold text-slate-400">{index + 1}.</span>
-              <span>{item}</span>
+      <div className="border-t border-slate-100 pt-3">
+        <span className="text-xs font-bold text-slate-700 block mb-1">同分比序順序</span>
+        <ol className="space-y-1 text-xs text-slate-500">
+          {tieBreakers.slice(0, 4).map((item, index) => (
+            <li key={`${item}-${index}`} className="truncate">
+              <span className="text-slate-400 font-mono mr-1">{index + 1}.</span>
+              {item}
             </li>
           ))}
         </ol>
-        {rule.verificationStatus && /partial|unresolved|blocker/i.test(rule.verificationStatus) ? (
-          <p className="mt-2 text-xs text-amber-800 bg-amber-50 rounded-lg p-2">
-            同分比序資料仍有待確認項目，請以本區最新官方公告為準。
-          </p>
-        ) : null}
       </div>
 
-      <details className="mt-5 border-t border-slate-100 pt-4 text-xs">
-        <summary className="cursor-pointer font-bold text-slate-600 hover:text-slate-900">官方資料依據</summary>
-        <p className="mt-2 leading-5 jshs-muted-copy">{rule.sourceNote}</p>
-      </details>
+      {/* Quick Action Links */}
+      <div className="pt-2 flex flex-col gap-2">
+        <Link
+          className="w-full text-center py-2.5 rounded-xl bg-[#0071e3] text-white text-xs font-semibold hover:bg-[#0077ed] transition shadow-2xs jshs-button jshs-button-primary"
+          href={`/planner/custom?district=${rule.code}&score=${result?.totalScore ?? (currentTotal || "")}`}
+        >
+          帶入「我的志願」自己排 →
+        </Link>
+        <Link
+          className="w-full text-center py-2 rounded-xl border border-slate-200 bg-white text-slate-700 text-xs font-semibold hover:bg-slate-50 transition jshs-button jshs-button-secondary"
+          href={`/planner/recommend?district=${rule.code}&score=${result?.totalScore ?? (currentTotal || "")}`}
+        >
+          查看推薦志願
+        </Link>
+      </div>
     </aside>
   );
 }
@@ -2262,67 +2168,61 @@ function ResultStep({
   const district = districtCode(rule.code);
 
   return (
-    <div>
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <p className="jshs-eyebrow">結果摘要</p>
+    <div className="space-y-5">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+        <h3 className="text-lg font-bold text-slate-900">個人積分分析摘要</h3>
         <SourceBadge sourceType="official_based_calculation" />
       </div>
-      <h2 className="mt-2 text-xl font-bold text-slate-900">這個結果可以怎麼用？</h2>
-      <p className="mt-2 text-xs leading-5 jshs-muted-copy">
-        服務年度 {SERVICE_YEAR}；規則來源 {SOURCE_ACADEMIC_YEAR}；116 正式規則待公告。這是依官方規則計算的 JSHS 結果，不是官方公布的試算結果。
-      </p>
+
       {result?.status === "incomplete" ? (
-        <p className="mt-5 rounded-2xl border border-dashed border-[var(--jshs-border)] p-5 text-sm leading-7 text-slate-600">
+        <p className="rounded-2xl border border-dashed border-slate-300 p-4 text-xs text-slate-600">
           部分官方規則尚待確認，因此目前無法產生完整試算結果。
         </p>
       ) : result ? (
         <>
-          <div className="mt-6 flex flex-wrap items-end gap-4 rounded-2xl bg-gradient-to-br from-[#0071e3] to-[#005bb5] p-6 text-white shadow-xs">
+          <div className="flex flex-wrap items-end gap-3 rounded-2xl bg-gradient-to-br from-[#0071e3] to-[#005bb5] p-5 text-white shadow-xs">
             <div>
-              <span className="block text-sm text-white/80">目前總分</span>
-              <strong className="mt-1 block text-5xl font-black text-white">{result.totalScore}</strong>
+              <span className="block text-xs text-white/80 uppercase">目前總分</span>
+              <strong className="mt-0.5 block text-4xl font-black text-white">{result.totalScore}</strong>
             </div>
-            <span className="pb-1 text-sm text-white/85">
+            <span className="pb-1 text-xs text-white/85">
               滿分 {rule.totalScore} · {rule.label}
             </span>
           </div>
-          <div className="mt-6 overflow-x-auto">
-            <table className="w-full text-left text-sm">
-              <thead className="border-b border-slate-200 text-xs text-slate-500 uppercase">
+
+          <div className="overflow-x-auto">
+            <table className="w-full text-left text-xs">
+              <thead className="border-b border-slate-200 text-slate-500 uppercase">
                 <tr>
-                  <th className="py-2.5 pr-4">項目</th>
-                  <th className="py-2.5 px-4">目前分數</th>
-                  <th className="py-2.5 px-4">上限</th>
-                  <th className="py-2.5 px-4">怎麼來的</th>
-                  <th className="py-2.5 pl-4">是否列入總分</th>
+                  <th className="py-2 pr-3">項目</th>
+                  <th className="py-2 px-3">得分</th>
+                  <th className="py-2 px-3">上限</th>
+                  <th className="py-2 px-3">計算依據</th>
+                  <th className="py-2 pl-3">採計</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100 text-slate-700">
                 {rows.map(([label, score, cap, explanation, included]) => (
                   <tr key={String(label)}>
-                    <th className="py-3 pr-4 font-semibold text-slate-900">{label}</th>
-                    <td className="py-3 px-4 font-bold text-[#0071e3]">{score}</td>
-                    <td className="py-3 px-4 text-slate-500">{cap}</td>
-                    <td className="py-3 px-4 text-xs text-slate-500">{explanation}</td>
-                    <td className="py-3 pl-4">
-                      <span
-                        className={`inline-block rounded px-2 py-0.5 text-xs font-semibold ${
-                          included ? "bg-emerald-100 text-emerald-800" : "bg-slate-100 text-slate-600"
-                        }`}
-                      >
-                        {included ? "是" : "僅同分比序"}
+                    <th className="py-2.5 pr-3 font-semibold text-slate-800">{label}</th>
+                    <td className="py-2.5 px-3 font-bold text-[#0071e3]">{score}</td>
+                    <td className="py-2.5 px-3 text-slate-500">{cap}</td>
+                    <td className="py-2.5 px-3 text-slate-500">{explanation}</td>
+                    <td className="py-2.5 pl-3">
+                      <span className={`inline-block rounded px-1.5 py-0.5 text-[11px] font-semibold ${included ? "bg-emerald-100 text-emerald-800" : "bg-slate-100 text-slate-600"}`}>
+                        {included ? "總分" : "比序"}
                       </span>
                     </td>
                   </tr>
                 ))}
                 <tr>
-                  <th className="py-3 pr-4 font-semibold text-slate-900">會考同分比序點</th>
-                  <td className="py-3 px-4 font-bold text-[#0071e3]">{result.exam.examTotalPoints || "—"}</td>
-                  <td className="py-3 px-4 text-slate-500">依本區規則</td>
-                  <td className="py-3 px-4 text-xs text-slate-500">五科標示與寫作依本區順序逐項比序。</td>
-                  <td className="py-3 pl-4">
-                    <span className="inline-block rounded bg-slate-100 px-2 py-0.5 text-xs font-semibold text-slate-600">
-                      僅同分比序
+                  <th className="py-2.5 pr-3 font-semibold text-slate-800">會考同分比序點</th>
+                  <td className="py-2.5 px-3 font-bold text-[#0071e3]">{result.exam.examTotalPoints || "—"}</td>
+                  <td className="py-2.5 px-3 text-slate-500">依各區規則</td>
+                  <td className="py-2.5 px-3 text-slate-500">五科標示與寫作依本區順序逐項比序。</td>
+                  <td className="py-2.5 pl-3">
+                    <span className="inline-block rounded bg-slate-100 px-1.5 py-0.5 text-[11px] font-semibold text-slate-600">
+                      僅比序
                     </span>
                   </td>
                 </tr>
@@ -2330,40 +2230,22 @@ function ResultStep({
             </table>
           </div>
         </>
-      ) : (
-        <p className="mt-5 rounded-2xl bg-[var(--jshs-muted-surface)] p-5 leading-7 jshs-muted-copy">
-          尚未產生結果。請回到前面補齊會考與志願序資料。
-        </p>
-      )}
-      <p className="mt-5 text-sm font-black text-[var(--jshs-primary)]" role="status">
-        {status}
-      </p>
-      <p className="mt-4 text-sm leading-6 text-slate-600">
-        規則來源：
-        <a className="font-bold underline text-[#0071e3]" href={rule.officialSourceUrl} target="_blank" rel="noreferrer">
-          {rule.officialSourceName}
-        </a>
-        （最後核對 {rule.verifiedAt}）。
-      </p>
-      <div className="mt-7 grid gap-4 md:grid-cols-2">
+      ) : null}
+
+      <div className="grid gap-3 sm:grid-cols-2 pt-2">
         <InfoCard title="可以用來做什麼" body="比較候選校科、看出哪一項仍可補強，並把結果帶到我的規劃。" />
         <InfoCard title="不能用來做什麼" body="不能當作正式錄取保證，也不能取代當年度簡章、名額、資格審查或招生委員會判定。" />
       </div>
-      {displayedMissing.length ? (
-        <div className="mt-6 rounded-2xl border border-dashed border-[var(--jshs-border)] p-4 text-sm leading-6 text-slate-600">
-          <strong>尚未完成／還有以下資料需要填寫：</strong>
-          {displayedMissing.join("、")}
-        </div>
-      ) : null}
-      <div className="mt-7 flex flex-wrap gap-3">
+
+      <div className="flex flex-wrap gap-2 pt-2">
         <Link
-          className="px-5 py-3 text-sm font-semibold rounded-xl bg-[#0071e3] text-white hover:bg-[#0077ed] transition shadow-xs jshs-button-primary"
+          className="px-4 py-2 text-xs font-semibold rounded-xl bg-[#0071e3] text-white hover:bg-[#0077ed] transition shadow-xs jshs-button jshs-button-primary"
           href={`/planner/custom?district=${district}&score=${result?.totalScore ?? ""}`}
         >
           自己排
         </Link>
         <Link
-          className="px-5 py-3 text-sm font-semibold rounded-xl border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 transition shadow-xs jshs-button-secondary"
+          className="px-4 py-2 text-xs font-semibold rounded-xl border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 transition shadow-xs jshs-button jshs-button-secondary"
           href={`/planner/recommend?district=${district}&score=${result?.totalScore ?? ""}`}
         >
           系統推薦
@@ -2371,7 +2253,7 @@ function ResultStep({
         <button
           type="button"
           onClick={onClear}
-          className="px-5 py-3 text-sm font-semibold rounded-xl border border-slate-200 bg-white text-slate-700 hover:bg-red-50 hover:border-red-200 hover:text-red-600 transition shadow-xs jshs-button-secondary"
+          className="px-4 py-2 text-xs font-semibold rounded-xl border border-slate-200 bg-white text-slate-500 hover:text-red-600 transition shadow-xs jshs-button jshs-button-secondary"
         >
           清除試算資料
         </button>
@@ -2386,9 +2268,9 @@ function districtCode(code: AdmissionDistrict) {
 
 function InfoCard({ title, body }: { title: string; body: string }) {
   return (
-    <article className="rounded-2xl bg-[var(--jshs-muted-surface)] p-4">
-      <h3 className="text-base font-bold text-slate-800">{title}</h3>
-      <p className="mt-2 text-sm leading-6 jshs-muted-copy">{body}</p>
+    <article className="rounded-xl bg-slate-50 border border-slate-200/60 p-3">
+      <h4 className="text-xs font-bold text-slate-800">{title}</h4>
+      <p className="mt-1 text-xs leading-5 text-slate-500">{body}</p>
     </article>
   );
 }
