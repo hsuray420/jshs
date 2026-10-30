@@ -138,12 +138,13 @@ function Scene({ name }: { name: FeatureIllustrationName }) {
         <rect x="114" y="38" width="132" height="162" rx="26" fill="#FFFFFF" stroke="rgba(15,23,42,0.08)" strokeWidth="1.5" filter="url(#ill-shadow-card)" />
 
         {/* Digital LCD Screen Display */}
-        <rect x="126" y="52" width="108" height="42" rx="12" fill="#0F172A" />
-        {/* Readiness Pulsing Dot */}
-        <circle className="apple-indicator-dot" cx="138" cy="73" r="4" fill="#10B981" />
+        <rect x="124" y="50" width="112" height="44" rx="12" fill="#0F172A" />
+        {/* Status indicator & label */}
+        <circle className="apple-indicator-dot" cx="138" cy="63" r="3.5" fill="#10B981" />
+        <text x="147" y="66" fill="#94A3B8" fontSize="8.5" fontWeight="600" fontFamily="system-ui, sans-serif">即時試算</text>
         {/* Digital Score Output */}
-        <text x="148" y="78" fill="#F8FAFC" fontSize="15" fontWeight="850" fontFamily="system-ui, -apple-system, sans-serif" letterSpacing="-0.02em">108.0</text>
-        <text x="222" y="76" fill="#94A3B8" fontSize="9" fontWeight="600" textAnchor="end" fontFamily="system-ui, sans-serif">即時試算</text>
+        <text x="136" y="86" fill="#F8FAFC" fontSize="16" fontWeight="850" fontFamily="system-ui, -apple-system, sans-serif" letterSpacing="-0.02em">108.0</text>
+        <text x="184" y="85" fill="#94A3B8" fontSize="9" fontWeight="600" fontFamily="system-ui, sans-serif">分</text>
 
         {/* 4x3 Haptic Keypad Grid */}
         <rect x="126" y="104" width="22" height="18" rx="6" fill="#F8FAFC" stroke="rgba(15,23,42,0.06)" />
