@@ -80,6 +80,22 @@
       "publicationStatus": "published",
       "updatedAt": "2026-10-26T14:00:00.000Z"
     },
+    "063401": {
+      "schoolCode": "063401",
+      "schoolName": "臺中市立豐原商業高級中等學校（含進修部）",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b8/%E5%9C%8B%E7%AB%8B%E8%B1%90%E5%8E%9F%E9%AB%98%E7%B4%9A%E5%95%86%E6%A5%AD%E8%81%B7%E6%A5%AD%E5%AD%B8%E6%A0%A1.jpg",
+      "thumbnailUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b8/%E5%9C%8B%E7%AB%8B%E8%B1%90%E5%8E%9F%E9%AB%98%E7%B4%9A%E5%95%86%E6%A5%AD%E8%81%B7%E6%A5%AD%E5%AD%B8%E6%A0%A1.jpg/800px-%E5%9C%8B%E7%AB%8B%E8%B1%90%E5%8E%9F%E9%AB%98%E7%B4%9A%E5%95%86%E6%A5%AD%E8%81%B7%E6%A5%AD%E5%AD%B8%E6%A0%A1.jpg",
+      "authorName": "Fcuk1203",
+      "licenseName": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "sourceType": "wikimedia-commons",
+      "sourceArticleUrl": "https://zh.wikipedia.org/wiki/%E8%87%BA%E4%B8%AD%E5%B8%82%E7%AB%8B%E8%B1%90%E5%8E%9F%E5%95%86%E6%A5%AD%E9%AB%98%E7%B4%9A%E4%B8%AD%E7%AD%89%E5%AD%B8%E6%A0%A1",
+      "sourceFilePageUrl": "https://commons.wikimedia.org/wiki/File:%E5%9C%8B%E7%AB%8B%E8%B1%90%E5%8E%9F%E9%AB%98%E7%B4%9A%E5%95%86%E6%A5%AD%E8%81%B7%E6%A5%AD%E5%AD%B8%E6%A0%A1.jpg",
+      "modificationNotes": "裁切為 16:9 校園實景封面，依 CC BY-SA 3.0 規定相同方式分享",
+      "verificationStatus": "verified",
+      "publicationStatus": "published",
+      "updatedAt": "2026-10-26T14:00:00.000Z"
+    },
     "013304": {
       "schoolCode": "013304",
       "schoolName": "市立板橋高中",
@@ -91,6 +107,22 @@
       "sourceType": "wikimedia-commons",
       "sourceArticleUrl": "https://zh.wikipedia.org/wiki/%E6%96%B0%E5%8C%97%E5%B8%82%E7%AB%8B%E6%9D%BF%E6%A9%8B%E9%AB%98%E7%B4%9A%E4%B8%AD%E5%AD%B8",
       "sourceFilePageUrl": "https://commons.wikimedia.org/wiki/File:%E6%9D%BF%E6%A9%8B%E9%AB%98%E4%B8%AD.JPG",
+      "modificationNotes": "裁切為 16:9 校園實景封面，依 CC BY-SA 4.0 規定相同方式分享",
+      "verificationStatus": "verified",
+      "publicationStatus": "published",
+      "updatedAt": "2026-10-26T14:00:00.000Z"
+    },
+    "070307": {
+      "schoolCode": "070307",
+      "schoolName": "國立彰化高級中學",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b6/%E5%9C%8B%E7%AB%8B%E5%BD%B0%E5%8C%96%E9%AB%98%E4%B8%AD%E6%A0%A1%E9%96%80_Changhua_Senior_High_School%27s_school_gate.jpg",
+      "thumbnailUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b6/%E5%9C%8B%E7%AB%8B%E5%BD%B0%E5%8C%96%E9%AB%98%E4%B8%AD%E6%A0%A1%E9%96%80_Changhua_Senior_High_School%27s_school_gate.jpg/800px-%E5%9C%8B%E7%AB%8B%E5%BD%B0%E5%8C%96%E9%AB%98%E4%B8%AD%E6%A0%A1%E9%96%80_Changhua_Senior_High_School%27s_school_gate.jpg",
+      "authorName": "Dequan Hsieh",
+      "licenseName": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "sourceType": "wikimedia-commons",
+      "sourceArticleUrl": "https://zh.wikipedia.org/wiki/%E5%9C%8B%E7%AB%8B%E5%BD%B0%E5%8C%96%E9%AB%98%E7%B4%9A%E4%B8%AD%E5%AD%B8",
+      "sourceFilePageUrl": "https://commons.wikimedia.org/wiki/File:%E5%9C%8B%E7%AB%8B%E5%BD%B0%E5%8C%96%E9%AB%98%E4%B8%AD%E6%A0%A1%E9%96%80_Changhua_Senior_High_School%27s_school_gate.jpg",
       "modificationNotes": "裁切為 16:9 校園實景封面，依 CC BY-SA 4.0 規定相同方式分享",
       "verificationStatus": "verified",
       "publicationStatus": "published",
@@ -111,8 +143,26 @@
       "verificationStatus": "verified",
       "publicationStatus": "published",
       "updatedAt": "2026-10-26T14:00:00.000Z"
+    }
+  },
+  "list": [
+    {
+      "schoolCode": "193302",
+      "schoolName": "臺中市立臺中第一高級中等學校",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/8/87/TCFSH_main_gate_20060726.jpg",
+      "thumbnailUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/TCFSH_main_gate_20060726.jpg/800px-TCFSH_main_gate_20060726.jpg",
+      "authorName": "Littleb",
+      "licenseName": "CC BY-SA 3.0",
+      "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+      "sourceType": "wikimedia-commons",
+      "sourceArticleUrl": "https://zh.wikipedia.org/wiki/%E8%87%BA%E4%B8%AD%E5%B8%82%E7%AB%8B%E8%87%BA%E4%B8%AD%E7%AC%AC%E4%B8%80%E9%AB%98%E7%B4%9A%E4%B8%AD%E7%AD%89%E5%AD%B8%E6%A0%A1",
+      "sourceFilePageUrl": "https://commons.wikimedia.org/wiki/File:TCFSH_main_gate_20060726.jpg",
+      "modificationNotes": "裁切為 16:9 校園實景封面，依 CC BY-SA 3.0 規定相同方式分享",
+      "verificationStatus": "verified",
+      "publicationStatus": "published",
+      "updatedAt": "2026-10-26T14:00:00.000Z"
     },
-    "063401": {
+    {
       "schoolCode": "063401",
       "schoolName": "臺中市立豐原商業高級中等學校（含進修部）",
       "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b8/%E5%9C%8B%E7%AB%8B%E8%B1%90%E5%8E%9F%E9%AB%98%E7%B4%9A%E5%95%86%E6%A5%AD%E8%81%B7%E6%A5%AD%E5%AD%B8%E6%A0%A1.jpg",
@@ -128,24 +178,6 @@
       "publicationStatus": "published",
       "updatedAt": "2026-10-26T14:00:00.000Z"
     },
-    "070307": {
-      "schoolCode": "070307",
-      "schoolName": "國立彰化高級中學",
-      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b6/%E5%9C%8B%E7%AB%8B%E5%BD%B0%E5%8C%96%E9%AB%98%E4%B8%AD%E6%A0%A1%E9%96%80_Changhua_Senior_High_School%27s_school_gate.jpg",
-      "thumbnailUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b6/%E5%9C%8B%E7%AB%8B%E5%BD%B0%E5%8C%96%E9%AB%98%E4%B8%AD%E6%A0%A1%E9%96%80_Changhua_Senior_High_School%27s_school_gate.jpg/800px-%E5%9C%8B%E7%AB%8B%E5%BD%B0%E5%8C%96%E9%AB%98%E4%B8%AD%E6%A0%A1%E9%96%80_Changhua_Senior_High_School%27s_school_gate.jpg",
-      "authorName": "Dequan Hsieh",
-      "licenseName": "CC BY-SA 4.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-      "sourceType": "wikimedia-commons",
-      "sourceArticleUrl": "https://zh.wikipedia.org/wiki/%E5%9C%8B%E7%AB%8B%E5%BD%B0%E5%8C%96%E9%AB%98%E7%B4%9A%E4%B8%AD%E5%AD%B8",
-      "sourceFilePageUrl": "https://commons.wikimedia.org/wiki/File:%E5%9C%8B%E7%AB%8B%E5%BD%B0%E5%8C%96%E9%AB%98%E4%B8%AD%E6%A0%A1%E9%96%80_Changhua_Senior_High_School%27s_school_gate.jpg",
-      "modificationNotes": "裁切為 16:9 校園實景封面，依 CC BY-SA 4.0 規定相同方式分享",
-      "verificationStatus": "verified",
-      "publicationStatus": "published",
-      "updatedAt": "2026-10-26T14:00:00.000Z"
-    }
-  },
-  "list": [
     {
       "schoolCode": "353301",
       "schoolName": "市立建國中學",
@@ -211,54 +243,6 @@
       "updatedAt": "2026-10-26T14:00:00.000Z"
     },
     {
-      "schoolCode": "033306",
-      "schoolName": "市立武陵高中",
-      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f6/%E6%AD%A6%E9%99%B5%E9%AB%98%E4%B8%AD%E5%9C%8B%E7%AB%8B%E6%99%82%E4%BB%A3%E5%A4%A7%E9%96%80.jpg",
-      "thumbnailUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f6/%E6%AD%A6%E9%99%B5%E9%AB%98%E4%B8%AD%E5%9C%8B%E7%AB%8B%E6%99%82%E4%BB%A3%E5%A4%A7%E9%96%80.jpg/800px-%E6%AD%A6%E9%99%B5%E9%AB%98%E4%B8%AD%E5%9C%8B%E7%AB%8B%E6%99%82%E4%BB%A3%E5%A4%A7%E9%96%80.jpg",
-      "authorName": "高柏瑋 （Po-Wei Kao or Powei Kao）",
-      "licenseName": "CC BY-SA 4.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-      "sourceType": "wikimedia-commons",
-      "sourceArticleUrl": "https://zh.wikipedia.org/wiki/%E6%A1%83%E5%9C%92%E5%B8%82%E7%AB%8B%E6%AD%A6%E9%99%B5%E9%AB%98%E7%B4%9A%E4%B8%AD%E7%AD%89%E5%AD%B8%E6%A0%A1",
-      "sourceFilePageUrl": "https://commons.wikimedia.org/wiki/File:%E6%AD%A6%E9%99%B5%E9%AB%98%E4%B8%AD%E5%9C%8B%E7%AB%8B%E6%99%82%E4%BB%A3%E5%A4%A7%E9%96%80.jpg",
-      "modificationNotes": "裁切為 16:9 校園實景封面，依 CC BY-SA 4.0 規定相同方式分享",
-      "verificationStatus": "verified",
-      "publicationStatus": "published",
-      "updatedAt": "2026-10-26T14:00:00.000Z"
-    },
-    {
-      "schoolCode": "193302",
-      "schoolName": "臺中市立臺中第一高級中等學校",
-      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/8/87/TCFSH_main_gate_20060726.jpg",
-      "thumbnailUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/TCFSH_main_gate_20060726.jpg/800px-TCFSH_main_gate_20060726.jpg",
-      "authorName": "Littleb",
-      "licenseName": "CC BY-SA 3.0",
-      "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
-      "sourceType": "wikimedia-commons",
-      "sourceArticleUrl": "https://zh.wikipedia.org/wiki/%E8%87%BA%E4%B8%AD%E5%B8%82%E7%AB%8B%E8%87%BA%E4%B8%AD%E7%AC%AC%E4%B8%80%E9%AB%98%E7%B4%9A%E4%B8%AD%E7%AD%89%E5%AD%B8%E6%A0%A1",
-      "sourceFilePageUrl": "https://commons.wikimedia.org/wiki/File:TCFSH_main_gate_20060726.jpg",
-      "modificationNotes": "裁切為 16:9 校園實景封面，依 CC BY-SA 3.0 規定相同方式分享",
-      "verificationStatus": "verified",
-      "publicationStatus": "published",
-      "updatedAt": "2026-10-26T14:00:00.000Z"
-    },
-    {
-      "schoolCode": "063401",
-      "schoolName": "臺中市立豐原商業高級中等學校（含進修部）",
-      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b8/%E5%9C%8B%E7%AB%8B%E8%B1%90%E5%8E%9F%E9%AB%98%E7%B4%9A%E5%95%86%E6%A5%AD%E8%81%B7%E6%A5%AD%E5%AD%B8%E6%A0%A1.jpg",
-      "thumbnailUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b8/%E5%9C%8B%E7%AB%8B%E8%B1%90%E5%8E%9F%E9%AB%98%E7%B4%9A%E5%95%86%E6%A5%AD%E8%81%B7%E6%A5%AD%E5%AD%B8%E6%A0%A1.jpg/800px-%E5%9C%8B%E7%AB%8B%E8%B1%90%E5%8E%9F%E9%AB%98%E7%B4%9A%E5%95%86%E6%A5%AD%E8%81%B7%E6%A5%AD%E5%AD%B8%E6%A0%A1.jpg",
-      "authorName": "Fcuk1203",
-      "licenseName": "CC BY-SA 3.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-      "sourceType": "wikimedia-commons",
-      "sourceArticleUrl": "https://zh.wikipedia.org/wiki/%E8%87%BA%E4%B8%AD%E5%B8%82%E7%AB%8B%E8%B1%90%E5%8E%9F%E5%95%86%E6%A5%AD%E9%AB%98%E7%B4%9A%E4%B8%AD%E7%AD%89%E5%AD%B8%E6%A0%A1",
-      "sourceFilePageUrl": "https://commons.wikimedia.org/wiki/File:%E5%9C%8B%E7%AB%8B%E8%B1%90%E5%8E%9F%E9%AB%98%E7%B4%9A%E5%95%86%E6%A5%AD%E8%81%B7%E6%A5%AD%E5%AD%B8%E6%A0%A1.jpg",
-      "modificationNotes": "裁切為 16:9 校園實景封面，依 CC BY-SA 3.0 規定相同方式分享",
-      "verificationStatus": "verified",
-      "publicationStatus": "published",
-      "updatedAt": "2026-10-26T14:00:00.000Z"
-    },
-    {
       "schoolCode": "070307",
       "schoolName": "國立彰化高級中學",
       "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b6/%E5%9C%8B%E7%AB%8B%E5%BD%B0%E5%8C%96%E9%AB%98%E4%B8%AD%E6%A0%A1%E9%96%80_Changhua_Senior_High_School%27s_school_gate.jpg",
@@ -269,6 +253,22 @@
       "sourceType": "wikimedia-commons",
       "sourceArticleUrl": "https://zh.wikipedia.org/wiki/%E5%9C%8B%E7%AB%8B%E5%BD%B0%E5%8C%96%E9%AB%98%E7%B4%9A%E4%B8%AD%E5%AD%B8",
       "sourceFilePageUrl": "https://commons.wikimedia.org/wiki/File:%E5%9C%8B%E7%AB%8B%E5%BD%B0%E5%8C%96%E9%AB%98%E4%B8%AD%E6%A0%A1%E9%96%80_Changhua_Senior_High_School%27s_school_gate.jpg",
+      "modificationNotes": "裁切為 16:9 校園實景封面，依 CC BY-SA 4.0 規定相同方式分享",
+      "verificationStatus": "verified",
+      "publicationStatus": "published",
+      "updatedAt": "2026-10-26T14:00:00.000Z"
+    },
+    {
+      "schoolCode": "033306",
+      "schoolName": "市立武陵高中",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f6/%E6%AD%A6%E9%99%B5%E9%AB%98%E4%B8%AD%E5%9C%8B%E7%AB%8B%E6%99%82%E4%BB%A3%E5%A4%A7%E9%96%80.jpg",
+      "thumbnailUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f6/%E6%AD%A6%E9%99%B5%E9%AB%98%E4%B8%AD%E5%9C%8B%E7%AB%8B%E6%99%82%E4%BB%A3%E5%A4%A7%E9%96%80.jpg/800px-%E6%AD%A6%E9%99%B5%E9%AB%98%E4%B8%AD%E5%9C%8B%E7%AB%8B%E6%99%82%E4%BB%A3%E5%A4%A7%E9%96%80.jpg",
+      "authorName": "高柏瑋 （Po-Wei Kao or Powei Kao）",
+      "licenseName": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "sourceType": "wikimedia-commons",
+      "sourceArticleUrl": "https://zh.wikipedia.org/wiki/%E6%A1%83%E5%9C%92%E5%B8%82%E7%AB%8B%E6%AD%A6%E9%99%B5%E9%AB%98%E7%B4%9A%E4%B8%AD%E7%AD%89%E5%AD%B8%E6%A0%A1",
+      "sourceFilePageUrl": "https://commons.wikimedia.org/wiki/File:%E6%AD%A6%E9%99%B5%E9%AB%98%E4%B8%AD%E5%9C%8B%E7%AB%8B%E6%99%82%E4%BB%A3%E5%A4%A7%E9%96%80.jpg",
       "modificationNotes": "裁切為 16:9 校園實景封面，依 CC BY-SA 4.0 規定相同方式分享",
       "verificationStatus": "verified",
       "publicationStatus": "published",

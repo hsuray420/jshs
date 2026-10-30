@@ -1,9 +1,9 @@
 import { readFile, writeFile, mkdir } from "node:fs/promises";
-import { existsSync } from "node:fs";
+import { existsSync, readdirSync } from "node:fs";
 import { resolve } from "node:path";
 import { parseCsvRows } from "../lib/school-catalog.mjs";
 
-const root = process.cwd();
+const root = resolve(new URL(".", import.meta.url).pathname, "..");
 const outDir1 = resolve(root, "content/schools/generated");
 const outDir2 = resolve(root, "public/data");
 
@@ -204,13 +204,43 @@ async function compileTrustSources() {
   console.log(`Compiled trust-sources: ${records.length} records`);
 }
 
-// 9. Senior Shares
+// 9. Senior Shares (15 Regional Partitioned Slots + Consolidated data/senior_shares.csv)
 async function compileSeniorShares() {
-  const path = resolve(root, "data/senior_shares.csv");
-  if (!existsSync(path)) return;
-  const raw = await readFile(path, "utf8");
-  const parsed = parseCsv(raw);
-  const records = parsed.map((row) => ({
+  const regionsDir = resolve(root, "content/schools/regions");
+  const parsedRows = [];
+  const seenIds = new Set();
+
+  if (existsSync(regionsDir)) {
+    const folders = readdirSync(regionsDir);
+    for (const folder of folders) {
+      const regCsv = resolve(regionsDir, folder, "senior-shares.csv");
+      if (existsSync(regCsv)) {
+        const raw = await readFile(regCsv, "utf8");
+        for (const row of parseCsv(raw)) {
+          const id = row["id"] || "";
+          if (id && !seenIds.has(id)) {
+            seenIds.add(id);
+            parsedRows.push(row);
+          }
+        }
+      }
+    }
+  }
+
+  // Also merge/fallback to data/senior_shares.csv
+  const rootCsv = resolve(root, "data/senior_shares.csv");
+  if (existsSync(rootCsv)) {
+    const raw = await readFile(rootCsv, "utf8");
+    for (const row of parseCsv(raw)) {
+      const id = row["id"] || "";
+      if (id && !seenIds.has(id)) {
+        seenIds.add(id);
+        parsedRows.push(row);
+      }
+    }
+  }
+
+  const records = parsedRows.map((row) => ({
     id: row["id"],
     district: row["就學區"],
     school_code: row["學校代碼"],
@@ -229,15 +259,45 @@ async function compileSeniorShares() {
   console.log(`Compiled senior-shares: ${records.length} records`);
 }
 
-// 10. School Photos & CC Licensing
+// 10. School Photos & CC Licensing (15 Regional Partitioned Slots + Consolidated data/school_photos.csv)
 async function compileSchoolPhotos() {
-  const path = resolve(root, "data/school_photos.csv");
-  if (!existsSync(path)) return;
-  const raw = await readFile(path, "utf8");
-  const parsed = parseCsv(raw);
+  const regionsDir = resolve(root, "content/schools/regions");
+  const parsedRows = [];
+  const seenCodes = new Set();
+
+  if (existsSync(regionsDir)) {
+    const folders = readdirSync(regionsDir);
+    for (const folder of folders) {
+      const regCsv = resolve(regionsDir, folder, "school-photos.csv");
+      if (existsSync(regCsv)) {
+        const raw = await readFile(regCsv, "utf8");
+        for (const row of parseCsv(raw)) {
+          const code = row["school_code"] || row["學校代碼"] || "";
+          if (code && !seenCodes.has(code)) {
+            seenCodes.add(code);
+            parsedRows.push(row);
+          }
+        }
+      }
+    }
+  }
+
+  // Also merge/fallback to data/school_photos.csv
+  const rootCsv = resolve(root, "data/school_photos.csv");
+  if (existsSync(rootCsv)) {
+    const raw = await readFile(rootCsv, "utf8");
+    for (const row of parseCsv(raw)) {
+      const code = row["school_code"] || row["學校代碼"] || "";
+      if (code && !seenCodes.has(code)) {
+        seenCodes.add(code);
+        parsedRows.push(row);
+      }
+    }
+  }
+
   const map = {};
   const list = [];
-  for (const row of parsed) {
+  for (const row of parsedRows) {
     const code = row["school_code"] || row["學校代碼"] || "";
     if (!code) continue;
     const item = {

@@ -1,5 +1,20 @@
 [
   {
+    "id": "share-ct-001",
+    "district": "ct",
+    "school_code": "193301",
+    "school_name": "臺中市立臺中第一高級中等學校",
+    "nickname": "居仁國中畢業生",
+    "graduation_year": "114",
+    "exam_score": "5A 6+",
+    "admission_score": "97點",
+    "admission_result": "錄取 普通科",
+    "content": "一中最大的特色就是尊重學生多元發展，校園風氣活潑多元。數理班、語資班都很強，一般班級讀書氛圍也很好。只要上課認真聽，按時複習，會考考進來後完全可以兼顧社團與課業！",
+    "status": "approved",
+    "approved_at": "2026-08-18T09:15:00Z",
+    "created_at": "2026-08-18T09:15:00Z"
+  },
+  {
     "id": "share-tp-001",
     "district": "tp",
     "school_code": "330301",
@@ -28,21 +43,6 @@
     "status": "approved",
     "approved_at": "2026-08-16T14:30:00Z",
     "created_at": "2026-08-16T14:30:00Z"
-  },
-  {
-    "id": "share-ct-001",
-    "district": "ct",
-    "school_code": "193301",
-    "school_name": "臺中市立臺中第一高級中等學校",
-    "nickname": "居仁國中畢業生",
-    "graduation_year": "114",
-    "exam_score": "5A 6+",
-    "admission_score": "97點",
-    "admission_result": "錄取 普通科",
-    "content": "一中最大的特色就是尊重學生多元發展，校園風氣活潑多元。數理班、語資班都很強，一般班級讀書氛圍也很好。只要上課認真聽，按時複習，會考考進來後完全可以兼顧社團與課業！",
-    "status": "approved",
-    "approved_at": "2026-08-18T09:15:00Z",
-    "created_at": "2026-08-18T09:15:00Z"
   },
   {
     "id": "share-kh-001",

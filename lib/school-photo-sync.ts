@@ -1,10 +1,32 @@
 import { readFile, writeFile } from "node:fs/promises";
-import { existsSync } from "node:fs";
+import { existsSync, readdirSync } from "node:fs";
 import { resolve } from "node:path";
 import { parseCsvRows } from "./school-catalog.mjs";
 import { formatSchoolPhotoToCsvRow } from "./csv-data-registry";
 
 const CSV_HEADER = "school_code,school_name,image_url,thumbnail_url,author_name,license_name,license_url,source_type,source_article_url,source_file_page_url,modification_notes,verification_status,publication_status,updated_at";
+
+async function findSchoolRegionDirectory(schoolCode: string): Promise<string | null> {
+  const root = process.cwd();
+  const regionsDir = resolve(root, "content/schools/regions");
+  if (!existsSync(regionsDir)) return null;
+  const folders = readdirSync(regionsDir);
+  for (const folder of folders) {
+    const dir = resolve(regionsDir, folder);
+    try {
+      const files = readdirSync(dir);
+      for (const file of files) {
+        if (file.endsWith(".csv") && file !== "school-photos.csv") {
+          const raw = await readFile(resolve(dir, file), "utf8");
+          if (raw.includes(schoolCode)) {
+            return dir;
+          }
+        }
+      }
+    } catch {}
+  }
+  return null;
+}
 
 export type SchoolPhotoRecord = {
   school_code: string;
@@ -87,6 +109,46 @@ export async function syncSchoolPhotoToCsv(photo: SchoolPhotoRecord): Promise<vo
     return;
   }
 
+  // Also sync to regional school-photos.csv
+  try {
+    const regionDir = await findSchoolRegionDirectory(photo.school_code);
+    if (regionDir) {
+      const regCsvPath = resolve(regionDir, "school-photos.csv");
+      let regRows: string[][] = [];
+      if (existsSync(regCsvPath)) {
+        try {
+          const raw = await readFile(regCsvPath, "utf8");
+          regRows = parseCsvRows(raw);
+        } catch {}
+      }
+      let regHeaders = regRows[0]?.map((h) => h.replace(/^\uFEFF/, "").trim()) || [];
+      if (regHeaders.length === 0 || !regHeaders.includes("school_code")) {
+        regHeaders = CSV_HEADER.split(",");
+        regRows = [regHeaders];
+      }
+      const regCodeIdx = regHeaders.indexOf("school_code");
+      const regDataRows = regRows.slice(1).filter((r) => r.some(Boolean));
+      let regFound = false;
+      const regUpdatedRows = regDataRows.map((r) => {
+        if (r[regCodeIdx]?.trim() === photo.school_code.trim()) {
+          regFound = true;
+          return newRowParsed;
+        }
+        return r;
+      });
+      if (!regFound) {
+        regUpdatedRows.push(newRowParsed);
+      }
+      const regCsvLines = [
+        CSV_HEADER,
+        ...regUpdatedRows.map((r) => r.map(escapeVal).join(",")),
+      ];
+      await writeFile(regCsvPath, regCsvLines.join("\n") + "\n", "utf8");
+    }
+  } catch (err) {
+    console.warn("Failed to write to regional school-photos.csv:", err);
+  }
+
   // Synchronize compiled JSON
   try {
     const map: Record<string, unknown> = {};
@@ -154,6 +216,32 @@ export async function removeSchoolPhotoFromCsv(schoolCode: string): Promise<void
       ...filteredRows.map((r) => r.map(escapeVal).join(",")),
     ];
     await writeFile(csvPath, csvLines.join("\n") + "\n", "utf8");
+
+    // Also remove from regional school-photos.csv
+    try {
+      const regionDir = await findSchoolRegionDirectory(schoolCode);
+      if (regionDir) {
+        const regCsvPath = resolve(regionDir, "school-photos.csv");
+        if (existsSync(regCsvPath)) {
+          const regRaw = await readFile(regCsvPath, "utf8");
+          const regRows = parseCsvRows(regRaw);
+          if (regRows.length > 1) {
+            const regHeaders = regRows[0].map((h) => h.replace(/^\uFEFF/, "").trim());
+            const regCodeIdx = regHeaders.indexOf("school_code");
+            if (regCodeIdx !== -1) {
+              const regFiltered = regRows.slice(1).filter((r) => r[regCodeIdx]?.trim() !== schoolCode.trim());
+              const regCsvLines = [
+                CSV_HEADER,
+                ...regFiltered.map((r) => r.map(escapeVal).join(",")),
+              ];
+              await writeFile(regCsvPath, regCsvLines.join("\n") + "\n", "utf8");
+            }
+          }
+        }
+      }
+    } catch (err) {
+      console.warn("Failed to remove from regional school-photos.csv:", err);
+    }
 
     // Rebuild JSON
     const map: Record<string, unknown> = {};
