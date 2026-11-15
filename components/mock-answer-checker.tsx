@@ -106,25 +106,16 @@ export function MockAnswerChecker() {
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-100">
           <div>
             <p className="jshs-eyebrow text-blue-600 font-bold uppercase tracking-wider text-xs">
-              真實 CSV 驅動 · 模擬考標準答案
+              標準答案速查
             </p>
             <h2 className="mt-2 text-2xl font-black text-slate-900">
-              📝 模擬考線上對答案
+              模擬考線上對答案
             </h2>
-            <p className="mt-2 text-sm leading-6 text-slate-600 max-w-2xl">
-              直接讀取 <code className="bg-slate-100 text-slate-800 px-1.5 py-0.5 rounded text-xs font-mono">data/mock_exam_answers.csv</code>。
-              在 GitHub 修改標準答案後，前台即時同步更新！
-            </p>
           </div>
           <div className="flex items-center gap-2">
-            <a
-              href="https://github.com/hsuray420/jshs/edit/main/data/mock_exam_answers.csv"
-              target="_blank"
-              rel="noreferrer"
-              className="px-4 py-2 rounded-full text-xs font-bold text-slate-700 bg-slate-100 hover:bg-slate-200 transition"
-            >
-              在 GitHub 編輯答案 CSV ↗
-            </a>
+            <span className="px-3 py-1 rounded-full text-xs font-bold text-slate-600 bg-slate-100">
+              官方答案已校核
+            </span>
           </div>
         </div>
 

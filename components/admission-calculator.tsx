@@ -20,6 +20,7 @@ import { SERVICE_YEAR, SOURCE_ACADEMIC_YEAR, serviceYearNotice } from "@/lib/tru
 import { getSchoolSearchIndex } from "@/lib/school-search-index";
 import { districtCode as schoolDistrictCode } from "@/lib/school-districts";
 import { getRegionById } from "@/lib/region-registry";
+import { ScoreRuleSources } from "@/components/score-rule-sources";
 
 const subjects = [
   ["chineseGrade", "國文"],
@@ -167,7 +168,15 @@ const defaultResearchValues: Record<string, unknown> = {
   preference_rank: 1,
 };
 
-export function AdmissionCalculator({ initialDistrict, isMember }: { initialDistrict?: string; isMember: boolean }) {
+export function AdmissionCalculator({
+  initialDistrict,
+  isMember,
+  mode = "admission",
+}: {
+  initialDistrict?: string;
+  isMember: boolean;
+  mode?: "admission" | "mock";
+}) {
   const requestedDistrict = initialDistrict && isAdmissionDistrict(initialDistrict) ? initialDistrict : undefined;
   const [district, setDistrict] = useState<AdmissionDistrict>(requestedDistrict || "ct");
   const districtInitialized = useRef(Boolean(requestedDistrict));
@@ -739,7 +748,9 @@ export function AdmissionCalculator({ initialDistrict, isMember }: { initialDist
           <div className="p-5 sm:p-7 rounded-2xl border border-slate-200/80 bg-white shadow-xs jshs-surface-card admission-rule-form">
             <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
               <div>
-                <h3 className="text-base sm:text-lg font-bold text-slate-900">會考各科成績</h3>
+                <h3 className="text-base sm:text-lg font-bold text-slate-900">
+                  {mode === "mock" ? "模擬考各科成績" : "會考各科成績"}
+                </h3>
                 <span className="sr-only">輸入會考各科等級／標示</span>
               </div>
               <button
@@ -856,6 +867,11 @@ export function AdmissionCalculator({ initialDistrict, isMember }: { initialDist
           onJumpToStep={setStep}
         />
       </section>
+
+      <ScoreRuleSources
+        currentDistrict={district}
+        className="mx-auto w-[min(1120px,calc(100%-32px))] pb-16"
+      />
     </>
   );
 }

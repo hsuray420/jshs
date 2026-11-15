@@ -20,7 +20,7 @@ export default async function MockScoreCalculatorPage({ searchParams }: { search
     <SiteHeader activeHref="/scores/mock" />
     <FeatureHero theme="mock-exam" eyebrow="模擬考" title="模擬考分數試算" description="規則與正式會考相同；請先選擇就學區，再輸入模擬考成績。" illustration="score-calculator" />
     <DistrictGate initialDistrict={params.district}>
-      <AdmissionCalculator initialDistrict={initialDistrict} isMember={Boolean(await getMemberSession())} />
+      <AdmissionCalculator initialDistrict={initialDistrict} isMember={Boolean(await getMemberSession())} mode="mock" />
     </DistrictGate>
     <SiteFooter />
   </main>;
