@@ -32,10 +32,11 @@ const subjects = [
 
 const grades = ["A++", "A+", "A", "B++", "B+", "B", "C"] as const;
 const steps = [
-  ["context", "1", "確認區域"],
-  ["exam", "2", "輸入會考"],
+  ["context", "1", "確認就學區與服務年度"],
+  ["exam", "2", "輸入會考各科等級／標示"],
   ["criteria", "3", "輸入志願序與必要比序項目"],
-  ["result", "4", "查看結果"],
+  ["preferences", "4", "輸入志願序與必要比序項目"],
+  ["result", "5", "試算總結果"],
 ] as const;
 
 const districtOptions: readonly { code: AdmissionDistrict; label: string }[] = [
@@ -559,18 +560,39 @@ export function AdmissionCalculator({
 
   function nextStep() {
     if (!calculatorAvailable) {
-      setStep("context");
+      setStep("exam");
       setStatus(calculatorAvailabilityMessage);
       return;
     }
-    if (step === "criteria" || step === "exam") {
+    if (step === "exam") {
+      if (invalidExamKeys.length > 0 || writingLevel === "") {
+        setStatus(`尚缺 ${invalidExamKeys.length + (writingLevel === "" ? 1 : 0)} 項資料；請依欄位旁的說明補齊後再試算。`);
+        window.setTimeout(() => document.querySelector<HTMLElement>("[data-admission-error='true']")?.focus(), 0);
+        return;
+      }
+      setStep("criteria");
+      return;
+    }
+    if (step === "criteria") {
+      setStep("preferences");
+      return;
+    }
+    if (step === "preferences") {
       void calculate();
       return;
     }
-    setStep(steps[Math.min(steps.findIndex(([id]) => id === step) + 1, steps.length - 1)][0]);
   }
 
-  const stepNumber = steps.findIndex(([id]) => id === step) + 1;
+  const stepNumber =
+    step === "exam"
+      ? 1
+      : step === "criteria"
+      ? 2
+      : step === "preferences"
+      ? 3
+      : step === "result"
+      ? 4
+      : 1;
 
   function acknowledgeRuleIntro() {
     window.localStorage.setItem(`jshs_rule_intro_seen:${district}`, "1");
@@ -744,105 +766,228 @@ export function AdmissionCalculator({
       {/* Main Form & Sticky Live Preview Grid */}
       <section className="mx-auto grid w-[min(1120px,calc(100%-32px))] gap-6 py-6 pb-16 lg:grid-cols-[minmax(0,1fr)_350px]">
         <div className="space-y-6">
-          {/* Main Exam Score Card (Focus Area) */}
-          <div className="p-5 sm:p-7 rounded-2xl border border-slate-200/80 bg-white shadow-xs jshs-surface-card admission-rule-form">
-            <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
-              <div>
-                <h3 className="text-base sm:text-lg font-bold text-slate-900">
-                  {mode === "mock" ? "模擬考各科成績" : "會考各科成績"}
-                </h3>
-                <span className="sr-only">輸入會考各科等級／標示</span>
+          {/* 4-Step Interactive Navigation */}
+          <nav aria-label="試算步驟" className="flex items-center gap-2 overflow-x-auto pb-1 scrollbar-none">
+            {[
+              { id: "exam", num: 1, label: mode === "mock" ? "模擬考成績" : "會考成績" },
+              { id: "criteria", num: 2, label: "多元比序" },
+              { id: "preferences", num: 3, label: "志願序" },
+              { id: "result", num: 4, label: "試算總結果" },
+            ].map(({ id, num, label }) => {
+              const isActive = step === id;
+              const isDone =
+                (id === "exam" && (step === "criteria" || step === "preferences" || step === "result")) ||
+                (id === "criteria" && (step === "preferences" || step === "result")) ||
+                (id === "preferences" && step === "result");
+              return (
+                <button
+                  key={id}
+                  type="button"
+                  onClick={() => {
+                    if (isDone || isActive) setStep(id as StepId);
+                  }}
+                  className={`flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all shrink-0 ${
+                    isActive
+                      ? "bg-[#0071e3] text-white shadow-xs"
+                      : isDone
+                      ? "bg-emerald-50 text-emerald-800 hover:bg-emerald-100"
+                      : "bg-slate-100 text-slate-400 cursor-default"
+                  }`}
+                >
+                  <span
+                    className={`grid h-5 w-5 place-items-center rounded-full text-[11px] font-black ${
+                      isActive
+                        ? "bg-white text-[#0071e3]"
+                        : isDone
+                        ? "bg-emerald-600 text-white"
+                        : "bg-slate-300 text-white"
+                    }`}
+                  >
+                    {isDone ? "✓" : num}
+                  </span>
+                  <span>{label}</span>
+                </button>
+              );
+            })}
+          </nav>
+
+          {/* Step 1: 会考成绩 / 模拟考成绩 */}
+          {step === "exam" ? (
+            <div className="p-5 sm:p-7 rounded-2xl border border-slate-200/80 bg-white shadow-xs jshs-surface-card admission-rule-form">
+              <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
+                <div>
+                  <h3 className="text-base sm:text-lg font-bold text-slate-900">
+                    {mode === "mock" ? "模擬考各科成績" : "會考各科成績"}
+                  </h3>
+                  <span className="sr-only">輸入會考各科等級／標示</span>
+                </div>
               </div>
-              <button
-                type="button"
-                onClick={fillMaxExam}
-                className="text-xs text-[#0071e3] font-semibold hover:underline"
-              >
-                ⚡ 一鍵點滿 5A 寫作6級
-              </button>
+
+              <ExamStep
+                district={district}
+                exam={exam}
+                examMarks={examMarks}
+                writingLevel={writingLevel}
+                invalidExamKeys={invalidExamKeys}
+                examHasError={examHasError}
+                onExamChange={(key, value) => setExam((current) => ({ ...current, [key]: value }))}
+                onExamMarkChange={(key, value) => setExamMarks((current) => ({ ...current, [key]: value }))}
+                onWritingChange={setWritingLevel}
+              />
+
+              {status && examHasError ? (
+                <p className="mt-4 rounded-xl border border-amber-200 bg-amber-50 p-3 text-xs leading-5 text-amber-900" role="alert">
+                  {status}
+                </p>
+              ) : null}
+
+              {/* Bottom Actions for Step 1 */}
+              <div className="mt-7 flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-slate-100">
+                <span className="text-xs text-slate-400">
+                  已填寫 {examFilledCount} / 6 科 · 點選即時連動
+                </span>
+                <button
+                  type="button"
+                  onClick={nextStep}
+                  className="rounded-xl px-6 py-2.5 text-sm font-semibold bg-[#0071e3] text-white hover:bg-[#0077ed] transition shadow-xs jshs-button jshs-button-primary active:scale-[0.98]"
+                >
+                  下一步：填寫多元比序 →
+                </button>
+              </div>
             </div>
+          ) : null}
 
-            <ExamStep
-              district={district}
-              exam={exam}
-              examMarks={examMarks}
-              writingLevel={writingLevel}
-              invalidExamKeys={invalidExamKeys}
-              examHasError={examHasError}
-              onExamChange={(key, value) => setExam((current) => ({ ...current, [key]: value }))}
-              onExamMarkChange={(key, value) => setExamMarks((current) => ({ ...current, [key]: value }))}
-              onWritingChange={setWritingLevel}
-            />
+          {/* Step 2: 多元比序（必填） */}
+          {step === "criteria" ? (
+            <div className="p-5 sm:p-7 rounded-2xl border border-slate-200/80 bg-white shadow-xs jshs-surface-card admission-rule-form">
+              <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
+                <div>
+                  <h3 className="text-base sm:text-lg font-bold text-slate-900">多元比序項目（必填）</h3>
+                  <span className="sr-only">輸入志願序與必要比序項目</span>
+                </div>
+                <button
+                  type="button"
+                  onClick={fillDefaultMaxCriteria}
+                  className="text-xs text-[#0071e3] font-semibold hover:underline"
+                >
+                  恢復預設常態滿分
+                </button>
+              </div>
 
-            {/* Smart Collapsed Diverse Learning Accordion */}
-            <details
-              className="mt-6 rounded-2xl border border-slate-200/80 bg-slate-50/50 p-4 transition-all group"
-              open={isCriteriaOpen}
-              onToggle={(e) => setIsCriteriaOpen((e.target as HTMLDetailsElement).open)}
-            >
-              <summary className="flex cursor-pointer items-center justify-between font-bold text-slate-800 list-none select-none">
-                <div className="flex items-center gap-2.5">
-                  <span className="grid h-6 w-6 place-items-center rounded-full bg-emerald-100 text-emerald-700 text-xs font-black">
+              <CriteriaStep
+                district={district}
+                rule={rule}
+                criteria={criteria}
+                updateCriteria={updateCriteria}
+                ruleValues={ruleValues}
+                setRuleValues={setRuleValues}
+                onQuickFill={fillDefaultMaxCriteria}
+              />
+
+              {/* Bottom Actions for Step 2 */}
+              <div className="mt-7 flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-slate-100">
+                <button
+                  type="button"
+                  onClick={() => setStep("exam")}
+                  className="rounded-xl px-5 py-2.5 text-sm font-semibold border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 transition active:scale-[0.98]"
+                >
+                  ← 返回修改成績
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setStep("preferences")}
+                  className="rounded-xl px-6 py-2.5 text-sm font-semibold bg-[#0071e3] text-white hover:bg-[#0077ed] transition shadow-xs jshs-button jshs-button-primary active:scale-[0.98]"
+                >
+                  下一步：確認志願序 →
+                </button>
+              </div>
+            </div>
+          ) : null}
+
+          {/* Step 3: 志願序（預設滿分） */}
+          {step === "preferences" ? (
+            <div className="p-5 sm:p-7 rounded-2xl border border-slate-200/80 bg-white shadow-xs jshs-surface-card admission-rule-form">
+              <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
+                <div>
+                  <h3 className="text-base sm:text-lg font-bold text-slate-900">志願序（預設滿分）</h3>
+                  <span className="sr-only">輸入志願序與必要比序項目</span>
+                </div>
+              </div>
+
+              {/* Preset Full Score Notice */}
+              <div className="rounded-2xl border border-emerald-200/80 bg-emerald-50/60 p-5">
+                <div className="flex items-start gap-3">
+                  <span className="grid h-8 w-8 shrink-0 place-items-center rounded-xl bg-emerald-600 text-white font-bold text-base shadow-xs" aria-hidden="true">
                     ✓
                   </span>
                   <div>
-                    <span className="text-sm font-bold text-slate-900">微調多元與特殊比序項目</span>
-                    <span className="sr-only">輸入志願序與必要比序項目</span>
-                    <p className="text-xs font-normal text-slate-500">
-                      已預設套用常態滿分條件（無記過、均衡學習、服務時數滿分）。
+                    <h4 className="text-sm sm:text-base font-bold text-emerald-950">
+                      志願序已預設為滿分（第 1 志願群組滿分）
+                    </h4>
+                    <p className="mt-1 text-xs text-emerald-800 leading-relaxed">
+                      免試入學分發時，多數學生會將目標校科填在第 1 志願（或同一志願序群組內）以獲取該項滿分。系統已預設以滿分計入總分。
                     </p>
                   </div>
                 </div>
-                <span className="rounded-xl border border-slate-200 bg-white px-2.5 py-1 text-xs font-semibold text-slate-600 shadow-2xs group-open:rotate-180 transition-transform">
-                  微調 ▾
-                </span>
-              </summary>
-
-              <div className="mt-4 pt-4 border-t border-slate-200/70 space-y-4">
-                <div className="flex items-center justify-end">
-                  <button
-                    type="button"
-                    onClick={fillDefaultMaxCriteria}
-                    className="text-xs text-[#0071e3] font-semibold hover:underline"
-                  >
-                    恢復預設常態滿分
-                  </button>
-                </div>
-
-                <CriteriaStep
-                  district={district}
-                  rule={rule}
-                  criteria={criteria}
-                  updateCriteria={updateCriteria}
-                  ruleValues={ruleValues}
-                  setRuleValues={setRuleValues}
-                  onQuickFill={fillDefaultMaxCriteria}
-                />
               </div>
-            </details>
 
-            {status && examHasError ? (
-              <p className="mt-4 rounded-xl border border-amber-200 bg-amber-50 p-3 text-xs leading-5 text-amber-900" role="alert">
-                {status}
-              </p>
-            ) : null}
+              {/* Optional Custom Preference List */}
+              <details className="mt-5 rounded-2xl border border-slate-200 bg-slate-50/50 p-4 group">
+                <summary className="cursor-pointer text-xs font-bold text-slate-700 flex items-center justify-between">
+                  <span>微調第一志願序位或選擇目標學校（選填）</span>
+                  <span className="text-slate-400 group-open:rotate-180 transition-transform">▾</span>
+                </summary>
+                <div className="mt-3 pt-3 border-t border-slate-200 space-y-3">
+                  {rule.preferenceScoring?.enabled ? (
+                    <div className="admission-field-row">
+                      <div className="admission-field-heading mb-1">
+                        <span className="admission-field-label text-xs font-bold text-slate-700">第一志願序位</span>
+                      </div>
+                      <select
+                        aria-label="第一志願序位"
+                        value={String(ruleValues.preference_rank ?? "1")}
+                        onChange={(event) => setRuleValues((curr) => ({ ...curr, preference_rank: event.target.value === "" ? 1 : Number(event.target.value) }))}
+                        className="text-xs rounded-xl border border-slate-200 p-2 bg-white"
+                      >
+                        {Array.from({ length: rule.preferenceScoring.max_choices ?? 50 }, (_, index) => (
+                          <option key={index + 1} value={index + 1}>
+                            第 {index + 1} 志願 {index === 0 ? "（滿分）" : ""}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+                  ) : null}
 
-            {/* Bottom Actions */}
-            <div className="mt-7 flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-slate-100">
-              <span className="text-xs text-slate-400">
-                已填寫 {examFilledCount} / 6 科 · 點選即時試算
-              </span>
-              <button
-                type="button"
-                onClick={() => (step === "result" ? setStep("exam") : nextStep())}
-                className="rounded-xl px-6 py-2.5 text-sm font-semibold bg-[#0071e3] text-white hover:bg-[#0077ed] transition shadow-xs jshs-button jshs-button-primary active:scale-[0.98]"
-              >
-                {step === "result" ? "返回修改成績" : "產生個人積分摘要 →"}
-              </button>
+                  <PreferenceList
+                    district={district}
+                    value={ruleValues.preference_choices}
+                    onChange={(fieldId, val) => setRuleValues((curr) => ({ ...curr, [fieldId]: val }))}
+                    field={{ field_id: "preference_choices", label: "志願清單", input_type: "custom", category: "志願序" }}
+                  />
+                </div>
+              </details>
+
+              {/* Bottom Actions for Step 3 */}
+              <div className="mt-7 flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-slate-100">
+                <button
+                  type="button"
+                  onClick={() => setStep("criteria")}
+                  className="rounded-xl px-5 py-2.5 text-sm font-semibold border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 transition active:scale-[0.98]"
+                >
+                  ← 返回多元比序
+                </button>
+                <button
+                  type="button"
+                  onClick={() => void calculate()}
+                  className="rounded-xl px-6 py-2.5 text-sm font-semibold bg-[#0071e3] text-white hover:bg-[#0077ed] transition shadow-xs jshs-button jshs-button-primary active:scale-[0.98]"
+                >
+                  查看試算總結果 →
+                </button>
+              </div>
             </div>
-          </div>
+          ) : null}
 
-          {/* Full Result Section (Shown when calculate is triggered or step === 'result') */}
+          {/* Step 4: 試算總結果 */}
           {step === "result" ? (
             <div className="p-5 sm:p-7 rounded-2xl border border-slate-200/80 bg-white shadow-xs jshs-surface-card">
               <ResultStep
@@ -852,6 +997,22 @@ export function AdmissionCalculator({
                 rule={{ ...rule, academicYear: SERVICE_YEAR }}
                 onClear={clearDraft}
               />
+              <div className="mt-7 flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-slate-100">
+                <button
+                  type="button"
+                  onClick={() => setStep("exam")}
+                  className="rounded-xl px-5 py-2.5 text-sm font-semibold border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 transition active:scale-[0.98]"
+                >
+                  ← 修改會考成績
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setStep("criteria")}
+                  className="rounded-xl px-5 py-2.5 text-sm font-semibold border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 transition active:scale-[0.98]"
+                >
+                  修改多元比序
+                </button>
+              </div>
             </div>
           ) : null}
         </div>

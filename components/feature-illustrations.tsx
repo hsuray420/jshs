@@ -115,65 +115,66 @@ function Scene({ name }: { name: FeatureIllustrationName }) {
   }
 
   // 4. Calculator & Admission Score Engine (Apple Kinetic Dynamic Stage)
+  // 4. Calculator & Admission Score Engine (Apple Kinetic Dynamic Stage)
   if (["cost-calculator", "score-calculator", "score-rules"].includes(name)) {
     return (
       <g className="jshs-art-group">
-        {/* Kinetic Concentric Charge Arc */}
-        <circle cx="180" cy="118" r="92" stroke="#0F172A" strokeOpacity="0.06" strokeWidth="5" fill="none" />
+        {/* Ambient Glow Arc */}
+        <circle cx="180" cy="120" r="94" stroke="#0F172A" strokeOpacity="0.04" strokeWidth="4" fill="none" />
         <circle
           className="apple-kinetic-arc"
           cx="180"
-          cy="118"
-          r="92"
+          cy="120"
+          r="94"
           stroke="url(#ill-grad-arc)"
-          strokeWidth="6"
-          strokeDasharray="578"
-          strokeDashoffset="144"
+          strokeWidth="3.5"
+          strokeDasharray="590"
+          strokeDashoffset="180"
           strokeLinecap="round"
           fill="none"
-          transform="rotate(-90 180 118)"
+          transform="rotate(-90 180 120)"
         />
 
-        {/* Central Frosted Glass Pod Body */}
-        <rect x="114" y="38" width="132" height="162" rx="26" fill="#FFFFFF" stroke="rgba(15,23,42,0.08)" strokeWidth="1.5" filter="url(#ill-shadow-card)" />
+        {/* Central Frosted Glass Multi-Step Widget */}
+        <rect x="75" y="36" width="210" height="168" rx="22" fill="#FFFFFF" stroke="rgba(15,23,42,0.08)" strokeWidth="1.5" filter="url(#ill-shadow-card)" />
 
-        {/* Digital LCD Screen Display */}
-        <rect x="124" y="50" width="112" height="44" rx="12" fill="#0F172A" />
-        {/* Status indicator & label */}
-        <circle className="apple-indicator-dot" cx="138" cy="63" r="3.5" fill="#10B981" />
-        <text x="147" y="66" fill="#94A3B8" fontSize="8.5" fontWeight="600" fontFamily="system-ui, sans-serif">即時試算</text>
-        {/* Digital Score Output */}
-        <text x="136" y="86" fill="#F8FAFC" fontSize="16" fontWeight="850" fontFamily="system-ui, -apple-system, sans-serif" letterSpacing="-0.02em">108.0</text>
-        <text x="184" y="85" fill="#94A3B8" fontSize="9" fontWeight="600" fontFamily="system-ui, sans-serif">分</text>
+        {/* Top Header Row */}
+        <text x="96" y="60" fill="#0F172A" fontSize="11.5" fontWeight="750" fontFamily="system-ui, -apple-system, sans-serif">免試入學 116 積分試算</text>
+        <circle className="apple-indicator-dot" cx="260" cy="56" r="3.5" fill="#10B981" />
 
-        {/* 4x3 Haptic Keypad Grid */}
-        <rect x="126" y="104" width="22" height="18" rx="6" fill="#F8FAFC" stroke="rgba(15,23,42,0.06)" />
-        <rect x="155" y="104" width="22" height="18" rx="6" fill="#F8FAFC" stroke="rgba(15,23,42,0.06)" />
-        <rect x="184" y="104" width="22" height="18" rx="6" fill="#F8FAFC" stroke="rgba(15,23,42,0.06)" />
-        <rect x="212" y="104" width="22" height="18" rx="6" fill="#ECFDF5" />
+        {/* Separator */}
+        <line x1="95" y1="72" x2="265" y2="72" stroke="rgba(15,23,42,0.06)" strokeWidth="1" />
 
-        <rect x="126" y="128" width="22" height="18" rx="6" fill="#F8FAFC" stroke="rgba(15,23,42,0.06)" />
-        <rect x="155" y="128" width="22" height="18" rx="6" fill="#F8FAFC" stroke="rgba(15,23,42,0.06)" />
-        <rect x="184" y="128" width="22" height="18" rx="6" fill="#F8FAFC" stroke="rgba(15,23,42,0.06)" />
-        <rect x="212" y="128" width="22" height="18" rx="6" fill="#ECFDF5" />
+        {/* Step Connecting Line */}
+        <line x1="110" y1="94" x2="110" y2="164" stroke="#E2E8F0" strokeWidth="2" strokeDasharray="2 2" />
 
-        <rect x="126" y="152" width="51" height="20" rx="6" fill="#F8FAFC" stroke="rgba(15,23,42,0.06)" />
-        <rect x="184" y="152" width="50" height="20" rx="6" fill="url(#ill-grad-pin)" />
+        {/* Step 1: 會考等第 */}
+        <circle cx="110" cy="94" r="8" fill="#ECFDF5" stroke="#10B981" strokeWidth="1.5" />
+        <path d="M107.5 94l1.8 1.8 3.5-3.5" stroke="#059669" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" fill="none" />
+        <text x="126" y="97.5" fill="#1E293B" fontSize="10.5" fontWeight="650" fontFamily="system-ui, sans-serif">1. 會考 5 科成績</text>
+        <rect x="220" y="86" width="46" height="17" rx="8.5" fill="#ECFDF5" />
+        <text x="243" y="98" fill="#059669" fontSize="9" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">5A 精熟</text>
 
-        {/* Floating Haptic Chip 1: 會考 30 分 */}
-        <g className="apple-float-chip-left" transform="translate(32, 68)">
-          <rect width="92" height="30" rx="15" fill="#FFFFFF" stroke="rgba(15,23,42,0.08)" strokeWidth="1" filter="url(#ill-shadow-chip)" />
-          <circle cx="16" cy="15" r="7" fill="#ECFDF5" />
-          <path d="M13 15l2 2 4-4" stroke="#059669" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" fill="none" />
-          <text x="28" y="19" fill="#0F172A" fontSize="11" fontWeight="700" fontFamily="system-ui, sans-serif">會考 30 分</text>
-        </g>
+        {/* Step 2: 多元比序 */}
+        <circle cx="110" cy="129" r="8" fill="#ECFDF5" stroke="#10B981" strokeWidth="1.5" />
+        <path d="M107.5 129l1.8 1.8 3.5-3.5" stroke="#059669" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" fill="none" />
+        <text x="126" y="132.5" fill="#1E293B" fontSize="10.5" fontWeight="650" fontFamily="system-ui, sans-serif">2. 多元學習比序</text>
+        <rect x="220" y="121" width="46" height="17" rx="8.5" fill="#ECFDF5" />
+        <text x="243" y="133" fill="#059669" fontSize="9" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">滿分採計</text>
 
-        {/* Floating Haptic Chip 2: 多元 40 分 */}
-        <g className="apple-float-chip-right" transform="translate(236, 142)">
-          <rect width="92" height="30" rx="15" fill="#FFFFFF" stroke="rgba(15,23,42,0.08)" strokeWidth="1" filter="url(#ill-shadow-chip)" />
-          <circle cx="16" cy="15" r="7" fill="#EFF6FF" />
-          <polygon points="16,10 17.5,13.5 21,13.5 18,16 19.5,19.5 16,17.5 12.5,19.5 14,16 11,13.5 14.5,13.5" fill="#2563EB" />
-          <text x="28" y="19" fill="#0F172A" fontSize="11" fontWeight="700" fontFamily="system-ui, sans-serif">多元 40 分</text>
+        {/* Step 3: 志願序 */}
+        <circle cx="110" cy="164" r="8" fill="#ECFDF5" stroke="#10B981" strokeWidth="1.5" />
+        <path d="M107.5 164l1.8 1.8 3.5-3.5" stroke="#059669" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" fill="none" />
+        <text x="126" y="167.5" fill="#1E293B" fontSize="10.5" fontWeight="650" fontFamily="system-ui, sans-serif">3. 志願序位落點</text>
+        <rect x="220" y="156" width="46" height="17" rx="8.5" fill="#ECFDF5" />
+        <text x="243" y="168" fill="#059669" fontSize="9" fontWeight="700" textAnchor="middle" fontFamily="system-ui, sans-serif">預設滿分</text>
+
+        {/* Floating Haptic Badge: 官方規則連動 */}
+        <g className="apple-float-chip-left" transform="translate(18, 48)">
+          <rect width="82" height="26" rx="13" fill="#FFFFFF" stroke="rgba(15,23,42,0.08)" strokeWidth="1" filter="url(#ill-shadow-chip)" />
+          <circle cx="13" cy="13" r="5" fill="#EFF6FF" />
+          <path d="M13 10v6M10 13h6" stroke="#2563EB" strokeWidth="1.4" strokeLinecap="round" />
+          <text x="24" y="17" fill="#0F172A" fontSize="9.5" fontWeight="700" fontFamily="system-ui, sans-serif">互動試算</text>
         </g>
       </g>
     );

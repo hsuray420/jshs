@@ -7,12 +7,13 @@ import { PageContainer } from "@/components/ui/layout";
 type HeroProps = {
   title: string;
   eyebrow?: string;
-  description: string;
+  description?: string;
   theme: FeatureThemeName;
   illustration: FeatureIllustrationName;
   actions?: ReactNode;
   status?: ReactNode;
   sourceInfo?: ReactNode;
+  icon?: ReactNode;
 };
 
 function Hero({
@@ -25,6 +26,7 @@ function Hero({
   actions,
   status,
   sourceInfo,
+  icon,
 }: HeroProps & { compact?: boolean }) {
   const tokens = featureThemes[theme];
   const trimmedEyebrow = eyebrow?.trim() || "";
@@ -51,13 +53,17 @@ function Hero({
     >
       <div className="jshs-feature-hero-copy">
         {showEyebrow ? (
-          <p className="jshs-feature-eyebrow">
-            <span className="apple-indicator-dot shrink-0 inline-block h-1.5 w-1.5 rounded-full bg-current" aria-hidden="true" />
+          <div className="stitch-hero-eyebrow text-xs font-bold tracking-tight text-[var(--feature-primary)] mb-2 flex items-center gap-1.5">
+            {icon ? (
+              icon
+            ) : (
+              <span className="apple-indicator-dot shrink-0 inline-block h-1.5 w-1.5 rounded-full bg-current" aria-hidden="true" />
+            )}
             <span>{trimmedEyebrow}</span>
-          </p>
+          </div>
         ) : null}
         <h1>{title}</h1>
-        <p className="jshs-feature-description">{description}</p>
+        {description?.trim() ? <p className="jshs-feature-description">{description}</p> : null}
         {status || sourceInfo || actions ? (
           <div className="jshs-feature-hero-meta">
             {status}

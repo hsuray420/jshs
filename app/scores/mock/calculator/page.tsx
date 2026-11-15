@@ -18,7 +18,19 @@ export default async function MockScoreCalculatorPage({ searchParams }: { search
   const initialDistrict: AdmissionDistrict | undefined = params.district && isAdmissionDistrict(params.district) ? params.district : undefined;
   return <main className="min-h-screen jshs-page-shell jshs-feature-score">
     <SiteHeader activeHref="/scores/mock" />
-    <FeatureHero theme="mock-exam" eyebrow="模擬考" title="模擬考分數試算" description="規則與正式會考相同；請先選擇就學區，再輸入模擬考成績。" illustration="score-calculator" />
+    <FeatureHero theme="mock-exam"
+      eyebrow="模擬考"
+      icon={
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" className="text-purple-700 shrink-0" aria-hidden="true">
+          <rect width="16" height="20" x="4" y="2" rx="2" />
+          <line x1="8" x2="16" y1="6" y2="6" />
+          <line x1="16" x2="16" y1="14" />
+          <path d="M16 10h.01M12 10h.01M8 10h.01M12 14h.01M8 14h.01M12 18h.01M8 18h.01" />
+        </svg>
+      }
+      title="模擬考分數試算"
+      illustration="score-calculator"
+    />
     <DistrictGate initialDistrict={params.district}>
       <AdmissionCalculator initialDistrict={initialDistrict} isMember={Boolean(await getMemberSession())} mode="mock" />
     </DistrictGate>

@@ -472,13 +472,6 @@ export function MockExamWorkspace({
                 />
               </div>
 
-              <button
-                type="button"
-                onClick={fillMaxGrades}
-                className="text-xs text-[#0071e3] font-semibold hover:underline self-end sm:self-auto"
-              >
-                ⚡ 一鍵點滿 5A 寫作6級
-              </button>
             </div>
 
             {/* 5 Subjects Interactive Pill Grids */}
