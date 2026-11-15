@@ -93,18 +93,6 @@
       "progression": null
     },
     {
-      "id": "school-directory-土木科(日)",
-      "name": "土木科(日)",
-      "groupId": "civil-architecture",
-      "groupName": "土木與建築群",
-      "sourceId": "vocational-programs-115",
-      "sourceType": "jshs_curated",
-      "status": "pending_verification",
-      "learningContent": null,
-      "commonCourses": null,
-      "progression": null
-    },
-    {
       "id": "school-directory-土木科(產特)",
       "name": "土木科(產特)",
       "groupId": "civil-architecture",
@@ -119,18 +107,6 @@
     {
       "id": "school-directory-化工科",
       "name": "化工科",
-      "groupId": "chemical",
-      "groupName": "化工群",
-      "sourceId": "vocational-programs-115",
-      "sourceType": "jshs_curated",
-      "status": "pending_verification",
-      "learningContent": null,
-      "commonCourses": null,
-      "progression": null
-    },
-    {
-      "id": "school-directory-化工科(日)",
-      "name": "化工科(日)",
       "groupId": "chemical",
       "groupName": "化工群",
       "sourceId": "vocational-programs-115",
@@ -165,10 +141,10 @@
       "progression": null
     },
     {
-      "id": "school-directory-幼兒保育科",
-      "name": "幼兒保育科",
-      "groupId": "home-economics",
-      "groupName": "家事群",
+      "id": "school-directory-外語群(應用英語科、應用日語科)",
+      "name": "外語群(應用英語科、應用日語科)",
+      "groupId": "foreign-languages",
+      "groupName": "外語群",
       "sourceId": "vocational-programs-115",
       "sourceType": "jshs_curated",
       "status": "pending_verification",
@@ -177,8 +153,8 @@
       "progression": null
     },
     {
-      "id": "school-directory-幼兒保育科(日)",
-      "name": "幼兒保育科(日)",
+      "id": "school-directory-幼兒保育科",
+      "name": "幼兒保育科",
       "groupId": "home-economics",
       "groupName": "家事群",
       "sourceId": "vocational-programs-115",
@@ -213,18 +189,6 @@
       "progression": null
     },
     {
-      "id": "school-directory-多媒體設計科(日)",
-      "name": "多媒體設計科(日)",
-      "groupId": "design",
-      "groupName": "設計群",
-      "sourceId": "vocational-programs-115",
-      "sourceType": "jshs_curated",
-      "status": "pending_verification",
-      "learningContent": null,
-      "commonCourses": null,
-      "progression": null
-    },
-    {
       "id": "school-directory-多媒體設計科(夜間班)",
       "name": "多媒體設計科(夜間班)",
       "groupId": "design",
@@ -237,32 +201,8 @@
       "progression": null
     },
     {
-      "id": "school-directory-冷凍空調技術科(夜)",
-      "name": "冷凍空調技術科(夜)",
-      "groupId": "electrical-electronic",
-      "groupName": "電機與電子群",
-      "sourceId": "vocational-programs-115",
-      "sourceType": "jshs_curated",
-      "status": "pending_verification",
-      "learningContent": null,
-      "commonCourses": null,
-      "progression": null
-    },
-    {
       "id": "school-directory-冷凍空調科",
       "name": "冷凍空調科",
-      "groupId": "electrical-electronic",
-      "groupName": "電機與電子群",
-      "sourceId": "vocational-programs-115",
-      "sourceType": "jshs_curated",
-      "status": "pending_verification",
-      "learningContent": null,
-      "commonCourses": null,
-      "progression": null
-    },
-    {
-      "id": "school-directory-冷凍空調科(日)",
-      "name": "冷凍空調科(日)",
       "groupId": "electrical-electronic",
       "groupName": "電機與電子群",
       "sourceId": "vocational-programs-115",
@@ -285,30 +225,6 @@
       "progression": null
     },
     {
-      "id": "school-directory-汽車科(日)",
-      "name": "汽車科(日)",
-      "groupId": "power-mechanical",
-      "groupName": "動力機械群",
-      "sourceId": "vocational-programs-115",
-      "sourceType": "jshs_curated",
-      "status": "pending_verification",
-      "learningContent": null,
-      "commonCourses": null,
-      "progression": null
-    },
-    {
-      "id": "school-directory-汽車科(夜)",
-      "name": "汽車科(夜)",
-      "groupId": "power-mechanical",
-      "groupName": "動力機械群",
-      "sourceId": "vocational-programs-115",
-      "sourceType": "jshs_curated",
-      "status": "pending_verification",
-      "learningContent": null,
-      "commonCourses": null,
-      "progression": null
-    },
-    {
       "id": "school-directory-汽車科(夜間班)",
       "name": "汽車科(夜間班)",
       "groupId": "power-mechanical",
@@ -321,20 +237,8 @@
       "progression": null
     },
     {
-      "id": "school-directory-汽車美容服務科(日)",
-      "name": "汽車美容服務科(日)",
-      "groupId": "power-mechanical",
-      "groupName": "動力機械群",
-      "sourceId": "vocational-programs-115",
-      "sourceType": "jshs_curated",
-      "status": "pending_verification",
-      "learningContent": null,
-      "commonCourses": null,
-      "progression": null
-    },
-    {
-      "id": "school-directory-汽車修護科(日)",
-      "name": "汽車修護科(日)",
+      "id": "school-directory-汽車科(單獨招生)",
+      "name": "汽車科(單獨招生)",
       "groupId": "power-mechanical",
       "groupName": "動力機械群",
       "sourceId": "vocational-programs-115",
@@ -357,32 +261,8 @@
       "progression": null
     },
     {
-      "id": "school-directory-服裝科(日)",
-      "name": "服裝科(日)",
-      "groupId": "home-economics",
-      "groupName": "家事群",
-      "sourceId": "vocational-programs-115",
-      "sourceType": "jshs_curated",
-      "status": "pending_verification",
-      "learningContent": null,
-      "commonCourses": null,
-      "progression": null
-    },
-    {
       "id": "school-directory-板金科",
       "name": "板金科",
-      "groupId": "mechanical",
-      "groupName": "機械群",
-      "sourceId": "vocational-programs-115",
-      "sourceType": "jshs_curated",
-      "status": "pending_verification",
-      "learningContent": null,
-      "commonCourses": null,
-      "progression": null
-    },
-    {
-      "id": "school-directory-板金科(日)",
-      "name": "板金科(日)",
       "groupId": "mechanical",
       "groupName": "機械群",
       "sourceId": "vocational-programs-115",
@@ -405,18 +285,6 @@
       "progression": null
     },
     {
-      "id": "school-directory-表演技術科(日)",
-      "name": "表演技術科(日)",
-      "groupId": "arts",
-      "groupName": "藝術群",
-      "sourceId": "vocational-programs-115",
-      "sourceType": "jshs_curated",
-      "status": "pending_verification",
-      "learningContent": null,
-      "commonCourses": null,
-      "progression": null
-    },
-    {
       "id": "school-directory-表演藝術科",
       "name": "表演藝術科",
       "groupId": "arts",
@@ -429,44 +297,8 @@
       "progression": null
     },
     {
-      "id": "school-directory-表演藝術科(日)",
-      "name": "表演藝術科(日)",
-      "groupId": "arts",
-      "groupName": "藝術群",
-      "sourceId": "vocational-programs-115",
-      "sourceType": "jshs_curated",
-      "status": "pending_verification",
-      "learningContent": null,
-      "commonCourses": null,
-      "progression": null
-    },
-    {
       "id": "school-directory-室內空間設計科",
       "name": "室內空間設計科",
-      "groupId": "design",
-      "groupName": "設計群",
-      "sourceId": "vocational-programs-115",
-      "sourceType": "jshs_curated",
-      "status": "pending_verification",
-      "learningContent": null,
-      "commonCourses": null,
-      "progression": null
-    },
-    {
-      "id": "school-directory-室內空間設計科(日)",
-      "name": "室內空間設計科(日)",
-      "groupId": "design",
-      "groupName": "設計群",
-      "sourceId": "vocational-programs-115",
-      "sourceType": "jshs_curated",
-      "status": "pending_verification",
-      "learningContent": null,
-      "commonCourses": null,
-      "progression": null
-    },
-    {
-      "id": "school-directory-室內空間設計科(夜)",
-      "name": "室內空間設計科(夜)",
       "groupId": "design",
       "groupName": "設計群",
       "sourceId": "vocational-programs-115",
@@ -501,32 +333,8 @@
       "progression": null
     },
     {
-      "id": "school-directory-室內設計科(日)",
-      "name": "室內設計科(日)",
-      "groupId": "design",
-      "groupName": "設計群",
-      "sourceId": "vocational-programs-115",
-      "sourceType": "jshs_curated",
-      "status": "pending_verification",
-      "learningContent": null,
-      "commonCourses": null,
-      "progression": null
-    },
-    {
       "id": "school-directory-建築科",
       "name": "建築科",
-      "groupId": "civil-architecture",
-      "groupName": "土木與建築群",
-      "sourceId": "vocational-programs-115",
-      "sourceType": "jshs_curated",
-      "status": "pending_verification",
-      "learningContent": null,
-      "commonCourses": null,
-      "progression": null
-    },
-    {
-      "id": "school-directory-建築科(日)",
-      "name": "建築科(日)",
       "groupId": "civil-architecture",
       "groupName": "土木與建築群",
       "sourceId": "vocational-programs-115",
@@ -561,8 +369,8 @@
       "progression": null
     },
     {
-      "id": "school-directory-美工科(日)",
-      "name": "美工科(日)",
+      "id": "school-directory-美工科(單獨招生)",
+      "name": "美工科(單獨招生)",
       "groupId": "design",
       "groupName": "設計群",
       "sourceId": "vocational-programs-115",
@@ -585,32 +393,8 @@
       "progression": null
     },
     {
-      "id": "school-directory-美容科(日)",
-      "name": "美容科(日)",
-      "groupId": "home-economics",
-      "groupName": "家事群",
-      "sourceId": "vocational-programs-115",
-      "sourceType": "jshs_curated",
-      "status": "pending_verification",
-      "learningContent": null,
-      "commonCourses": null,
-      "progression": null
-    },
-    {
       "id": "school-directory-美容科(日間班)",
       "name": "美容科(日間班)",
-      "groupId": "home-economics",
-      "groupName": "家事群",
-      "sourceId": "vocational-programs-115",
-      "sourceType": "jshs_curated",
-      "status": "pending_verification",
-      "learningContent": null,
-      "commonCourses": null,
-      "progression": null
-    },
-    {
-      "id": "school-directory-美容科(夜)",
-      "name": "美容科(夜)",
       "groupId": "home-economics",
       "groupName": "家事群",
       "sourceId": "vocational-programs-115",
@@ -657,56 +441,8 @@
       "progression": null
     },
     {
-      "id": "school-directory-音樂科(日)",
-      "name": "音樂科(日)",
-      "groupId": "arts",
-      "groupName": "藝術群",
-      "sourceId": "vocational-programs-115",
-      "sourceType": "jshs_curated",
-      "status": "pending_verification",
-      "learningContent": null,
-      "commonCourses": null,
-      "progression": null
-    },
-    {
-      "id": "school-directory-音樂班(日)",
-      "name": "音樂班(日)",
-      "groupId": "arts",
-      "groupName": "藝術群",
-      "sourceId": "vocational-programs-115",
-      "sourceType": "jshs_curated",
-      "status": "pending_verification",
-      "learningContent": null,
-      "commonCourses": null,
-      "progression": null
-    },
-    {
       "id": "school-directory-食品加工科",
       "name": "食品加工科",
-      "groupId": "food",
-      "groupName": "食品群",
-      "sourceId": "vocational-programs-115",
-      "sourceType": "jshs_curated",
-      "status": "pending_verification",
-      "learningContent": null,
-      "commonCourses": null,
-      "progression": null
-    },
-    {
-      "id": "school-directory-食品加工科(日)",
-      "name": "食品加工科(日)",
-      "groupId": "food",
-      "groupName": "食品群",
-      "sourceId": "vocational-programs-115",
-      "sourceType": "jshs_curated",
-      "status": "pending_verification",
-      "learningContent": null,
-      "commonCourses": null,
-      "progression": null
-    },
-    {
-      "id": "school-directory-食品加工科(夜)",
-      "name": "食品加工科(夜)",
       "groupId": "food",
       "groupName": "食品群",
       "sourceId": "vocational-programs-115",
@@ -765,18 +501,6 @@
       "progression": null
     },
     {
-      "id": "school-directory-家具設計科(日)",
-      "name": "家具設計科(日)",
-      "groupId": "design",
-      "groupName": "設計群",
-      "sourceId": "vocational-programs-115",
-      "sourceType": "jshs_curated",
-      "status": "pending_verification",
-      "learningContent": null,
-      "commonCourses": null,
-      "progression": null
-    },
-    {
       "id": "school-directory-家政科",
       "name": "家政科",
       "groupId": "home-economics",
@@ -789,20 +513,8 @@
       "progression": null
     },
     {
-      "id": "school-directory-家政科(日)",
-      "name": "家政科(日)",
-      "groupId": "home-economics",
-      "groupName": "家事群",
-      "sourceId": "vocational-programs-115",
-      "sourceType": "jshs_curated",
-      "status": "pending_verification",
-      "learningContent": null,
-      "commonCourses": null,
-      "progression": null
-    },
-    {
-      "id": "school-directory-家政科(夜)",
-      "name": "家政科(夜)",
+      "id": "school-directory-家政群(家政科、幼兒保育科)",
+      "name": "家政群(家政科、幼兒保育科)",
       "groupId": "home-economics",
       "groupName": "家事群",
       "sourceId": "vocational-programs-115",
@@ -825,32 +537,8 @@
       "progression": null
     },
     {
-      "id": "school-directory-烘焙食品科(日)",
-      "name": "烘焙食品科(日)",
-      "groupId": "food",
-      "groupName": "食品群",
-      "sourceId": "vocational-programs-115",
-      "sourceType": "jshs_curated",
-      "status": "pending_verification",
-      "learningContent": null,
-      "commonCourses": null,
-      "progression": null
-    },
-    {
       "id": "school-directory-畜產保健科",
       "name": "畜產保健科",
-      "groupId": "agriculture",
-      "groupName": "農業群",
-      "sourceId": "vocational-programs-115",
-      "sourceType": "jshs_curated",
-      "status": "pending_verification",
-      "learningContent": null,
-      "commonCourses": null,
-      "progression": null
-    },
-    {
-      "id": "school-directory-畜產保健科(日)",
-      "name": "畜產保健科(日)",
       "groupId": "agriculture",
       "groupName": "農業群",
       "sourceId": "vocational-programs-115",
@@ -897,44 +585,8 @@
       "progression": null
     },
     {
-      "id": "school-directory-商用資訊科(日)",
-      "name": "商用資訊科(日)",
-      "groupId": "electrical-electronic",
-      "groupName": "電機與電子群",
-      "sourceId": "vocational-programs-115",
-      "sourceType": "jshs_curated",
-      "status": "pending_verification",
-      "learningContent": null,
-      "commonCourses": null,
-      "progression": null
-    },
-    {
       "id": "school-directory-商業經營科",
       "name": "商業經營科",
-      "groupId": "business-management",
-      "groupName": "商業與管理群",
-      "sourceId": "vocational-programs-115",
-      "sourceType": "jshs_curated",
-      "status": "pending_verification",
-      "learningContent": null,
-      "commonCourses": null,
-      "progression": null
-    },
-    {
-      "id": "school-directory-商業經營科(日)",
-      "name": "商業經營科(日)",
-      "groupId": "business-management",
-      "groupName": "商業與管理群",
-      "sourceId": "vocational-programs-115",
-      "sourceType": "jshs_curated",
-      "status": "pending_verification",
-      "learningContent": null,
-      "commonCourses": null,
-      "progression": null
-    },
-    {
-      "id": "school-directory-商業經營科(夜)",
-      "name": "商業經營科(夜)",
       "groupId": "business-management",
       "groupName": "商業與管理群",
       "sourceId": "vocational-programs-115",
@@ -957,8 +609,8 @@
       "progression": null
     },
     {
-      "id": "school-directory-國際貿易科",
-      "name": "國際貿易科",
+      "id": "school-directory-商業與管理群(商業經營科、資料處理科)",
+      "name": "商業與管理群(商業經營科、資料處理科)",
       "groupId": "business-management",
       "groupName": "商業與管理群",
       "sourceId": "vocational-programs-115",
@@ -969,8 +621,8 @@
       "progression": null
     },
     {
-      "id": "school-directory-國際貿易科(日)",
-      "name": "國際貿易科(日)",
+      "id": "school-directory-國際貿易科",
+      "name": "國際貿易科",
       "groupId": "business-management",
       "groupName": "商業與管理群",
       "sourceId": "vocational-programs-115",
@@ -1005,18 +657,6 @@
       "progression": null
     },
     {
-      "id": "school-directory-控制科(日)",
-      "name": "控制科(日)",
-      "groupId": "electrical-electronic",
-      "groupName": "電機與電子群",
-      "sourceId": "vocational-programs-115",
-      "sourceType": "jshs_curated",
-      "status": "pending_verification",
-      "learningContent": null,
-      "commonCourses": null,
-      "progression": null
-    },
-    {
       "id": "school-directory-媒體設計科",
       "name": "媒體設計科",
       "groupId": "design",
@@ -1029,8 +669,8 @@
       "progression": null
     },
     {
-      "id": "school-directory-森林科(日)",
-      "name": "森林科(日)",
+      "id": "school-directory-森林科",
+      "name": "森林科",
       "groupId": "agriculture",
       "groupName": "農業群",
       "sourceId": "vocational-programs-115",
@@ -1065,32 +705,8 @@
       "progression": null
     },
     {
-      "id": "school-directory-園藝技術科(日)",
-      "name": "園藝技術科(日)",
-      "groupId": "agriculture",
-      "groupName": "農業群",
-      "sourceId": "vocational-programs-115",
-      "sourceType": "jshs_curated",
-      "status": "pending_verification",
-      "learningContent": null,
-      "commonCourses": null,
-      "progression": null
-    },
-    {
       "id": "school-directory-園藝科",
       "name": "園藝科",
-      "groupId": "agriculture",
-      "groupName": "農業群",
-      "sourceId": "vocational-programs-115",
-      "sourceType": "jshs_curated",
-      "status": "pending_verification",
-      "learningContent": null,
-      "commonCourses": null,
-      "progression": null
-    },
-    {
-      "id": "school-directory-園藝科(日)",
-      "name": "園藝科(日)",
       "groupId": "agriculture",
       "groupName": "農業群",
       "sourceId": "vocational-programs-115",
@@ -1137,44 +753,8 @@
       "progression": null
     },
     {
-      "id": "school-directory-會計事務科(日)",
-      "name": "會計事務科(日)",
-      "groupId": "business-management",
-      "groupName": "商業與管理群",
-      "sourceId": "vocational-programs-115",
-      "sourceType": "jshs_curated",
-      "status": "pending_verification",
-      "learningContent": null,
-      "commonCourses": null,
-      "progression": null
-    },
-    {
       "id": "school-directory-資料處理科",
       "name": "資料處理科",
-      "groupId": "business-management",
-      "groupName": "商業與管理群",
-      "sourceId": "vocational-programs-115",
-      "sourceType": "jshs_curated",
-      "status": "pending_verification",
-      "learningContent": null,
-      "commonCourses": null,
-      "progression": null
-    },
-    {
-      "id": "school-directory-資料處理科(日)",
-      "name": "資料處理科(日)",
-      "groupId": "business-management",
-      "groupName": "商業與管理群",
-      "sourceId": "vocational-programs-115",
-      "sourceType": "jshs_curated",
-      "status": "pending_verification",
-      "learningContent": null,
-      "commonCourses": null,
-      "progression": null
-    },
-    {
-      "id": "school-directory-資料處理科(夜)",
-      "name": "資料處理科(夜)",
       "groupId": "business-management",
       "groupName": "商業與管理群",
       "sourceId": "vocational-programs-115",
@@ -1209,30 +789,6 @@
       "progression": null
     },
     {
-      "id": "school-directory-資訊科(日)",
-      "name": "資訊科(日)",
-      "groupId": "electrical-electronic",
-      "groupName": "電機與電子群",
-      "sourceId": "vocational-programs-115",
-      "sourceType": "jshs_curated",
-      "status": "pending_verification",
-      "learningContent": null,
-      "commonCourses": null,
-      "progression": null
-    },
-    {
-      "id": "school-directory-資訊科(夜)",
-      "name": "資訊科(夜)",
-      "groupId": "electrical-electronic",
-      "groupName": "電機與電子群",
-      "sourceId": "vocational-programs-115",
-      "sourceType": "jshs_curated",
-      "status": "pending_verification",
-      "learningContent": null,
-      "commonCourses": null,
-      "progression": null
-    },
-    {
       "id": "school-directory-資訊科(夜間班)",
       "name": "資訊科(夜間班)",
       "groupId": "electrical-electronic",
@@ -1247,18 +803,6 @@
     {
       "id": "school-directory-農場經營科",
       "name": "農場經營科",
-      "groupId": "agriculture",
-      "groupName": "農業群",
-      "sourceId": "vocational-programs-115",
-      "sourceType": "jshs_curated",
-      "status": "pending_verification",
-      "learningContent": null,
-      "commonCourses": null,
-      "progression": null
-    },
-    {
-      "id": "school-directory-農場經營科(日)",
-      "name": "農場經營科(日)",
       "groupId": "agriculture",
       "groupName": "農業群",
       "sourceId": "vocational-programs-115",
@@ -1305,18 +849,6 @@
       "progression": null
     },
     {
-      "id": "school-directory-電子科(日)",
-      "name": "電子科(日)",
-      "groupId": "electrical-electronic",
-      "groupName": "電機與電子群",
-      "sourceId": "vocational-programs-115",
-      "sourceType": "jshs_curated",
-      "status": "pending_verification",
-      "learningContent": null,
-      "commonCourses": null,
-      "progression": null
-    },
-    {
       "id": "school-directory-電子科(夜間班)",
       "name": "電子科(夜間班)",
       "groupId": "electrical-electronic",
@@ -1341,32 +873,8 @@
       "progression": null
     },
     {
-      "id": "school-directory-電子商務科(日)",
-      "name": "電子商務科(日)",
-      "groupId": "electrical-electronic",
-      "groupName": "電機與電子群",
-      "sourceId": "vocational-programs-115",
-      "sourceType": "jshs_curated",
-      "status": "pending_verification",
-      "learningContent": null,
-      "commonCourses": null,
-      "progression": null
-    },
-    {
       "id": "school-directory-電腦機械製圖科",
       "name": "電腦機械製圖科",
-      "groupId": "mechanical",
-      "groupName": "機械群",
-      "sourceId": "vocational-programs-115",
-      "sourceType": "jshs_curated",
-      "status": "pending_verification",
-      "learningContent": null,
-      "commonCourses": null,
-      "progression": null
-    },
-    {
-      "id": "school-directory-電腦機械製圖科(日)",
-      "name": "電腦機械製圖科(日)",
       "groupId": "mechanical",
       "groupName": "機械群",
       "sourceId": "vocational-programs-115",
@@ -1401,44 +909,8 @@
       "progression": null
     },
     {
-      "id": "school-directory-電機空調科(日)",
-      "name": "電機空調科(日)",
-      "groupId": "electrical-electronic",
-      "groupName": "電機與電子群",
-      "sourceId": "vocational-programs-115",
-      "sourceType": "jshs_curated",
-      "status": "pending_verification",
-      "learningContent": null,
-      "commonCourses": null,
-      "progression": null
-    },
-    {
       "id": "school-directory-電機科",
       "name": "電機科",
-      "groupId": "electrical-electronic",
-      "groupName": "電機與電子群",
-      "sourceId": "vocational-programs-115",
-      "sourceType": "jshs_curated",
-      "status": "pending_verification",
-      "learningContent": null,
-      "commonCourses": null,
-      "progression": null
-    },
-    {
-      "id": "school-directory-電機科(日)",
-      "name": "電機科(日)",
-      "groupId": "electrical-electronic",
-      "groupName": "電機與電子群",
-      "sourceId": "vocational-programs-115",
-      "sourceType": "jshs_curated",
-      "status": "pending_verification",
-      "learningContent": null,
-      "commonCourses": null,
-      "progression": null
-    },
-    {
-      "id": "school-directory-電機科(夜)",
-      "name": "電機科(夜)",
       "groupId": "electrical-electronic",
       "groupName": "電機與電子群",
       "sourceId": "vocational-programs-115",
@@ -1461,8 +933,8 @@
       "progression": null
     },
     {
-      "id": "school-directory-電機修護科(日)",
-      "name": "電機修護科(日)",
+      "id": "school-directory-電機與電子群(資訊科、電子科)",
+      "name": "電機與電子群(資訊科、電子科)",
       "groupId": "electrical-electronic",
       "groupName": "電機與電子群",
       "sourceId": "vocational-programs-115",
@@ -1521,30 +993,6 @@
       "progression": null
     },
     {
-      "id": "school-directory-廣告設計科(日)",
-      "name": "廣告設計科(日)",
-      "groupId": "design",
-      "groupName": "設計群",
-      "sourceId": "vocational-programs-115",
-      "sourceType": "jshs_curated",
-      "status": "pending_verification",
-      "learningContent": null,
-      "commonCourses": null,
-      "progression": null
-    },
-    {
-      "id": "school-directory-廣告設計科(夜)",
-      "name": "廣告設計科(夜)",
-      "groupId": "design",
-      "groupName": "設計群",
-      "sourceId": "vocational-programs-115",
-      "sourceType": "jshs_curated",
-      "status": "pending_verification",
-      "learningContent": null,
-      "commonCourses": null,
-      "progression": null
-    },
-    {
       "id": "school-directory-模具科",
       "name": "模具科",
       "groupId": "mechanical",
@@ -1569,44 +1017,8 @@
       "progression": null
     },
     {
-      "id": "school-directory-機械加工科(日)",
-      "name": "機械加工科(日)",
-      "groupId": "mechanical",
-      "groupName": "機械群",
-      "sourceId": "vocational-programs-115",
-      "sourceType": "jshs_curated",
-      "status": "pending_verification",
-      "learningContent": null,
-      "commonCourses": null,
-      "progression": null
-    },
-    {
       "id": "school-directory-機械科",
       "name": "機械科",
-      "groupId": "mechanical",
-      "groupName": "機械群",
-      "sourceId": "vocational-programs-115",
-      "sourceType": "jshs_curated",
-      "status": "pending_verification",
-      "learningContent": null,
-      "commonCourses": null,
-      "progression": null
-    },
-    {
-      "id": "school-directory-機械科(日)",
-      "name": "機械科(日)",
-      "groupId": "mechanical",
-      "groupName": "機械群",
-      "sourceId": "vocational-programs-115",
-      "sourceType": "jshs_curated",
-      "status": "pending_verification",
-      "learningContent": null,
-      "commonCourses": null,
-      "progression": null
-    },
-    {
-      "id": "school-directory-機械科(夜)",
-      "name": "機械科(夜)",
       "groupId": "mechanical",
       "groupName": "機械群",
       "sourceId": "vocational-programs-115",
@@ -1629,56 +1041,8 @@
       "progression": null
     },
     {
-      "id": "school-directory-餐飲技術科(日)",
-      "name": "餐飲技術科(日)",
-      "groupId": "hospitality",
-      "groupName": "餐旅群",
-      "sourceId": "vocational-programs-115",
-      "sourceType": "jshs_curated",
-      "status": "pending_verification",
-      "learningContent": null,
-      "commonCourses": null,
-      "progression": null
-    },
-    {
-      "id": "school-directory-餐飲技術科(夜)",
-      "name": "餐飲技術科(夜)",
-      "groupId": "hospitality",
-      "groupName": "餐旅群",
-      "sourceId": "vocational-programs-115",
-      "sourceType": "jshs_curated",
-      "status": "pending_verification",
-      "learningContent": null,
-      "commonCourses": null,
-      "progression": null
-    },
-    {
-      "id": "school-directory-餐飲服務科(日)",
-      "name": "餐飲服務科(日)",
-      "groupId": "hospitality",
-      "groupName": "餐旅群",
-      "sourceId": "vocational-programs-115",
-      "sourceType": "jshs_curated",
-      "status": "pending_verification",
-      "learningContent": null,
-      "commonCourses": null,
-      "progression": null
-    },
-    {
       "id": "school-directory-餐飲管理科",
       "name": "餐飲管理科",
-      "groupId": "hospitality",
-      "groupName": "餐旅群",
-      "sourceId": "vocational-programs-115",
-      "sourceType": "jshs_curated",
-      "status": "pending_verification",
-      "learningContent": null,
-      "commonCourses": null,
-      "progression": null
-    },
-    {
-      "id": "school-directory-餐飲管理科(日)",
-      "name": "餐飲管理科(日)",
       "groupId": "hospitality",
       "groupName": "餐旅群",
       "sourceId": "vocational-programs-115",
@@ -1701,8 +1065,8 @@
       "progression": null
     },
     {
-      "id": "school-directory-餐飲管理科(夜)",
-      "name": "餐飲管理科(夜)",
+      "id": "school-directory-餐飲管理科(夜間班)",
+      "name": "餐飲管理科(夜間班)",
       "groupId": "hospitality",
       "groupName": "餐旅群",
       "sourceId": "vocational-programs-115",
@@ -1713,8 +1077,8 @@
       "progression": null
     },
     {
-      "id": "school-directory-餐飲管理科(夜間班)",
-      "name": "餐飲管理科(夜間班)",
+      "id": "school-directory-餐飲管理科(單獨招生)",
+      "name": "餐飲管理科(單獨招生)",
       "groupId": "hospitality",
       "groupName": "餐旅群",
       "sourceId": "vocational-programs-115",
@@ -1749,18 +1113,6 @@
       "progression": null
     },
     {
-      "id": "school-directory-應用日語科(日)",
-      "name": "應用日語科(日)",
-      "groupId": "foreign-languages",
-      "groupName": "外語群",
-      "sourceId": "vocational-programs-115",
-      "sourceType": "jshs_curated",
-      "status": "pending_verification",
-      "learningContent": null,
-      "commonCourses": null,
-      "progression": null
-    },
-    {
       "id": "school-directory-應用日語科(夜間班)",
       "name": "應用日語科(夜間班)",
       "groupId": "foreign-languages",
@@ -1775,18 +1127,6 @@
     {
       "id": "school-directory-應用英語科",
       "name": "應用英語科",
-      "groupId": "foreign-languages",
-      "groupName": "外語群",
-      "sourceId": "vocational-programs-115",
-      "sourceType": "jshs_curated",
-      "status": "pending_verification",
-      "learningContent": null,
-      "commonCourses": null,
-      "progression": null
-    },
-    {
-      "id": "school-directory-應用英語科(日)",
-      "name": "應用英語科(日)",
       "groupId": "foreign-languages",
       "groupName": "外語群",
       "sourceId": "vocational-programs-115",
@@ -1835,30 +1175,6 @@
     {
       "id": "school-directory-觀光事業科",
       "name": "觀光事業科",
-      "groupId": "hospitality",
-      "groupName": "餐旅群",
-      "sourceId": "vocational-programs-115",
-      "sourceType": "jshs_curated",
-      "status": "pending_verification",
-      "learningContent": null,
-      "commonCourses": null,
-      "progression": null
-    },
-    {
-      "id": "school-directory-觀光事業科(日)",
-      "name": "觀光事業科(日)",
-      "groupId": "hospitality",
-      "groupName": "餐旅群",
-      "sourceId": "vocational-programs-115",
-      "sourceType": "jshs_curated",
-      "status": "pending_verification",
-      "learningContent": null,
-      "commonCourses": null,
-      "progression": null
-    },
-    {
-      "id": "school-directory-觀光事業科(夜)",
-      "name": "觀光事業科(夜)",
       "groupId": "hospitality",
       "groupName": "餐旅群",
       "sourceId": "vocational-programs-115",
