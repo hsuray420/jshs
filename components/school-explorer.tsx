@@ -875,7 +875,6 @@ export function SchoolExplorer({
                 onClick={() => setIsDistrictMenuOpen((prev) => !prev)}
               >
                 <ExplorerIcon name="route" size={17} className="text-[17px] text-blue-600" />
-                <span className="text-slate-500 font-medium text-[12px]">就學區：</span>
                 <span className="text-slate-900 font-bold text-[14px]" id="currentDistrictText">
                   {regionName}
                 </span>
@@ -1187,7 +1186,6 @@ export function SchoolExplorer({
                       <div className="stitch-bottom-sheet-header">
                         <div>
                           <h3 className="stitch-bottom-sheet-title">進階篩選與排序</h3>
-                          <p className="stitch-bottom-sheet-subtitle">即時篩選通勤、專案特色與偏好</p>
                         </div>
                         <button
                           type="button"
@@ -1384,7 +1382,6 @@ export function SchoolExplorer({
                       <div className="stitch-bottom-sheet-header">
                         <div>
                           <h3 className="stitch-bottom-sheet-title">選擇就學區</h3>
-                          <p className="stitch-bottom-sheet-subtitle">全臺 15 個國中升高成就學區</p>
                         </div>
                         <button
                           type="button"

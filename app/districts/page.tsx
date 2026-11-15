@@ -107,7 +107,7 @@ export default async function DistrictsPage({
               <div className="flex items-start justify-between gap-3"><span className="text-xs font-black tracking-[.13em] text-[var(--jshs-primary)]">{code.toUpperCase()}</span><span className="jshs-chip">{district.academicYear} 學年度</span></div>
               <h2 className="mt-5 text-2xl font-black">{district.label}</h2>
               <p className="mt-2 min-h-12 text-sm leading-6 jshs-muted-copy">{district.areas}</p>
-              <div className="mt-5 flex flex-wrap items-center gap-2"><AvailabilityTag status={region?.schoolDataStatus || "unavailable"} /><DataStatus value={schoolDataAvailable ? district.dataStatus : "verifying"} /><span className="jshs-chip">{district.academicYear} 學年度</span></div>
+              <div className="mt-5 flex flex-wrap items-center gap-2"><AvailabilityTag status={region?.schoolDataStatus || "unavailable"} /><DataStatus value={schoolDataAvailable ? district.dataStatus : "verifying"} /></div>
               <div className="mt-3 flex flex-wrap gap-2"><Feature enabled={schoolDataAvailable}>學校查詢</Feature><Feature enabled={calculatorAvailable}>積分試算</Feature><Feature enabled={calculatorAvailable && district.analysis}>落點分析</Feature><Feature enabled={calculatorAvailable}>規則</Feature></div>
               <small className="mt-5 block text-xs text-slate-400">更新：{district.updatedAt || districtMetadata.updatedAt}</small>
               <p className="mt-3 text-sm leading-6 text-slate-600">{schoolDataAvailable && calculatorAvailable ? `主要任務：${district.tasks?.[0] || "先確認適用區域與官方公告"}` : "本區資料驗證中，學校查詢與成績試算尚未開放；完成驗證後會再開放使用。"}</p>

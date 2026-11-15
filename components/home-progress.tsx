@@ -49,7 +49,21 @@ export function HomeProgress() {
         <div className="mt-6 grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
           {steps.map((step, index) => {
             const done = step.key === "district" ? Boolean(progress.district) : progress[step.key];
-            return <Link key={step.key} href={step.href} data-progress-step={step.key} className={`rounded-[1.5rem] border p-4 ${done ? "border-[var(--brand-tint-strong)] bg-[var(--jshs-muted-surface)]" : "border-[var(--jshs-border)] bg-white"}`}><span className="text-xs font-black text-[var(--jshs-primary)]">{done ? "✓ 已完成" : `0${index + 1}`}</span><b className="mt-2 block text-sm text-[var(--jshs-ink)]">{step.label}</b><span className="mt-1 block text-xs leading-5 jshs-muted-copy">{step.detail}</span></Link>;
+            return (
+              <Link
+                key={step.key}
+                href={step.href}
+                data-progress-step={step.key}
+                className={`rounded-[1.5rem] border p-4 transition hover:border-[var(--brand-tint-strong)] ${
+                  done
+                    ? "border-[var(--brand-tint-strong)] bg-[var(--jshs-muted-surface)]"
+                    : "border-[var(--jshs-border)] bg-white"
+                }`}
+              >
+                <span className="text-xs font-black text-[var(--jshs-primary)]">{done ? "✓ 已完成" : `0${index + 1}`}</span>
+                <b className="mt-2 block text-sm text-[var(--jshs-ink)]">{step.label}</b>
+              </Link>
+            );
           })}
         </div>
       </div>

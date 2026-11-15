@@ -332,7 +332,7 @@ export function SchoolComparisonExplorer({
                 </div>
               )}
               {matches.length > 60 ? (
-                <p className="sc-listFootnote">結果較多，請輸入校名或科別縮小範圍。</p>
+                <p className="sc-listFootnote">顯示前 60 所學校（共 {matches.length} 所）</p>
               ) : null}
             </div>
 

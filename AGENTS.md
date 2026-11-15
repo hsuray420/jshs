@@ -20,4 +20,5 @@ For all UI, styling, and animation tasks:
 3. All colors, borders, shadows, radii, and typography must reference design tokens from `public/design-tokens.css`. Do not introduce ad-hoc hardcoded values.
 4. Verify responsive viewports (Desktop 1280px, Mobile 390px) and preserve accessibility (`prefers-reduced-motion` compliance).
 5. Execute the 3-phase quality acceptance loop (Visual, Functional, Code) defined in `.agents/rules/frontend-quality-workflow.md`.
+6. **Self-Explanatory Layout (Zero Explanatory Noise)**: Avoid unnecessary secondary labels, helper descriptions, and instructional copy. Form controls, cards, and interactive elements must be self-evident through intuitive grouping, whitespace, and affordance—let the layout do the explaining.
 

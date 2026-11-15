@@ -898,9 +898,6 @@ export function AdmissionHistoryExplorer({
                 <h2 id="disclaimer-modal-title" className="text-xl font-bold text-slate-900 leading-snug">
                   免試入學門檻與採樣說明
                 </h2>
-                <p className="text-xs text-slate-500 mt-0.5">
-                  教育部常態政策說明與非官方民間採樣規範
-                </p>
               </div>
             </div>
 

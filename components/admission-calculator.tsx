@@ -741,7 +741,6 @@ export function AdmissionCalculator({ initialDistrict, isMember }: { initialDist
               <div>
                 <h3 className="text-base sm:text-lg font-bold text-slate-900">會考各科成績</h3>
                 <span className="sr-only">輸入會考各科等級／標示</span>
-                <p className="text-xs text-slate-500 mt-0.5">點選等級標示一鍵帶入，五秒內完成輸入。</p>
               </div>
               <button
                 type="button"
@@ -789,8 +788,7 @@ export function AdmissionCalculator({ initialDistrict, isMember }: { initialDist
               </summary>
 
               <div className="mt-4 pt-4 border-t border-slate-200/70 space-y-4">
-                <div className="flex items-center justify-between">
-                  <span className="text-xs text-slate-500">一般生無需調整；若有記過、未達標或競賽加分才需修改：</span>
+                <div className="flex items-center justify-end">
                   <button
                     type="button"
                     onClick={fillDefaultMaxCriteria}
@@ -990,7 +988,7 @@ function ExamStep({
                       {showSeparateMarks && examMarks[key] ? `（${examMarks[key]}）` : ""}
                     </span>
                   ) : (
-                    <span className="text-slate-400">點選標示</span>
+                    <span className="text-slate-400 font-mono">—</span>
                   )}
                 </span>
               </div>
@@ -1076,7 +1074,7 @@ function ExamStep({
               {writingLevel !== "" ? (
                 <span className="text-[#0071e3] font-bold">{writingLevel} 級分</span>
               ) : (
-                <span className="text-slate-400">點選級分</span>
+                <span className="text-slate-400 font-mono">—</span>
               )}
             </span>
           </div>
@@ -1813,9 +1811,9 @@ function renderDistrictFields(
   if (!["taoyuan-lienchiang", "tp", "ct", "tainan", "kaohsiung"].includes(district))
     return (
       <div className="space-y-3">
-        <NumberField label="志願序小計" value={criteria.manualPreferenceScore} onChange={(value) => updateCriteria("manualPreferenceScore", value)} helper="上限依本區規則報告的志願序項目；請輸入核對後小計。" />
-        <NumberField label="多元學習表現小計" value={criteria.manualMultipleLearningScore} onChange={(value) => updateCriteria("manualMultipleLearningScore", value)} helper="上限依本區規則報告的多元學習項目；請輸入核對後小計。" />
-        <NumberField label="會考小計" value={criteria.manualExamScore} onChange={(value) => updateCriteria("manualExamScore", value)} helper="上限依本區規則報告的會考項目；請輸入核對後小計。" />
+        <NumberField label="志願序小計" value={criteria.manualPreferenceScore} onChange={(value) => updateCriteria("manualPreferenceScore", value)} helper="上限依本區規則" />
+        <NumberField label="多元學習表現小計" value={criteria.manualMultipleLearningScore} onChange={(value) => updateCriteria("manualMultipleLearningScore", value)} helper="上限依本區規則" />
+        <NumberField label="會考小計" value={criteria.manualExamScore} onChange={(value) => updateCriteria("manualExamScore", value)} helper="上限依本區規則" />
       </div>
     );
   return (
@@ -1897,13 +1895,13 @@ function NumberField({
   label: string;
   value: string;
   onChange: (value: string) => void;
-  helper: string;
+  helper?: string;
 }) {
   return (
     <label className="grid gap-1 text-xs font-semibold text-slate-700">
       {label}
       <input type="text" inputMode="decimal" value={value} onChange={(event) => onChange(event.target.value)} placeholder="0" className="rounded-xl border border-slate-200 px-3 py-1.5 text-xs" />
-      <small className="font-normal text-[11px] text-slate-400">{helper}</small>
+      {helper ? <small className="font-normal text-[11px] text-slate-400">{helper}</small> : null}
     </label>
   );
 }
@@ -1919,7 +1917,7 @@ function SelectField({
   value: string;
   onChange: (value: string) => void;
   options: readonly (readonly [string, string])[];
-  helper: string;
+  helper?: string;
 }) {
   return (
     <label className="grid gap-1 text-xs font-semibold text-slate-700">
@@ -1931,7 +1929,7 @@ function SelectField({
           </option>
         ))}
       </select>
-      <small className="font-normal text-[11px] text-slate-400">{helper}</small>
+      {helper ? <small className="font-normal text-[11px] text-slate-400">{helper}</small> : null}
     </label>
   );
 }
@@ -1939,19 +1937,18 @@ function SelectField({
 function DisciplineFields({
   criteria,
   updateCriteria,
-  helper,
 }: {
   criteria: CriteriaState;
   updateCriteria: CriteriaStepProps["updateCriteria"];
-  helper: string;
+  helper?: string;
 }) {
   return (
     <div className="rounded-xl border border-slate-200/80 bg-white p-3">
       <p className="text-xs font-bold text-slate-800">處分／記過紀錄</p>
       <div className="mt-2 grid gap-2 sm:grid-cols-3">
-        <NumberField label="警告" value={criteria.warnings} onChange={(value) => updateCriteria("warnings", value)} helper="次數" />
-        <NumberField label="小過" value={criteria.minorDemerits} onChange={(value) => updateCriteria("minorDemerits", value)} helper="次數" />
-        <NumberField label="大過" value={criteria.majorDemerits} onChange={(value) => updateCriteria("majorDemerits", value)} helper="次數" />
+        <NumberField label="警告" value={criteria.warnings} onChange={(value) => updateCriteria("warnings", value)} />
+        <NumberField label="小過" value={criteria.minorDemerits} onChange={(value) => updateCriteria("minorDemerits", value)} />
+        <NumberField label="大過" value={criteria.majorDemerits} onChange={(value) => updateCriteria("majorDemerits", value)} />
       </div>
     </div>
   );
@@ -1960,19 +1957,18 @@ function DisciplineFields({
 function RewardFields({
   criteria,
   updateCriteria,
-  helper,
 }: {
   criteria: CriteriaState;
   updateCriteria: CriteriaStepProps["updateCriteria"];
-  helper: string;
+  helper?: string;
 }) {
   return (
     <div className="rounded-xl border border-slate-200/80 bg-white p-3">
       <p className="text-xs font-bold text-slate-800">獎勵紀錄</p>
       <div className="mt-2 grid gap-2 sm:grid-cols-3">
-        <NumberField label="大功" value={criteria.majorMerits} onChange={(value) => updateCriteria("majorMerits", value)} helper="次數" />
-        <NumberField label="小功" value={criteria.minorMerits} onChange={(value) => updateCriteria("minorMerits", value)} helper="次數" />
-        <NumberField label="嘉獎" value={criteria.commendations} onChange={(value) => updateCriteria("commendations", value)} helper="次數" />
+        <NumberField label="大功" value={criteria.majorMerits} onChange={(value) => updateCriteria("majorMerits", value)} />
+        <NumberField label="小功" value={criteria.minorMerits} onChange={(value) => updateCriteria("minorMerits", value)} />
+        <NumberField label="嘉獎" value={criteria.commendations} onChange={(value) => updateCriteria("commendations", value)} />
       </div>
     </div>
   );

@@ -89,7 +89,7 @@ export function PlannerModeWorkspace({ mode, schools, isMember, initialScore, in
       setItems(sortItems(nextItems, nextState));
       markProgress("planner");
       setAnalysisReady(false);
-      setMessage("已加入志願清單。完成排序後，請按「儲存並分析」建立版本。");
+      setMessage("已加入志願清單。");
       return;
     }
     const response = await fetch("/api/planner", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ schoolName: school.name, schoolCode: school.code, district: school.district || "", department: school.department || "", tier }) }).catch(() => null);
@@ -106,7 +106,7 @@ export function PlannerModeWorkspace({ mode, schools, isMember, initialScore, in
       await saveState(nextState);
       markProgress("planner");
       setAnalysisReady(false);
-      setMessage("已加入志願清單。完成排序後，請按「儲存並分析」建立版本。");
+      setMessage("已加入志願清單。");
     }
   }
 
@@ -131,7 +131,7 @@ export function PlannerModeWorkspace({ mode, schools, isMember, initialScore, in
     setItems(nextItems);
     await saveState(nextState);
     setAnalysisReady(false);
-    setMessage("志願順序已更新。完成後請按「儲存並分析」建立版本與執行健檢。");
+    setMessage("志願順序已更新。");
   }
 
   async function saveNotes(itemId: string, notes: string) {
@@ -149,7 +149,7 @@ export function PlannerModeWorkspace({ mode, schools, isMember, initialScore, in
     setItems(sortItems(nextItems, nextState));
     if (isMember) await saveState(nextState);
     setAnalysisReady(false);
-    setMessage("已從志願清單移除。完成後請按「儲存並分析」建立版本。");
+    setMessage("已從志願清單移除。");
   }
 
   async function clearItems() {

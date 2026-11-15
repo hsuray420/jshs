@@ -20,6 +20,10 @@
    - 動畫服務於「引導注意力」與「空間連續性」，絕不為了炫技而動。
    - 嚴格支援並落實 `@media (prefers-reduced-motion: reduce)` 無障礙規範。
 
+4. **介面自明性與極致降噪 (Self-Explanatory Layout & Noise Reduction)**
+   - **避免不必要的次級標籤與冗餘說明 (Avoid unnecessary secondary labels and descriptions)**：嚴格剔除重複描述標題、欄位或控制項本意的輔助說明（如「請點選下方選項」、「點擊按鈕儲存」等說教式說明小字）。保留真正關鍵的法定限制、不可逆警告或即時檢核提示。
+   - **讓版面本身做解釋 (Let the layout do the explaining)**：依賴精準的留白節奏、空間群組化（Grouping）、字重階層與直覺的控制項形態（Affordance），讓版面結構自然傳播操作意圖，維持介面空靈高雅。
+
 ---
 
 ## 二、基礎設計變數 (Design Tokens)
