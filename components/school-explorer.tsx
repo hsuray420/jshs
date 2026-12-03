@@ -6,6 +6,7 @@ import { createPortal } from "react-dom";
 import { AnimatePresence, motion } from "motion/react";
 import { getRegionRegistry, type RegionStatus } from "@/lib/region-registry";
 import type { SchoolSearchIndexEntry } from "@/lib/school-search-index";
+import { getSchoolCardName } from "@/lib/school-card-name";
 import { SiteIcon, type SiteIconName } from "@/components/site-icons";
 import { formatImageKitThumbnail } from "@/lib/imagekit-url";
 
@@ -64,12 +65,16 @@ export const imageMemoryCache = new Map<string, string>();
 function SchoolCardImage({
   code,
   name,
+  shortName,
+  schoolType,
   coverImage,
   isFavorited,
   onToggleFavorite,
 }: {
   code: string;
   name: string;
+  shortName: string;
+  schoolType?: string;
   coverImage?: string;
   isFavorited?: boolean;
   onToggleFavorite?: (code: string) => void;
@@ -80,6 +85,11 @@ function SchoolCardImage({
   });
 
   const imageUrl = resolvedPropImage || fetchedUrl;
+  const placeholderTheme = /五專|專科/u.test(schoolType || "")
+    ? "is-college"
+    : /技術|高職|職業|商業|工業/u.test(schoolType || "")
+      ? "is-vocational"
+      : "is-general";
 
   useEffect(() => {
     // 1. If precompiled coverImage exists, cache it and skip network request
@@ -129,11 +139,12 @@ function SchoolCardImage({
           loading="lazy"
         />
       ) : (
-        <div className="stitch-school-card-image-fallback" role="img" aria-label={`${name}校園照片收集`}>
+        <div className={`stitch-school-card-image-fallback ${placeholderTheme}`} role="img" aria-label={`${name}的校園照片尚未提供`}>
           <span className="stitch-school-card-image-collection-icon" aria-hidden="true">
             <ExplorerIcon name="school" size={18} />
           </span>
-          <span className="stitch-school-card-image-collection-label">照片收集</span>
+          <strong className="stitch-school-card-image-collection-label">{shortName}</strong>
+          <span className="stitch-school-card-image-watermark" aria-hidden="true">{shortName.slice(0, 2)}</span>
         </div>
       )}
       <button
@@ -206,6 +217,7 @@ function SchoolCard({
   viewMode?: "grid" | "list";
 }) {
   const isPublic = (school.ownership || "").includes("公立");
+  const cardName = getSchoolCardName(school.name);
 
   const handleFavoriteClick = () => {
     onToggleFavorite?.(school.code);
@@ -219,6 +231,8 @@ function SchoolCard({
         <SchoolCardImage
           code={school.code}
           name={school.name}
+          shortName={cardName}
+          schoolType={[...(school.schoolTypes || []), school.schoolType].filter(Boolean).join(" ")}
           coverImage={school.coverImage}
           isFavorited={isFavorited}
           onToggleFavorite={handleFavoriteClick}
@@ -238,8 +252,8 @@ function SchoolCard({
           </span>
           </div>
           <h3 className="m-0 text-[17px] font-bold leading-snug">
-            <Link href={`/schools/${school.code}`} className="stitch-school-name">
-              {school.name}
+            <Link href={`/schools/${school.code}`} aria-label={`${school.name}詳情`} className="stitch-school-name">
+              {cardName}
             </Link>
           </h3>
           <div className="stitch-school-address">

@@ -4,6 +4,7 @@
 @import "../components/schools-v2.css";
 @import "../components/school-comparison.css";
 @import "../components/school-animations.css";
+@import "./site-polish.css";
 
 .jshs-article-copy { margin-top: 2.5rem; display: grid; gap: 1rem; line-height: 2; }
 .jshs-article-copy h1, .jshs-article-copy h2, .jshs-article-copy h3 { margin-top: 1.5rem; line-height: 1.35; font-weight: 900; }
@@ -98,7 +99,7 @@ main h1 { font-weight: var(--font-weight-strong) !important; letter-spacing: -.4
 main h2 { font-weight: var(--font-weight-strong) !important; line-height: 1.4; }
 main h3 { font-weight: var(--font-weight-strong) !important; }
 .jshs-site-header nav button,
-.jshs-site-header nav a { font-size: var(--font-size-nav); font-weight: var(--font-weight-strong) !important; line-height: 1.4; }
+.jshs-site-header nav a { font-size: var(--font-size-nav); font-weight: var(--font-weight-medium) !important; line-height: var(--line-height-heading); }
 .jshs-site-header > div > a { font-size: var(--font-size-nav); font-weight: var(--font-weight-strong) !important; line-height: 1.4; }
 .jshs-task-icon { font-size: 17px; line-height: 1; }
 .jshs-task-icon > span { transform: translateY(-.5px); }
@@ -225,7 +226,7 @@ main :where(.font-black, .font-extrabold, .font-bold, .font-semibold) { font-wei
   align-items: center;
   border-radius: var(--radius-md) !important;
   display: inline-flex;
-  font-weight: var(--font-weight-strong) !important;
+  font-weight: var(--font-weight-medium) !important;
   justify-content: center;
   min-height: 44px;
   /* Emil: specify exact properties — never `transition: all` */
@@ -742,6 +743,117 @@ main.min-h-screen button:disabled { cursor: not-allowed; opacity: .55; }
 .jshs-feature-hero.is-compact h1 { font-size: clamp(30px, 3vw, 40px) !important; }
 .jshs-feature-hero.is-compact .jshs-feature-description { font-size: 15px; margin-top: 10px; }
 .jshs-feature-hero.is-compact .jshs-feature-illustration { height: 165px; width: 230px; }
+.jshs-tools-page {
+  color: var(--text-primary);
+  font-family: var(--font-system);
+  font-weight: var(--font-weight-regular);
+}
+.jshs-tools-page :where(p, small, dd, li, label, legend, dt, th, td):not([class*="text-"]) { color: var(--text-secondary-slate); }
+.jshs-tools-page :where(h2, h3, h4) {
+  font-weight: var(--font-weight-bold) !important;
+  letter-spacing: var(--letter-spacing-heading);
+}
+.jshs-tools-page .jshs-feature-hero {
+  align-items: start;
+  grid-template-columns: minmax(0, 1fr);
+  max-width: min(var(--content-max), calc(100% - var(--page-gutter) - var(--page-gutter))) !important;
+  min-height: 0;
+  padding-block: clamp(24px, 3vw, 36px) 18px !important;
+  width: min(var(--content-max), calc(100% - var(--page-gutter) - var(--page-gutter))) !important;
+}
+.jshs-tools-page .jshs-feature-stage-wrap { display: none; }
+.jshs-tools-page .jshs-feature-hero h1 {
+  font-weight: var(--font-weight-display) !important;
+  letter-spacing: var(--letter-spacing-display) !important;
+  max-width: 18ch;
+  text-wrap: balance;
+}
+.jshs-tools-page .jshs-tools-district-section { padding-block: 8px 0; }
+.jshs-tools-page .jshs-tools-district-section > div {
+  background: var(--bg-subtle-ice);
+  border: 0;
+  border-radius: var(--radius-2xl);
+  margin-inline: auto;
+  max-width: var(--content-max);
+  padding: 20px;
+  width: calc(100% - var(--page-gutter) - var(--page-gutter));
+}
+.jshs-tools-page .jshs-tools-district-section h2 { font-size: var(--font-size-h3) !important; }
+.jshs-tools-page .jshs-tools-district-section h2 + span {
+  background: var(--bg-elevated);
+  border: 0;
+  border-radius: var(--radius-full);
+  color: var(--text-secondary);
+  font-size: var(--font-size-small);
+  font-weight: var(--font-weight-medium);
+  padding: 6px 12px;
+  white-space: nowrap;
+}
+.jshs-tools-page .jshs-tools-district-section > div > div:first-child > div { gap: var(--space-2); }
+.jshs-tools-page .jshs-tools-district-section button,
+.jshs-tools-page .jshs-tools-calculator-shell button {
+  font-family: var(--font-system);
+  font-weight: var(--font-weight-medium);
+  min-height: var(--tap-target);
+  transition: transform 180ms var(--ease-apple), box-shadow 180ms var(--ease-apple), background-color 180ms var(--ease-apple), color 180ms var(--ease-apple);
+}
+.jshs-tools-page .jshs-tools-district-section button { border: 0; border-radius: var(--radius-full); white-space: nowrap; }
+.jshs-tools-page .jshs-tools-district-section button[aria-pressed="true"] {
+  background: var(--brand-primary);
+  box-shadow: var(--shadow-card);
+  color: var(--jshs-primary-foreground);
+}
+.jshs-tools-page .jshs-tools-calculator-shell {
+  max-width: var(--content-max);
+  padding-block: 24px 64px;
+  width: calc(100% - var(--page-gutter) - var(--page-gutter));
+}
+.jshs-tools-page .jshs-tools-calculator-shell .jshs-surface-card {
+  background: var(--bg-elevated) !important;
+  border: 0 !important;
+  border-radius: var(--radius-2xl) !important;
+  box-shadow: var(--shadow-card) !important;
+  transition: transform 180ms var(--ease-apple), box-shadow 180ms var(--ease-apple);
+}
+.jshs-tools-page .jshs-tools-calculator-shell .admission-summary { top: calc(var(--header-height) + var(--space-4)); }
+.jshs-tools-page .admission-summary .bg-gradient-to-br p { color: var(--jshs-primary-foreground); }
+.jshs-tools-page .jshs-tools-calculator-shell :where(nav[aria-label="試算步驟"] button, .admission-field-group button) { white-space: nowrap; }
+.jshs-tools-page .jshs-tools-calculator-shell nav[aria-label="試算步驟"] button { font-weight: var(--font-weight-medium); }
+.jshs-tools-page .admission-rule-form :where(label, legend) { color: var(--text-primary); font-weight: var(--font-weight-medium); }
+.jshs-tools-page .admission-rule-form :where(input, select, textarea) {
+  border-color: var(--border-subtle);
+  color: var(--text-primary);
+  font-family: var(--font-system);
+  font-size: var(--font-size-body);
+  font-weight: var(--font-weight-regular);
+}
+.jshs-tools-page .jshs-desktop-nav :where(a, button, summary) { white-space: nowrap; }
+.jshs-tools-page .jshs-tools-calculator-shell button:active { transform: scale(.98); }
+.jshs-tools-page :where(button, a, input, select, textarea):focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+@media (hover: hover) and (pointer: fine) {
+  .jshs-tools-page .jshs-tools-calculator-shell .jshs-surface-card:hover { box-shadow: var(--shadow-hover) !important; transform: scale(1.005); }
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .jshs-tools-page .jshs-tools-district-section,
+    .jshs-tools-page .jshs-tools-calculator-shell > div {
+      animation: jshs-tools-rise-in linear both;
+      animation-range: entry 0% entry 28%;
+      animation-timeline: view();
+    }
+  }
+}
+@keyframes jshs-tools-rise-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+@media (max-width: 760px) {
+  .jshs-tools-page { --page-gutter: 16px; }
+  .jshs-tools-page .jshs-feature-hero { padding-block: 20px 12px !important; }
+  .jshs-tools-page .jshs-tools-district-section > div { border-radius: var(--radius-xl); padding: 16px; }
+  .jshs-tools-page .jshs-tools-calculator-shell { gap: 16px; padding-block: 18px 48px; }
+  .jshs-tools-page .jshs-tools-calculator-shell .admission-summary { position: static; }
+}
 .jshs-feature-workspace { padding-block: 20px 48px; }
 .jshs-feature-hero + .jshs-hero-section,
 .jshs-feature-score .jshs-hero-section,
@@ -1740,20 +1852,38 @@ main.min-h-screen button:disabled { cursor: not-allowed; opacity: .55; }
 }
 
 .jshs-intro-backdrop {
+  animation: jshs-intro-backdrop-in 220ms var(--ease-apple) both;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
   overscroll-behavior: contain;
   padding-bottom: calc(24px + env(safe-area-inset-bottom));
 }
 
 .jshs-intro-dialog {
+  animation: jshs-intro-dialog-in 280ms var(--ease-apple) both;
   max-height: calc(100dvh - 32px - env(safe-area-inset-bottom));
   overflow-y: auto;
 }
+
+.jshs-intro-backdrop.is-closing { animation: jshs-intro-backdrop-out 220ms ease-in both; pointer-events: none; }
+.jshs-intro-backdrop.is-closing .jshs-intro-dialog { animation: jshs-intro-dialog-out 220ms ease-in both; }
+@keyframes jshs-intro-backdrop-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes jshs-intro-backdrop-out { from { opacity: 1; } to { opacity: 0; } }
+@keyframes jshs-intro-dialog-in { from { opacity: 0; transform: translateY(8px) scale(.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
+@keyframes jshs-intro-dialog-out { from { opacity: 1; transform: translateY(0) scale(1); } to { opacity: 0; transform: translateY(4px) scale(.99); } }
 
 @media (max-width: 390px) {
   .jshs-intro-backdrop { padding-inline: 10px; padding-top: 12px; }
   .jshs-intro-dialog { border-radius: 20px !important; padding: 16px !important; }
   .jshs-intro-dialog h2 { font-size: 22px !important; }
   .jshs-intro-dialog article { border-radius: 14px; padding: 12px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jshs-intro-backdrop,
+  .jshs-intro-dialog,
+  .jshs-intro-backdrop.is-closing,
+  .jshs-intro-backdrop.is-closing .jshs-intro-dialog { animation-duration: 0.01ms !important; }
 }
 
 @media (prefers-color-scheme: dark) {

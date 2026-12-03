@@ -685,7 +685,7 @@ export function AdmissionCalculator({
       ) : null}
 
       {/* Clean District Switcher Bar (Pill Tabs) */}
-      <section className="jshs-hero-section border-b border-slate-200/80 bg-white/70 backdrop-blur-sm">
+      <section className="jshs-tools-district-section">
         <div className="mx-auto flex flex-col gap-3 py-3 w-[min(1120px,calc(100%-32px))]">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-2">
@@ -720,6 +720,7 @@ export function AdmissionCalculator({
                 <button
                   key={item.code}
                   type="button"
+                  aria-pressed={isSelected}
                   onClick={() => handleSelectDistrict(item.code)}
                   className={`shrink-0 flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition-all ${
                     isSelected
@@ -764,7 +765,7 @@ export function AdmissionCalculator({
       </section>
 
       {/* Main Form & Sticky Live Preview Grid */}
-      <section className="mx-auto grid w-[min(1120px,calc(100%-32px))] gap-6 py-6 pb-16 lg:grid-cols-[minmax(0,1fr)_350px]">
+      <section className="jshs-tools-calculator-shell mx-auto grid w-[min(1120px,calc(100%-32px))] gap-6 py-6 pb-16 lg:grid-cols-[minmax(0,1fr)_350px]">
         <div className="space-y-6">
           {/* 4-Step Interactive Navigation */}
           <nav aria-label="試算步驟" className="flex items-center gap-2 overflow-x-auto pb-1 scrollbar-none">
@@ -783,6 +784,7 @@ export function AdmissionCalculator({
                 <button
                   key={id}
                   type="button"
+                  aria-current={isActive ? "step" : undefined}
                   onClick={() => {
                     if (isDone || isActive) setStep(id as StepId);
                   }}

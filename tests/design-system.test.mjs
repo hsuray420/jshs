@@ -34,8 +34,8 @@ test("design tokens follow the JSHS Design System V1 education guide", async () 
   assert.match(tokens, /--radius-xl:\s*20px/i);
   assert.match(tokens, /--radius-full:\s*999px/i);
   assert.match(tokens, /--content-max:\s*1200px/i);
-  assert.match(tokens, /--font-system:\s*Inter,\s*"Noto Sans TC",\s*"PingFang TC",\s*"Microsoft JhengHei",\s*sans-serif/i);
-  assert.match(tokens, /--font-weight-strong:\s*600/i);
+  assert.match(tokens, /--font-system:\s*"Noto Sans TC",\s*Inter,\s*"PingFang TC",\s*"Microsoft JhengHei",\s*sans-serif/i);
+  assert.match(tokens, /--font-weight-strong:\s*700/i);
   assert.match(tokens, /--font-size-body:\s*16px/i);
   assert.match(tokens, /--font-size-h1:\s*34px/i);
   assert.doesNotMatch(tokens, /organic-radius|#5D7052|#C18C5D|linear-gradient/i);
@@ -53,6 +53,8 @@ test("global app stylesheet uses system typography and shared component primitiv
   assert.match(globalCss, /\.jshs-page-shell/);
   assert.match(globalCss, /\.jshs-surface-card/);
   assert.match(globalCss, /\.jshs-button-primary/);
+  assert.match(globalCss, /\.jshs-tools-page :where\(p, small, dd, li, label, legend, dt, th, td\):not\(\[class\*="text-"\]\)/);
+  assert.match(globalCss, /\.jshs-tools-page \.admission-summary \.bg-gradient-to-br p \{ color: var\(--jshs-primary-foreground\); \}/);
   assert.match(globalCss, /\.jshs-input/);
   assert.match(globalCss, /\.jshs-table/);
   assert.match(globalCss, /Education platform visual system/);

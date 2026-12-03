@@ -4,6 +4,7 @@ import { SchoolMedia } from "@/components/school-media";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { SiteIcon } from "@/components/site-icons";
+import { getSchoolCardName } from "@/lib/school-card-name";
 import { getSchoolSearchIndex } from "@/lib/school-search-index";
 import { SITE_NAME } from "@/lib/brand";
 
@@ -236,6 +237,7 @@ export default function HomePage() {
             school ? (
               <Link
                 href={`/schools/${school.code}`}
+                aria-label={`${school.name}，${school.city}`}
                 className="jshs-home-school-card"
                 key={school.code}
               >
@@ -247,7 +249,7 @@ export default function HomePage() {
                   />
                 </div>
                 <span className="jshs-card-meta">
-                  <strong>{school.name}</strong>
+                  <strong>{getSchoolCardName(school.name)}</strong>
                   <small>
                     <SiteIcon name="school" size={14} />
                     {school.city}

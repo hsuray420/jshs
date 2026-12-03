@@ -136,7 +136,7 @@ test("homepage and district guide share the JSHS Design System V1 token system",
   assert.doesNotMatch(globalCss, /main\.min-h-screen > section\s*\{[^}]*min-height:\s*100vh/s);
   assert.match(globalCss, /@import url\("\/design-tokens\.css"\)/);
   assert.match(globalCss, /font-family:\s*var\(--font-system\)/);
-  assert.match(tokens, /--font-system:\s*Inter,\s*"Noto Sans TC",\s*"PingFang TC",\s*"Microsoft JhengHei"/);
+  assert.match(tokens, /--font-system:\s*"Noto Sans TC",\s*Inter,\s*"PingFang TC",\s*"Microsoft JhengHei"/);
   assert.match(globalCss, /\.jshs-surface-card/);
   assert.match(globalCss, /\.jshs-button-primary/);
   assert.match(globalCss, /\.jshs-input/);

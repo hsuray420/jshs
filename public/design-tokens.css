@@ -54,14 +54,24 @@
   --shadow-dropdown: 0 24px 60px -12px rgba(15, 23, 42, 0.14), 0 4px 16px -2px rgba(15, 23, 42, 0.06);
   --ease-apple: cubic-bezier(0.22, 1, 0.36, 1);
   --font-apple: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang TC", -apple-system, sans-serif;
-  --font-system: Inter, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
-  --font-weight-strong: 600;
+  --font-system: "Noto Sans TC", Inter, "PingFang TC", "Microsoft JhengHei", sans-serif;
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-bold: 700;
+  --font-weight-display: 800;
+  --font-weight-strong: 700;
+  --font-size-display: clamp(36px, 4.5vw, 52px);
   --font-size-body: 16px;
   --font-size-small: 13px;
   --font-size-h1: 34px;
   --font-size-h2: 24px;
   --font-size-h3: 18px;
   --font-size-nav: 14px;
+  --letter-spacing-display: -.035em;
+  --letter-spacing-heading: -.02em;
+  --line-height-display: 1.15;
+  --line-height-heading: 1.4;
+  --line-height-body: 1.65;
 
   /* Shared responsive layout contract */
   --content-max: 1200px;

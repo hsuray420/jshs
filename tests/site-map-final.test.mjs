@@ -6,6 +6,7 @@ const root = new URL("../", import.meta.url);
 const read = (path) => readFile(new URL(path, root), "utf8");
 
 const finalGroups = ["找學校", "模擬考", "成績分析", "我的志願", "日程", "升學指南", "資料與信任", "官方資訊"];
+const primaryGroups = ["找學校", "模擬考", "成績分析", "我的志願", "日程", "升學指南"];
 
 test("final sitemap defines the eight user-facing navigation groups", async () => {
   const catalog = JSON.parse(await read("content/site-map.json"));
@@ -79,7 +80,7 @@ test("trust detail pages expose the PRD trust surfaces", async () => {
 
 test("shared header exposes the JSHS Design System V1 primary navigation", async () => {
   const [header, catalog] = await Promise.all([read("components/site-header.tsx"), read("content/site-map.json")]);
-  assert.deepEqual(JSON.parse(catalog).primaryNavigation.map(({ label }) => label), finalGroups);
+  assert.deepEqual(JSON.parse(catalog).primaryNavigation.map(({ label }) => label), primaryGroups);
   assert.match(header, /primaryNavigation/);
   assert.match(header, /mobileNavigation = primaryNavigation/);
   assert.match(header, /SITE_NAME/);

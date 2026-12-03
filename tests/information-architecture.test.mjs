@@ -21,8 +21,6 @@ const expectedNavigation = [
   ["我的志願", "/planner"],
   ["日程", "/schedule"],
   ["升學指南", "/knowledge"],
-  ["資料與信任", "/trust"],
-  ["官方資訊", "/admission-guides"],
 ];
 
 const legacyNewsCategories = ["exam", "rules", "strategy", "schools", "career", "parents"];
@@ -34,10 +32,10 @@ test("the information architecture follows the primary navigation", async () => 
     siteMap.primaryNavigation.map(({ label, href }) => [label, href]),
     expectedNavigation,
   );
-  assert.equal(new Set(siteMap.primaryNavigation.map(({ href }) => href)).size, 8);
+  assert.equal(new Set(siteMap.primaryNavigation.map(({ href }) => href)).size, 6);
   assert.deepEqual(
     siteMap.primaryNavigation.map(({ activeHref }) => activeHref),
-    ["/schools", "/scores/mock", "/scores", "/planner", "/schedule", "/knowledge", "/trust", "/admission-guides"],
+    ["/schools", "/scores/mock", "/scores", "/planner", "/schedule", "/knowledge"],
   );
   assert.equal(siteMap.primaryNavigation.some(({ label }) => label === "就學區"), false);
 });
@@ -65,6 +63,8 @@ test("shared header exposes scalable desktop, drawer, and mobile bottom navigati
   assert.match(footer, /footerGroups\.map/);
   assert.match(footer, /SITE_NAME/);
   assert.match(footer, /資料最後更新/);
+  assert.match(footer, /官方資訊/);
+  assert.match(footer, /資料與信任/);
 });
 
 test("visitor task surfaces hide implementation details from public copy", async () => {

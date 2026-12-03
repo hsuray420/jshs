@@ -6,9 +6,7 @@
     { "label": "成績分析", "href": "/scores", "activeHref": "/scores", "icon": "calculator", "tone": "analytics" },
     { "label": "我的志願", "href": "/planner", "activeHref": "/planner", "icon": "planner", "tone": "planner" },
     { "label": "日程", "href": "/schedule", "activeHref": "/schedule", "icon": "calendar", "tone": "schedule" },
-    { "label": "升學指南", "href": "/knowledge", "activeHref": "/knowledge", "icon": "knowledge", "tone": "guide" },
-    { "label": "資料與信任", "href": "/trust", "activeHref": "/trust", "icon": "shield", "tone": "trust" },
-    { "label": "官方資訊", "href": "/admission-guides", "activeHref": "/admission-guides", "icon": "file", "tone": "official" }
+    { "label": "升學指南", "href": "/knowledge", "activeHref": "/knowledge", "icon": "knowledge", "tone": "guide" }
   ],
   "menuGroups": [
     {

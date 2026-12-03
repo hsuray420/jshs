@@ -1,6 +1,7 @@
 "use client";
 
 import { getResolvedSchoolMedia } from "@/lib/school-media";
+import { getSchoolCardName } from "@/lib/school-card-name";
 import { useEffect, useMemo, useState } from "react";
 
 type SchoolMediaProps = {
@@ -101,6 +102,7 @@ export function SchoolMedia({ code, name, address = "", latitude, longitude, cla
       role="img"
       aria-label={`${name} - ${typeLabel}`}
     >
+    <span className="sv-poster-school-name" aria-hidden="true">{getSchoolCardName(name)}</span>
       <svg
         viewBox="0 0 400 250"
         fill="none"

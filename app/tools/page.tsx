@@ -21,7 +21,7 @@ export default async function ToolsPage({ searchParams }: { searchParams: Promis
   const params = await searchParams;
   const initialDistrict: AdmissionDistrict | undefined = params.district && isAdmissionDistrict(params.district) ? params.district : undefined;
   return (
-    <main className="min-h-screen jshs-page-shell jshs-feature-score">
+    <main className="min-h-screen jshs-page-shell jshs-feature-score jshs-tools-page">
       <SiteHeader activeHref="/scores" />
       <FeatureHero theme="analytics"
         eyebrow="成績分析"

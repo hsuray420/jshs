@@ -1,0 +1,173 @@
+.jshs-v2-home.jshs-v2-home .jshs-v2-hero h1 {
+  font-family: var(--font-system);
+  font-size: var(--font-size-display) !important;
+  font-weight: var(--font-weight-display) !important;
+  letter-spacing: var(--letter-spacing-display) !important;
+  line-height: var(--line-height-display) !important;
+  text-wrap: balance;
+}
+
+.jshs-v2-home.jshs-v2-home .jshs-v2-hero-copy { max-width: 720px; }
+.jshs-v2-home.jshs-v2-home .jshs-v2-hero-image { opacity: .45; }
+.jshs-v2-home.jshs-v2-home .jshs-home-lead { color: var(--text-secondary-slate); font-weight: 400; }
+.jshs-v2-home.jshs-v2-home .jshs-home-eyebrow { font-family: var(--font-system); font-weight: var(--font-weight-medium); }
+
+.jshs-v2-home.jshs-v2-home .jshs-v2-search {
+  background: var(--bg-glass);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-full);
+  box-shadow: var(--shadow-card);
+  height: 72px;
+  max-width: 680px;
+  transition: box-shadow 180ms var(--ease-apple), border-color 180ms var(--ease-apple), transform 180ms var(--ease-apple);
+}
+
+.jshs-v2-home.jshs-v2-home .jshs-v2-search:focus-within {
+  border-color: var(--brand-primary);
+  box-shadow: var(--focus-ring), var(--shadow-card);
+}
+
+.jshs-v2-home.jshs-v2-home .jshs-v2-search input {
+  color: var(--text-primary);
+  font-family: var(--font-system);
+  font-size: var(--font-size-body);
+  font-weight: var(--font-weight-regular);
+  min-width: 0;
+}
+
+.jshs-v2-home.jshs-v2-home .jshs-v2-search input::placeholder { color: var(--text-secondary-slate); opacity: 1; }
+.jshs-v2-home.jshs-v2-home .jshs-search-submit { min-height: var(--tap-target); min-width: var(--tap-target); }
+.jshs-v2-home.jshs-v2-home :where(.jshs-search-submit, .jshs-v2-all-schools) { transition: transform 180ms var(--ease-apple), box-shadow 180ms var(--ease-apple); }
+.jshs-v2-home :where(.jshs-search-submit, .jshs-v2-all-schools):active { transform: scale(.98); }
+
+.stitch-school-card.stitch-school-card {
+  background: var(--bg-elevated);
+  border: 0;
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-card);
+  transition: transform 220ms var(--ease-apple), box-shadow 220ms var(--ease-apple);
+}
+
+.stitch-school-card.stitch-school-card:hover {
+  box-shadow: var(--shadow-hover);
+  transform: scale(1.005);
+}
+
+.stitch-school-card .stitch-school-name {
+  color: var(--text-primary);
+  display: block;
+  font-family: var(--font-system);
+  font-size: var(--font-size-h3);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-heading);
+  min-height: 2.8em;
+  text-wrap: balance;
+}
+
+.stitch-school-card .stitch-school-card-image { transition: transform 420ms var(--ease-apple); }
+.stitch-school-card:hover .stitch-school-card-image { transform: scale(1.025); }
+
+.stitch-school-card-image-fallback {
+  --school-placeholder-accent: var(--brand-primary);
+  --school-placeholder-start: var(--brand-tint);
+  --school-placeholder-end: var(--bg-subtle-ice);
+  background:
+    radial-gradient(circle at 20% 15%, color-mix(in srgb, var(--school-placeholder-accent) 12%, transparent), transparent 44%),
+    linear-gradient(135deg, var(--school-placeholder-start), var(--school-placeholder-end));
+  color: var(--school-placeholder-accent);
+}
+
+.stitch-school-card-image-fallback.is-vocational {
+  --school-placeholder-accent: var(--success);
+  --school-placeholder-start: var(--success-tint);
+  --school-placeholder-end: var(--bg-subtle-ice);
+}
+
+.stitch-school-card-image-fallback.is-college {
+  --school-placeholder-accent: var(--guide);
+  --school-placeholder-start: var(--guide-tint);
+  --school-placeholder-end: var(--bg-subtle-ice);
+}
+
+.stitch-school-card-image-fallback::before,
+.stitch-school-card-image-fallback::after {
+  border-color: color-mix(in srgb, var(--school-placeholder-accent) 14%, transparent);
+}
+
+.stitch-school-card-image-fallback .stitch-school-card-image-collection-icon {
+  background: var(--bg-glass);
+  color: var(--school-placeholder-accent);
+  box-shadow: var(--shadow-card);
+}
+
+.stitch-school-card-image-fallback .stitch-school-card-image-collection-label {
+  color: var(--text-primary);
+  font-family: var(--font-system);
+  font-size: var(--font-size-h3);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: var(--letter-spacing-heading);
+}
+
+.stitch-school-card-image-watermark {
+  bottom: 8%;
+  color: var(--school-placeholder-accent);
+  font-size: var(--font-size-display);
+  font-weight: var(--font-weight-display);
+  inset-inline-end: 8%;
+  line-height: 1;
+  opacity: .14;
+  position: absolute;
+}
+
+.sv-school-poster--technical { --school-poster-accent: var(--success); }
+.sv-school-poster--junior_college { --school-poster-accent: var(--guide); }
+.sv-school-poster--comprehensive { --school-poster-accent: var(--brand-primary); }
+
+.sv-poster-school-name {
+  bottom: 14%;
+  color: var(--school-poster-accent, var(--brand-primary));
+  font-family: var(--font-system);
+  font-size: var(--font-size-h3);
+  font-weight: var(--font-weight-display);
+  inset-inline-end: 8%;
+  line-height: 1;
+  opacity: .14;
+  position: absolute;
+  text-wrap: nowrap;
+  z-index: 1;
+}
+
+.jshs-v2-home .sv-poster-school-name {
+  font-size: clamp(20px, 2.5vw, 32px);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .stitch-card-bookmark,
+  .stitch-card-favorite-btn,
+  .stitch-card-detail-btn { transition: transform 180ms var(--ease-apple), box-shadow 180ms var(--ease-apple), background-color 180ms var(--ease-apple); }
+}
+
+.stitch-card-bookmark:active,
+.stitch-card-favorite-btn:active,
+.stitch-card-detail-btn:active { transform: scale(.98); }
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .jshs-v2-home > section:not(.jshs-v2-hero) {
+      animation: jshs-home-rise-in linear both;
+      animation-range: entry 0% entry 26%;
+      animation-timeline: view();
+    }
+  }
+}
+
+@keyframes jshs-home-rise-in {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 760px) {
+  .jshs-v2-home.jshs-v2-home .jshs-v2-search { height: 64px; max-width: none; }
+  .jshs-v2-home.jshs-v2-home .jshs-v2-hero h1 { font-size: var(--font-size-h1) !important; }
+  .stitch-school-card .stitch-school-name { font-size: 16px; }
+}
