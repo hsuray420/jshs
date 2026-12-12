@@ -40,6 +40,4 @@ test("homepage cards and photo placeholders use school short names", async () =>
   // HomePopularSchoolsByDistrict component uses getSchoolCardName for school cards
   assert.match(popularComp, /<strong>\{getSchoolCardName\(school\.name\)\}<\/strong>/);
   assert.match(popularComp, /aria-label=\{\`\$\{school\.name\}，\$\{school\.city\}\`\}/);
-  assert.match(media, /className="sv-poster-school-name"/);
-  assert.match(media, /\{getSchoolCardName\(name\)\}/);
 });

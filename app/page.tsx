@@ -75,6 +75,14 @@ export default function HomePage() {
               <Link href="/districts" className="jshs-hero-district-link">
                 查看 15 就學區總覽
               </Link>
+              <span className="jshs-hero-divider" aria-hidden="true">·</span>
+              <Link href="/planner" className="jshs-hero-district-link">
+                模擬志願選填
+              </Link>
+              <span className="jshs-hero-divider" aria-hidden="true">·</span>
+              <Link href="/scores" className="jshs-hero-district-link">
+                會考成績分析
+              </Link>
             </div>
           </div>
         </div>
