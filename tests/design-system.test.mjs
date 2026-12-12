@@ -22,7 +22,7 @@ test("design tokens follow the JSHS Design System V1 education guide", async () 
 
   assert.match(tokens, /--bg-page:\s*#F7F9FC/i);
   assert.match(tokens, /--text-primary:\s*#172033/i);
-  assert.match(tokens, /--text-secondary:\s*#667085/i);
+  assert.match(tokens, /--text-secondary:\s*#475569/i);
   assert.match(tokens, /--border-light:\s*#E7EAF0/i);
   assert.match(tokens, /--brand-primary:\s*#1A73E8/i);
   assert.match(tokens, /--success:\s*#34A853/i);

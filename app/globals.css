@@ -2905,7 +2905,7 @@ main :where(.font-black, .font-extrabold, .font-bold, .font-semibold) { font-wei
   width: 56px;
 }
 .jshs-cal-head {
-  background: var(--jshs-theme--schedule, #d97706);
+  background: var(--warning);
   border-radius: var(--radius-md) var(--radius-md) 0 0;
   height: 16px;
 }
@@ -2917,7 +2917,7 @@ main :where(.font-black, .font-extrabold, .font-bold, .font-semibold) { font-wei
   padding-top: 8px;
 }
 .jshs-cal-day {
-  color: var(--jshs-theme--schedule, #d97706);
+  color: var(--warning-on-tint);
   font-size: 10px;
   font-weight: var(--font-weight-bold);
 }
@@ -2943,9 +2943,9 @@ main :where(.font-black, .font-extrabold, .font-bold, .font-semibold) { font-wei
   font-weight: var(--font-weight-semibold);
   padding: 2px var(--space-2);
 }
-.jshs-feature-strip.is-analytics .jshs-feature-strip-tag { background: #ECFDF5; color: #047857; }
-.jshs-feature-strip.is-planner .jshs-feature-strip-tag { background: #FFF1F2; color: #E11D48; }
-.jshs-feature-strip.is-schedule .jshs-feature-strip-tag { background: #FFFBEB; color: #D97706; }
+.jshs-feature-strip.is-analytics .jshs-feature-strip-tag { background: var(--success-tint); color: var(--success-on-tint); }
+.jshs-feature-strip.is-planner .jshs-feature-strip-tag { background: var(--planner-tint); color: var(--planner-on-tint); }
+.jshs-feature-strip.is-schedule .jshs-feature-strip-tag { background: var(--warning-tint); color: var(--warning-on-tint); }
 .jshs-feature-strip-icon {
   color: var(--text-tertiary);
   flex-shrink: 0.
@@ -3017,9 +3017,9 @@ main :where(.font-black, .font-extrabold, .font-bold, .font-semibold) { font-wei
   text-decoration: none;
   transition: background 180ms var(--ease-apple), transform 180ms var(--ease-apple);
 }
-.jshs-feature-strip.is-analytics .jshs-feature-strip-cta-primary { background: #047857; }
-.jshs-feature-strip.is-planner .jshs-feature-strip-cta-primary { background: #E11D48; }
-.jshs-feature-strip.is-schedule .jshs-feature-strip-cta-primary { background: #D97706; }
+.jshs-feature-strip.is-analytics .jshs-feature-strip-cta-primary { background: var(--success); }
+.jshs-feature-strip.is-planner .jshs-feature-strip-cta-primary { background: var(--planner-on-tint); }
+.jshs-feature-strip.is-schedule .jshs-feature-strip-cta-primary { background: var(--warning); }
 .jshs-feature-strip-cta-primary:hover { transform: translateX(2px); }
 .jshs-feature-strip-cta-primary:active { transform: scale(0.98); }
 .jshs-feature-strip-cta-primary:focus-visible {
@@ -3038,9 +3038,9 @@ main :where(.font-black, .font-extrabold, .font-bold, .font-semibold) { font-wei
   text-decoration: none;
   transition: color 180ms var(--ease-apple);
 }
-.jshs-feature-strip.is-analytics .jshs-feature-strip-cta-secondary { color: #047857; }
-.jshs-feature-strip.is-planner .jshs-feature-strip-cta-secondary { color: #E11D48; }
-.jshs-feature-strip.is-schedule .jshs-feature-strip-cta-secondary { color: #D97706; }
+.jshs-feature-strip.is-analytics .jshs-feature-strip-cta-secondary { color: var(--success-on-tint); }
+.jshs-feature-strip.is-planner .jshs-feature-strip-cta-secondary { color: var(--planner-on-tint); }
+.jshs-feature-strip.is-schedule .jshs-feature-strip-cta-secondary { color: var(--warning-on-tint); }
 .jshs-feature-strip-cta-secondary:hover { text-decoration: underline; }
 .jshs-feature-strip-cta-secondary:focus-visible {
   outline: none;
@@ -3125,8 +3125,8 @@ main :where(.font-black, .font-extrabold, .font-bold, .font-semibold) { font-wei
   text-transform: uppercase;
 }
 .jshs-countdown-card.is-urgent .jshs-countdown-badge {
-  background: #FFF0EE;
-  color: var(--danger, #D92D20);
+  background: var(--danger-tint);
+  color: var(--danger-on-tint);
 }
 .jshs-countdown-link {
   color: var(--text-tertiary);
@@ -3175,9 +3175,9 @@ main :where(.font-black, .font-extrabold, .font-bold, .font-semibold) { font-wei
   margin-left: auto;
 }
 .jshs-countdown-urgent {
-  background: var(--danger-tint, #FFF0EE);
+  background: var(--danger-tint);
   border-radius: var(--radius-full);
-  color: var(--danger, #D92D20);
+  color: var(--danger-on-tint);
   font-size: 11px;
   font-weight: var(--font-weight-semibold);
   padding: 4px var(--space-2);
