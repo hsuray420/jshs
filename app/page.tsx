@@ -10,6 +10,7 @@ import { HomeQuickActions } from "@/components/HomeQuickActions";
 import { HomeTrustBar } from "@/components/HomeTrustBar";
 import { HomePopularSchoolsByDistrict } from "@/components/HomePopularSchoolsByDistrict";
 import { HomeFeatureDeepDive } from "@/components/HomeFeatureDeepDive";
+import { HomeScheduleUpdates } from "@/components/HomeScheduleUpdates";
 import { getSchoolSearchIndex } from "@/lib/school-search-index";
 import { SITE_NAME } from "@/lib/brand";
 
@@ -242,6 +243,9 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+
+      {/* P3: Schedule & Updates Section */}
+      <HomeScheduleUpdates />
 
       <SiteFooter />
     </main>

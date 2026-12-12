@@ -3064,3 +3064,271 @@ main :where(.font-black, .font-extrabold, .font-bold, .font-semibold) { font-wei
   .jshs-feature-strip-highlights { justify-content: center; }
   .jshs-feature-strip-ctas { justify-content: center; }
 }
+
+/* ==========================================================================
+   P3: Schedule & Updates Section
+   ========================================================================== */
+.jshs-home-schedule {
+  background: var(--bg-page);
+  padding-block: var(--space-16);
+}
+.jshs-schedule-grid {
+  display: grid;
+  gap: var(--space-8);
+  grid-template-columns: 1fr 320px;
+  margin-top: var(--space-8);
+}
+
+/* Countdown Cards */
+.jshs-schedule-countdowns {
+  display: grid;
+  gap: var(--space-4);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.jshs-countdown-card {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-5);
+  transition: transform 180ms var(--ease-apple), box-shadow 180ms var(--ease-apple), border-color 180ms var(--ease-apple);
+}
+.jshs-countdown-card:focus-within {
+  border-color: var(--brand-primary);
+  box-shadow: var(--focus-ring);
+}
+@media (hover: hover) and (pointer: fine) {
+  .jshs-countdown-card:hover {
+    border-color: var(--border-strong);
+    box-shadow: var(--shadow-hover);
+    transform: translateY(-4px);
+  }
+}
+.jshs-countdown-card:active { transform: scale(0.99); }
+.jshs-countdown-card.is-urgent { border-left: 4px solid var(--danger, #D92D20); }
+
+.jshs-countdown-header {
+  align-items: center;
+  display: flex;
+  justify-content: space-between;
+}
+.jshs-countdown-badge {
+  background: var(--bg-subtle-ice);
+  border-radius: var(--radius-full);
+  color: var(--text-secondary);
+  font-size: 11px;
+  font-weight: var(--font-weight-semibold);
+  padding: 2px var(--space-2);
+  text-transform: uppercase;
+}
+.jshs-countdown-card.is-urgent .jshs-countdown-badge {
+  background: #FFF0EE;
+  color: var(--danger, #D92D20);
+}
+.jshs-countdown-link {
+  color: var(--text-tertiary);
+  transition: color 180ms var(--ease-apple);
+}
+.jshs-countdown-link:hover { color: var(--brand-primary); }
+
+.jshs-countdown-title {
+  color: var(--text-primary);
+  font-size: var(--font-size-body);
+  font-weight: var(--font-weight-semibold);
+  line-height: 1.4;
+  margin: 0;
+}
+.jshs-countdown-desc {
+  color: var(--text-secondary);
+  font-size: var(--font-size-small);
+  line-height: 1.5;
+  margin: 0;
+}
+
+.jshs-countdown-timer {
+  align-items: baseline;
+  display: flex;
+  gap: var(--space-1);
+  margin-top: auto;
+  padding-top: var(--space-2);
+  border-top: 1px solid var(--border-subtle);
+}
+.jshs-countdown-days {
+  color: var(--text-primary);
+  font-size: 32px;
+  font-weight: var(--font-weight-display);
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+.jshs-countdown-card.is-urgent .jshs-countdown-days { color: var(--danger, #D92D20); }
+.jshs-countdown-unit {
+  color: var(--text-tertiary);
+  font-size: var(--font-size-small);
+  font-weight: var(--font-weight-medium);
+}
+.jshs-countdown-date {
+  color: var(--text-tertiary);
+  font-size: var(--font-size-small);
+  margin-left: auto;
+}
+.jshs-countdown-urgent {
+  background: var(--danger-tint, #FFF0EE);
+  border-radius: var(--radius-full);
+  color: var(--danger, #D92D20);
+  font-size: 11px;
+  font-weight: var(--font-weight-semibold);
+  padding: 4px var(--space-2);
+  text-align: center;
+  text-transform: uppercase;
+}
+
+/* Announcements */
+.jshs-schedule-announcements {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  height: fit-content;
+  padding: var(--space-5);
+  position: sticky;
+  top: calc(var(--header-height) + var(--space-6));
+}
+.jshs-announcements-title {
+  align-items: center;
+  color: var(--text-primary);
+  display: flex;
+  font-size: var(--font-size-h3);
+  font-weight: var(--font-weight-bold);
+  gap: var(--space-2);
+  letter-spacing: var(--letter-spacing-heading);
+  margin: 0 0 var(--space-4);
+}
+.jshs-announcements-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.jshs-announcement-item { flex-shrink: 0; }
+.jshs-announcement-link {
+  align-items: flex-start;
+  display: flex;
+  gap: var(--space-2);
+  padding: var(--space-2) 0;
+  text-decoration: none;
+  transition: gap 180ms var(--ease-apple);
+}
+.jshs-announcement-link:hover { gap: var(--space-3); }
+.jshs-announcement-link:focus-visible {
+  outline: none;
+  border-radius: var(--radius-md);
+  box-shadow: var(--focus-ring);
+}
+.jshs-announcement-badge {
+  background: var(--brand-tint);
+  border-radius: var(--radius-full);
+  color: var(--brand-primary);
+  flex-shrink: 0;
+  font-size: 10px;
+  font-weight: var(--font-weight-bold);
+  padding: 2px 8px;
+  text-transform: uppercase;
+}
+.jshs-announcement-text {
+  color: var(--text-primary);
+  font-size: var(--font-size-small);
+  font-weight: var(--font-weight-medium);
+  line-height: 1.5;
+  max-width: 180px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.jshs-announcement-date {
+  color: var(--text-tertiary);
+  flex-shrink: 0;
+  font-size: 11px;
+  margin-top: 2px;
+}
+.jshs-announcements-more {
+  align-items: center;
+  color: var(--brand-primary);
+  display: inline-flex;
+  font-size: var(--font-size-small);
+  font-weight: var(--font-weight-semibold);
+  gap: var(--space-1);
+  margin-top: var(--space-4);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--border-subtle);
+  text-decoration: none;
+  transition: gap 180ms var(--ease-apple);
+}
+.jshs-announcements-more:hover { gap: var(--space-2); }
+
+/* Now Action */
+.jshs-schedule-now-action {
+  margin-top: var(--space-6);
+}
+.jshs-now-action-link {
+  align-items: center;
+  background: linear-gradient(135deg, var(--brand-primary), var(--brand-primary-hover));
+  border-radius: var(--radius-2xl);
+  box-shadow: var(--shadow-card);
+  color: var(--jshs-primary-foreground, #fff);
+  display: flex;
+  gap: var(--space-4);
+  padding: var(--space-5) var(--space-6);
+  text-decoration: none;
+  transition: transform 180ms var(--ease-apple), box-shadow 180ms var(--ease-apple);
+  width: 100%;
+}
+@media (hover: hover) and (pointer: fine) {
+  .jshs-now-action-link:hover {
+    box-shadow: var(--shadow-hover);
+    transform: translateY(-2px);
+  }
+}
+.jshs-now-action-link:active { transform: scale(0.99); }
+.jshs-now-action-link:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+.jshs-now-action-link strong {
+  display: block;
+  font-size: var(--font-size-body);
+  font-weight: var(--font-weight-semibold);
+  line-height: 1.3;
+}
+.jshs-now-action-link span {
+  display: block;
+  font-size: var(--font-size-small);
+  opacity: 0.9;
+  margin-top: 2px;
+}
+
+/* Responsive */
+@media (max-width: 1200px) {
+  .jshs-schedule-grid { grid-template-columns: 1fr 280px; }
+}
+@media (max-width: 1023px) {
+  .jshs-schedule-grid {
+    grid-template-columns: 1fr;
+  }
+  .jshs-schedule-announcements {
+    position: static;
+  }
+  .jshs-schedule-countdowns { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 760px) {
+  .jshs-home-schedule { padding-block: var(--space-12); }
+  .jshs-schedule-countdowns { grid-template-columns: 1fr; }
+  .jshs-countdown-timer { flex-wrap: wrap; }
+  .jshs-countdown-date { margin-left: 0; width: 100%; }
+}
