@@ -16,7 +16,7 @@ const scheduleItems = [
     date: "2025-05-19",
     description: "至 5/25 23:59 截止",
     href: "/schedule/timeline",
-    urgent: true,
+    urgent: false,
   },
   {
     label: "特招甄選簡章公布",
@@ -30,21 +30,21 @@ const scheduleItems = [
     date: "2025-05-20",
     description: "模擬填報系統開放試填",
     href: "/planner/custom",
-    urgent: true,
+    urgent: false,
   },
   {
     label: "正式志願選填",
     date: "2025-06-23",
     description: "至 6/29 23:59 截止",
     href: "/planner/custom",
-    urgent: true,
+    urgent: false,
   },
   {
     label: "免試入學放榜",
     date: "2025-07-08",
     description: "錄取結果查詢",
     href: "/schedule/timeline",
-    urgent: true,
+    urgent: false,
   },
 ] as const;
 
@@ -102,7 +102,7 @@ export function HomeScheduleUpdates() {
             {withDays.map((item) => (
               <article
                 key={item.label}
-                className={`jshs-countdown-card ${item.urgent ? "is-urgent" : ""}`}
+                className={`jshs-countdown-card ${item.urgent ? "is-urgent" : "is-neutral"}`}
                 role="listitem"
               >
                 <div className="jshs-countdown-header">

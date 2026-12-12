@@ -7,48 +7,39 @@ const deepDiveStrips = [
   {
     id: "analytics",
     label: "會考落點與試算",
-    description: "五科等級 + 寫作等級 → 即時套用 15 就學區免試積分公式，秒出總積分、比序與落點區間。支援模擬考分數轉換、各區比序規則差異比較、歷年分發結果對照。",
+    description: "五科等級即時試算免試積分",
     icon: "calculator",
     theme: "analytics",
     cta: { label: "立即試算會考積分", href: "/scores/admission" },
-    secondaryCta: { label: "查看比序規則", href: "/scores/rules" },
     highlights: [
       { label: "免試積分試算", href: "/scores/admission" },
       { label: "模考分數轉換", href: "/scores/mock/calculator" },
-      { label: "各區比序規則", href: "/scores/rules" },
-      { label: "歷年分發結果", href: "/scores/history" },
     ],
     visual: "gauge",
   },
   {
     id: "planner",
     label: "我的志願 · 智能排序",
-    description: "拖曳建立 1~30 志願序，即時檢測扣分群組、衝突風險與錄取機率分佈。支援版本紀錄比較、A4 列印匯出、Holland 職業興趣測驗推薦志願。",
+    description: "拖曳排序 1~30 志願，檢測風險與機率",
     icon: "planner",
     theme: "planner",
     cta: { label: "開始模擬選填", href: "/planner/custom" },
-    secondaryCta: { label: "探索推薦志願", href: "/planner/recommend" },
     highlights: [
       { label: "模擬志願選填", href: "/planner/custom" },
       { label: "探索推薦志願", href: "/planner/recommend" },
-      { label: "Holland 興趣測驗", href: "/knowledge/fit-quiz" },
-      { label: "A4 列印下載", href: "/planner/export" },
     ],
     visual: "rank-cards",
   },
   {
     id: "schedule",
     label: "升學日程與指南",
-    description: "116 學年度完整時程：會考倒數、免試報名、特招甄選、選填志願、放榜發榜、二階登記。內建「現在該做什麼」智能提醒與升學專有名詞詞彙表。",
+    description: "116 學年度完整升學時程與指南",
     icon: "calendar",
     theme: "schedule",
     cta: { label: "查看重要時程", href: "/schedule/timeline" },
-    secondaryCta: { label: "現在該做什麼", href: "/schedule/now" },
     highlights: [
       { label: "重要時程總覽", href: "/schedule/timeline" },
       { label: "現在該做什麼", href: "/schedule/now" },
-      { label: "升學指南總覽", href: "/knowledge" },
-      { label: "升學專有名詞", href: "/knowledge/glossary" },
     ],
     visual: "calendar",
   },
@@ -101,14 +92,13 @@ export function HomeFeatureDeepDive() {
 
               <div className="jshs-feature-strip-content">
                 <div className="jshs-feature-strip-header">
-                  <span className={`jshs-feature-strip-tag is-${strip.theme}`}>{strip.label}</span>
                   <SiteIcon name={strip.icon} size={20} className="jshs-feature-strip-icon" aria-hidden="true" />
                 </div>
 
                 <h3 className="jshs-feature-strip-title">{strip.label}</h3>
                 <p className="jshs-feature-strip-desc">{strip.description}</p>
 
-                <div className="jshs-feature-strip-highlights" role="list" aria-label="快速進入點">
+                <div className="jshs-feature-strip-highlights flex flex-wrap gap-2" role="list" aria-label="快速進入點">
                   {strip.highlights.map((hl, idx) => (
                     <Link key={hl.label} href={hl.href} className="jshs-feature-strip-pill" role="listitem">
                       {hl.label}
@@ -119,9 +109,6 @@ export function HomeFeatureDeepDive() {
                 <div className="jshs-feature-strip-ctas">
                   <Link href={strip.cta.href} className="jshs-feature-strip-cta-primary">
                     {strip.cta.label} <SiteIcon name="chevron-right" size={16} aria-hidden="true" />
-                  </Link>
-                  <Link href={strip.secondaryCta.href} className="jshs-feature-strip-cta-secondary">
-                    {strip.secondaryCta.label}
                   </Link>
                 </div>
               </div>

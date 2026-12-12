@@ -3109,6 +3109,7 @@ main :where(.font-black, .font-extrabold, .font-bold, .font-semibold) { font-wei
 }
 .jshs-countdown-card:active { transform: scale(0.99); }
 .jshs-countdown-card.is-urgent { border-left: 4px solid var(--danger, #D92D20); }
+.jshs-countdown-card.is-neutral { border-left: 4px solid var(--text-secondary); background: var(--bg-subtle-ice); }
 
 .jshs-countdown-header {
   align-items: center;
@@ -3127,6 +3128,10 @@ main :where(.font-black, .font-extrabold, .font-bold, .font-semibold) { font-wei
 .jshs-countdown-card.is-urgent .jshs-countdown-badge {
   background: var(--danger-tint);
   color: var(--danger-on-tint);
+}
+.jshs-countdown-card.is-neutral .jshs-countdown-badge {
+  background: var(--bg-glass);
+  color: var(--text-secondary);
 }
 .jshs-countdown-link {
   color: var(--text-tertiary);
@@ -3164,6 +3169,7 @@ main :where(.font-black, .font-extrabold, .font-bold, .font-semibold) { font-wei
   line-height: 1;
 }
 .jshs-countdown-card.is-urgent .jshs-countdown-days { color: var(--danger, #D92D20); }
+.jshs-countdown-card.is-neutral .jshs-countdown-days { color: var(--text-secondary-slate, #4b5563); }
 .jshs-countdown-unit {
   color: var(--text-tertiary);
   font-size: var(--font-size-small);

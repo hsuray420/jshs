@@ -35,7 +35,7 @@ export const metadata: Metadata = {
   },
 };
 
-const featuredCodes = ["353301", "353303", "330301", "194303"];
+const featuredCodes = ["353301", "353303", "330301", "353302"];
 
 export default function HomePage() {
   const schools = getSchoolSearchIndex();
@@ -81,37 +81,11 @@ export default function HomePage() {
         <div className="jshs-v2-hero-image" aria-hidden="true" />
       </section>
 
-      {/* P2: Trust & Authority Bar - 5 trust indicators */}
-      <HomeTrustBar />
-
       {/* P2: Feature Deep-dive Strips - 3 alternating strips */}
       <HomeFeatureDeepDive />
 
       {/* P2: Popular Schools by District Filter - replaces static popular schools */}
       <HomePopularSchoolsByDistrict />
-
-      {/* Spotlight Dark Card: Brand Commitment & Trust Arena */}
-      <section className="jshs-v2-container jshs-home-belief is-truthful">
-        <div className="jshs-belief-glow" aria-hidden="true" />
-        <div className="jshs-belief-body">
-          <p className="jshs-home-eyebrow">MORE THAN SCHOOLS · 資料真實性承諾</p>
-          <h2>
-            不只是升學，<br />
-            而是更多可能
-          </h2>
-          <p>
-            {SITE_NAME}將官方升學資料整理成可查詢、可理解、可規劃的下一步。資料未提供的地方會清楚標示，不用漂亮數字填補。
-          </p>
-          <div className="jshs-belief-actions">
-            <Link href="/schools" className="jshs-home-dark-button">
-              開始探索 <SiteIcon name="chevron-right" size={16} />
-            </Link>
-            <Link href="/trust" className="jshs-home-ghost-button">
-              查看資料與信任說明 →
-            </Link>
-          </div>
-        </div>
-      </section>
 
       {/* P3: Schedule & Updates Section */}
       <HomeScheduleUpdates />

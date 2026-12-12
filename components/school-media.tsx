@@ -63,6 +63,7 @@ export function SchoolMedia({ code, name, address = "", latitude, longitude, cla
   const initialMedia = useMemo(() => getResolvedSchoolMedia(code, { name, address, latitude, longitude }), [code, name, address, latitude, longitude]);
   const [adminMedia, setAdminMedia] = useState<AdminMediaResponse["adminMedia"]>(null);
   const [imageLoaded, setImageLoaded] = useState(false);
+  const [imageError, setImageError] = useState(false);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -80,7 +81,7 @@ export function SchoolMedia({ code, name, address = "", latitude, longitude, cla
 
   const media = adminMedia || initialMedia;
 
-  if (media?.coverImage) {
+  if (media?.coverImage && !imageError) {
     return (
       <div className={`sv-school-media-wrap ${className}`}>
         <img
@@ -88,6 +89,7 @@ export function SchoolMedia({ code, name, address = "", latitude, longitude, cla
           alt={media.alt || `${name}校園`}
           loading="lazy"
           onLoad={() => setImageLoaded(true)}
+          onError={() => setImageError(true)}
           className={`sv-school-media-image ${imageLoaded ? "is-loaded" : ""} ${className}`}
         />
       </div>
@@ -102,8 +104,7 @@ export function SchoolMedia({ code, name, address = "", latitude, longitude, cla
       role="img"
       aria-label={`${name} - ${typeLabel}`}
     >
-    <span className="sv-poster-school-name" aria-hidden="true">{getSchoolCardName(name)}</span>
-      <svg
+    <svg
         viewBox="0 0 400 250"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
@@ -257,11 +258,6 @@ export function SchoolMedia({ code, name, address = "", latitude, longitude, cla
       <div className="sv-poster-badge" aria-hidden="true">
         <span className="sv-poster-badge-dot" />
         <span className="sv-poster-badge-text">{region}</span>
-      </div>
-
-      {/* Academic Track Watermark (Bottom Left) */}
-      <div className="sv-poster-track" aria-hidden="true">
-        <span className="sv-poster-track-label">{typeLabel}</span>
       </div>
     </div>
   );
