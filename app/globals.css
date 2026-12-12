@@ -3019,7 +3019,7 @@ main :where(.font-black, .font-extrabold, .font-bold, .font-semibold) { font-wei
 }
 .jshs-feature-strip.is-analytics .jshs-feature-strip-cta-primary { background: var(--success); }
 .jshs-feature-strip.is-planner .jshs-feature-strip-cta-primary { background: var(--planner-on-tint); }
-.jshs-feature-strip.is-schedule .jshs-feature-strip-cta-primary { background: var(--warning); }
+.jshs-feature-strip.is-schedule .jshs-feature-strip-cta-primary { background: var(--warning-hover); }
 .jshs-feature-strip-cta-primary:hover { transform: translateX(2px); }
 .jshs-feature-strip-cta-primary:active { transform: scale(0.98); }
 .jshs-feature-strip-cta-primary:focus-visible {
