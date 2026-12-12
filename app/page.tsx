@@ -5,6 +5,8 @@ import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { SiteIcon } from "@/components/site-icons";
 import { getSchoolCardName } from "@/lib/school-card-name";
+import { HomeUnifiedSearch } from "@/components/HomeUnifiedSearch";
+import { HomeQuickActions } from "@/components/HomeQuickActions";
 import { getSchoolSearchIndex } from "@/lib/school-search-index";
 import { SITE_NAME } from "@/lib/brand";
 
@@ -57,22 +59,9 @@ export default function HomePage() {
               從認識學校開始，找到適合自己的方向。
             </p>
 
-            <form action="/schools" method="get" className="jshs-v2-search" role="search">
-              <SiteIcon name="search" size={21} className="jshs-search-icon" />
-              <label className="sr-only" htmlFor="home-school-search">
-                搜尋學校、科系或地區
-              </label>
-              <input
-                id="home-school-search"
-                name="q"
-                type="search"
-                autoComplete="off"
-                placeholder="搜尋學校、科系或地區"
-              />
-              <button type="submit" aria-label="搜尋" className="jshs-search-submit">
-                <SiteIcon name="search" size={20} />
-              </button>
-            </form>
+            <HomeUnifiedSearch />
+
+            <HomeQuickActions />
 
             <div className="jshs-hero-actions">
               <Link href="/schools" className="jshs-v2-all-schools">
@@ -80,7 +69,7 @@ export default function HomePage() {
               </Link>
               <span className="jshs-hero-divider" aria-hidden="true">·</span>
               <Link href="/districts" className="jshs-hero-district-link">
-                切換 15 就學區
+                查看 15 就學區總覽
               </Link>
             </div>
           </div>

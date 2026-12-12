@@ -3568,3 +3568,272 @@ button:active:not(:disabled) {
     right: 16px;
   }
 }
+
+/* ==========================================================================
+   P0 Redesign: Hero Compression, Unified Search & Quick Actions
+   ========================================================================== */
+.jshs-v2-home .jshs-v2-hero {
+  height: auto;
+  min-height: min(68vh, 560px);
+  background: linear-gradient(135deg, #f7f9fc 0%, #eff6ff 100%);
+  padding-block: 48px 44px;
+}
+
+.jshs-v2-home .jshs-v2-hero-copy {
+  max-width: 680px;
+  width: 56%;
+}
+
+.jshs-v2-home .jshs-home-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  border-radius: 9999px;
+  box-shadow: none;
+  margin-bottom: 16px;
+}
+
+.jshs-v2-home .jshs-badge-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #2563eb;
+}
+
+.jshs-v2-home .jshs-home-badge .jshs-home-eyebrow {
+  margin: 0;
+  color: #1d4ed8;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.jshs-unified-search {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 60px;
+  margin-top: 24px;
+  padding: 6px 8px 6px 10px;
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(24px) saturate(180%);
+  border: 1px solid rgba(15, 23, 42, 0.1);
+  border-radius: 9999px;
+  box-shadow: 0 2px 6px -1px rgba(15, 23, 42, 0.04), 0 10px 28px -4px rgba(15, 23, 42, 0.06);
+  transition: box-shadow 200ms cubic-bezier(0.22, 1, 0.36, 1), border-color 200ms cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: 20;
+}
+
+.jshs-unified-search:focus-within {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14), 0 14px 36px -6px rgba(15, 23, 42, 0.1);
+}
+
+.jshs-district-wrapper {
+  position: relative;
+  flex: 0 0 auto;
+}
+
+.jshs-district-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 44px;
+  padding: 0 14px;
+  background: #eff6ff;
+  color: #1d4ed8;
+  border: 1px solid #bfdbfe;
+  border-radius: 9999px;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 160ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.jshs-district-trigger:hover {
+  background: #dbeafe;
+}
+
+.jshs-district-panel {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  width: min(340px, 88vw);
+  padding: 8px;
+  background: #ffffff;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  border-radius: 20px;
+  box-shadow: 0 24px 60px -12px rgba(15, 23, 42, 0.16), 0 4px 16px -2px rgba(15, 23, 42, 0.06);
+  display: grid;
+  gap: 4px;
+  z-index: 60;
+}
+
+.jshs-district-option {
+  display: grid;
+  gap: 2px;
+  width: 100%;
+  padding: 10px 12px;
+  border: none;
+  border-radius: 12px;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 140ms ease;
+}
+
+.jshs-district-option:hover,
+.jshs-district-option.is-selected {
+  background: #eff6ff;
+}
+
+.jshs-district-option-label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #0f172a;
+}
+
+.jshs-district-option-meta {
+  font-size: 12px;
+  color: #64748b;
+}
+
+.jshs-search-input {
+  flex: 1;
+  min-width: 0;
+  height: 44px;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-size: 16px;
+  color: #0f172a;
+  padding-inline: 4px;
+}
+
+.jshs-search-input::placeholder {
+  color: #64748b;
+}
+
+.jshs-unified-search .jshs-search-submit {
+  flex: 0 0 44px;
+  width: 44px;
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  border: none;
+  background: linear-gradient(135deg, #2563eb, #1d4ed8);
+  color: #ffffff;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(37, 99, 235, 0.28);
+  transition: transform 140ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.jshs-unified-search .jshs-search-submit:active {
+  transform: scale(0.95);
+}
+
+.jshs-quick-actions {
+  margin-top: 20px;
+}
+
+.jshs-quick-actions-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.jshs-quick-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  border-radius: 16px;
+  text-decoration: none;
+  color: inherit;
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 180ms cubic-bezier(0.22, 1, 0.36, 1), border-color 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.jshs-quick-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px -6px rgba(15, 23, 42, 0.1);
+  border-color: var(--jshs-theme-border, #bfdbfe);
+}
+
+.jshs-quick-icon {
+  flex: 0 0 40px;
+  width: 40px;
+  height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  background: var(--jshs-theme-surface, #eff6ff);
+  color: var(--jshs-theme-primary, #2563eb);
+}
+
+.jshs-quick-copy {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+  flex: 1;
+}
+
+.jshs-quick-copy strong {
+  font-size: 14px;
+  font-weight: 700;
+  color: #0f172a;
+  line-height: 1.3;
+}
+
+.jshs-quick-copy small {
+  font-size: 12px;
+  color: #475569;
+  line-height: 1.35;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.jshs-quick-chevron {
+  flex: 0 0 auto;
+  color: #94a3b8;
+}
+
+.jshs-theme--analytics { --jshs-theme-primary: #047857; --jshs-theme-surface: #ecfdf5; --jshs-theme-border: #a7f3d0; }
+.jshs-theme--planner   { --jshs-theme-primary: #e11d48; --jshs-theme-surface: #fff7ed; --jshs-theme-border: #fed7aa; }
+.jshs-theme--schedule  { --jshs-theme-primary: #d97706; --jshs-theme-surface: #fffbeb; --jshs-theme-border: #fde68a; }
+.jshs-theme--mock-exam { --jshs-theme-primary: #7c3aed; --jshs-theme-surface: #f5f3ff; --jshs-theme-border: #ddd6fe; }
+
+@media (max-width: 760px) {
+  .jshs-v2-home .jshs-v2-hero {
+    min-height: min(65vh, 520px);
+    padding-block: 28px 28px;
+  }
+  .jshs-v2-home .jshs-v2-hero-copy {
+    width: 100%;
+  }
+  .jshs-unified-search {
+    height: 56px;
+    padding: 5px 6px 5px 8px;
+  }
+  .jshs-district-trigger {
+    padding: 0 10px;
+    font-size: 13px;
+  }
+  .jshs-quick-actions-grid {
+    grid-template-columns: 1fr;
+  }
+}

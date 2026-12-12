@@ -24,25 +24,31 @@ test("the homepage hero asset stays above the page background at every viewport"
   assert.match(css, /\.jshs-v2-home \.jshs-v2-hero-content \{[^}]*position:relative;[^}]*z-index:1;/s);
 });
 
-test("homepage hero presents the inclusive school search without shortcut clutter", async () => {
-  const [home, css] = await Promise.all([source("app/page.tsx"), source("app/globals.css")]);
+test("homepage hero presents the unified school search and quick actions", async () => {
+  const [home, searchComp, quickComp, css] = await Promise.all([
+    source("app/page.tsx"),
+    source("components/HomeUnifiedSearch.tsx"),
+    source("components/HomeQuickActions.tsx"),
+    source("app/globals.css"),
+  ]);
 
   for (const copy of [
     "116 學年度升學資訊",
     "找到屬於你的下一站。",
     "探索高中、高職與五專，",
     "從認識學校開始，找到適合自己的方向。",
-    "搜尋學校、科系或地區",
     "瀏覽所有學校",
     "認識更多學校",
     "查看高中、高職與五專的官方資料，找到適合你的選擇。",
   ]) assert.match(home, new RegExp(copy));
 
-  assert.match(home, /<form action="\/schools" method="get" className="jshs-v2-search"/);
-  assert.match(home, /name="q"/);
-  assert.doesNotMatch(home, /FOR A BRIGHTER TOMORROW|發現更大的|高中世界|featureCards|jshs-v2-feature-strip/);
-  assert.match(css, /\.jshs-v2-home \.jshs-v2-search\s*\{[^}]*height:64px;[^}]*max-width:640px;/s);
-  assert.match(css, /\.jshs-v2-home \.jshs-v2-search:focus-within\s*\{[^}]*border-color:#93b9f8;[^}]*0 0 0 4px rgb\(37 99 235 \/ 10%\)/s);
+  assert.match(home, /<HomeUnifiedSearch\s*\/>/);
+  assert.match(home, /<HomeQuickActions\s*\/>/);
+  assert.match(searchComp, /className="jshs-unified-search"/);
+  assert.match(searchComp, /name="q"/);
+  assert.match(quickComp, /會考落點與成績分析/);
+  assert.match(quickComp, /116 模擬志願選填/);
+  assert.match(css, /\.jshs-unified-search\s*\{/);
   assert.match(css, /@media \(max-width:767px\)[\s\S]*?\.jshs-v2-home \.jshs-v2-hero\s*\{[^}]*display:flex;[^}]*flex-direction:column;/s);
 });
 
