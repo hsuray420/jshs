@@ -7,6 +7,9 @@ import { SiteIcon } from "@/components/site-icons";
 import { getSchoolCardName } from "@/lib/school-card-name";
 import { HomeUnifiedSearch } from "@/components/HomeUnifiedSearch";
 import { HomeQuickActions } from "@/components/HomeQuickActions";
+import { HomeTrustBar } from "@/components/HomeTrustBar";
+import { HomePopularSchoolsByDistrict } from "@/components/HomePopularSchoolsByDistrict";
+import { HomeFeatureDeepDive } from "@/components/HomeFeatureDeepDive";
 import { getSchoolSearchIndex } from "@/lib/school-search-index";
 import { SITE_NAME } from "@/lib/brand";
 
@@ -208,48 +211,14 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Popular Schools Poster Card Wall */}
-      <section className="jshs-v2-container jshs-home-popular" aria-labelledby="home-school-title">
-        <div className="jshs-home-section-heading">
-          <div>
-            <p className="jshs-home-section-label"><span aria-hidden="true" />探索學校</p>
-            <h2 id="home-school-title">認識更多學校</h2>
-            <p>查看高中、高職與五專的官方資料，找到適合你的選擇。</p>
-          </div>
-          <Link href="/schools" className="jshs-heading-more">
-            瀏覽全部學校 <span aria-hidden="true">→</span>
-          </Link>
-        </div>
+      {/* P2: Trust & Authority Bar - 5 trust indicators */}
+      <HomeTrustBar />
 
-        <div className="jshs-home-school-grid">
-          {featured.map((school) =>
-            school ? (
-              <Link
-                href={`/schools/${school.code}`}
-                aria-label={`${school.name}，${school.city}`}
-                className="jshs-home-school-card"
-                key={school.code}
-              >
-                <div className="jshs-card-media-wrap">
-                  <SchoolMedia
-                    code={school.code}
-                    name={school.name}
-                    address={`${school.city}${school.area}`}
-                  />
-                </div>
-                <span className="jshs-card-meta">
-                  <strong>{getSchoolCardName(school.name)}</strong>
-                  <small>
-                    <SiteIcon name="school" size={14} />
-                    {school.city}
-                  </small>
-                </span>
-                <SiteIcon name="chevron-right" size={17} className="jshs-card-arrow" />
-              </Link>
-            ) : null
-          )}
-        </div>
-      </section>
+      {/* P2: Feature Deep-dive Strips - 3 alternating strips */}
+      <HomeFeatureDeepDive />
+
+      {/* P2: Popular Schools by District Filter - replaces static popular schools */}
+      <HomePopularSchoolsByDistrict />
 
       {/* Spotlight Dark Card: Brand Commitment & Trust Arena */}
       <section className="jshs-v2-container jshs-home-belief is-truthful">

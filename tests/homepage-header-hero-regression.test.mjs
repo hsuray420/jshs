@@ -25,8 +25,9 @@ test("the homepage hero asset stays above the page background at every viewport"
 });
 
 test("homepage hero presents the unified school search and quick actions", async () => {
-  const [home, searchComp, quickComp, css] = await Promise.all([
+  const [home, popularComp, searchComp, quickComp, css] = await Promise.all([
     source("app/page.tsx"),
+    source("components/HomePopularSchoolsByDistrict.tsx"),
     source("components/HomeUnifiedSearch.tsx"),
     source("components/HomeQuickActions.tsx"),
     source("app/globals.css"),
@@ -38,9 +39,13 @@ test("homepage hero presents the unified school search and quick actions", async
     "探索高中、高職與五專，",
     "從認識學校開始，找到適合自己的方向。",
     "瀏覽所有學校",
+  ]) assert.match(home, new RegExp(copy));
+
+  // "認識更多學校" and description moved to HomePopularSchoolsByDistrict component
+  for (const copy of [
     "認識更多學校",
     "查看高中、高職與五專的官方資料，找到適合你的選擇。",
-  ]) assert.match(home, new RegExp(copy));
+  ]) assert.match(popularComp, new RegExp(copy));
 
   assert.match(home, /<HomeUnifiedSearch\s*\/>/);
   assert.match(home, /<HomeQuickActions\s*\/>/);

@@ -31,13 +31,15 @@ test("school card names shorten household, commerce, and industry schools", () =
 });
 
 test("homepage cards and photo placeholders use school short names", async () => {
-  const [home, media] = await Promise.all([
+  const [home, popularComp, media] = await Promise.all([
     readFile(new URL("../app/page.tsx", import.meta.url), "utf8"),
+    readFile(new URL("../components/HomePopularSchoolsByDistrict.tsx", import.meta.url), "utf8"),
     readFile(new URL("../components/school-media.tsx", import.meta.url), "utf8"),
   ]);
 
-  assert.match(home, /<strong>\{getSchoolCardName\(school\.name\)\}<\/strong>/);
-  assert.match(home, /aria-label=\{\`\$\{school\.name\}，\$\{school\.city\}\`\}/);
+  // HomePopularSchoolsByDistrict component uses getSchoolCardName for school cards
+  assert.match(popularComp, /<strong>\{getSchoolCardName\(school\.name\)\}<\/strong>/);
+  assert.match(popularComp, /aria-label=\{\`\$\{school\.name\}，\$\{school\.city\}\`\}/);
   assert.match(media, /className="sv-poster-school-name"/);
   assert.match(media, /\{getSchoolCardName\(name\)\}/);
 });
