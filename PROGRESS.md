@@ -7,7 +7,7 @@
 - 遮罩調淡；抽屜保留外點關閉區；Escape、方向鍵、焦點返回與所有既有導覽連結可用。
 - Playwright：六個 Header 導覽群組 × 1440、1280、1024、768、390、375px，共 36 組；溢位／重疊／水平捲動檢查全通過，行動項目最小高 62px。
 - `pnpm test`：423/423 通過（含內容驗證、typecheck、build）；`pnpm run lint`：0 errors、66 個既有 warnings。
-- 前後截圖：`artifacts/header-mega-menu/{before,after}/`；未 commit、未 push、未 deploy。
+- 前後截圖：`artifacts/header-mega-menu/{before,after}/`；已包含於 commit `bdfd497` 並部署至 Cloudflare（GitHub Actions #335 成功）。
 
 ## [H2] 首頁 Hero 排版對照修復 — 完成（2026-12-13）
 
@@ -15,7 +15,8 @@
 - Hero 說明文字寬度改為跟隨左欄，1280px / 1440px 由孤行收為單行；手機仍依可用寬度自然換行。
 - Playwright 驗收 1440、1280、1024、768、390、375px：頁面水平溢位皆為 0；Header 高 68px；桌面與觸控導覽依斷點顯示正常。
 - `pnpm typecheck` 通過；`pnpm lint` 0 errors、66 個既有 warnings；`pnpm test` 423/423 通過（含 build）。
-- 前後截圖：`artifacts/homepage-visual-repair/{before,after}/`；未 commit、未 push、未 deploy。
+- 正式站 Playwright 七尺寸皆 HTTP 200、水平溢位 0；1097px Header 內層為 y=0 / 68px 高。前後截圖：`artifacts/homepage-visual-repair/{before,after}/`。
+- commit `bdfd497` 已推送 `main`；GitHub Actions #335 的測試、部署與生產 secrets 設定皆成功。
 
 ## [VX] 全站視覺重構 — 第三階段完成（2026-12-13）
 
