@@ -7,6 +7,8 @@ const headerUrl = new URL("../components/site-header.tsx", import.meta.url);
 const megaMenuUrl = new URL("../components/navigation/mega-menu.tsx", import.meta.url);
 const footerUrl = new URL("../components/site-footer.tsx", import.meta.url);
 const globalsUrl = new URL("../app/globals.css", import.meta.url);
+const footerCssUrl = new URL("../components/css/footer.css", import.meta.url);
+const headerCssUrl = new URL("../components/css/header.css", import.meta.url);
 const assistantUrl = new URL("../components/ai-assistant.tsx", import.meta.url);
 const expectedGroups = ["找學校", "模擬考", "成績分析", "我的志願", "日程", "升學指南", "資料與信任", "官方資訊"];
 const requiredLabels = [
@@ -91,11 +93,13 @@ test("navigation menus use one shared data-driven mega-menu system", async () =>
 });
 
 test("mega menu hides secondary descriptions while keeping floating surfaces mutually exclusive", async () => {
-  const [globals, header, megaMenu, assistant] = await Promise.all([readFile(globalsUrl, "utf8"), readFile(headerUrl, "utf8"), readFile(megaMenuUrl, "utf8"), readFile(assistantUrl, "utf8")]);
+  const [globals, header, megaMenu, assistant, footerCss, headerCss] = await Promise.all([readFile(globalsUrl, "utf8"), readFile(headerUrl, "utf8"), readFile(megaMenuUrl, "utf8"), readFile(assistantUrl, "utf8"), readFile(footerCssUrl, "utf8"), readFile(headerCssUrl, "utf8")]);
   assert.doesNotMatch(header, /group\.description/);
   assert.doesNotMatch(megaMenu, /<span>\{item\.description\}<\/span>/);
-  assert.match(globals, /\.jshs-nav-mega-footer \{[^}]*padding: 12px 16px 0;/s);
+  assert.match(footerCss, /\.jshs-nav-mega-footer \{[^}]*padding-top: var\(--space-3\);/);
   assert.doesNotMatch(globals, /\.jshs-desktop-more > div \{/);
+  assert.match(headerCss, /\.jshs-desktop-more\.is-open > button > svg/);
+  assert.match(headerCss, /\.jshs-desktop-more > button:focus-visible/);
   assert.match(header, /new Event\("jshs:nav-open"\)/);
   assert.match(header, /jshs:ai-open/);
   assert.match(assistant, /new Event\("jshs:ai-open"\)/);
@@ -103,11 +107,11 @@ test("mega menu hides secondary descriptions while keeping floating surfaces mut
 });
 
 test("desktop dropdown separates open, current-route, and keyboard focus states", async () => {
-  const [globals, megaMenu] = await Promise.all([readFile(globalsUrl, "utf8"), readFile(megaMenuUrl, "utf8")]);
+  const [globals, headerCss, megaMenu] = await Promise.all([readFile(globalsUrl, "utf8"), readFile(headerCssUrl, "utf8"), readFile(megaMenuUrl, "utf8")]);
   assert.match(megaMenu, /open \? "is-open" : ""/);
   assert.match(megaMenu, /active \? "is-current" : ""/);
   assert.doesNotMatch(megaMenu, /active \|\| open \? "is-active"/);
-  assert.match(globals, /\.jshs-desktop-more\.is-open > button > svg/);
-  assert.match(globals, /\.jshs-desktop-more > button:focus-visible/);
-  assert.doesNotMatch(globals, /\.jshs-site-header \.jshs-desktop-more\.is-active > button \{[^}]*box-shadow:\s*inset 0 -2px/s);
+  assert.match(headerCss, /\.jshs-desktop-more\.is-open > button > svg/);
+  assert.match(headerCss, /\.jshs-desktop-more > button:focus-visible/);
+  assert.doesNotMatch(headerCss, /\.jshs-site-header \.jshs-desktop-more\.is-active > button \{[^}]*box-shadow:\s*inset 0 -2px/s);
 });

@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/schools/map" },
 };
 
-export default async function SchoolRoute({
+export default async function SchoolMapRoute({
   searchParams,
 }: {
   searchParams: Promise<{ district?: string }>;
@@ -37,13 +37,24 @@ export default async function SchoolRoute({
   const schools = getAllSchoolsSearchIndex();
 
   return (
-    <main className="min-h-screen jshs-page-shell jshs-feature-school">
+    <main className="min-h-screen jshs-page-shell jshs-feature-school sp-page">
       <SiteHeader activeHref="/schools" />
-      <SchoolMapExplorer
-        initialDistrict={params.district}
-        initialRegionStatuses={initialRegionStatuses}
-        schools={schools}
-      />
+      <div className="sp-container">
+        <header className="sp-header">
+          <div className="sp-header-inner">
+            <p className="sp-eyebrow">找學校 · 學校地圖</p>
+            <h1 className="sp-title">學校地圖</h1>
+            <p className="sp-description">依就學區探索有來源紀錄、已核對座標的學校位置。地圖資料來自 OpenStreetMap。</p>
+          </div>
+        </header>
+        <div className="sp-content">
+          <SchoolMapExplorer
+            initialDistrict={params.district}
+            initialRegionStatuses={initialRegionStatuses}
+            schools={schools}
+          />
+        </div>
+      </div>
       <SiteFooter />
     </main>
   );

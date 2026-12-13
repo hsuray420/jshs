@@ -19,9 +19,9 @@ async function collectTextFiles(directory) {
 }
 
 test("the homepage hero asset stays above the page background at every viewport", async () => {
-  const css = await source("app/globals.css");
-  assert.match(css, /\.jshs-v2-home \.jshs-v2-hero-image \{[^}]*background-image:url\("\/images\/hero-students-production\.png"\);[^}]*z-index:0;/s);
-  assert.match(css, /\.jshs-v2-home \.jshs-v2-hero-content \{[^}]*position:relative;[^}]*z-index:1;/s);
+  const css = await source("components/css/home.css");
+  assert.match(css, /\.jshs-hero-image \{[^}]*background-image:url\s*\("\/images\/hero-students-production\.png"\);[^}]*z-index:0;/s);
+  assert.match(css, /\.jshs-hero-content \{[^}]*position:relative;[^}]*z-index:1;/s);
 });
 
 test("homepage hero presents the unified school search and quick actions", async () => {
@@ -30,7 +30,7 @@ test("homepage hero presents the unified school search and quick actions", async
     source("components/HomePopularSchoolsByDistrict.tsx"),
     source("components/HomeUnifiedSearch.tsx"),
     source("components/HomeQuickActions.tsx"),
-    source("app/globals.css"),
+    source("components/css/home.css"),
   ]);
 
   for (const copy of [
@@ -54,13 +54,12 @@ test("homepage hero presents the unified school search and quick actions", async
   assert.match(quickComp, /會考落點與成績分析/);
   assert.match(quickComp, /116 模擬志願選填/);
   assert.match(css, /\.jshs-unified-search\s*\{/);
-  assert.match(css, /@media \(max-width:767px\)[\s\S]*?\.jshs-v2-home \.jshs-v2-hero\s*\{[^}]*display:flex;[^}]*flex-direction:column;/s);
+  assert.match(css, /@media\s*\(max-width:767px\)[\s\S]*?\.jshs-hero-section\s*\{[^}]*display:flex;[^}]*flex-direction:column;/s);
 });
 
 test("desktop header uses a collision-safe three-zone layout and calibrated controls", async () => {
-  const [css, menu] = await Promise.all([source("app/globals.css"), source("components/navigation/mega-menu.tsx")]);
-  assert.match(css, /@media \(min-width:1200px\) \{[\s\S]*?\.jshs-header-inner \{[^}]*display:grid;[^}]*grid-template-columns:max-content minmax\(0,1fr\) max-content;[^}]*height:76px;[^}]*max-width:1680px;[^}]*padding-inline:clamp\(32px,3vw,48px\);/);
-  assert.match(css, /\.jshs-v2-home \.jshs-brand-wordmark strong \{[^}]*font-weight:700;/s);
+  const [css, menu] = await Promise.all([source("components/css/header.css"), source("components/navigation/mega-menu.tsx")]);
+  assert.match(css, /@media\s*\(min-width:1200px\)\s*\{[\s\S]*?\.jshs-header-inner\s*\{[\s\S]*?display:\s*grid;[\s\S]*?grid-template-columns:\s*max-content minmax\(0,1fr\) max-content;[\s\S]*?height:\s*76px;[\s\S]*?max-width:\s*1680px;[\s\S]*?padding-inline:\s*clamp\(32px,3vw,48px\);/);
   assert.match(css, /\.jshs-desktop-nav \{[^}]*gap:clamp\(12px,1\.82vw,28px\);[^}]*height:76px;[^}]*justify-content:center;[^}]*justify-self:stretch;/s);
   assert.match(css, /\.jshs-desktop-more > button \{[^}]*font-size:clamp\(13px,1\.04vw,16px\);[^}]*font-weight:560;[^}]*gap:6px;[^}]*height:44px;[^}]*min-height:44px;[^}]*padding-inline:0;/s);
   assert.match(css, /\.jshs-home-header-search \{[^}]*height:44px;[^}]*width:44px;/s);

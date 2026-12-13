@@ -17,7 +17,7 @@ test("task hubs route users into admission and separate mock-exam surfaces", asy
   assert.match(tools, /ScoreFeatureEntry/);
   assert.match(schools, /SchoolExplorer/);
   assert.match(planner, /PlannerHub/);
-  assert.match(home, /jshs-v2-home/);
+  assert.match(home, /找到屬於你的下一站/);
   assert.match(ai, /\/api\/assistant/);
   assert.match(scoreRegistry, /"href": "\/scores\/admission"/);
   assert.match(scoreRegistry, /"key": "mock-calculator"/);

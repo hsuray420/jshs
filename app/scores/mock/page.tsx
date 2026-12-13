@@ -16,18 +16,20 @@ export const metadata: Metadata = {
 export default async function MockScoresPage() {
   const isMember = Boolean(await getMemberSession());
   return (
-    <main className="min-h-screen jshs-page-shell jshs-feature-mock-exam">
+    <main className="min-h-screen jshs-page-shell jshs-feature-mock-exam sp-page">
       <SiteHeader activeHref="/scores/mock" />
-      <FeatureHero
-        theme="mock-exam"
-        eyebrow="模擬考"
-        title="模擬考對答案"
-        description="逐題對答案、查看標準答案速查表，並保存歷次模考分數；資料 100% 讀取自後台發布之 mock_exam_answers.csv。"
-        illustration="score-history"
-      />
-      <MockAnswerChecker />
-      <MockExamWorkspace isMember={isMember} />
-      <ScoreFeatureList area="mock" />
+      <div className="sc-mock-workspace">
+        <FeatureHero
+          theme="mock-exam"
+          eyebrow="模擬考"
+          title="模擬考對答案"
+          description="逐題對答案、查看標準答案速查表，並保存歷次模考分數；資料 100% 讀取自後台發布之 mock_exam_answers.csv。"
+          illustration="score-history"
+        />
+        <MockAnswerChecker />
+        <MockExamWorkspace isMember={isMember} />
+        <ScoreFeatureList area="mock" />
+      </div>
       <SiteFooter />
     </main>
   );

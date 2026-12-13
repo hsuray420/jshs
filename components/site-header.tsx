@@ -17,10 +17,15 @@ function navigationDestination(item: NavigationItem) {
 function districtSnapshot() { return getDistrictLabel(readStoredDistrict()); }
 
 function Brand() {
-  return <Link href="/" className="jshs-brand" aria-label={`${SITE_NAME}首頁`}><span className="jshs-brand-logo" aria-hidden="true"><SiteIcon name="school" size={21} /></span><span className="jshs-brand-wordmark"><strong>{SITE_NAME}</strong></span></Link>;
+  return (
+    <Link href="/" className="jshs-brand" aria-label={`${SITE_NAME}首頁`}>
+      <span className="jshs-brand-logo" aria-hidden="true"><SiteIcon name="school" size={20} /></span>
+      <span className="jshs-brand-wordmark"><strong>{SITE_NAME}</strong></span>
+    </Link>
+  );
 }
 
-function NavIcon({ item }: { item: NavigationItem }) { return <SiteIcon name={item.icon || "more"} size={17} />; }
+function NavIcon({ item }: { item: NavigationItem }) { return <SiteIcon name={item.icon || "more"} size={18} />; }
 
 export function SiteHeader({ activeHref }: { activeHref?: string }) {
   const [drawerOpen, setDrawerOpen] = useState(false);
@@ -35,11 +40,8 @@ export function SiteHeader({ activeHref }: { activeHref?: string }) {
   const results = useMemo(() => searchSite(query, 12), [query]);
   const desktopNavigation = useMemo(() => mobileNavigation, []);
 
-  // Apple-style scroll-responsive floating header
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 16);
-    };
+    const handleScroll = () => setIsScrolled(window.scrollY > 16);
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
@@ -59,6 +61,15 @@ export function SiteHeader({ activeHref }: { activeHref?: string }) {
     document.addEventListener("keydown", closeDrawerOnEscape);
     return () => document.removeEventListener("keydown", closeDrawerOnEscape);
   }, [drawerOpen]);
+
+  const hoverTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const closeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const closeDesktopMenus = useCallback(() => {
+    if (closeTimerRef.current) clearTimeout(closeTimerRef.current);
+    if (hoverTimerRef.current) clearTimeout(hoverTimerRef.current);
+    setOpenDesktopMenu(null);
+  }, []);
 
   useEffect(() => {
     let cancelled = false;
@@ -86,18 +97,10 @@ export function SiteHeader({ activeHref }: { activeHref?: string }) {
       document.removeEventListener("keydown", closeOnEscape);
       document.removeEventListener("jshs:ai-open", closeForAi);
     };
-  }, []);
+  }, [closeDesktopMenus]);
 
   function openDrawer() { lastFocusRef.current = document.activeElement as HTMLElement | null; setDrawerOpen(true); }
   function closeDrawer() { setDrawerOpen(false); setQuery(""); window.setTimeout(() => lastFocusRef.current?.focus(), 0); }
-  const hoverTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const closeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-
-  const closeDesktopMenus = useCallback(() => {
-    if (closeTimerRef.current) clearTimeout(closeTimerRef.current);
-    if (hoverTimerRef.current) clearTimeout(hoverTimerRef.current);
-    setOpenDesktopMenu(null);
-  }, []);
 
   const openDesktopMenuNow = useCallback((label: string) => {
     if (closeTimerRef.current) clearTimeout(closeTimerRef.current);
@@ -108,27 +111,18 @@ export function SiteHeader({ activeHref }: { activeHref?: string }) {
 
   const handleNavHover = useCallback((label: string) => {
     if (closeTimerRef.current) clearTimeout(closeTimerRef.current);
-    // If a menu is already open, switch immediately without delay
     if (openDesktopMenu) {
-      if (openDesktopMenu !== label) {
-        openDesktopMenuNow(label);
-      }
+      if (openDesktopMenu !== label) openDesktopMenuNow(label);
       return;
     }
-    // If opening from resting state, use 70ms intent debounce
     if (hoverTimerRef.current) clearTimeout(hoverTimerRef.current);
-    hoverTimerRef.current = setTimeout(() => {
-      openDesktopMenuNow(label);
-    }, 70);
+    hoverTimerRef.current = setTimeout(() => openDesktopMenuNow(label), 70);
   }, [openDesktopMenu, openDesktopMenuNow]);
 
   const handleNavLeave = useCallback(() => {
     if (hoverTimerRef.current) clearTimeout(hoverTimerRef.current);
     if (closeTimerRef.current) clearTimeout(closeTimerRef.current);
-    // 180ms grace window allowing cursor to travel between trigger and dropdown
-    closeTimerRef.current = setTimeout(() => {
-      setOpenDesktopMenu(null);
-    }, 180);
+    closeTimerRef.current = setTimeout(() => setOpenDesktopMenu(null), 180);
   }, []);
 
   const handlePanelEnter = useCallback(() => {
@@ -152,7 +146,7 @@ export function SiteHeader({ activeHref }: { activeHref?: string }) {
   }, []);
 
   return <>
-    <header className={`sticky top-0 z-40 w-full jshs-site-header ${isScrolled ? "is-scrolled shadow-sm" : "border-b border-[var(--jshs-border)] bg-white"}`}>
+    <header className={`sticky top-0 z-[var(--z-header)] w-full jshs-site-header ${isScrolled ? "is-scrolled" : ""}`}>
       <div className="jshs-header-inner">
         <Brand />
         <nav
@@ -180,40 +174,70 @@ export function SiteHeader({ activeHref }: { activeHref?: string }) {
             ) : null;
           })}
         </nav>
-        <div className="jshs-header-utilities"><Link href="/search" aria-label="搜尋網站" className="jshs-home-header-search"><SiteIcon name="search" size={19} /></Link><Link href="/account" aria-label="帳號" className="jshs-login-link"><SiteIcon name="account" size={18} /><span>{memberName || "登入"}</span></Link><button type="button" onClick={openDrawer} aria-label="開啟全站導覽" aria-expanded={drawerOpen} className="jshs-header-action jshs-header-menu-button grid place-items-center xl:hidden"><SiteIcon name="menu" size={23} /></button></div>
+        <div className="jshs-header-utilities">
+          <Link href="/search" aria-label="搜尋網站" className="jshs-home-header-search"><SiteIcon name="search" size={18} /></Link>
+          <Link href="/account" aria-label="帳號" className="jshs-login-link"><SiteIcon name="account" size={17} /><span>{memberName || "登入"}</span></Link>
+          <button type="button" onClick={openDrawer} aria-label="開啟全站導覽" aria-expanded={drawerOpen} className="jshs-header-action jshs-header-menu-button grid place-items-center xl:hidden"><SiteIcon name="menu" size={22} /></button>
+        </div>
       </div>
     </header>
 
     {openDesktopMenu ? (
-      <div
-        className="jshs-nav-desktop-backdrop"
-        onClick={closeDesktopMenus}
-        onMouseEnter={handleNavLeave}
-        aria-hidden="true"
-      />
+      <div className="jshs-nav-desktop-backdrop" onClick={closeDesktopMenus} onMouseEnter={handleNavLeave} aria-hidden="true" />
     ) : null}
 
-    {drawerOpen ? <div className="jshs-mobile-drawer-backdrop" onClick={closeDrawer} role="dialog" aria-modal="true" aria-label="全站導覽"><div className="jshs-mobile-drawer" onClick={(event) => event.stopPropagation()}><div className="jshs-drawer-grabber" aria-hidden="true" /><div className="jshs-mobile-drawer-head"><Brand /><button type="button" onClick={closeDrawer} aria-label="關閉全站導覽" className="jshs-close-action grid h-10 w-10 place-items-center"><SiteIcon name="close" size={21} /></button></div><div className="jshs-mobile-drawer-body"><Link href="/districts" onClick={closeDrawer} className="jshs-mobile-district-card"><span><small className="block jshs-muted-copy">就學區</small><b className="mt-1 block">{districtLabel}</b></span><span className="flex items-center gap-1 text-sm font-black">切換<SiteIcon name="chevron-right" size={16} /></span></Link><form action="/search" method="get" className="mt-4"><label className="jshs-mobile-search flex items-center gap-2 rounded-xl bg-[var(--jshs-muted-surface)] px-4"><SiteIcon name="search" size={19} /><span className="sr-only">搜尋內容與功能</span><input ref={searchRef} name="q" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="搜尋學校、會考、志願、資格…" className="w-full border-0 bg-transparent shadow-none" /></label></form>{query.trim() ? <div className="mt-5 grid gap-2">{results.map((item) => <NavMegaMenuItem key={item.id} item={{ label: item.title, href: item.href, description: `${item.category} · ${item.body}` }} onNavigate={closeDrawer} mobile theme="trust" />)}<Link href={`/search?q=${encodeURIComponent(query.trim())}`} onClick={closeDrawer} className="p-4 text-sm font-bold text-[var(--jshs-primary)] jshs-surface-card">查看完整搜尋結果 →</Link>{!results.length ? <p className="p-4 text-sm jshs-muted-copy">找不到相符內容，試試「中投志願序」、「超額比序」、「資訊科」或「官方簡章」。</p> : null}</div> : <section aria-labelledby="mobile-groups-title" className="mt-6"><div><p className="jshs-eyebrow">完整功能</p><h2 id="mobile-groups-title" className="mt-1 text-xl">依需求找工具</h2></div><div className="mt-4 grid gap-5">{mobileNavigation.map((item) => { const group = navigationGroups.get(item.label); return group ? <NavMobileAccordion key={item.label} item={item} group={group} onNavigate={closeDrawer} /> : null; })}</div></section>}</div></div></div> : null}
+    {drawerOpen ? (
+      <div className="jshs-mobile-drawer-backdrop" onClick={closeDrawer} role="dialog" aria-modal="true" aria-label="全站導覽">
+        <div className="jshs-mobile-drawer" onClick={(event) => event.stopPropagation()}>
+          <div className="jshs-drawer-grabber" aria-hidden="true" />
+          <div className="jshs-mobile-drawer-head">
+            <Brand />
+            <button type="button" onClick={closeDrawer} aria-label="關閉全站導覽" className="jshs-close-action grid h-10 w-10 place-items-center"><SiteIcon name="close" size={20} /></button>
+          </div>
+          <div className="jshs-mobile-drawer-body">
+            <Link href="/districts" onClick={closeDrawer} className="jshs-mobile-district-card">
+              <span><small className="block text-xs text-[var(--text-secondary)]">就學區</small><b className="mt-1 block">{districtLabel}</b></span>
+              <span className="flex items-center gap-1 text-sm font-bold">切換<SiteIcon name="chevron-right" size={16} /></span>
+            </Link>
+            <form action="/search" method="get" className="mt-5">
+              <label className="jshs-mobile-search flex items-center gap-2 rounded-xl bg-[var(--bg-subtle)] px-4">
+                <SiteIcon name="search" size={18} />
+                <span className="sr-only">搜尋內容與功能</span>
+                <input ref={searchRef} name="q" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="搜尋學校、會考、志願、資格…" className="w-full border-0 bg-transparent shadow-none" />
+              </label>
+            </form>
+            {query.trim() ? (
+              <div className="mt-5 grid gap-3">
+                {results.map((item) => (
+                  <NavMegaMenuItem key={item.id} item={{ label: item.title, href: item.href, description: `${item.category} · ${item.body}` }} onNavigate={closeDrawer} mobile theme="trust" />
+                ))}
+                <Link href={`/search?q=${encodeURIComponent(query.trim())}`} onClick={closeDrawer} className="p-4 text-sm font-bold text-[var(--brand-primary)] jshs-card">查看完整搜尋結果 →</Link>
+                {!results.length ? <p className="p-4 text-sm text-[var(--text-tertiary)]">找不到相符內容，試試「中投志願序」、「超額比序」、「資訊科」或「官方簡章」。</p> : null}
+              </div>
+            ) : (
+              <section aria-labelledby="mobile-groups-title" className="mt-7">
+                <div><p className="jshs-eyebrow">完整功能</p><h2 id="mobile-groups-title" className="mt-1 text-xl font-bold tracking-tight">依需求找工具</h2></div>
+                <div className="mt-5 grid gap-5">
+                  {mobileNavigation.map((item) => {
+                    const group = navigationGroups.get(item.label);
+                    return group ? <NavMobileAccordion key={item.label} item={item} group={group} onNavigate={closeDrawer} /> : null;
+                  })}
+                </div>
+              </section>
+            )}
+          </div>
+        </div>
+      </div>
+    ) : null}
 
-    <nav aria-label={`手機快速導覽：${mobileNavigation.map((item) => item.label).join("、")}`} className="mobile-bottom-nav fixed inset-x-0 bottom-0 z-50 grid grid-cols-5 px-1 pb-[max(8px,env(safe-area-inset-bottom))] pt-1.5 xl:hidden">
+    <nav aria-label={`手機快速導覽：${mobileNavigation.map((item) => item.label).join("、")}`} className="mobile-bottom-nav fixed inset-x-0 bottom-0 z-[var(--z-mobile-nav)] grid grid-cols-5 px-1 pb-[max(8px,var(--safe-bottom))] pt-1.5 xl:hidden">
       {mobileNavigation.slice(0, 5).map((item) => (
-        <Link
-          key={item.label}
-          href={navigationDestination(item)}
-          aria-current={activeHref === item.activeHref ? "page" : undefined}
-          className={`jshs-mobile-nav-item is-${item.tone || "trust"} ${activeHref === item.activeHref ? "is-active" : ""}`}
-        >
+        <Link key={item.label} href={navigationDestination(item)} aria-current={activeHref === item.activeHref ? "page" : undefined} className={`jshs-mobile-nav-item is-${item.tone || "trust"} ${activeHref === item.activeHref ? "is-active" : ""}`}>
           <NavIcon item={item} />
           <span>{item.label}</span>
         </Link>
       ))}
-      <button
-        type="button"
-        onClick={openDrawer}
-        aria-label="開啟更多功能選單"
-        aria-expanded={drawerOpen}
-        className={`jshs-mobile-nav-item ${drawerOpen ? "is-active" : ""}`}
-      >
+      <button type="button" onClick={openDrawer} aria-label="開啟更多功能選單" aria-expanded={drawerOpen} className={`jshs-mobile-nav-item ${drawerOpen ? "is-active" : ""}`}>
         <SiteIcon name="menu" size={24} />
         <span>更多</span>
       </button>

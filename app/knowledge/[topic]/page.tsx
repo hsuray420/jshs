@@ -38,7 +38,7 @@ export async function generateMetadata({ params }: { params: Promise<{ topic: st
 export default async function KnowledgeTopicPage({ params }: { params: Promise<{ topic: string }> }) {
   const { topic } = await params;
   const article = (await getPublishedGuideArticles()).find((item) => item.slug === topic) || guideArticles.find((item) => item.slug === topic);
-  if (article) return <main className="min-h-screen jshs-page-shell"><SiteHeader activeHref="/knowledge" /><CompactFeatureHero theme="guide" eyebrow={article.category} title={article.title} description={article.summary} illustration="admission-basics" /><GuideArticleDetail article={article} /><SiteFooter /></main>;
+  if (article) return <main className="min-h-screen jshs-page-shell sp-page"><SiteHeader activeHref="/knowledge" /><div className="sp-container"><header className="sp-header"><div className="sp-header-inner"><p className="sp-eyebrow">{article.category}</p><h1 className="sp-title">{article.title}</h1><p className="sp-description">{article.summary}</p></div></header><div className="sp-content"><GuideArticleDetail article={article} /></div></div><SiteFooter /></main>;
   const destination = legacyRedirects[topic];
   if (destination) redirect(destination);
   const page = getGuideTopic(topic);
@@ -54,5 +54,5 @@ export default async function KnowledgeTopicPage({ params }: { params: Promise<{
       interestQuiz = undefined;
     }
   }
-  return <main className="min-h-screen jshs-page-shell"><SiteHeader activeHref="/knowledge" /><CompactFeatureHero theme="guide" eyebrow="升學指南" title={page.title} description={page.description} illustration={illustration} /><KnowledgeTopicWorkspace topic={topic as Exclude<Topic, "groups">} isMember={Boolean(await getMemberSession())} interestQuiz={interestQuiz} /><SiteFooter /></main>;
+  return <main className="min-h-screen jshs-page-shell sp-page"><SiteHeader activeHref="/knowledge" /><div className="sp-container"><header className="sp-header"><div className="sp-header-inner"><p className="sp-eyebrow">升學指南</p><h1 className="sp-title">{page.title}</h1><p className="sp-description">{page.description}</p></div></header><div className="sp-content"><CompactFeatureHero theme="guide" eyebrow="升學指南" title={page.title} description={page.description} illustration={illustration} /><KnowledgeTopicWorkspace topic={topic as Exclude<Topic, "groups">} isMember={Boolean(await getMemberSession())} interestQuiz={interestQuiz} /></div></div><SiteFooter /></main>;
 }

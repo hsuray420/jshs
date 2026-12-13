@@ -1,0 +1,23 @@
+/* ==========================================================================
+   components/css/footer.css — 統一頁尾樣式
+   設計系統：public/design-tokens.css
+   ========================================================================== */
+
+/* --- Footer --- */
+.jshs-section footer,
+footer.jshs-section,
+.jshs-site-footer {
+  border-top: 1px solid var(--border-light);
+  background: var(--bg-elevated);
+  margin-top: var(--space-16);
+}
+footer .jshs-container,
+.jshs-section footer > .jshs-container {
+  max-width: var(--content-max);
+  padding-inline: var(--page-gutter);
+}
+.jshs-nav-mega-footer {
+  border-top: 1px solid #E8EDF3;
+  margin-top: var(--space-4);
+  padding-top: var(--space-3);
+}

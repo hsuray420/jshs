@@ -310,38 +310,35 @@ export function AdminSegmentedConsole({
   };
 
   return (
-    <div className="space-y-6">
-      {/* 1. Apple Minimalist Overview Bar with AI Assistant Toggle & Reports */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-3 border-b border-slate-200/80">
+    <div className="admin-segmented-console space-y-6">
+      {/* 1. Overview bar with AI Assistant Toggle & Reports */}
+      <div className="admin-overview-bar">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900 m-0">
+          <h1 className="text-2xl font-bold tracking-tight text-[var(--text-primary)] m-0">
             高中職就學指南 · 資料中控台
           </h1>
-          <p className="text-slate-500 text-xs sm:text-sm mt-1 mb-0">
+          <p className="text-[var(--text-secondary)] text-xs sm:text-sm mt-1 mb-0">
             全站精準 6 大分類 100% 來自真實 CSV。點擊「前往 GitHub 編輯 CSV ↗」線上 Commit 觸發自動發布。
           </p>
         </div>
 
         {/* Global D1 Switches & Badges */}
-        <div className="flex flex-wrap items-center gap-3">
+        <div className="admin-overview-actions">
           {/* AI Assistant Switch (D1 Persistent) - Single High-Contrast Capsule */}
           <button
             type="button"
             disabled={togglingAi}
             onClick={handleToggleAiAssistant}
-            className={`px-3.5 py-1.5 rounded-full text-xs transition flex items-center gap-2 cursor-pointer shadow-2xs disabled:opacity-50 ${
-              aiEnabled
-                ? "bg-emerald-100 text-emerald-900 border border-emerald-300 font-bold hover:bg-emerald-200"
-                : "bg-white text-slate-700 border border-slate-300 font-medium hover:bg-slate-100"
+            className={`admin-toggle flex items-center gap-2 cursor-pointer disabled:opacity-50 ${
+              aiEnabled ? "admin-toggle--on" : "admin-toggle--off"
             }`}
             title={aiEnabled ? "點擊將全站右下角 AI 小助手隱藏" : "點擊將全站右下角 AI 小助手開啟顯示"}
             aria-label="切換 AI 小助手顯示狀態"
           >
-            <span
-              className={`w-2 h-2 rounded-full inline-block ${
-                aiEnabled ? "bg-emerald-600 animate-pulse" : "bg-slate-400"
-              }`}
-            />
+            <input type="checkbox" checked={aiEnabled} onChange={() => {}} readOnly />
+            <span className="admin-toggle-track">
+              <span className="admin-toggle-thumb" />
+            </span>
             <span>
               {aiEnabled
                 ? "🤖 AI 小助手：已開啟 (全站顯示)"
@@ -357,11 +354,11 @@ export function AdminSegmentedConsole({
                 document.getElementById("data-reports-section")?.scrollIntoView({ behavior: "smooth" });
               }, 60);
             }}
-            className="px-3.5 py-1.5 rounded-full text-xs font-semibold text-slate-700 bg-white border border-slate-200 hover:bg-slate-50 transition shadow-2xs flex items-center gap-1.5 cursor-pointer"
+            className="admin-btn admin-btn--outline"
           >
             <span>🚨 使用者勘誤回報</span>
             {dataReportsCount > 0 ? (
-              <span className="px-1.5 py-0.2 rounded-full bg-amber-100 text-amber-800 text-[10px] font-bold">
+              <span className="admin-badge admin-badge--available">
                 {dataReportsCount}
               </span>
             ) : null}
@@ -389,12 +386,11 @@ export function AdminSegmentedConsole({
         </div>
       )}
 
-      {/* 2. Apple Segmented Control: 精準 6 大分類 (支援手機單行慣性滑動，無裁切) */}
-      <div className="flex justify-start sm:justify-center overflow-x-auto w-full pb-1" style={{ WebkitOverflowScrolling: "touch", scrollbarWidth: "none" }}>
+      {/* 2. Segmented Control: 6 大功能分類切換 */}
+      <div className="flex justify-start sm:justify-center overflow-x-auto w-full pb-1">
         <nav
           aria-label="6 大功能分類切換"
-          className="inline-flex p-1.5 rounded-2xl bg-slate-200/80 border border-slate-300/70 shadow-inner gap-1 max-w-full overflow-x-auto shrink-0"
-          style={{ WebkitOverflowScrolling: "touch", scrollbarWidth: "none" }}
+          className="admin-segmented-nav"
         >
           {ADMIN_CATEGORIES.map((cat) => {
             const isSelected = activeTab === cat.id;
@@ -403,21 +399,11 @@ export function AdminSegmentedConsole({
                 key={cat.id}
                 type="button"
                 onClick={() => handleCategoryChange(cat.id)}
-                className={`px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all duration-200 whitespace-nowrap flex items-center gap-1.5 cursor-pointer ${
-                  isSelected
-                    ? "bg-white text-slate-900 shadow-sm"
-                    : "text-slate-600 hover:text-slate-900"
-                }`}
+                className={`admin-segmented-item ${isSelected ? "admin-segmented-item--active" : ""}`}
               >
                 <span>{cat.emoji}</span>
                 <span>{cat.label}</span>
-                <span
-                  className={`text-[10px] px-2 py-0.5 rounded-full font-bold ${
-                    isSelected
-                      ? "bg-blue-50 text-blue-700"
-                      : "bg-slate-300/60 text-slate-600"
-                  }`}
-                >
+                <span className="admin-badge">
                   {cat.badge}
                 </span>
               </button>

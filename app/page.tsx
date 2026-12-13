@@ -1,17 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { SchoolMedia } from "@/components/school-media";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
-import { SiteIcon } from "@/components/site-icons";
-import { getSchoolCardName } from "@/lib/school-card-name";
 import { HomeUnifiedSearch } from "@/components/HomeUnifiedSearch";
 import { HomeQuickActions } from "@/components/HomeQuickActions";
 import { HomeTrustBar } from "@/components/HomeTrustBar";
 import { HomePopularSchoolsByDistrict } from "@/components/HomePopularSchoolsByDistrict";
 import { HomeFeatureDeepDive } from "@/components/HomeFeatureDeepDive";
 import { HomeScheduleUpdates } from "@/components/HomeScheduleUpdates";
-import { getSchoolSearchIndex } from "@/lib/school-search-index";
 import { SITE_NAME } from "@/lib/brand";
 
 const homeTitle = `${SITE_NAME} — 全國國中升學資訊與免試志願試算平台`;
@@ -35,68 +31,65 @@ export const metadata: Metadata = {
   },
 };
 
-const featuredCodes = ["353301", "353303", "330301", "353302"];
-
 export default function HomePage() {
-  const schools = getSchoolSearchIndex();
-  const featured = featuredCodes.map((code) => schools.find((school) => school.code === code)).filter(Boolean);
-
   return (
-    <main className="jshs-v2-home min-h-screen">
+    <main className="min-h-screen jshs-page-shell">
       <SiteHeader activeHref="/" />
 
-      {/* Hero Stage with Apple Morning Dawn Lighting */}
-      <section className="jshs-v2-hero" aria-labelledby="home-hero-title">
-        <div className="jshs-v2-container jshs-v2-hero-content">
-          <div className="jshs-v2-hero-copy">
-            <div className="jshs-home-badge">
+      {/* P1: Hero Section */}
+      <section className="jshs-hero-section" aria-labelledby="home-hero-title">
+        <div className="jshs-container jshs-hero-content">
+          <div className="jshs-hero-copy">
+            <div className="jshs-hero-eyebrow">
               <span className="jshs-badge-dot" aria-hidden="true" />
-              <p className="jshs-home-eyebrow">116 學年度升學資訊 · 官方資料整理</p>
+              <span>116 學年度升學資訊 · 官方資料整理</span>
             </div>
 
-            <h1 id="home-hero-title">
+            <h1 id="home-hero-title" className="jshs-hero-title">
               找到屬於你的下一站。
             </h1>
 
-            <p className="jshs-home-lead">
-              探索高中、高職與五專，<br />
-              從認識學校開始，找到適合自己的方向。
+            <p className="jshs-hero-lead">
+              探索高中、高職與五專，從認識學校開始，找到適合自己的方向。
             </p>
 
-            <HomeUnifiedSearch />
-
-            <HomeQuickActions />
+            <div className="jshs-hero-search-wrapper">
+              <HomeUnifiedSearch />
+            </div>
 
             <div className="jshs-hero-actions">
-              <Link href="/schools" className="jshs-v2-all-schools">
+              <Link href="/schools" className="jshs-btn jshs-btn-primary jshs-btn-lg">
                 瀏覽所有學校 <span aria-hidden="true">→</span>
               </Link>
-              <span className="jshs-hero-divider" aria-hidden="true">·</span>
-              <Link href="/districts" className="jshs-hero-district-link">
-                查看 15 就學區總覽
-              </Link>
-              <span className="jshs-hero-divider" aria-hidden="true">·</span>
-              <Link href="/planner" className="jshs-hero-district-link">
-                模擬志願選填
-              </Link>
-              <span className="jshs-hero-divider" aria-hidden="true">·</span>
-              <Link href="/scores" className="jshs-hero-district-link">
+              <Link href="/scores" className="jshs-btn jshs-btn-quiet">
                 會考成績分析
+              </Link>
+              <Link href="/planner" className="jshs-btn jshs-btn-quiet">
+                模擬志願選填
               </Link>
             </div>
           </div>
+
+          <div className="jshs-hero-image-wrap" aria-hidden="true">
+            <div className="jshs-hero-image" />
+          </div>
         </div>
-        <div className="jshs-v2-hero-image" aria-hidden="true" />
       </section>
 
-      {/* P2: Feature Deep-dive Strips - 3 alternating strips */}
+      {/* P2: Quick Actions — 高頻升學工具 */}
+      <HomeQuickActions />
+
+      {/* P3: Feature Deep Dive — 三大核心工具 */}
       <HomeFeatureDeepDive />
 
-      {/* P2: Popular Schools by District Filter - replaces static popular schools */}
+      {/* P4: Popular Schools by District — 探索學校 */}
       <HomePopularSchoolsByDistrict />
 
-      {/* P3: Schedule & Updates Section */}
+      {/* P5: Schedule & Updates — 升學日程 */}
       <HomeScheduleUpdates />
+
+      {/* P6: Trust & Authority — 資料與信任 */}
+      <HomeTrustBar />
 
       <SiteFooter />
     </main>

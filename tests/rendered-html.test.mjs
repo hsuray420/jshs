@@ -19,7 +19,7 @@ test("root route is the canonical public homepage", async () => {
   const [page, ai] = await Promise.all([readFile(appPageUrl, "utf8"), readFile(homeAiUrl, "utf8")]);
 
   assert.match(page, /canonical:\s*"\/"/);
-  assert.match(page, /jshs-v2-home/);
+  assert.match(page, /找到屬於你的下一站/);
   // The Canonical homepage now exposes the shared assistant through the site shell;
   // the retired inline HomeAiPanel is intentionally not part of this route.
   assert.match(ai, /\/api\/assistant/);
@@ -123,23 +123,23 @@ test("homepage and district guide share the JSHS Design System V1 token system",
   ]);
 
   assert.match(tokens, /--bg-page:\s*#F7F9FC/i);
-  assert.match(tokens, /--bg-subtle:\s*#F7F9FC/i);
+  assert.match(tokens, /--bg-subtle:\s*#F1F5F9/i);
   assert.match(tokens, /--text-primary:\s*#172033/i);
   assert.match(tokens, /--text-secondary:\s*#475569/i);
   assert.match(tokens, /--border-light:\s*#E7EAF0/i);
-  assert.match(tokens, /--brand-primary:\s*#1A73E8/i);
+  assert.match(tokens, /--brand-primary:\s*#2563EB/i);
   assert.match(tokens, /--success:\s*#34A853/i);
-  assert.match(tokens, /--brand-tint:\s*#EAF2FE/i);
+  assert.match(tokens, /--brand-tint:\s*#EFF6FF/i);
   assert.match(tokens, /--jshs-space-1:\s*4px/i);
   assert.match(tokens, /--radius-lg:\s*16px/i);
   assert.doesNotMatch(tokens, /organic-radius|#FDFCF8|#5D7052|#C18C5D/i);
   assert.doesNotMatch(globalCss, /main\.min-h-screen > section\s*\{[^}]*min-height:\s*100vh/s);
   assert.match(globalCss, /@import url\("\/design-tokens\.css"\)/);
   assert.match(globalCss, /font-family:\s*var\(--font-system\)/);
-  assert.match(tokens, /--font-system:\s*"Noto Sans TC",\s*Inter,\s*"PingFang TC",\s*"Microsoft JhengHei"/);
+  assert.match(tokens, /--font-system:\s*"Noto Sans TC",\s*"PingFang TC",\s*"Microsoft JhengHei"/);
   assert.match(globalCss, /\.jshs-surface-card/);
-  assert.match(globalCss, /\.jshs-button-primary/);
-  assert.match(globalCss, /\.jshs-input/);
+  assert.match(tokens, /\.jshs-button-primary/);
+  assert.match(tokens, /\.jshs-input/);
   assert.doesNotMatch(globalCss, /fonts\.googleapis|Fraunces|Nunito|body::before|mix-blend-mode|organic/i);
   assert.match(districtGuide, /href="\/design-tokens\.css"/);
   assert.match(districtGuide, /href="guide\.css\?v=20260814-4"/);

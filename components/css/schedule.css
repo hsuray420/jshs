@@ -1,0 +1,24 @@
+/* ==========================================================================
+   components/css/schedule.css — 升學日程頁面樣式
+   設計系統：public/design-tokens.css
+   ========================================================================== */
+
+.jshs-schedule-page {
+  padding-block: var(--space-16);
+  background: var(--bg-page);
+}
+.jshs-schedule-grid {
+  display: grid;
+  gap: var(--space-8);
+  grid-template-columns: 1fr 320px;
+  margin-top: var(--space-8);
+  max-width: var(--content-wide-max);
+  margin-inline: auto;
+  padding-inline: var(--page-gutter);
+}
+@media (max-width: 1023px) {
+  .jshs-schedule-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 760px) {
+  .jshs-schedule-grid { padding-inline: var(--space-4); }
+}

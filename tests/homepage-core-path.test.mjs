@@ -10,7 +10,7 @@ test("homepage exposes canonical task routes and the AI workspace", async () => 
   assert.match(scoreRegistry, /"href": "\/scores\/admission"/);
   assert.match(scoreRegistry, /"area": "mock"/);
   assert.match(await readSource("app/scores/mock/page.tsx"), /MockExamWorkspace/);
-  assert.match(home, /jshs-v2-home/);
+  assert.match(home, /找到屬於你的下一站/);
   assert.match(home, /\/schools/);
   assert.match(home, /\/planner/);
   // The canonical home reference replaces the legacy inline AI panel with the

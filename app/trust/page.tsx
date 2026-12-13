@@ -22,9 +22,26 @@ const sections = [
 ] as const;
 
 export default function TrustPage() {
-  return <main className="min-h-screen jshs-page-shell"><SiteHeader activeHref="/trust" /><FeatureHero theme="trust" eyebrow="資料與信任" title="資料與信任" description="查看來源、年度、更新狀態與可使用範圍；正式權益仍以官方公告為準。" illustration="trust" /><TrustStatus /><section className="mx-auto w-[min(1120px,calc(100%-32px))] py-10"><div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{sections.map(([slug, title, body]) => <Link key={slug} href={`/trust/${slug}`} className="p-5 jshs-surface-card"><span className="jshs-chip">信任說明</span><h2 className="mt-3 text-lg">{title}</h2><p className="mt-2 text-sm leading-6 jshs-muted-copy">{body}</p><span className="mt-4 block text-sm text-[var(--jshs-primary)]">前往說明 →</span></Link>)}</div></section><SiteFooter /></main>;
+  return (
+    <main className="min-h-screen jshs-page-shell">
+      <SiteHeader activeHref="/trust" />
+      <FeatureHero theme="trust" eyebrow="資料與信任" title="資料與信任" description="查看來源、年度、更新狀態與可使用範圍；正式權益仍以官方公告為準。" illustration="trust" />
+      <TrustStatus />
+      <section className="jshs-trust-grid">
+        {sections.map(([slug, title, body]) => (
+          <Link key={slug} href={`/trust/${slug}`} className="jshs-trust-card">
+            <span className="jshs-chip jshs-badge-outline">信任說明</span>
+            <h2 className="mt-3 text-lg">{title}</h2>
+            <p className="mt-2 text-sm leading-6 jshs-muted-copy">{body}</p>
+            <span className="mt-4 block text-sm font-semibold text-[var(--brand-primary)]">前往說明 →</span>
+          </Link>
+        ))}
+      </section>
+      <SiteFooter />
+    </main>
+  );
 }
 
 function TrustStatus() {
-  return <section className="mx-auto w-[min(1120px,calc(100%-32px))] pt-8"><div className="grid gap-3 md:grid-cols-3"><article className="p-5 jshs-surface-card"><SourceBadge sourceType="jshs_curated" /><h2 className="mt-3 text-lg">{SERVICE_YEAR} 服務年度</h2><p className="mt-2 text-sm leading-6 jshs-muted-copy">目前狀態：{VERIFICATION_STATUS === "awaiting_116_official_release" ? "116 正式規則待公告" : "已校核"}。</p></article><article className="p-5 jshs-surface-card"><SourceBadge sourceType="official_based_calculation" /><h2 className="mt-3 text-lg">規則來源年度</h2><p className="mt-2 text-sm leading-6 jshs-muted-copy">目前試算暫依 {SOURCE_ACADEMIC_YEAR} 學年度官方規則，不將來源年度改寫成 116。</p></article><article className="p-5 jshs-surface-card"><SourceBadge sourceType="jshs_estimated" /><h2 className="mt-3 text-lg">15 區資料狀態</h2><p className="mt-2 text-sm leading-6 jshs-muted-copy">每個就學區的能力與來源限制，都可在建置進度中查看。</p></article></div><div className="mt-4 flex flex-wrap gap-2" aria-label="資料狀態定義"><span className="jshs-chip">🟢 官方確認</span><span className="jshs-chip">🟡 多來源整理</span><span className="jshs-chip">🔵 使用者提供</span><span className="jshs-chip">⚪ 尚待確認</span></div></section>;
+  return <section className="mx-auto w-[min(1120px,calc(100%-32px))] pt-8"><div className="grid gap-3 md:grid-cols-3"><article className="p-5 jshs-surface-card"><SourceBadge sourceType="jshs_curated" /><h2 className="mt-3 text-lg">{SERVICE_YEAR} 服務年度</h2><p className="mt-2 text-sm leading-6 jshs-muted-copy">目前狀態：{VERIFICATION_STATUS === "awaiting_116_official_release" ? "116 正式規則待公告" : "已校核"}。</p></article><article className="p-5 jshs-surface-card"><SourceBadge sourceType="official_based_calculation" /><h2 className="mt-3 text-lg">規則來源年度</h2><p className="mt-2 text-sm leading-6 jshs-muted-copy">目前試算暫依 {SOURCE_ACADEMIC_YEAR} 學年度官方規則，不將來源年度改寫成 116。</p></article><article className="p-5 jshs-surface-card"><SourceBadge sourceType="jshs_estimated" /><h2 className="mt-3 text-lg">15 區資料狀態</h2><p className="mt-2 text-sm leading-6 jshs-muted-copy">每個就學區的能力與來源限制，都可在建置進度中查看。</p></article></div><div className="mt-4 flex flex-wrap gap-3" aria-label="資料狀態定義"><span className="jshs-chip jshs-badge-outline" style={{ borderColor: "var(--success)", color: "var(--success-on-tint)" }}>官方確認</span><span className="jshs-chip jshs-badge-outline" style={{ borderColor: "var(--warning)", color: "var(--warning-on-tint)" }}>多來源整理</span><span className="jshs-chip jshs-badge-outline" style={{ borderColor: "var(--brand-primary)", color: "var(--brand-on-tint)" }}>使用者提供</span><span className="jshs-chip jshs-badge-outline" style={{ borderColor: "var(--border-light)", color: "var(--text-tertiary)" }}>尚待確認</span></div></section>;
 }

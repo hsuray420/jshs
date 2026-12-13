@@ -17,16 +17,17 @@ function contrast(first, second) {
 }
 
 test("shared navigation keeps account access, 44px targets, and Escape dismissal", async () => {
-  const [header, css] = await Promise.all([read("components/site-header.tsx"), read("app/globals.css")]);
+  const [header, css, headerCss] = await Promise.all([read("components/site-header.tsx"), read("app/globals.css"), read("components/css/header.css")]);
   assert.match(header, /event\.key === "Escape"[^}]*closeDrawer\(\)/s);
   assert.match(header, /href="\/account"[^>]*aria-label="帳號"/);
   assert.doesNotMatch(css, /a\[aria-label="帳號"\]\s*\{\s*display:\s*none/);
-  assert.match(css, /@media \(max-width:359px\)[^{]*\{[^}]*\.jshs-site-header \.jshs-home-header-search \{ display:none; \}/s);
-  assert.match(css, /\.jshs-home-header-search,\.jshs-login-link\s*\{[^}]*min-height:44px/s);
-  assert.match(css, /\.jshs-home-header-search\s*\{[^}]*width:44px/s);
-  assert.match(css, /\.jshs-login-link > svg\s*\{[^}]*flex:0 0 auto/s);
-  assert.match(css, /@media \(max-width:1199px\)\s*\{[\s\S]*?\.jshs-desktop-nav\s*\{\s*display:none !important;/s);
-  assert.match(css, /\.jshs-v2-home \.jshs-v2-search button\s*\{[^}]*height:44px[^}]*width:44px/s);
+  assert.match(headerCss, /@media \(max-width:359px\)[^{]*\{[^}]*\.jshs-site-header \.jshs-home-header-search \{ display:none; \}/s);
+  assert.match(headerCss, /\.jshs-home-header-search\s*\{[^}]*min-height:44px/s);
+  assert.match(headerCss, /\.jshs-login-link\s*\{[^}]*min-height:44px/s);
+  assert.match(headerCss, /\.jshs-home-header-search\s*\{[^}]*width:44px/s);
+  assert.match(headerCss, /\.jshs-login-link > svg\s*\{[^}]*flex:0 0 auto/s);
+  assert.match(headerCss, /@media\s*\(max-width:1199px\)\s*\{[\s\S]*?\.jshs-desktop-nav\s*\{[^}]*display:\s*none !important;/s);
+  assert.match(headerCss, /\.jshs-home-header-search\s*\{[^}]*height:44px[^}]*width:44px/s);
 });
 
 test("calculator first render is deterministic before local storage hydration", async () => {
@@ -54,9 +55,9 @@ test("not-found page retains the shared site shell", async () => {
 });
 
 test("feature actions and school metadata meet audited contrast and target thresholds", async () => {
-  const [css, schoolCss] = await Promise.all([read("app/globals.css"), read("components/schools-v2.css")]);
-  const score = css.match(/\.jshs-feature-score\s*\{\s*--brand-primary:\s*(#[\da-f]{6})/i)?.[1];
-  const planner = css.match(/\.jshs-feature-planner\s*\{\s*--brand-primary:\s*(#[\da-f]{6})/i)?.[1];
+  const [css, schoolCss] = await Promise.all([read("public/design-tokens.css"), read("components/schools-v2.css")]);
+  const score = css.match(/--theme-analytics-primary:\s*(#[\da-f]{6})/i)?.[1];
+  const planner = css.match(/--theme-planner-primary:\s*(#[\da-f]{6})/i)?.[1];
   assert.ok(score && contrast(score, "#ffffff") >= 4.5, "score action color must contrast with white");
   assert.ok(planner && contrast(planner, "#ffffff") >= 4.5, "planner action color must contrast with white");
   assert.match(schoolCss, /\.sv-place\s*\{\s*color:\s*#526b86/i);

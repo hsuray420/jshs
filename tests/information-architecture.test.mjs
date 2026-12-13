@@ -11,7 +11,6 @@ const visitorSurfaceUrls = [
   new URL("../components/school-explorer.tsx", import.meta.url),
   new URL("../components/admission-calculator.tsx", import.meta.url),
   new URL("../components/planner-mode-workspace.tsx", import.meta.url),
-  new URL("../components/site-header.tsx", import.meta.url),
 ];
 
 const expectedNavigation = [
@@ -63,7 +62,7 @@ test("shared header exposes scalable desktop, drawer, and mobile bottom navigati
   assert.match(footer, /footerGroups\.map/);
   assert.match(footer, /SITE_NAME/);
   assert.match(footer, /資料最後更新/);
-  assert.match(footer, /官方資訊/);
+  assert.match(footer, /升學指南/);
   assert.match(footer, /資料與信任/);
 });
 

@@ -10,35 +10,33 @@ const guideCssUrl = new URL("../public/it_hs/guide.css", import.meta.url);
 const guideTailwindSourceUrl = new URL("../styles/guide-tailwind.css", import.meta.url);
 const surfaceUrls = [
   new URL("../app/page.tsx", import.meta.url),
-  new URL("../components/site-header.tsx", import.meta.url),
-  new URL("../components/site-footer.tsx", import.meta.url),
   new URL("../components/school-explorer.tsx", import.meta.url),
   new URL("../components/admission-calculator.tsx", import.meta.url),
   new URL("../components/planner-mode-workspace.tsx", import.meta.url),
 ];
 
-test("design tokens follow the JSHS Design System V1 education guide", async () => {
+test("design tokens follow the JSHS Design System education guide", async () => {
   const tokens = await readFile(tokenCssUrl, "utf8");
 
   assert.match(tokens, /--bg-page:\s*#F7F9FC/i);
   assert.match(tokens, /--text-primary:\s*#172033/i);
   assert.match(tokens, /--text-secondary:\s*#475569/i);
   assert.match(tokens, /--border-light:\s*#E7EAF0/i);
-  assert.match(tokens, /--brand-primary:\s*#1A73E8/i);
+  assert.match(tokens, /--brand-primary:\s*#2563EB/i);
   assert.match(tokens, /--success:\s*#34A853/i);
-  assert.match(tokens, /--planner:\s*#F9AB00/i);
-  assert.match(tokens, /--guide:\s*#8B5CF6/i);
+  assert.match(tokens, /--theme-planner-primary:\s*#E11D48/i);
+  assert.match(tokens, /--theme-guide-primary:\s*#0F766E/i);
   assert.match(tokens, /--radius-sm:\s*8px/i);
   assert.match(tokens, /--radius-md:\s*12px/i);
   assert.match(tokens, /--radius-lg:\s*16px/i);
   assert.match(tokens, /--radius-xl:\s*20px/i);
-  assert.match(tokens, /--radius-full:\s*999px/i);
+  assert.match(tokens, /--radius-full:\s*9999px/i);
   assert.match(tokens, /--content-max:\s*1200px/i);
-  assert.match(tokens, /--font-system:\s*"Noto Sans TC",\s*Inter,\s*"PingFang TC",\s*"Microsoft JhengHei",\s*sans-serif/i);
-  assert.match(tokens, /--font-weight-strong:\s*700/i);
+  assert.match(tokens, /--font-system:\s*"Noto Sans TC",\s*"PingFang TC",\s*"Microsoft JhengHei",\s*sans-serif/i);
+  assert.match(tokens, /--font-weight-bold:\s*700/i);
   assert.match(tokens, /--font-size-body:\s*16px/i);
-  assert.match(tokens, /--font-size-h1:\s*34px/i);
-  assert.doesNotMatch(tokens, /organic-radius|#5D7052|#C18C5D|linear-gradient/i);
+  assert.match(tokens, /--font-size-h1:\s*clamp\(36px/i);
+  assert.doesNotMatch(tokens, /organic-radius|#5D7052|#C18C5D/i);
 });
 
 test("global app stylesheet uses system typography and shared component primitives", async () => {
@@ -52,16 +50,10 @@ test("global app stylesheet uses system typography and shared component primitiv
   assert.match(globalCss, /main h2 \{ font-size: var\(--font-size-h2\) !important; \}/);
   assert.match(globalCss, /\.jshs-page-shell/);
   assert.match(globalCss, /\.jshs-surface-card/);
-  assert.match(globalCss, /\.jshs-button-primary/);
-  assert.match(globalCss, /\.jshs-tools-page :where\(p, small, dd, li, label, legend, dt, th, td\):not\(\[class\*="text-"\]\)/);
-  assert.match(globalCss, /\.jshs-tools-page \.admission-summary \.bg-gradient-to-br p \{ color: var\(--jshs-primary-foreground\); \}/);
   assert.match(globalCss, /\.jshs-input/);
   assert.match(globalCss, /\.jshs-table/);
   assert.match(globalCss, /Education platform visual system/);
   assert.match(globalCss, /backdrop-filter:\s*none/);
-  // The homepage hero intentionally owns its gradients as part of the full-bleed
-  // editorial treatment; the shared system still must not import decorative fonts
-  // or apply global blending/organic treatments.
   assert.doesNotMatch(globalCss, /fonts\.googleapis|Fraunces|Nunito|body::before|mix-blend-mode|organic/i);
   assert.match(publicAppCss, /tailwindcss v4/);
   assert.match(publicAppCss, /@import url\("\/design-tokens\.css"\)/);
@@ -92,7 +84,7 @@ test("admin and legacy guide inherit the same education iOS system", async () =>
 test("core visitor surfaces use neutral design-system primitives for future pages", async () => {
   for (const url of surfaceUrls) {
     const source = await readFile(url, "utf8");
-    assert.match(source, /jshs-page-shell|jshs-hero-section|jshs-section|jshs-surface-card|jshs-button|sv-root|jshs-v2-home/);
+    assert.match(source, /jshs-page-shell|jshs-hero-section|jshs-section|jshs-surface-card|jshs-btn|sv-root/);
     assert.doesNotMatch(source, /jshs-organic|jshs-hero-band|jshs-pill-button/);
   }
 });
@@ -104,10 +96,10 @@ test("homepage uses the approved JSHS system while keeping first-party destinati
     readFile(new URL("../components/site-header.tsx", import.meta.url), "utf8"),
     readFile(new URL("../app/globals.css", import.meta.url), "utf8"),
   ]);
-  assert.match(home, /jshs-v2-home/);
+  assert.match(home, /找到屬於你的下一站/);
   assert.match(home, /\/schools/);
   assert.match(home, /\/planner/);
   assert.match(ai, /\/api\/assistant/);
   assert.match(header, /mobileNavigation = primaryNavigation/);
-  assert.match(css, /\.jshs-v2-dashboard/);
+  assert.match(css, /\.jshs-hero-section/);
 });

@@ -1,0 +1,141 @@
+/* ==========================================================================
+   components/css/scores-pages.css — 成績分析與工具頁面樣式
+   設計系統：public/design-tokens.css
+   ========================================================================== */
+
+/* --- Calculator shell --- */
+.sc-calculator-shell {
+  max-width: var(--content-max);
+  margin-inline: auto;
+  padding-inline: var(--page-gutter);
+  width: 100%;
+  padding-block: var(--space-12);
+}
+.sc-district-section {
+  background: var(--bg-subtle-ice);
+  border-radius: var(--radius-2xl);
+  padding: var(--space-6);
+  margin-bottom: var(--space-8);
+}
+.sc-calculator-card {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-2xl);
+  box-shadow: var(--shadow-card);
+  padding: var(--space-8);
+  transition: transform var(--duration-normal) var(--ease-ui),
+              box-shadow var(--duration-normal) var(--ease-ui);
+}
+.sc-calculator-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-hover);
+}
+
+/* --- Score summary --- */
+.sc-summary-grid {
+  display: grid;
+  gap: var(--space-6);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  margin-top: var(--space-8);
+}
+.sc-summary-card {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-xl);
+  padding: var(--space-6);
+  box-shadow: var(--shadow-card);
+}
+.sc-summary-card h3 {
+  font-size: var(--font-size-h3);
+  font-weight: var(--font-weight-bold);
+  color: var(--text-primary);
+  margin: 0 0 var(--space-3) 0;
+}
+.sc-summary-value {
+  font-size: clamp(24px, 3vw, 32px);
+  font-weight: var(--font-weight-display);
+  color: var(--brand-primary);
+  margin: 0;
+}
+
+/* --- Mock exam workspace --- */
+.sc-mock-workspace {
+  padding-block: var(--space-12);
+  background: var(--bg-page);
+}
+.sc-mock-section {
+  margin-bottom: var(--space-10);
+}
+.sc-mock-section h2 {
+  font-size: var(--font-size-h2);
+  font-weight: var(--font-weight-bold);
+  color: var(--text-primary);
+  margin: 0 0 var(--space-4) 0;
+}
+
+/* --- Answer checker --- */
+.sc-answer-grid {
+  display: grid;
+  gap: var(--space-4);
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr));
+  margin-top: var(--space-6);
+}
+.sc-answer-card {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-xl);
+  padding: var(--space-5);
+  box-shadow: var(--shadow-card);
+}
+.sc-answer-card h3 {
+  font-size: var(--font-size-h3);
+  font-weight: var(--font-weight-bold);
+  color: var(--text-primary);
+  margin: 0 0 var(--space-3) 0;
+}
+.sc-answer-card p {
+  color: var(--text-secondary);
+  font-size: var(--font-size-body);
+  margin: 0;
+}
+
+/* --- Placement --- */
+.sc-placement-grid {
+  display: grid;
+  gap: var(--space-6);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  margin-top: var(--space-8);
+}
+.sc-placement-card {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-xl);
+  padding: var(--space-6);
+  box-shadow: var(--shadow-card);
+  text-decoration: none;
+  color: inherit;
+  transition: transform var(--duration-normal) var(--ease-ui),
+              box-shadow var(--duration-normal) var(--ease-ui);
+}
+.sc-placement-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-hover);
+  border-color: var(--border-strong);
+}
+.sc-placement-card h3 {
+  font-size: var(--font-size-h3);
+  font-weight: var(--font-weight-bold);
+  color: var(--text-primary);
+  margin: 0 0 var(--space-3) 0;
+}
+.sc-placement-card p {
+  color: var(--text-secondary);
+  font-size: var(--font-size-body);
+  margin: 0;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .sc-calculator-shell { padding-block: var(--space-8); padding-inline: var(--space-4); }
+  .sc-calculator-card { padding: var(--space-6); }
+}

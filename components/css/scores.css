@@ -1,0 +1,183 @@
+/* ==========================================================================
+   components/css/scores.css — 成績分析頁面樣式
+   設計系統：public/design-tokens.css
+   ========================================================================== */
+
+/* Score feature entry (hero section of /scores) */
+.jshs-score-entry {
+  background: var(--theme-analytics-surface);
+  border: 1px solid var(--theme-analytics-border);
+  border-radius: var(--radius-2xl);
+  padding: var(--space-10) var(--space-8);
+  margin: 0 var(--page-gutter);
+  box-shadow: var(--shadow-card);
+}
+.jshs-score-entry-heading {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin-bottom: var(--space-8);
+}
+.jshs-score-entry-heading .jshs-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--font-size-small);
+  font-weight: var(--font-weight-semibold);
+  color: var(--theme-analytics-primary);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.jshs-score-entry-heading h2 {
+  font-size: clamp(28px, 3vw, 40px);
+  font-weight: var(--font-weight-bold);
+  color: var(--text-primary);
+  letter-spacing: var(--letter-heading);
+  line-height: 1.25;
+  margin: 0;
+}
+.jshs-score-entry-heading p {
+  color: var(--text-secondary);
+  font-size: var(--font-size-body);
+  line-height: var(--line-height-normal);
+  margin: 0;
+  max-width: 560px;
+}
+.jshs-score-entry-grid {
+  display: grid;
+  gap: var(--space-6);
+  grid-template-columns: 1fr;
+}
+@media (min-width: 768px) {
+  .jshs-score-entry-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.jshs-score-entry-card {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-xl);
+  padding: var(--space-6);
+  box-shadow: var(--shadow-card);
+  transition: transform var(--duration-normal) var(--ease-ui),
+              box-shadow var(--duration-normal) var(--ease-ui),
+              border-color var(--duration-normal) var(--ease-ui);
+}
+.jshs-score-entry-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-hover);
+  border-color: var(--border-strong);
+}
+.jshs-score-entry-card.is-admission { border-left: 4px solid var(--theme-analytics-primary); }
+.jshs-score-entry-card.is-mock-exam { border-left: 4px solid var(--theme-mock-exam-primary); }
+.jshs-score-entry-card.is-planner { border-left: 4px solid var(--theme-planner-primary); }
+.jshs-score-entry-card.is-schedule { border-left: 4px solid var(--theme-schedule-primary); }
+.jshs-score-entry-label {
+  font-size: var(--font-size-small);
+  font-weight: var(--font-weight-bold);
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: var(--space-2);
+}
+.jshs-score-entry-card h3 {
+  font-size: var(--font-size-h3);
+  font-weight: var(--font-weight-bold);
+  color: var(--text-primary);
+  margin: 0 0 var(--space-3) 0;
+  line-height: 1.35;
+}
+.jshs-score-entry-card p {
+  color: var(--text-secondary);
+  font-size: var(--font-size-small);
+  line-height: var(--line-height-normal);
+  margin: 0 0 var(--space-5) 0;
+}
+.jshs-button-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 0 var(--space-6);
+  height: 44px;
+  border-radius: var(--radius-full);
+  background: var(--brand-primary);
+  color: #FFFFFF;
+  font-size: var(--font-size-body);
+  font-weight: var(--font-weight-semibold);
+  border: none;
+  cursor: pointer;
+  text-decoration: none;
+  justify-content: center;
+  transition: background var(--duration-fast) var(--ease-ui),
+              transform var(--duration-fast) var(--ease-ui),
+              box-shadow var(--duration-fast) var(--ease-ui);
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.18);
+}
+.jshs-button-primary:hover {
+  background: var(--brand-primary-hover);
+  box-shadow: 0 6px 16px rgba(37, 99, 235, 0.24);
+  transform: translateY(-1px);
+}
+.jshs-button-primary:active { transform: scale(0.97); }
+.jshs-button-primary:focus-visible { outline: var(--focus-ring); outline-offset: 2px; }
+
+.jshs-score-entry-shortcuts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-1);
+}
+.jshs-score-entry-shortcuts a {
+  font-size: var(--font-size-small);
+  color: var(--text-secondary);
+  text-decoration: none;
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-light);
+  transition: all var(--duration-fast) var(--ease-ui);
+}
+.jshs-score-entry-shortcuts a:hover {
+  background: var(--brand-tint);
+  color: var(--brand-primary);
+  border-color: var(--brand-primary);
+}
+
+/* Feature workspace */
+.jshs-feature-workspace {
+  padding-block: var(--space-16);
+  background: var(--bg-page);
+}
+.jshs-surface-card {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-card);
+  transition: transform var(--duration-normal) var(--ease-ui),
+              box-shadow var(--duration-normal) var(--ease-ui);
+  display: block;
+  text-decoration: none;
+  color: inherit;
+  height: 100%;
+}
+.jshs-surface-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-hover);
+  border-color: var(--border-strong);
+}
+.jshs-surface-card:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: 2px;
+  border-color: var(--brand-primary);
+}
+.jshs-muted-copy { color: var(--text-secondary); }
+
+/* Eyebrow shared */
+.jshs-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--font-size-small);
+  font-weight: var(--font-weight-semibold);
+  color: var(--brand-primary);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: var(--space-4);
+}

@@ -1,35 +1,86 @@
+/* ==========================================================================
+   JSHS Design Tokens — 全國國中升學資訊網
+   單一真實來源（Single Source of Truth）。所有色彩、間距、字型、
+   圓角、陰影、斷點皆在此定義，元件與頁面不得另行硬編碼。
+   ========================================================================== */
+
 :root {
-  --bg-page: #F7F9FC;
-  --bg-section-alt: #FFFFFF;
-  --bg-subtle: #F7F9FC;
-  --bg-subtle-ice: #F1F5F9;
-  --bg-elevated: #FFFFFF;
-  --bg-glass: rgba(255, 255, 255, 0.84);
-  --text-primary: #172033;
-  --text-primary-deep: #0F172A;
-  --text-secondary: #475569;
+  /* ------------------------------------------------------------------ */
+  /* 畫布與表面 (Canvas & Surfaces)                                     */
+  /* ------------------------------------------------------------------ */
+  --bg-page: #F7F9FC;              /* 主畫布底色：柔和淺灰藍 */
+  --bg-section-alt: #FFFFFF;        /* 區塊交替底色：純白 */
+  --bg-subtle: #F1F5F9;             /* 次級面板、淺色區塊 */
+  --bg-subtle-ice: #F8FAFC;         /* 極淺中性灰 */
+  --bg-elevated: #FFFFFF;           /* 卡片、對話框、選單表面 */
+  --bg-glass: rgba(255, 255, 255, 0.84); /* 毛玻璃表面（導覽、搜尋、頁尾） */
+
+  /* ------------------------------------------------------------------ */
+  /* 文字色彩階層 (Typography Ink)                                      */
+  /* ------------------------------------------------------------------ */
+  --text-primary: #172033;          /* 主標題、關鍵資料（深鈦黑藍） */
+  --text-primary-deep: #0F172A;     /* 極深標題 */
+  --text-secondary: #475569;        /* 說明內文、副標題 */
   --text-secondary-slate: #475569;
-  --text-tertiary: #64748B;
-  --text-tertiary-muted: #94A3B8;
-  --border-light: #E7EAF0;
-  --border-subtle: rgba(15, 23, 42, 0.07);
-  --border-strong: #D7DCE5;
-  --brand-primary: #1A73E8;
-  --brand-primary-hover: #1558B0;
-  --brand-tint: #EAF2FE;
-  --brand-tint-strong: #D2E3FC;
+  --text-tertiary: #64748B;         /* 次要補充、來源標註 */
+  --text-tertiary-muted: #94A3B8;   /* 禁用、未提供提示 */
+  --text-inverse: #FFFFFF;          /* 深色底上的白字 */
+
+  /* ------------------------------------------------------------------ */
+  /* 品牌主色 (Brand Primary) — 教育科技藍                              */
+  /* ------------------------------------------------------------------ */
+  --brand-primary: #2563EB;         /* 主色：教育科技藍 */
+  --brand-primary-hover: #1D4ED8;
+  --brand-primary-pressed: #1E40AF;
+  --brand-tint: #EFF6FF;            /* 主色淺色底 */
+  --brand-tint-strong: #DBEAFE;
+  --brand-border: #BFDBFE;
+  --brand-glow: rgba(37, 99, 235, 0.28);
+  --brand-on-tint: #1E40AF;
+
+  /* ------------------------------------------------------------------ */
+  /* 功能專屬主題色 (Feature Themes)                                    */
+  /* ------------------------------------------------------------------ */
+  /* 找學校 — schools */
+  --theme-schools-primary: #2563EB;
+  --theme-schools-surface: #EFF6FF;
+  --theme-schools-border: #BFDBFE;
+  /* 成績分析 / 試算 — analytics */
+  --theme-analytics-primary: #047857;
+  --theme-analytics-surface: #ECFDF5;
+  --theme-analytics-border: #A7F3D0;
+  /* 模擬考 — mock-exam */
+  --theme-mock-exam-primary: #7C3AED;
+  --theme-mock-exam-surface: #F5F3FF;
+  --theme-mock-exam-border: #DDD6FE;
+  /* 我的志願 — planner */
+  --theme-planner-primary: #E11D48;
+  --theme-planner-surface: #FFF7ED;
+  --theme-planner-border: #FED7AA;
+  /* 升學日程 — schedule */
+  --theme-schedule-primary: #D97706;
+  --theme-schedule-surface: #FFFBEB;
+  --theme-schedule-border: #FDE68A;
+  /* 升學指南 — guide */
+  --theme-guide-primary: #0F766E;
+  --theme-guide-surface: #F0FDFA;
+  --theme-guide-border: #99F6E4;
+  /* 資料與信任 — trust */
+  --theme-trust-primary: #475569;
+  --theme-trust-surface: #F8FAFC;
+  --theme-trust-border: #CBD5E1;
+  /* 官方資訊 — official */
+  --theme-official-primary: #2563EB;
+  --theme-official-surface: #EFF6FF;
+  --theme-official-border: #BFDBFE;
+
+  /* ------------------------------------------------------------------ */
+  /* 狀態色 (Status) — 僅用於真正有意義的狀態                         */
+  /* ------------------------------------------------------------------ */
   --success: #34A853;
   --success-hover: #27843F;
   --success-tint: #EAF7EE;
   --success-on-tint: #1E6823;
-  --planner: #F9AB00;
-  --planner-hover: #D99300;
-  --planner-tint: #FFF5D9;
-  --planner-on-tint: #9A5B00;
-  --guide: #8B5CF6;
-  --guide-hover: #7044CE;
-  --guide-tint: #F1EBFF;
-  --guide-on-tint: #5B21B6;
   --warning: #D97706;
   --warning-hover: #B45309;
   --warning-tint: #FFF4E5;
@@ -38,12 +89,30 @@
   --danger-hover: #B71C1C;
   --danger-tint: #FFF0EE;
   --danger-on-tint: #9B1C1C;
-  --radius-sm: 8px;
-  --radius-md: 12px;
-  --radius-lg: 16px;
-  --radius-xl: 20px;
-  --radius-2xl: 28px;
-  --radius-full: 999px;
+  --info: #2563EB;
+  --info-tint: #EFF6FF;
+
+  /* ------------------------------------------------------------------ */
+  /* 邊框 (Borders)                                                     */
+  /* ------------------------------------------------------------------ */
+  --border-light: #E7EAF0;
+  --border-subtle: rgba(15, 23, 42, 0.07);
+  --border-strong: #D7DCE5;
+  --border-focus: rgba(37, 99, 235, 0.45);
+
+  /* ------------------------------------------------------------------ */
+  /* 圓角尺度 (Border Radii)                                            */
+  /* ------------------------------------------------------------------ */
+  --radius-sm: 8px;        /* 小型微標籤、內部微控制項 */
+  --radius-md: 12px;       /* 通用按鈕、表單輸入框、下拉選單 */
+  --radius-lg: 16px;       /* 內部次級面板、手風琴、App 圖示 Squircle */
+  --radius-xl: 20px;       /* 標準功能卡片、學校卡片、對話框 */
+  --radius-2xl: 28px;      /* 首頁 Bento 大卡、Hero 舞台看板 */
+  --radius-full: 9999px;   /* 膠囊標籤、Spotlight 搜尋列、浮動操作列 */
+
+  /* ------------------------------------------------------------------ */
+  /* 間距尺度 (Spacing)                                                 */
+  /* ------------------------------------------------------------------ */
   --space-1: 4px;
   --space-2: 8px;
   --space-3: 12px;
@@ -53,66 +122,93 @@
   --space-12: 48px;
   --space-16: 64px;
   --space-24: 96px;
-  --feature-hero-radius: 32px;
-  --feature-workspace-gap: 32px;
+
+  /* ------------------------------------------------------------------ */
+  /* 陰影 (Shadows) — 克制、多層次                                      */
+  /* ------------------------------------------------------------------ */
   --shadow-card: 0 2px 6px -1px rgba(15, 23, 42, 0.03), 0 10px 28px -4px rgba(15, 23, 42, 0.05);
-  --shadow-subtle: 0 1px 2px rgba(16, 24, 40, .03);
+  --shadow-subtle: 0 1px 2px rgba(16, 24, 40, 0.03);
   --shadow-hover: 0 14px 36px -6px rgba(15, 23, 42, 0.10), 0 4px 12px -2px rgba(15, 23, 42, 0.05);
   --shadow-dropdown: 0 24px 60px -12px rgba(15, 23, 42, 0.14), 0 4px 16px -2px rgba(15, 23, 42, 0.06);
+  --shadow-focus: 0 0 0 3px rgb(37 99 235 / 25%);
+
+  /* ------------------------------------------------------------------ */
+  /* 動畫與過渡 (Motion & Transition)                                   */
+  /* ------------------------------------------------------------------ */
   --ease-apple: cubic-bezier(0.22, 1, 0.36, 1);
-  --font-apple: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang TC", -apple-system, sans-serif;
-  --font-system: "Noto Sans TC", Inter, "PingFang TC", "Microsoft JhengHei", sans-serif;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  --ease-ui: cubic-bezier(0.16, 1, 0.3, 1);
+  --duration-fast: 160ms;     /* 微互動：按壓、hover */
+  --duration-normal: 220ms;   /* 一般互動：dropdown、tab */
+  --duration-slow: 300ms;     /* 區域切換、modal、drawer */
+  --duration-modal: 360ms;
+
+  /* ------------------------------------------------------------------ */
+  /* 字型與排版 (Typography)                                            */
+  /* ------------------------------------------------------------------ */
+  --font-apple: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+  --font-system: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
   --font-weight-regular: 400;
   --font-weight-medium: 500;
+  --font-weight-semibold: 600;
   --font-weight-bold: 700;
   --font-weight-display: 800;
-  --font-weight-strong: 700;
-  --font-size-display: clamp(36px, 4.5vw, 52px);
-  --font-size-body: 16px;
-  --font-size-small: 13px;
-  --font-size-h1: 34px;
-  --font-size-h2: 24px;
-  --font-size-h3: 18px;
-  --font-size-nav: 14px;
-  --letter-spacing-display: -.035em;
-  --letter-spacing-heading: -.02em;
-  --line-height-display: 1.15;
-  --line-height-heading: 1.4;
-  --line-height-body: 1.65;
 
-  /* Shared responsive layout contract */
+  --line-height-tight: 1.15;
+  --line-height-snug: 1.35;
+  --line-height-normal: 1.65;
+  --line-height-relaxed: 1.8;
+
+  --letter-spacing-tight: -0.035em;
+  --letter-heading: -0.02em;
+
+  /* 字級 */
+  --font-size-display: clamp(44px, 5vw, 60px);   /* Desktop Hero */
+  --font-size-h1: clamp(36px, 4vw, 42px);        /* 頁面主標題 */
+  --font-size-h2: clamp(24px, 3vw, 30px);        /* 區塊標題 */
+  --font-size-h3: clamp(18px, 2vw, 22px);        /* 卡片標題 */
+  --font-size-body: 16px;                        /* 正文 */
+  --font-size-small: 14px;                       /* 輔助資訊 */
+  --font-size-extra-small: 13px;                 /* 次要輔助 */
+  --font-size-caption: 11px;                     /* Badge / Capsule */
+  --font-size-nav: 14px;
+
+  /* ------------------------------------------------------------------ */
+  /* 版面與斷點 (Layout & Breakpoints)                                  */
+  /* ------------------------------------------------------------------ */
   --content-max: 1200px;
-  --content-wide-max: 1200px;
+  --content-wide-max: 1280px;
   --content-narrow-max: 760px;
   --page-gutter: 24px;
   --tap-target: 44px;
+
+  --bp-mobile: 768px;
+  --bp-tablet: 1024px;
+  --bp-desktop: 1440px;
+
   --header-height: 68px;
-  --nav-menu-width: 760px;
-  --nav-menu-max-width: calc(100vw - 48px);
-  --nav-menu-padding: 24px;
-  --nav-menu-radius: 24px;
-  --nav-menu-border: rgba(15, 23, 42, 0.08);
-  --nav-menu-shadow: 0 24px 60px -12px rgba(15, 23, 42, 0.14), 0 4px 16px -2px rgba(15, 23, 42, 0.06);
-  --nav-menu-column-gap: 32px;
-  --nav-menu-row-gap: 24px;
-  --nav-menu-item-radius: 14px;
-  --nav-menu-item-height: 64px;
-  --nav-menu-icon-size: 40px;
-  --nav-menu-icon-radius: 12px;
-  --nav-menu-icon-bg: #EFF6FF;
-  --nav-menu-icon-color: #2563EB;
-  --nav-menu-hover: #F8FAFC;
-  --nav-menu-active: #EFF6FF;
   --mobile-nav-height: 68px;
   --safe-bottom: env(safe-area-inset-bottom, 0px);
   --safe-top: env(safe-area-inset-top, 0px);
+
+  /* Z-index 層級 */
   --z-header: 40;
   --z-mobile-nav: 50;
+  --z-dropdown: 60;
   --z-drawer: 80;
+  --z-modal: 90;
+  --z-toast: 100;
   --z-ai: 94;
-  --focus-ring: 0 0 0 3px rgb(37 99 235 / 25%);
 
-  /* JSHS canonical aliases */
+  /* Focus 環 */
+  --focus-ring: 0 0 0 3px rgb(37 99 235 / 25%);
+  --focus-ring-width: 3px;
+
+  /* ------------------------------------------------------------------ */
+  /* JSHS 相容別名（保留既有參考，避免舊程式碼中斷）                   */
+  /* ------------------------------------------------------------------ */
   --jshs-background: var(--bg-page);
   --jshs-foreground: var(--text-primary);
   --jshs-page: var(--bg-page);
@@ -128,7 +224,7 @@
   --jshs-navy: var(--brand-primary);
   --jshs-blue: var(--brand-primary);
   --jshs-stable: var(--success);
-  --jshs-challenge: var(--planner);
+  --jshs-challenge: var(--warning);
   --jshs-destructive: var(--danger);
   --jshs-space-1: 4px;
   --jshs-space-2: 8px;
@@ -143,3 +239,352 @@
   --jshs-shadow-card: var(--shadow-card);
   --jshs-shadow-raised: var(--shadow-hover);
 }
+
+/* ==========================================================================
+   元件基礎樣式 (Component Base Styles) — 所有頁面共用
+   ========================================================================== */
+
+/* Reset 基礎 */
+html {
+  box-sizing: border-box;
+  font-size: var(--font-size-body);
+  line-height: var(--line-height-normal);
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: inherit;
+}
+
+body {
+  margin: 0;
+  background: var(--bg-page);
+  color: var(--text-primary);
+  font-family: var(--font-system);
+  font-size: var(--font-size-body);
+  line-height: var(--line-height-normal);
+  overflow-x: hidden;
+}
+
+/* 排版 */
+h1, h2, h3, h4, h5, h6 {
+  margin: 0;
+  font-family: var(--font-system);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: var(--letter-heading);
+  line-height: var(--line-height-snug);
+  color: var(--text-primary);
+}
+
+h1 { font-size: var(--font-size-h1); }
+h2 { font-size: var(--font-size-h2); }
+h3 { font-size: var(--font-size-h3); }
+h4 { font-size: var(--font-size-body); font-weight: var(--font-weight-semibold); }
+
+p {
+  margin: 0 0 var(--space-4) 0;
+  color: var(--text-secondary);
+  line-height: var(--line-height-normal);
+}
+
+a {
+  color: var(--brand-primary);
+  text-decoration: none;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+  transition: color var(--duration-fast) var(--ease-ui);
+}
+
+a:hover { color: var(--brand-primary-hover); }
+
+/* 容器 */
+.jshs-container {
+  margin-inline: auto;
+  max-width: var(--content-max);
+  padding-inline: var(--page-gutter);
+  width: 100%;
+  min-width: 0;
+}
+.jshs-container > * { min-width: 0; }
+
+.jshs-section {
+  padding-block: var(--space-12);
+  background: var(--bg-page);
+}
+
+/* 跳過連結（無障礙） */
+.jshs-skip-link {
+  position: fixed;
+  top: 0;
+  left: 12px;
+  transform: translateY(-100%);
+  background: var(--brand-primary);
+  color: var(--text-inverse);
+  padding: 8px 12px;
+  border-radius: 0 0 var(--radius-md) var(--radius-md);
+  font-size: var(--font-size-small);
+  font-weight: var(--font-weight-medium);
+  z-index: var(--z-modal);
+  transition: transform var(--duration-fast) var(--ease-ui);
+  text-decoration: none;
+}
+.jshs-skip-link:focus {
+  transform: translateY(0);
+  outline: var(--focus-ring);
+  outline-offset: 2px;
+}
+
+/* 焦點樣式 */
+:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: 2px;
+}
+
+/* 減少動態 */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* 狀態卡片（通用空/載入/錯誤） */
+.jshs-state-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  padding: var(--space-8);
+  text-align: center;
+  min-height: 140px;
+  box-shadow: var(--shadow-card);
+}
+.jshs-state-card h2 {
+  margin: 0;
+  font-size: var(--font-size-h3);
+  color: var(--text-primary);
+}
+.jshs-state-card p {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: var(--font-size-small);
+  max-width: 42rem;
+}
+.jshs-state-error {
+  border-color: color-mix(in srgb, var(--danger) 35%, var(--border-light));
+}
+
+/* 載入點 */
+.jshs-loading-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--brand-primary);
+  animation: jshs-loading-pulse 0.7s ease-in-out infinite;
+}
+@keyframes jshs-loading-pulse {
+  0%, 100% { opacity: 0.3; transform: scale(0.8); }
+  50% { opacity: 1; transform: scale(1); }
+}
+
+/* 膠囊標籤 / Badge */
+.jshs-badge,
+.jshs-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: 2px 8px;
+  border-radius: var(--radius-full);
+  font-size: var(--font-size-caption);
+  font-weight: var(--font-weight-bold);
+  line-height: 1;
+  white-space: nowrap;
+}
+.jshs-badge-outline {
+  background: transparent;
+  border: 1px solid var(--border-light);
+  color: var(--text-secondary);
+}
+
+/* 按鈕基礎 */
+.jshs-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  padding: 0 var(--space-6);
+  height: 44px;
+  border-radius: var(--radius-full);
+  border: none;
+  font-size: var(--font-size-body);
+  font-weight: var(--font-weight-semibold);
+  font-family: inherit;
+  cursor: pointer;
+  transition: background var(--duration-fast) var(--ease-ui),
+              transform var(--duration-fast) var(--ease-ui),
+              box-shadow var(--duration-fast) var(--ease-ui);
+  text-decoration: none;
+  min-height: var(--tap-target);
+}
+.jshs-btn:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: 2px;
+}
+.jshs-btn:active:not(:disabled) {
+  transform: scale(0.97);
+}
+.jshs-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.jshs-button-primary {
+  background: var(--brand-primary);
+  color: var(--text-inverse);
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.18);
+}
+.jshs-button-primary:hover:not(:disabled) {
+  background: var(--brand-primary-hover);
+  box-shadow: 0 6px 16px rgba(37, 99, 235, 0.24);
+  transform: translateY(-1px);
+}
+.jshs-btn-secondary {
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+  border: 1px solid var(--border-light);
+}
+.jshs-btn-secondary:hover:not(:disabled) {
+  background: var(--bg-subtle);
+  border-color: var(--brand-primary);
+  color: var(--brand-primary);
+}
+.jshs-btn-quiet {
+  background: transparent;
+  color: var(--brand-primary);
+  padding: 0 var(--space-4);
+}
+.jshs-btn-quiet:hover:not(:disabled) {
+  background: var(--brand-tint);
+}
+
+/* 輸入框基礎 */
+.jshs-input {
+  width: 100%;
+  height: 44px;
+  padding: 0 var(--space-4);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: var(--font-size-body);
+  transition: border-color var(--duration-fast) var(--ease-ui),
+              box-shadow var(--duration-fast) var(--ease-ui);
+  min-height: var(--tap-target);
+}
+.jshs-input:focus {
+  outline: none;
+  border-color: var(--brand-primary);
+  box-shadow: var(--focus-ring);
+}
+.jshs-input::placeholder {
+  color: var(--text-tertiary-muted);
+}
+.jshs-input-sm { height: 36px; padding: 0 var(--space-3); font-size: var(--font-size-small); }
+.jshs-input-lg { height: 52px; padding: 0 var(--space-6); font-size: var(--font-size-body); }
+
+/* Select */
+.jshs-select {
+  width: 100%;
+  height: 44px;
+  padding: 0 var(--space-4);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: var(--font-size-body);
+  appearance: none;
+  cursor: pointer;
+  transition: border-color var(--duration-fast) var(--ease-ui),
+              box-shadow var(--duration-fast) var(--ease-ui);
+  min-height: var(--tap-target);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right var(--space-4) center;
+  background-size: 16px 16px;
+  padding-right: 32px;
+}
+.jshs-select:focus {
+  outline: none;
+  border-color: var(--brand-primary);
+  box-shadow: var(--focus-ring);
+}
+
+/* 卡片基礎 */
+.jshs-card {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-card);
+  transition: border-color var(--duration-normal) var(--ease-ui),
+              box-shadow var(--duration-normal) var(--ease-ui),
+              transform var(--duration-normal) var(--ease-ui);
+}
+.jshs-card:hover {
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-hover);
+  transform: translateY(-2px);
+}
+
+/* 響應式網格 */
+.jshs-grid {
+  display: grid;
+  gap: var(--space-6);
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+}
+@media (max-width: 767px) {
+  .jshs-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr)); gap: var(--space-4); }
+}
+@media (min-width: 1024px) {
+  .jshs-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: var(--space-8); }
+}
+
+/* 分隔線 */
+.jshs-divider {
+  border: none;
+  border-top: 1px solid var(--border-light);
+  margin: var(--space-8) 0;
+}
+
+/* 標籤組（膠囊分類標籤） */
+.jshs-tag-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+.jshs-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: 4px 10px;
+  border-radius: var(--radius-full);
+  font-size: var(--font-size-extra-small);
+  font-weight: var(--font-weight-bold);
+  border: 1px solid var(--border-light);
+  color: var(--text-secondary);
+  background: var(--bg-elevated);
+}
+.jshs-tag:hover { border-color: var(--brand-primary); color: var(--brand-primary); }

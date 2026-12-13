@@ -21,12 +21,23 @@ export default async function SchoolRoute({
       : [];
 
   return (
-    <main className="min-h-screen jshs-page-shell">
+    <main className="min-h-screen jshs-page-shell sp-page">
       <SiteHeader activeHref="/schools" />
-      <SchoolComparisonExplorer
-        initialDistrict={params.district}
-        initialSchools={initialSchools}
-      />
+      <div className="sp-container">
+        <header className="sp-header">
+          <div className="sp-header-inner">
+            <p className="sp-eyebrow">找學校 · 學校比較</p>
+            <h1 className="sp-title">學校比較</h1>
+            <p className="sp-description">選擇 2 至 4 所學校，並排比較招生、課程、交通與住宿資訊。</p>
+          </div>
+        </header>
+        <div className="sp-content">
+          <SchoolComparisonExplorer
+            initialDistrict={params.district}
+            initialSchools={initialSchools}
+          />
+        </div>
+      </div>
       <SiteFooter />
     </main>
   );
