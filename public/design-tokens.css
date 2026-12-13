@@ -202,6 +202,24 @@
   --z-toast: 100;
   --z-ai: 94;
 
+  /* Desktop mega menu content sizing and shared item affordances */
+  --nav-menu-width: min(880px, calc(100vw - 48px));
+  --nav-menu-max-width: calc(100vw - 48px);
+  --nav-menu-padding: 24px;
+  --nav-menu-column-gap: 32px;
+  --nav-menu-row-gap: 20px;
+  --nav-menu-border: var(--border-light);
+  --nav-menu-radius: var(--radius-xl);
+  --nav-menu-shadow: var(--shadow-dropdown);
+  --nav-menu-item-radius: var(--radius-md);
+  --nav-menu-item-height: 52px;
+  --nav-menu-icon-size: 40px;
+  --nav-menu-icon-radius: var(--radius-md);
+  --nav-menu-icon-bg: var(--bg-subtle);
+  --nav-menu-icon-color: var(--brand-primary);
+  --nav-menu-hover: var(--bg-subtle);
+  --nav-menu-active: var(--brand-tint);
+
   /* Focus 環 */
   --focus-ring: 0 0 0 3px rgb(37 99 235 / 25%);
   --focus-ring-width: 3px;

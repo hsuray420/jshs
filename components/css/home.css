@@ -76,7 +76,7 @@
   line-height: var(--line-height-relaxed);
   color: var(--text-secondary);
   margin: 0 0 var(--space-8) 0;
-  max-width: 520px;
+  max-width: 100%;
 }
 .jshs-hero-search-wrapper { margin-bottom: var(--space-6); }
 .jshs-hero-actions {

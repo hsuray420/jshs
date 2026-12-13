@@ -86,7 +86,12 @@ export function SiteHeader({ activeHref }: { activeHref?: string }) {
       closeDesktopMenus();
     }
     function closeOnEscape(event: KeyboardEvent) {
-      if (event.key === "Escape") closeDesktopMenus();
+      if (event.key !== "Escape") return;
+      const openTrigger = desktopNavRef.current?.querySelector<HTMLButtonElement>('button[aria-expanded="true"]');
+      if (!openTrigger) return;
+      event.preventDefault();
+      closeDesktopMenus();
+      window.requestAnimationFrame(() => openTrigger.focus());
     }
     function closeForAi() { closeDesktopMenus(); }
     document.addEventListener("pointerdown", closeOnOutsidePointer);

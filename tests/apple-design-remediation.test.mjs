@@ -26,7 +26,8 @@ test("shared navigation keeps account access, 44px targets, and Escape dismissal
   assert.match(headerCss, /\.jshs-login-link\s*\{[^}]*min-height:44px/s);
   assert.match(headerCss, /\.jshs-home-header-search\s*\{[^}]*width:44px/s);
   assert.match(headerCss, /\.jshs-login-link > svg\s*\{[^}]*flex:0 0 auto/s);
-  assert.match(headerCss, /@media\s*\(max-width:1199px\)\s*\{[\s\S]*?\.jshs-desktop-nav\s*\{[^}]*display:\s*none !important;/s);
+  assert.match(headerCss, /@media\s*\(max-width:1023px\)\s*\{[\s\S]*?\.jshs-desktop-nav\s*\{[^}]*display:\s*none !important;/s);
+  assert.match(headerCss, /\.jshs-header-utilities\s*\{[^}]*display:\s*inline-flex;[^}]*white-space:\s*nowrap;/s);
   assert.match(headerCss, /\.jshs-home-header-search\s*\{[^}]*height:44px[^}]*width:44px/s);
 });
 

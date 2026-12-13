@@ -657,7 +657,7 @@
 /* Brand & utilities containment: prevent navigation overflow from ever colliding */
 .jshs-site-header .jshs-brand,
 .jshs-v2-home .jshs-brand {
-  margin-right: 24px !important;
+  margin-right: 0 !important;
   flex-shrink: 0 !important;
   position: relative;
   z-index: 2;
@@ -665,7 +665,11 @@
 
 .jshs-site-header .jshs-header-utilities,
 .jshs-v2-home .jshs-header-utilities {
-  margin-left: 20px !important;
+  margin-left: 0 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: var(--space-2) !important;
+  white-space: nowrap !important;
   flex-shrink: 0 !important;
   position: relative;
   z-index: 2;
@@ -675,7 +679,7 @@
    Tightens excessive gap (28px -> 6-10px) and eliminates overflow collision */
 .jshs-site-header .jshs-desktop-nav,
 .jshs-v2-home .jshs-desktop-nav {
-  gap: clamp(4px, 0.65vw, 10px) !important;
+  gap: clamp(2px, 0.35vw, 6px) !important;
   justify-content: center !important;
   flex-shrink: 1 !important;
   min-width: 0 !important;
@@ -752,10 +756,10 @@
 .jshs-nav-desktop-backdrop {
   position: fixed;
   inset: 0;
-  top: 76px;
-  background: rgba(15, 23, 42, 0.18);
-  backdrop-filter: blur(5px);
-  -webkit-backdrop-filter: blur(5px);
+  top: var(--header-height);
+  background: rgba(15, 23, 42, 0.06);
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
   z-index: 35;
   animation: sa-nav-backdrop-fade 360ms cubic-bezier(0.16, 1, 0.3, 1) both;
   pointer-events: auto;

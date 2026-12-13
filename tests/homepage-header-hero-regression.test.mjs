@@ -59,13 +59,13 @@ test("homepage hero presents the unified school search and quick actions", async
 
 test("desktop header uses a collision-safe three-zone layout and calibrated controls", async () => {
   const [css, menu] = await Promise.all([source("components/css/header.css"), source("components/navigation/mega-menu.tsx")]);
-  assert.match(css, /@media\s*\(min-width:1200px\)\s*\{[\s\S]*?\.jshs-header-inner\s*\{[\s\S]*?display:\s*grid;[\s\S]*?grid-template-columns:\s*max-content minmax\(0,1fr\) max-content;[\s\S]*?height:\s*76px;[\s\S]*?max-width:\s*1680px;[\s\S]*?padding-inline:\s*clamp\(32px,3vw,48px\);/);
-  assert.match(css, /\.jshs-desktop-nav \{[^}]*gap:clamp\(12px,1\.82vw,28px\);[^}]*height:76px;[^}]*justify-content:center;[^}]*justify-self:stretch;/s);
-  assert.match(css, /\.jshs-desktop-more > button \{[^}]*font-size:clamp\(13px,1\.04vw,16px\);[^}]*font-weight:560;[^}]*gap:6px;[^}]*height:44px;[^}]*min-height:44px;[^}]*padding-inline:0;/s);
-  assert.match(css, /\.jshs-home-header-search \{[^}]*height:44px;[^}]*width:44px;/s);
-  assert.match(css, /\.jshs-login-link \{[^}]*height:44px;[^}]*padding-inline:14px;/s);
-  assert.match(css, /\.jshs-header-menu-button,\.mobile-bottom-nav \{ display:none !important; \}/);
-  assert.match(css, /@media \(max-width:1199px\)\s*\{[\s\S]*?\.jshs-desktop-nav\s*\{\s*display:none !important;[^}]*\}[\s\S]*?\.jshs-header-menu-button\s*\{\s*display:grid !important;/);
+  assert.match(css, /@media\s*\(min-width:\s*1024px\)\s*\{[\s\S]*?\.jshs-header-inner\s*\{[\s\S]*?display:\s*grid;[\s\S]*?grid-template-columns:\s*max-content minmax\(0,\s*1fr\) max-content;[\s\S]*?height:\s*100%;[\s\S]*?max-width:\s*1680px;[\s\S]*?padding-inline:\s*0;/s);
+  assert.match(css, /\.jshs-desktop-nav \{[^}]*gap: clamp\(2px, 0\.35vw, 6px\);[^}]*height: 100%;[^}]*justify-content: center;/s);
+  assert.match(css, /\.jshs-desktop-more > button \{[^}]*height: 40px;[^}]*padding: 0 clamp\(6px, 0\.65vw, 10px\);/s);
+  assert.match(css, /\.jshs-home-header-search \{ width: var\(--tap-target\); \}/);
+  assert.match(css, /\.jshs-login-link \{ gap: var\(--space-2\); padding-inline: var\(--space-2\); \}/);
+  assert.match(css, /\.jshs-header-menu-button \{ display:none !important; \}/);
+  assert.match(css, /@media \(max-width:1023px\)\s*\{[\s\S]*?\.jshs-desktop-nav\s*\{ display:none !important; \}[\s\S]*?\.jshs-header-menu-button\s*\{ display:grid !important; \}/);
   assert.match(menu, /name="chevron-down" size=\{16\}/);
 });
 

@@ -1,5 +1,22 @@
 # 全站模組進度表（PROGRESS.md）
 
+## [H1] Header / Mega Menu 緊急視覺修復 — 完成（2026-12-13）
+
+- Mega Menu 使用已定義的導覽 token，桌面面板固定為視窗可容納的 880px，限制水平溢位並修正項目負邊距。
+- Header 在 1024px 起採品牌／主導航／工具列三區水平排列；搜尋與登入不換行，手機和平板使用觸控抽屜。
+- 遮罩調淡；抽屜保留外點關閉區；Escape、方向鍵、焦點返回與所有既有導覽連結可用。
+- Playwright：六個 Header 導覽群組 × 1440、1280、1024、768、390、375px，共 36 組；溢位／重疊／水平捲動檢查全通過，行動項目最小高 62px。
+- `pnpm test`：423/423 通過（含內容驗證、typecheck、build）；`pnpm run lint`：0 errors、66 個既有 warnings。
+- 前後截圖：`artifacts/header-mega-menu/{before,after}/`；未 commit、未 push、未 deploy。
+
+## [H2] 首頁 Hero 排版對照修復 — 完成（2026-12-13）
+
+- 正式站 1097px 截圖重現 Header 內層退化成 block 且超出 68px Header 高度；本機修改版在同寬維持品牌／導航／工具列水平對齊。
+- Hero 說明文字寬度改為跟隨左欄，1280px / 1440px 由孤行收為單行；手機仍依可用寬度自然換行。
+- Playwright 驗收 1440、1280、1024、768、390、375px：頁面水平溢位皆為 0；Header 高 68px；桌面與觸控導覽依斷點顯示正常。
+- `pnpm typecheck` 通過；`pnpm lint` 0 errors、66 個既有 warnings；`pnpm test` 423/423 通過（含 build）。
+- 前後截圖：`artifacts/homepage-visual-repair/{before,after}/`；未 commit、未 push、未 deploy。
+
 ## [VX] 全站視覺重構 — 第三階段完成（2026-12-13）
 
 ### 最終驗收基準

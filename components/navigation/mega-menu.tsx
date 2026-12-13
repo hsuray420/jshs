@@ -132,29 +132,29 @@ export function NavTrustDropdownGrid({ onNavigate, mobile = false }: { onNavigat
       {/* 下層：面板底部輕量連結列 Bottom Footer Bar */}
       <div className="border-t border-slate-100 pt-3 mt-3 flex flex-wrap items-center justify-between gap-y-2 text-xs text-slate-500">
         <div className="flex flex-wrap items-center gap-1.5">
-          <Link href="/trust/about" onClick={onNavigate} className="hover:text-[#0071e3] transition-colors">
+          <Link href="/trust/about" role="menuitem" onClick={onNavigate} className="hover:text-[#0071e3] transition-colors">
             關於本站
           </Link>
           <span className="text-slate-300">·</span>
-          <Link href="/trust/sponsor" onClick={onNavigate} className="hover:text-[#0071e3] transition-colors">
+          <Link href="/trust/sponsor" role="menuitem" onClick={onNavigate} className="hover:text-[#0071e3] transition-colors">
             贊助與編輯獨立
           </Link>
           <span className="text-slate-300">·</span>
-          <Link href="/support" onClick={onNavigate} className="hover:text-[#0071e3] transition-colors">
+          <Link href="/support" role="menuitem" onClick={onNavigate} className="hover:text-[#0071e3] transition-colors">
             支持／合作
           </Link>
         </div>
         <span className="hidden sm:inline text-slate-300">｜</span>
         <div className="flex flex-wrap items-center gap-1.5">
-          <Link href="/trust/privacy" onClick={onNavigate} className="hover:text-[#0071e3] transition-colors">
+          <Link href="/trust/privacy" role="menuitem" onClick={onNavigate} className="hover:text-[#0071e3] transition-colors">
             隱私權政策
           </Link>
           <span className="text-slate-300">·</span>
-          <Link href="/trust/terms" onClick={onNavigate} className="hover:text-[#0071e3] transition-colors">
+          <Link href="/trust/terms" role="menuitem" onClick={onNavigate} className="hover:text-[#0071e3] transition-colors">
             服務條款
           </Link>
           <span className="text-slate-300">·</span>
-          <Link href="/trust/credibility" onClick={onNavigate} className="hover:text-[#0071e3] transition-colors">
+          <Link href="/trust/credibility" role="menuitem" onClick={onNavigate} className="hover:text-[#0071e3] transition-colors">
             Cookie／資料使用說明
           </Link>
         </div>
@@ -173,7 +173,7 @@ export function NavDropdownGrid({ group, onNavigate, mobile = false }: { group: 
 
 export function NavDropdownFooter({ group, onNavigate }: { group: MenuGroup; onNavigate?: () => void }) {
   const href = group.label === "找學校" ? "/schools" : group.href;
-  return <footer className="jshs-nav-mega-footer"><Link href={href} onClick={onNavigate}>查看全部{group.label}<SiteIcon name="chevron-right" size={16} /></Link></footer>;
+  return <footer className="jshs-nav-mega-footer"><Link href={href} role="menuitem" onClick={onNavigate}>查看全部{group.label}<SiteIcon name="chevron-right" size={16} /></Link></footer>;
 }
 
 const useIsomorphicLayoutEffect = typeof window !== "undefined" ? useLayoutEffect : useEffect;
@@ -260,6 +260,13 @@ export function NavDropdown({
       aria-expanded={open}
       aria-controls={panelId}
       onClick={handleToggle}
+      onKeyDown={(event) => {
+        if (event.key === "ArrowDown") {
+          event.preventDefault();
+          if (!open) handleToggle();
+          window.requestAnimationFrame(() => panelRef.current?.querySelector<HTMLElement>('[role="menuitem"]')?.focus());
+        }
+      }}
     >
       <span>{item.label}</span>
       <SiteIcon name="chevron-down" size={16} className="jshs-nav-dropdown-chevron" />
@@ -270,6 +277,15 @@ export function NavDropdown({
       role="menu"
       style={panelStyle}
       className="jshs-nav-mega-panel"
+      onKeyDown={(event) => {
+        if (!["ArrowDown", "ArrowUp", "Home", "End"].includes(event.key)) return;
+        const items = Array.from(panelRef.current?.querySelectorAll<HTMLElement>('[role="menuitem"]') || []);
+        if (!items.length) return;
+        const current = items.indexOf(document.activeElement as HTMLElement);
+        const next = event.key === "Home" ? 0 : event.key === "End" ? items.length - 1 : event.key === "ArrowDown" ? (current + 1) % items.length : (current <= 0 ? items.length : current) - 1;
+        event.preventDefault();
+        items[next]?.focus();
+      }}
       onMouseEnter={onPanelEnter}
       onMouseLeave={onLeave}
     >
